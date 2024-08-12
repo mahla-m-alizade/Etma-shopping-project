@@ -1,9 +1,13 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
     images: {
-        domains: ['static.etma.ir'],
+        remotePatterns: [
+            {
+                protocol: 'https',
+                hostname: 'static.etma.ir',
+            },
+        ],
     },
-
 };
 
 export default nextConfig;
