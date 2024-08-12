@@ -1,0 +1,11 @@
+{
+  "coffeebreak.emails": ["babaie774@gmail.com"],
+  "coffeebreak.mentions": {
+    "Alireza": {
+      "email": "babaie774@gmail.com"
+    }
+  },
+  "coffeebreak.sync": {
+    "command": "coffeebreak.todoist.sync"
+  }
+}
