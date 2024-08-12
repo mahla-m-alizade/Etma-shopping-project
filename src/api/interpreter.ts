@@ -1,4 +1,4 @@
-export const mapBackendToFrontend = async (data: any, isMobile: any) => {
+const getBusinessListBff = async (data: any, isMobile: any) => {
   console.log(data);
   return data?.map(
     ({ ID, Datetime, Name, IconLink, Type, Link, IsDeleted }) => {
@@ -13,3 +13,13 @@ export const mapBackendToFrontend = async (data: any, isMobile: any) => {
     },
   );
 };
+
+const getProductListBff = async (data: any) => {
+  return data;
+};
+
+const getCategoryListBff = async (data: any) => {
+  return data;
+};
+
+export { getBusinessListBff, getCategoryListBff, getProductListBff };

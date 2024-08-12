@@ -1,5 +1,9 @@
 import api from './api';
-import { mapBackendToFrontend } from './interpreter';
+import {
+  getBusinessListBff,
+  getCategoryListBff,
+  getProductListBff,
+} from './interpreter';
 import { url } from './urls';
 
 const isMobile =
@@ -7,7 +11,7 @@ const isMobile =
     navigator.userAgent,
   );
 
-export const getBusinessList = async (data: object) => {
+const getBusinessList = async (data: object) => {
   const { result } = await api.post(
     `${process.env.NEXT_PUBLIC_API_URL}${url.getBusinessList}`,
     data,
@@ -15,5 +19,29 @@ export const getBusinessList = async (data: object) => {
     { next: { revalidate: 1000 } },
   );
 
-  return mapBackendToFrontend(result, isMobile);
+  return getBusinessListBff(result, isMobile);
 };
+
+const getProductList = async (data: object) => {
+  const { result } = await api.post(
+    `${process.env.NEXT_PUBLIC_API_URL}${url.getProductList}`,
+    data,
+    { Authorization: `${process.env.NEXT_PUBLIC_API_AUTH_TOKEN}` },
+    { next: { revalidate: 1000 } },
+  );
+
+  return getProductListBff(result);
+};
+
+const getCategoryList = async (data: object) => {
+  const { result } = await api.post(
+    `${process.env.NEXT_PUBLIC_API_URL}${url.getProductList}`,
+    data,
+    { Authorization: `${process.env.NEXT_PUBLIC_API_AUTH_TOKEN}` },
+    { next: { revalidate: 1000 } },
+  );
+
+  return getCategoryListBff(result);
+};
+
+export { getBusinessList, getCategoryList, getProductListBff };

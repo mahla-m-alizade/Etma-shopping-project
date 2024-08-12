@@ -1,5 +1,5 @@
 'use client';
-import Category from '@/components/store/Category';
+import Category from '@/components/category/Category';
 
 export default function Store() {
   return (

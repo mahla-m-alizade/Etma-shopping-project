@@ -1,5 +1,5 @@
-import Pagination from '@/components/store/Pagination';
-import ProductItem from '@/components/store/ProductItem';
+import Pagination from '@/components/product/Pagination';
+import ProductItem from '@/components/product/ProductItem';
 
 export default function Products() {
   return (
