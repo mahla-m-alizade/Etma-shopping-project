@@ -1,6 +1,7 @@
 'use client';
 import { useState } from 'react';
 import NavbarManuItem from './NavbarManuItem';
+import MegaManu from './megaManu/MegaManu';
 
 const NavbarManu = () => {
   const [isMobile] = useState(false);
@@ -13,15 +14,13 @@ const NavbarManu = () => {
   // }, []);
 
   return (
-    <ul className="flex justify-start font-extralight space-x-3 text-white">
-      <NavbarManuItem
+    <ul className="flex justify-start font-medium space-x-3 text-white">
+      {/* <NavbarManuItem
         href={isMobile ? './store?target=product' : './store?target=category'}
         title="فروشگاه"
         active
-      />
-      {/* {isMobile && <NavbarManuItem title="دسته بندی" />} */}
-      {/* <NavbarManuItem title="گروه" /> */}
-      {/* {!isMobile && <NavbarManuItem title="محصولات" />} */}
+      /> */}
+      <MegaManu />
     </ul>
   );
 };

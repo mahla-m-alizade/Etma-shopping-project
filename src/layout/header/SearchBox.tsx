@@ -1,6 +1,6 @@
 const SearchBox = () => {
   return (
-    <form className="w-full">
+    <form className="w-full bg-red-400">
       <div className="relative">
         <div className="flex absolute inset-y-0 left-0 items-center pl-3 pointer-events-none">
           <svg

@@ -1,6 +1,6 @@
 'use client';
 
-import { getBusinessList } from '@/api/instants';
+import { getBusinessList } from '@/api/endpoint';
 import ServiceCard from '@/components/ServiceCard';
 import { useEffect, useState } from 'react';
 
@@ -10,13 +10,7 @@ export default function Home() {
 
   useEffect(() => {
     (async () => {
-      const result = await getBusinessList({
-        actcode: '1',
-        AppToken: 'FC7501D5-23CC-4BC7-BB6B-93F3A00076D0',
-        BusinessID: null,
-        UserID: 0,
-        LnID: 1,
-      });
+      const result = await getBusinessList();
       console.log(result);
       setBusinessList(result);
     })();

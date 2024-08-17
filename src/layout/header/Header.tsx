@@ -8,8 +8,11 @@ const Header = () => {
   return (
     <div className="bg-cyan-800 px-auto px-4 lg:px-32 shadow-md">
       <div className="flex items-center justify-between w-full z-50 h-20 lg:h-24 lg:h-18 gap-3 lg:gap-9">
-        <div className="w-1/12 lg:w-1/12">
+        <div className="w-1/12 lg:w-2/12 flex flex-row gap-8">
           <NavbarBrand />
+          <NavbarManu />
+        </div>
+        <div className="w-1/12">
         </div>
         <div className="w-full lg:w-5/12">
           <NavbarSearchBox />
@@ -22,9 +25,6 @@ const Header = () => {
             <ShoppingCard />
           </div>
         </div>
-      </div>
-      <div className="mb-3 hidden">
-        <NavbarManu />
       </div>
     </div>
   );

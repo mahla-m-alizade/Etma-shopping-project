@@ -1,9 +1,14 @@
-import api from './api';
 import {
   getBusinessListBff,
   getCategoryListBff,
   getProductListBff,
-} from './interpreter';
+} from './bff';
+import {
+  getBusinessListData,
+  getCategoryListData,
+  getProductListData,
+} from './data';
+import api from './fetch';
 import { url } from './urls';
 
 const isMobile =
@@ -11,21 +16,26 @@ const isMobile =
     navigator.userAgent,
   );
 
-const getBusinessList = async (data: object) => {
+const getBusinessList = async (data = {}) => {
   const { result } = await api.post(
     `${process.env.NEXT_PUBLIC_API_URL}${url.getBusinessList}`,
-    data,
+    {
+      ...getBusinessListData,
+      ...data,
+    },
     { Authorization: `${process.env.NEXT_PUBLIC_API_AUTH_TOKEN}` },
     { next: { revalidate: 1000 } },
   );
-
-  return getBusinessListBff(result, isMobile);
+  return getBusinessListBff({ data: result, isMobile });
 };
 
 const getProductList = async (data: object) => {
   const { result } = await api.post(
     `${process.env.NEXT_PUBLIC_API_URL}${url.getProductList}`,
-    data,
+    {
+      ...getProductListData,
+      ...data,
+    },
     { Authorization: `${process.env.NEXT_PUBLIC_API_AUTH_TOKEN}` },
     { next: { revalidate: 1000 } },
   );
@@ -33,15 +43,19 @@ const getProductList = async (data: object) => {
   return getProductListBff(result);
 };
 
-const getCategoryList = async (data: object) => {
+const getCategoryList = async () => {
   const { result } = await api.post(
-    `${process.env.NEXT_PUBLIC_API_URL}${url.getProductList}`,
-    data,
-    { Authorization: `${process.env.NEXT_PUBLIC_API_AUTH_TOKEN}` },
+    `${process.env.NEXT_PUBLIC_API_URL}${url.getCategoryList}`,
+    getCategoryListData,
+    {
+      Authorization: `${process.env.NEXT_PUBLIC_API_AUTH_TOKEN}`,
+    },
     { next: { revalidate: 1000 } },
   );
 
-  return getCategoryListBff(result);
+  return getCategoryListBff({
+    data: result,
+  });
 };
 
 export { getBusinessList, getCategoryList, getProductListBff };

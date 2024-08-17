@@ -59,7 +59,7 @@ export default function Store() {
         </table>
       </div>
       <div className="w-4/12">
-        <div className="h-96 w-32">
+        <div className="h-32 w-32">
           <Image
             src="/images/product-image.jpg"
             fill
