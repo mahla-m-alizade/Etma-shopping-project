@@ -35,15 +35,13 @@ const MegaManu = () => {
       id="mega-menu"
       className="items-center justify-between hidden w-full md:flex md:w-auto md:order-1"
     >
-      <ul className="flex flex-col mt-4 font-medium md:flex-row md:mt-0 md:space-x-8 rtl:space-x-reverse">
-        <li>
           <button
             id="mega-menu-dropdown-button"
             data-dropdown-toggle="mega-menu-dropdown"
-            className="flex items-center justify-between w-full font-normal text-white text-sm border-b border-gray-100 md:w-auto hover:bg-gray-50 md:hover:bg-transparent md:border-0"
+            className="flex items-center justify-between w-full font-normal text-white text-sm border-b border-gray-100 lg:w-[100px] hover:bg-gray-50 md:hover:bg-transparent md:border-0"
             onClick={() => setIsMegaMenuOpen((prev) => !prev)}
           >
-            لیست محصولات
+            دسته بندی
             <svg
               className="w-2.5 h-2.5 ms-3"
               aria-hidden="true"
@@ -69,14 +67,14 @@ const MegaManu = () => {
             >
               <div className="flex flex-row w-full min-h-96">
                 <div className="w-1/6 bg-cyan-800 p-5">
-                  <div className="text-center mb-5">
-                    <a
-                      href="#"
+                  {/* <div className="text-center mb-5">
+                    <Link
+                      href="/category"
                       className="inline-block text-sm px-4 py-2 leading-none border rounded text-white border-white hover:border-transparent hover:text-teal-500 hover:bg-white mt-4 lg:mt-0"
                     >
                       نمایش همه
-                    </a>
-                  </div>
+                    </Link>
+                  </div> */}
                   <ul
                     className="space-y-4 pt-500"
                     aria-labelledby="mega-menu-dropdown-button"
@@ -118,8 +116,6 @@ const MegaManu = () => {
               </div>
             </div>
           )}
-        </li>
-      </ul>
     </div>
   );
 };

@@ -14,14 +14,19 @@ const NavbarManu = () => {
   // }, []);
 
   return (
-    <ul className="flex justify-start font-medium space-x-3 text-white">
-      {/* <NavbarManuItem
+    <div className="flex justify-start font-medium grid-4 text-white">
+      <NavbarManuItem
         href={isMobile ? './store?target=product' : './store?target=category'}
         title="فروشگاه"
         active
-      /> */}
+      />
       <MegaManu />
-    </ul>
+      <NavbarManuItem
+        href={isMobile ? './store?target=product' : './store?target=category'}
+        title="گروه"
+        active
+      />
+    </div>
   );
 };
 

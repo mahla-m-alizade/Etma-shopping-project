@@ -16,12 +16,60 @@ const getBusinessListBff = async ({ data, isMobile }) => {
 };
 
 const getProductListBff = async ({ data }) => {
-  return data
+  return data?.map(
+    ({
+      ID,
+      Datetime,
+      Name,
+      StatusApproval,
+      ProductType,
+      BusinessID,
+      AccountCreatorID,
+      CategoryIDLevel1,
+      CategoryIDLevel2,
+      CategoryIDLevel3,
+      Memo,
+      ArrayParametrID,
+      ArrayParametrValue,
+      AccountSubmitID,
+      MainPhotoLink,
+      PriceMemu,
+      IsDeleted }) => {
+      return {
+        id: ID,
+        dateTime: Datetime,
+        name: Name,
+        statusApproval: StatusApproval,
+        productType: ProductType,
+        businessID: BusinessID,
+        accountCreatorID: AccountCreatorID,
+        categoryIDLevel1: CategoryIDLevel1,
+        categoryIDLevel2: CategoryIDLevel2,
+        categoryIDLevel3: CategoryIDLevel3,
+        memo: Memo,
+        arrayParameterID: ArrayParametrID,
+        arrayParameterValue: ArrayParametrValue,
+        accountSubmitID: AccountSubmitID,
+        mainPhoto: MainPhotoLink,
+        price: PriceMemu,
+        isDeleted: IsDeleted
+      }
+    },
+  );
 };
 
 const getCategoryListBff = async ({ data }) => {
   return data?.map(
-    ({ ID, BusinessID, Datetime, IconLink, IsDeleted, Name, OrderBy, ParentID, ProfileFormID, Step }) => {
+    ({ ID,
+      BusinessID,
+      Datetime,
+      IconLink,
+      IsDeleted,
+      Name,
+      OrderBy,
+      ParentID,
+      ProfileFormID,
+      Step }) => {
       return {
         id: ID,
         businessId: BusinessID,

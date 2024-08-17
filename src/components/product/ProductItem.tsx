@@ -1,11 +1,11 @@
 import Image from 'next/image';
 
-const ProductItem = () => {
+const ProductItem = ({ id, name, price, mainPhoto }) => {
   return (
     <div className="group relative">
       <div className="aspect-h-1 aspect-w-2 w-full overflow-hidden rounded-md bg-gray-200 lg:aspect-none group-hover:opacity-75 lg:h-52">
         <Image
-          src="/images/product-image.jpg"
+          src={mainPhoto}
           alt="Front of men&#039;s Basic Tee in black."
           width={100}
           height={100}
@@ -17,11 +17,11 @@ const ProductItem = () => {
           <h3 className="text-sm text-gray-700">
             <a href="#">
               <span aria-hidden="true" className="absolute inset-0"></span>
-              Basic Tee
+              {name}
             </a>
           </h3>
         </div>
-        <p className="text-sm font-medium text-gray-900">$35</p>
+        <p className="text-sm font-medium text-gray-900">{price}</p>
       </div>
     </div>
   );

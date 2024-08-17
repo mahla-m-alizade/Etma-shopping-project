@@ -40,7 +40,7 @@ const getProductList = async (data: object) => {
     { next: { revalidate: 1000 } },
   );
 
-  return getProductListBff(result);
+  return getProductListBff({ data: result });
 };
 
 const getCategoryList = async () => {
@@ -58,4 +58,4 @@ const getCategoryList = async () => {
   });
 };
 
-export { getBusinessList, getCategoryList, getProductListBff };
+export { getBusinessList, getCategoryList, getProductList };
