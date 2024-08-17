@@ -23,9 +23,7 @@ const FilterItemMobile = () => {
           role="menuitem"
           tabIndex={-1}
           id="menu-item-2"
-        >
-          جدیدترین
-        </a>
+        ></a>
         <a
           href="#"
           className="block px-4 py-2 text-sm text-gray-500 text-right"

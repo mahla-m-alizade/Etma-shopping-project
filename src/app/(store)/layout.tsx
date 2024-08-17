@@ -14,7 +14,7 @@ export default function Layout({
   children: React.ReactNode;
 }>) {
   return (
-    <div className="flex flex-col min-h-screen">
+    <div className="flex flex-col min-h-screen justify-start">
       <Header />
       {children}
       <FooterDesktop />

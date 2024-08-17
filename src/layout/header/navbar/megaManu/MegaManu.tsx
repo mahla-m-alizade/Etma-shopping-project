@@ -13,6 +13,7 @@ const MegaManu = () => {
       const result = await getCategoryList();
       console.log(categorySlice(categoryList, 1, 0));
       setCategoryList(result);
+      setSelectedCategoryId(categorySlice(result, 1, 0)[0].id);
     })();
   }, []);
 
@@ -39,7 +40,7 @@ const MegaManu = () => {
           <button
             id="mega-menu-dropdown-button"
             data-dropdown-toggle="mega-menu-dropdown"
-            className="flex items-center justify-between w-full py-2 px-3 font-normal text-white text-sm border-b border-gray-100 md:w-auto hover:bg-gray-50 md:hover:bg-transparent md:border-0 md:hover:text-blue-600 md:p-0 dark:text-white md:dark:hover:text-blue-500 dark:hover:bg-gray-700 dark:hover:text-blue-500 md:dark:hover:bg-transparent dark:border-gray-700"
+            className="flex items-center justify-between w-full font-normal text-white text-sm border-b border-gray-100 md:w-auto hover:bg-gray-50 md:hover:bg-transparent md:border-0"
             onClick={() => setIsMegaMenuOpen((prev) => !prev)}
           >
             لیست محصولات

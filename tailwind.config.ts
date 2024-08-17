@@ -23,6 +23,9 @@ const config: Config = {
       boxShadow: {
         card: 'rgba(0, 0, 0, 0.24) 0px 3px 8px;',
       },
+      container: {
+        center: true,
+      },
     },
   },
   plugins: [],
