@@ -10,7 +10,7 @@ const ShoppingCardIcon = () => {
       strokeWidth="2"
       strokeLinecap="round"
       strokeLinejoin="round"
-      className="feather feather-shopping-cart w-6 h-6 mt-2 text-white"
+      className="feather feather-shopping-cart w-6 h-6 mt-2 text-gray-300  hover:text-white"
     >
       <circle cx="9" cy="21" r="1"></circle>
       <circle cx="20" cy="21" r="1"></circle>

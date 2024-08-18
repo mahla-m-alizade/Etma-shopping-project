@@ -1,43 +1,45 @@
+'use client';
 import ShoppingCardIcon from '@/assets/icons/CartIcon';
+import Drawer from '@/components/common/Drawer';
+import { useState } from 'react';
 import ShoppingCardCount from './ShoppingCardCount';
+import ShoppingCardContent from './shoppingCardContent';
 
 const ShoppingCard = () => {
+  const [isModalOpen, setModalOpen] = useState(false);
   return (
     <div className="w-full">
       <div className="lg:p-3">
         <div className="flex h-0 justify-center">
           <div className="relative top-9">
-            <div className="flex flex-row cursor-pointer truncate p-2 rounded">
-              <div></div>
-              <div className="flex items-center space-x-3 w-full">
+            <div className="flex flex-row cursor-pointer truncate p-2 pt-3 rounded">
+              <div
+                className="flex items-center space-x-3 w-full"
+                onClick={() => setModalOpen((prev) => !prev)}
+              >
                 <div slot="icon" className="relative">
                   <ShoppingCardCount />
                   <ShoppingCardIcon />
                 </div>
-                {/* <div className="mt-2">
-                  <p className="text-white text-sm">سبد خرید</p>
-                </div> */}
               </div>
             </div>
-            {/* <NavbarShoppingCardItem />
-            <NavbarShoppingCardItem />
-            <NavbarShoppingCardItem /> */}
-            {/* <div className="p-4 justify-center flex">
-              <button
-                className="text-base  undefined  hover:scale-110 focus:outline-none flex justify-center px-4 py-2 rounded font-bold cursor-pointer 
-hover:bg-teal-700 hover:text-teal-100 
-bg-teal-100 
-text-teal-700 
-border duration-200 ease-in-out 
-border-teal-600 transition"
-              >
-                Checkout $36.66
-              </button>
-            </div> */}
           </div>
         </div>
         <div className="h-32"></div>
       </div>
+      {isModalOpen && (
+        <div
+          id="mega-menu-dropdown"
+          className="absolute z-10 top-[6.5rem] left-48 w-2/12 text-sm border border-gray-100 shadow-lg bg-white px-5 py-3 min-h-60 hidden lg:block"
+        >
+          <ShoppingCardContent />
+        </div>
+      )}
+      {isModalOpen && (
+        <Drawer title="سبد خرید" handleModalOpen={() => setModalOpen(false)}>
+          <ShoppingCardContent />
+        </Drawer>
+      )}
     </div>
   );
 };

@@ -22,7 +22,7 @@ const FooterDesktop = () => {
         <div className="flex-1">
           <div className="text-center">
             <h3 className="text-1xl mb-3 font-bold">شعار اصلی کسب و کار</h3>
-            <p className="text-sm text-justify">
+            <p className="text-sm text-justify  text-gray-400  hover:text-white">
               لورم ایپسوم متن ساختگی با تولید سادگی نامفهوم از صنعت چاپ و با
               استفاده از طراحان گرافیک است چاپگرها و متون بلکه روزنامه و مجله در
               ستون و سطرآنچنان که لازم است و برای شرایط فعلی تکنولوژی مورد نیاز

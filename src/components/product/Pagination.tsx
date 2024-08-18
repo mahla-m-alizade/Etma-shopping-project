@@ -1,6 +1,6 @@
 const Pagination = () => {
   return (
-    <nav aria-label="Page navigation example" className="text-center">
+    <nav aria-label="Page navigation example" className="text-center mt-4">
       <ul className="inline-flex -space-x-px text-base h-10">
         <li>
           <a

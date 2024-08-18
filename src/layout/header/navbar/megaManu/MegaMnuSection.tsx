@@ -1,4 +1,5 @@
 import { categorySlice } from '@/utils/utils';
+import Link from 'next/link';
 import MegaManuItems from './MegaManuItems';
 
 const MegaMnuSection = ({ title, id, categoryList }) => {
@@ -17,9 +18,11 @@ const MegaMnuSection = ({ title, id, categoryList }) => {
   // }, [id]);
   return (
     <div className="p-4 pb-0 text-gray-900 md:pb-4 dark:text-white translate-x-0.5">
-      <div className="border-r-4 border-cyan-700 pr-2">
-        <p className="text-base mb-2">{title}</p>
-      </div>
+      <Link href={`/category/${id}`} className="cursor-pointer">
+        <div className="border-r-4 border-cyan-700 pr-2">
+          <p className="text-base mb-2">{title}</p>
+        </div>
+      </Link>
       {categorySlice(categoryList, 3, id).map(({ title, id }) => (
         <MegaManuItems
           title={title}

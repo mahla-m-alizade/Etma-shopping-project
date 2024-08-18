@@ -17,7 +17,6 @@ export const getCategoryListData = {
 
 export const getProductListData = {
   actcode: '1',
-  CategoryID: null,
   BusinessID: 1,
   AppToken: 'FC7501D5-23CC-4BC7-BB6B-93F3A00076D0',
   PageSize: 100,

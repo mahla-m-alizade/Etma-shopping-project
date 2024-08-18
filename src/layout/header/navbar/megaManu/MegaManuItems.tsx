@@ -1,13 +1,15 @@
+import Link from 'next/link';
+
 const MegaManuItems = ({ title, id }) => {
   return (
     <ul className="space-y-2" aria-labelledby="mega-menu-dropdown-button">
       <li>
-        <a
-          href="#"
+        <Link
+          href={`/category/${id}`}
           className="text-gray-500 dark:text-gray-400 hover:text-blue-600 dark:hover:text-blue-500"
         >
           {title}
-        </a>
+        </Link>
       </li>
     </ul>
   );

@@ -8,7 +8,7 @@ const Header = () => {
   return (
     <div className="bg-cyan-800 px-auto px-4 lg:px-32 shadow-md">
       <div className="flex items-center justify-between w-full z-50 h-20 lg:h-24 lg:h-18 gap-3 lg:gap-9">
-        <div className="w-1/12 lg:w-2/12 flex flex-row gap-8">
+        <div className="w-1/12 lg:w-2/12 flex flex-row gap-16">
           <NavbarBrand />
           <NavbarManu />
         </div>
