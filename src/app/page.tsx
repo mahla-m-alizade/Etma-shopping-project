@@ -5,16 +5,18 @@ import ServiceCard from '@/components/ServiceCard';
 import { useEffect, useState } from 'react';
 
 export default function Home() {
-  const [isMobile] = useState(false);
   const [businessList, setBusinessList] = useState([]);
+  const isMobile =
+    /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(
+      navigator.userAgent,
+    );
 
   useEffect(() => {
     (async () => {
       const result = await getBusinessList();
-      console.log(result);
       setBusinessList(result);
     })();
-  }, [isMobile]);
+  }, []);
 
   return (
     <div
@@ -34,7 +36,7 @@ export default function Home() {
               backGround={backGround}
               imgSrc={imgSrc}
               title={title}
-              navigateTo={navigateTo}
+              navigateTo={isMobile ? 'category/product' : '/category'}
             />
           ))}
         </div>

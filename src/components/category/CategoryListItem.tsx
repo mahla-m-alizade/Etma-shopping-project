@@ -1,0 +1,29 @@
+import { ChevronLeftIcon } from '@heroicons/react/outline';
+import Link from 'next/link';
+
+const CategoryItem = ({ title, id, isIconAfter = false, onClick }) => {
+  return (
+    <Link href={`/category/${id}`} key={id}>
+      <li
+        className={`text-right flex align-middle items-start text-gray-400 hover:text-white  ${
+          isIconAfter && 'justify-between'
+        }`}
+        onClick={onClick}
+      >
+        {!isIconAfter && (
+          <div className="w-3 mt-2 ml-2">
+            <ChevronLeftIcon />
+          </div>
+        )}
+        <p className="text-sm hover:text-white">{title}</p>
+        {isIconAfter && (
+          <div className="w-3 mt-2 ml-2">
+            <ChevronLeftIcon />
+          </div>
+        )}
+      </li>
+    </Link>
+  );
+};
+
+export default CategoryItem;

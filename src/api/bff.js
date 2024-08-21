@@ -7,9 +7,7 @@ const getBusinessListBff = async ({ data, isMobile }) => {
         backGround: 'bg-cyan-800',
         imgSrc: IconLink || '/images/businessCard/phone.png',
         title: Name || 'Unknown',
-        navigateTo: isMobile
-          ? '/store?target=product'
-          : '/store?target=category',
+        navigateTo: Link,
       };
     },
   );

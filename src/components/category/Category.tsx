@@ -1,5 +1,6 @@
 import Image from 'next/image';
 import Link from 'next/link';
+import CategoryItems from './drawer/CategoryItems';
 
 const Category = () => {
   return (
@@ -58,48 +59,9 @@ const Category = () => {
           </div>
         </div>
         <div className="grid grid-cols-3 gap-x-1 gap-y-10 sm:grid-cols-4 lg:grid-cols-4 xl:grid-cols-6 xl:gap-x-8">
-          <Link href="/store/single-product" className="group">
-            <div className="flex flex-col justify-center items-center aspect-h-1 aspect-w-1 w-full overflow-hidden rounded-lg bg-gray-200 xl:aspect-h-8 xl:aspect-w-7 lg:pb-4 relative">
-              <Image
-                src="/images/product-image.jpg"
-                width={100}
-                height={100}
-                alt="Tall slender porcelain bottle with natural clay textured body and cork stopper."
-                className="h-full w-full object-cover object-center group-hover:opacity-75"
-              />
-              <h3 className="absolute bottom-3 text-center text-xs font-bold text-gray-700 bg-white w-[90%] rounded-lg">
-                لباس آستین کوتاه
-              </h3>
-            </div>
-          </Link>
-          <Link href="/store/single-product" className="group">
-            <div className="flex flex-col justify-center items-center aspect-h-1 aspect-w-1 w-full overflow-hidden rounded-lg bg-gray-200 xl:aspect-h-8 xl:aspect-w-7 lg:pb-4 relative">
-              <Image
-                src="/images/product-image.jpg"
-                width={100}
-                height={100}
-                alt="Tall slender porcelain bottle with natural clay textured body and cork stopper."
-                className="h-full w-full object-cover object-center group-hover:opacity-75"
-              />
-              <h3 className="absolute bottom-3 text-center text-xs font-bold text-gray-700 bg-white w-[90%] rounded-lg">
-                لباس آستین کوتاه
-              </h3>
-            </div>
-          </Link>
-          <Link href="/store/single-product" className="group">
-            <div className="flex flex-col justify-center items-center aspect-h-1 aspect-w-1 w-full overflow-hidden rounded-lg bg-gray-200 xl:aspect-h-8 xl:aspect-w-7 lg:pb-4 relative">
-              <Image
-                src="/images/product-image.jpg"
-                width={100}
-                height={100}
-                alt="Tall slender porcelain bottle with natural clay textured body and cork stopper."
-                className="h-full w-full object-cover object-center group-hover:opacity-75"
-              />
-              <h3 className="absolute bottom-3 text-center text-xs font-bold text-gray-700 bg-white w-[90%] rounded-lg">
-                لباس آستین کوتاه
-              </h3>
-            </div>
-          </Link>
+          <CategoryItems />
+          <CategoryItems />
+          <CategoryItems />
         </div>
       </div>
     </div>

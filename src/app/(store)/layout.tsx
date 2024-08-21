@@ -16,7 +16,7 @@ export default function Layout({
   return (
     <div className="flex flex-col min-h-screen justify-start">
       <Header />
-      {children}
+      <div className="mb-auto">{children}</div>
       <FooterDesktop />
       <FooterMobile />
     </div>

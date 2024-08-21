@@ -6,7 +6,7 @@ interface ServiceCardProps {
   backGround: string;
   title: string;
   imgSrc: string;
-  navigateTo: URL;
+  navigateTo: string;
 }
 
 const ServiceCard: FC<ServiceCardProps> = ({
