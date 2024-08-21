@@ -1,7 +1,7 @@
 const searchForm = ({ handleOpen }) => {
   return (
-    <form className="w-full bg-red-400">
-      <div className="relative">
+    <>
+      <div className="relative z-50">
         <div className="flex absolute inset-y-0 left-0 items-center pl-3 pointer-events-none">
           <svg
             className="w-5 h-5 text-gray-500 dark:text-gray-400"
@@ -26,7 +26,6 @@ const searchForm = ({ handleOpen }) => {
           required
         />
         <button
-          type="submit"
           className="text-white absolute right-0.5 bottom-0.5 bg-cyan-800 focus:ring-4 focus:outline-nonefont-medium px-1.5 py-2.5 text-xs lg:text-base"
           onClick={handleOpen}
         >
@@ -39,7 +38,7 @@ const searchForm = ({ handleOpen }) => {
       >
         Search
       </label>
-    </form>
+    </>
   );
 };
 

@@ -47,3 +47,30 @@ body {
     text-wrap: balance;
   }
 }
+
+@keyframes gradient {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+#overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background-color: rgba(0, 0, 0, 0.5); /* Semi-transparent black */
+  z-index: 49; /* Ensure it's above other content */
+  animation: scaleUp 5s infinite alternate;
+}
+
+.modal {
+  z-index: 49;
+}

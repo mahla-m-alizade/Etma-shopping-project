@@ -5,15 +5,27 @@ import SearchForm from './searchForm';
 import SearchResultDropDown from './SearchResultDropDown';
 
 const SearchBox = () => {
-  const [isOpen, setOpen] = useState(true);
+  const [isOpen, setOpen] = useState(false);
   return (
     <>
-      <SearchForm handleOpen={() => setOpen(true)} />
+      <SearchForm
+        handleOpen={() => {
+          setOpen((prev) => !prev);
+          document.body.classList.add('.cover');
+        }}
+      />
       <SearchDrawer
         isOpen={isOpen}
-        handleOpen={() => setOpen((prev) => !prev)}
+        handleOpen={() => {
+          setOpen((prev) => !prev);
+        }}
       />
-      <SearchResultDropDown isOpen={isOpen} />
+      <SearchResultDropDown
+        isOpen={isOpen}
+        handleOpen={() => {
+          setOpen((prev) => !prev);
+        }}
+      />
     </>
   );
 };

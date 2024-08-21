@@ -1,14 +1,17 @@
+import Modal from '@/components/common/Modal';
 import SearchResultContent from './SearchResultContent';
 
-const SearchResultDropDown = ({ isOpen }) => {
+const SearchResultDropDown = ({ isOpen, handleOpen }) => {
   return (
     isOpen && (
-      <div
-        id="mega-menu-dropdown"
-        className="absolute z-10 top-[6.5rem] left-48 w-2/12 text-sm border border-gray-100 shadow-lg bg-white px-5 py-3 min-h-60 hidden lg:block"
-      >
-        <SearchResultContent isDrawer={false} />
-      </div>
+      <Modal handleOpen={handleOpen}>
+        <div
+          id="mega-menu-dropdown"
+          className="absolute top-[6.5rem] w-[43rem] text-sm border border-gray-100 shadow-lg bg-white px-5 py-3 min-h-40 hidden lg:block lg:max-h-60 overflow-y-scroll z-50"
+        >
+          <SearchResultContent isDrawer={false} />
+        </div>
+      </Modal>
     )
   );
 };
