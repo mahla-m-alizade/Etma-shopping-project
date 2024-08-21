@@ -1,6 +1,6 @@
 'use client';
 
-import Category from '@/components/category/Category';
+import Category from '@/layout/common/category/Category';
 
 export default function Store() {
   return (

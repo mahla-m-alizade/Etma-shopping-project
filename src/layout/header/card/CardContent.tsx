@@ -1,15 +1,15 @@
-import NavbarShoppingCardItem from './ShoppingCardItem';
+import NavbarCardItem from './CardItem';
 
-const ShoppingCardContent = ({ isDrawer }) => {
+const CardContent = ({ isDrawer }) => {
   return (
     <div
       className={`flex flex-col items-end content-between h-full min-w-full gap-y-10  ${
-        isDrawer ? 'text-white' : 'text-black'
+        isDrawer ? 'text-gray-200' : 'text-black'
       }`}
     >
       <div className="w-full">
-        <NavbarShoppingCardItem />
-        <NavbarShoppingCardItem />
+        <NavbarCardItem />
+        <NavbarCardItem />
       </div>
       <div className="text-center w-full">
         <div className="flex flex-row justify-between">
@@ -30,4 +30,4 @@ const ShoppingCardContent = ({ isDrawer }) => {
   );
 };
 
-export default ShoppingCardContent;
+export default CardContent;

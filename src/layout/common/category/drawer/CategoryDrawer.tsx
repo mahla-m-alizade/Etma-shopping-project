@@ -2,9 +2,9 @@ import { getCategoryList } from '@/api/endpoint';
 import { categorySlice } from '@/utils/utils';
 import { ArrowRightIcon, ChevronLeftIcon } from '@heroicons/react/outline';
 import { useEffect, useState } from 'react';
-import Drawer from '../../common/Drawer';
+import Drawer from '../../../../components/common/Drawer';
 
-const CategoryDrawer = ({ handleModalOpen, isOpen }) => {
+const CategoryDrawer = ({ handleOpen, isOpen }) => {
   const [categoryList, setCategoryList] = useState([]);
   const [parentIds, setParentIds] = useState<number[]>([]);
   const [filteredCategoryList, setFilteredCategoryList] = useState([]);
@@ -26,7 +26,7 @@ const CategoryDrawer = ({ handleModalOpen, isOpen }) => {
   }, [parentIds, activeId, categoryList]);
 
   return (
-    <Drawer title="دسته بندی" handleModalOpen={handleModalOpen} isOpen={isOpen}>
+    <Drawer title="دسته بندی" handleOpen={handleOpen} isOpen={isOpen}>
       <ul className="text-center flex flex-col gap-1">
         {parentIds.length > 0 && (
           <div
@@ -48,7 +48,7 @@ const CategoryDrawer = ({ handleModalOpen, isOpen }) => {
             key={id}
             onClick={() => {
               if (parentIds.length > 1) {
-                handleModalOpen();
+                handleOpen();
               } else {
                 setParentIds((prevIds) => [...prevIds, +parentId]);
                 setActiveId(id);

@@ -1,5 +1,5 @@
 import { getCategoryList } from '@/api/endpoint';
-import CategoryItem from '@/components/category/CategoryListItem';
+import CategoryItem from '@/layout/common/category/CategoryListItem';
 import { categorySlice } from '@/utils/utils';
 import { useEffect, useState } from 'react';
 import MegaMnuSection from './MegaMnuSection';

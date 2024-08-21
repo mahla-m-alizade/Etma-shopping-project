@@ -1,8 +1,8 @@
 import AuthButton from './AuthButton';
 import NavbarBrand from './Brand';
+import Card from './card/Card';
 import NavbarManu from './navbar/NavbarManu';
-import NavbarSearchBox from './SearchBox';
-import ShoppingCard from './shoppingCard/ShoppingCard';
+import NavbarSearchBox from './search/SearchBox';
 
 const Header = () => {
   return (
@@ -12,8 +12,7 @@ const Header = () => {
           <NavbarBrand />
           <NavbarManu />
         </div>
-        <div className="w-1/12">
-        </div>
+        <div className="w-1/12"></div>
         <div className="w-full lg:w-5/12">
           <NavbarSearchBox />
         </div>
@@ -22,7 +21,7 @@ const Header = () => {
             <AuthButton />
           </div>
           <div className="lg:w-2/12">
-            <ShoppingCard />
+            <Card />
           </div>
         </div>
       </div>

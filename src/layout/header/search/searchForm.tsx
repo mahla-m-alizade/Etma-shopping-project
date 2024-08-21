@@ -1,4 +1,4 @@
-const SearchBox = () => {
+const searchForm = ({ handleOpen }) => {
   return (
     <form className="w-full bg-red-400">
       <div className="relative">
@@ -28,6 +28,7 @@ const SearchBox = () => {
         <button
           type="submit"
           className="text-white absolute right-0.5 bottom-0.5 bg-cyan-800 focus:ring-4 focus:outline-nonefont-medium px-1.5 py-2.5 text-xs lg:text-base"
+          onClick={handleOpen}
         >
           جستجو
         </button>
@@ -42,4 +43,4 @@ const SearchBox = () => {
   );
 };
 
-export default SearchBox;
+export default searchForm;

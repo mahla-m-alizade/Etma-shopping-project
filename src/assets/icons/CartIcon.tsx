@@ -1,4 +1,4 @@
-const ShoppingCardIcon = () => {
+const CardIcon = () => {
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
@@ -19,4 +19,4 @@ const ShoppingCardIcon = () => {
   );
 };
 
-export default ShoppingCardIcon;
+export default CardIcon;

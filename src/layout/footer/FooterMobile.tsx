@@ -1,5 +1,5 @@
 'use client';
-import CategoryDrawer from '@/components/category/drawer/CategoryDrawer';
+import CategoryDrawer from '@/layout/common/category/drawer/CategoryDrawer';
 import {
   HomeIcon,
   UserIcon,
@@ -11,7 +11,7 @@ import { useState } from 'react';
 import FooterManuItem from './footerMobile/FooterManuItem';
 
 const FooterMobile = () => {
-  const [categoryModalOpen, setCategoryModalOpen] = useState(true);
+  const [categoryModalOpen, setCategoryModalOpen] = useState(false);
   const router = useRouter();
 
   return (
@@ -44,7 +44,7 @@ const FooterMobile = () => {
       />
       <CategoryDrawer
         isOpen={categoryModalOpen}
-        handleModalOpen={() => setCategoryModalOpen(false)}
+        handleOpen={() => setCategoryModalOpen(false)}
       />
     </div>
   );

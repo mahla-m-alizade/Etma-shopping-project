@@ -1,11 +1,11 @@
 'use client';
-import ShoppingCardIcon from '@/assets/icons/CartIcon';
+import CardIcon from '@/assets/icons/CartIcon';
 import Drawer from '@/components/common/Drawer';
 import { useState } from 'react';
-import ShoppingCardCount from './ShoppingCardCount';
-import ShoppingCardContent from './shoppingCardContent';
+import CardCount from './CardCount';
+import CardContent from './CardContent';
 
-const ShoppingCard = () => {
+const Card = () => {
   const [isModalOpen, setModalOpen] = useState(false);
   return (
     <div className="w-full">
@@ -18,8 +18,8 @@ const ShoppingCard = () => {
                 onClick={() => setModalOpen((prev) => !prev)}
               >
                 <div slot="icon" className="relative">
-                  <ShoppingCardCount />
-                  <ShoppingCardIcon />
+                  <CardCount />
+                  <CardIcon />
                 </div>
               </div>
             </div>
@@ -32,18 +32,18 @@ const ShoppingCard = () => {
           id="mega-menu-dropdown"
           className="absolute z-10 top-[6.5rem] left-48 w-2/12 text-sm border border-gray-100 shadow-lg bg-white px-5 py-3 min-h-60 hidden lg:block"
         >
-          <ShoppingCardContent isDrawer={false} />
+          <CardContent isDrawer={false} />
         </div>
       )}
       <Drawer
         title="سبد خرید"
-        handleModalOpen={() => setModalOpen(false)}
+        handleOpen={() => setModalOpen(false)}
         isOpen={isModalOpen}
       >
-        <ShoppingCardContent isDrawer />
+        <CardContent isDrawer />
       </Drawer>
     </div>
   );
 };
 
-export default ShoppingCard;
+export default Card;

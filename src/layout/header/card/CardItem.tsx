@@ -1,7 +1,7 @@
 import { TrashIcon } from '@heroicons/react/outline';
 import Image from 'next/image';
 
-const NavbarShoppingCardItem = () => {
+const NavbarCardItem = () => {
   return (
     <div className="flex w-full align-center justify-between">
       <div className="aspect-h-1 aspect-w-1 w-12 overflow-hidden rounded-md bg-gray-200 lg:aspect-1 group-hover:opacity-75 lg:h-14">
@@ -21,4 +21,4 @@ const NavbarShoppingCardItem = () => {
   );
 };
 
-export default NavbarShoppingCardItem;
+export default NavbarCardItem;
