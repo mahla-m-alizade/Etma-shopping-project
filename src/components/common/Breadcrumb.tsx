@@ -1,15 +1,14 @@
-import { ChevronLeftIcon, HomeIcon } from '@heroicons/react/outline';
 import Link from 'next/link';
 
 const Breadcrumb = () => {
   const routes = [
-    { title: 'Home', icon: <HomeIcon /> },
-    { title: 'Templates', icon: <ChevronLeftIcon /> },
-    { title: 'Fleabite', icon: <ChevronLeftIcon /> },
+    { title: 'سواری', icon: '' },
+    { title: 'فروش', icon: '/' },
+    { title: 'پژو', icon: '/' },
   ];
   return (
     <nav
-      className="flex px-5 py-3 text-gray-700 border border-gray-200 rounded-lg bg-gray-50 dark:bg-gray-800 dark:border-gray-700"
+      className="flex px-5 py-3 text-gray-700 rounded-lg dark:bg-gray-800"
       aria-label="Breadcrumb"
     >
       <ol className="inline-flex items-center space-x-1 md:space-x-2 rtl:space-x-reverse">

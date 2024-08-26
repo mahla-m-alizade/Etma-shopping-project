@@ -1,4 +1,5 @@
 import { getCategoryList } from '@/api/endpoint';
+import Modal from '@/components/common/Modal';
 import CategoryItem from '@/layout/common/category/CategoryListItem';
 import { categorySlice } from '@/utils/utils';
 import { useEffect, useState } from 'react';
@@ -60,59 +61,61 @@ const MegaManu = () => {
         </svg>
       </a>
       {isMegaMenuOpen && (
-        <div
-          id="mega-menu-dropdown"
-          className={`absolute z-10 top-[6.5rem] w-8/12 text-sm border border-gray-100 shadow-lg dark:border-gray-700 dark:bg-gray-700 ${
-            isMegaMenuOpen ? 'translate-y-0' : 'translate-y-full'
-          }`}
-        >
-          <div className="flex flex-row w-full min-h-96">
-            <div className="w-1/5 bg-cyan-800 p-5">
-              <ul
-                className="space-y-4 pt-500"
-                aria-labelledby="mega-menu-dropdown-button"
+        <Modal handleOpen={() => setIsMegaMenuOpen(false)}>
+          <div
+            id="mega-menu-dropdown"
+            className={`absolute z-50 top-[6.5rem] w-8/12 text-sm shadow-lg dark:border-gray-700 dark:bg-gray-700 ${
+              isMegaMenuOpen ? 'translate-y-0' : 'translate-y-full'
+            }`}
+          >
+            <div className="flex flex-row w-full min-h-96">
+              <div className="w-1/5 bg-cyan-800 p-5">
+                <ul
+                  className="space-y-4 pt-500"
+                  aria-labelledby="mega-menu-dropdown-button"
+                >
+                  {categorySlice(categoryList, 1, 0).map(({ title, id }) => (
+                    // <Link href={`/category/${id}`} key={id}>
+                    //   <li
+                    //     className={`flex flex-row justify-between items-center align-center text-gray-400  hover:text-white ${
+                    //       id === selectedCategoryId && 'text-white'
+                    //     }`}
+                    //   >
+                    //     <p className="text-base">{title}</p>
+                    //     <div className="w-3 h-min">
+                    //       <ChevronLeftIcon />
+                    //     </div>
+                    //   </li>
+                    // </Link>
+                    <CategoryItem
+                      title={title}
+                      id={id}
+                      isIconAfter={true}
+                      onClick={() => {
+                        setSelectedCategoryId(id);
+                      }}
+                    />
+                  ))}
+                </ul>
+              </div>
+              <div
+                id=""
+                className="flex-1 grid grid-cols-4 md:grid-cols-6 bg-white"
               >
-                {categorySlice(categoryList, 1, 0).map(({ title, id }) => (
-                  // <Link href={`/category/${id}`} key={id}>
-                  //   <li
-                  //     className={`flex flex-row justify-between items-center align-center text-gray-400  hover:text-white ${
-                  //       id === selectedCategoryId && 'text-white'
-                  //     }`}
-                  //   >
-                  //     <p className="text-base">{title}</p>
-                  //     <div className="w-3 h-min">
-                  //       <ChevronLeftIcon />
-                  //     </div>
-                  //   </li>
-                  // </Link>
-                  <CategoryItem
-                    title={title}
-                    id={id}
-                    isIconAfter={true}
-                    onClick={() => {
-                      setSelectedCategoryId(id);
-                    }}
-                  />
-                ))}
-              </ul>
-            </div>
-            <div
-              id=""
-              className="flex-1 grid grid-cols-4 md:grid-cols-6 bg-white"
-            >
-              {categorySlice(categoryList, 2, selectedCategoryId).map(
-                ({ title, id }) => (
-                  <MegaMnuSection
-                    id={id}
-                    title={title}
-                    key={id}
-                    categoryList={categoryList}
-                  />
-                ),
-              )}
+                {categorySlice(categoryList, 2, selectedCategoryId).map(
+                  ({ title, id }) => (
+                    <MegaMnuSection
+                      id={id}
+                      title={title}
+                      key={id}
+                      categoryList={categoryList}
+                    />
+                  ),
+                )}
+              </div>
             </div>
           </div>
-        </div>
+        </Modal>
       )}
     </div>
   );
