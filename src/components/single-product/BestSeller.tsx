@@ -1,0 +1,66 @@
+import { ShieldCheckIcon, TruckIcon } from "@heroicons/react/outline";
+import Image from "next/image";
+
+const BestSeller = () => {
+  return (
+    <div className="flex flex-col w-full bg-gray-100 rounded-lg border border-gray-300 text-gray-800 h-72 px-4 py-4 content-between justify-between">
+      <p className="text-sm">فروشنده</p>
+      <div className="flex justify-between gap-2">
+        <div className="aspect-square w-9 lg:h-9 rounded-lg mt-2">
+          <Image
+            src="/images/product-image.jpg"
+            width={100}
+            height={100}
+            className="h-full w-full object-cover object-center group-hover:opacity-75 rounded-lg"
+            alt=""
+          />
+        </div>
+        <div className="flex flex-col w-11/12">
+          <div>
+            <p className="text-sm text-gray-400">بوتکث</p>
+          </div>
+          <div className="">
+            <p className="text-sm">عملکرد</p>
+            <p className="text-sm text-green-500">خوب</p>
+          </div>
+        </div>
+      </div>
+      <div className="flex gap-2 text-green-500 mt-2">
+        <div className="aspect-square w-5 lg:h-5 rounded-lg">
+          <TruckIcon />
+        </div>
+        <div>
+          <p className="text-xs mt-1">گارانتی 24 ماهه یوتکث</p>
+        </div>
+      </div>
+      <div className="flex gap-2 border-b-2 border-gray-200 pb-2 mt-2 text-blue-400">
+        <div className="aspect-square w-5 lg:h-5 rounded-lg">
+          <ShieldCheckIcon />
+        </div>
+        <div>
+          <p className="text-xs mt-1">7 روز پس از تکمیل مدارک</p>
+        </div>
+      </div>
+      <div className="flex flex-col my-2">
+        <div className="flex justify-end">
+          <p className="text-xs rounded-lg text-gray-400 px-1 py-1 line-through">
+            8,030,000 تومان
+          </p>
+          <p className="text-xs bg-red-500 text-white rounded-lg px-1 py-1">
+            17%
+          </p>
+        </div>
+        <div className="flex justify-end">
+          <p className="text-base">8,030,000 تومان</p>
+        </div>
+      </div>
+      <div className="w-full">
+        <button className="bg-red-500 text-white py-2 px-4 w-full text-base font-bold rounded-lg">
+          افزودن به سبد
+        </button>
+      </div>
+    </div>
+  );
+};
+
+export default BestSeller;

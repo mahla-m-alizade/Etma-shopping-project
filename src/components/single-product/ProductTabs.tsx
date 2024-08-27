@@ -16,7 +16,7 @@ const ProductTabs = () => {
             className={`inline-block p-4 rounded-t-lg border-b-2 ${
               activeTab === item
                 ? 'text-red-600 border-red-600'
-                : 'text-gray-600 border-gray-600'
+                : 'text-gray-600'
             }`}
             onClick={() => setActiveTab(item)}
             key={item}
