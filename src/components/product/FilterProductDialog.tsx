@@ -1,3 +1,5 @@
+import Link from 'next/link';
+
 const FilterProductDialog = () => {
   return (
     <div className="relative z-40 lg:hidden" role="dialog" aria-modal="true">
@@ -11,16 +13,16 @@ const FilterProductDialog = () => {
             <h3 className="sr-only">دسته بندی</h3>
             <ul role="list" className="px-2 py-3 font-medium text-gray-900">
               <li>
-                <a href="#"></a>
+                <Link href="#"></Link>
               </li>
               <li>
-                <a href="#">محبوترین</a>
+                <Link href="#">محبوترین</Link>
               </li>
               <li>
-                <a href="#">قیمت: کم به زیاد</a>
+                <Link href="#">قیمت: کم به زیاد</Link>
               </li>
               <li>
-                <a href="#">قیمت: زیاد به کم</a>
+                <Link href="#">قیمت: زیاد به کم</Link>
               </li>
             </ul>
             <div className="border-t border-gray-200 px-4 py-6">

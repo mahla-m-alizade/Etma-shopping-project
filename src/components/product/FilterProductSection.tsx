@@ -1,3 +1,5 @@
+import Link from 'next/link';
+
 const FilterProductSection = () => {
   return (
     <form className="hidden lg:block">
@@ -7,16 +9,16 @@ const FilterProductSection = () => {
         className="space-y-4 border-b border-gray-200 pb-6 text-sm font-medium text-gray-900"
       >
         <li>
-          <a href="#">sdf</a>
+          <Link href="#">sdf</Link>
         </li>
         <li>
-          <a href="#">محبوترین</a>
+          <Link href="#">محبوترین</Link>
         </li>
         <li>
-          <a href="#">قیمت: کم به زیاد</a>
+          <Link href="#">قیمت: کم به زیاد</Link>
         </li>
         <li>
-          <a href="#">قیمت: زیاد به کم</a>
+          <Link href="#">قیمت: زیاد به کم</Link>
         </li>
       </ul>
       <div className="border-b border-gray-200 py-6">

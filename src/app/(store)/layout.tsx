@@ -1,6 +1,6 @@
-import FooterDesktop from '@/layout/footer/FooterDesktop';
-import FooterMobile from '@/layout/footer/FooterMobile';
-import Header from '@/layout/header/Header';
+import FooterDesktop from '@/layout/store/footer/FooterDesktop';
+import FooterMobile from '@/layout/store/footer/FooterMobile';
+import Header from '@/layout/store/header/Header';
 import type { Metadata } from 'next';
 
 export const metadata: Metadata = {

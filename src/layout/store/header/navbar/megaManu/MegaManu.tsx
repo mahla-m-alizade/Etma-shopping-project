@@ -2,6 +2,7 @@ import { getCategoryList } from '@/api/endpoint';
 import Modal from '@/components/common/Modal';
 import CategoryItem from '@/layout/common/category/CategoryListItem';
 import { categorySlice } from '@/utils/utils';
+import Link from 'next/link';
 import { useEffect, useState } from 'react';
 import MegaMnuSection from './MegaMnuSection';
 
@@ -17,25 +18,13 @@ const MegaManu = () => {
     })();
   }, []);
 
-  // const handleOutsideClick = (event) => {
-  //   if (!event.target.closest('.mega-menu-dropdown')) {
-  //     setIsMegaMenuOpen(false);
-  //   }
-  // };
-
-  // useEffect(() => {
-  //   document.addEventListener('click', handleOutsideClick);
-  //   return () => {
-  //     document.removeEventListener('click', handleOutsideClick);
-  //   };
-  // }, []);
-
   return (
     <div
       id="mega-menu"
       className="items-center justify-between hidden w-full md:flex md:w-auto md:order-1"
     >
-      <a
+      <Link
+        href="#"
         id="mega-menu-dropdown-button"
         data-dropdown-toggle="mega-menu-dropdown"
         className={`flex items-center justify-between w-full font-normal  text-gray-400  hover:text-white text-sm border-b lg:w-[100px] md:hover:bg-transparent md:border-0 py-1 px-2 ${
@@ -59,7 +48,7 @@ const MegaManu = () => {
             d="m1 1 4 4 4-4"
           />
         </svg>
-      </a>
+      </Link>
       {isMegaMenuOpen && (
         <Modal handleOpen={() => setIsMegaMenuOpen(false)}>
           <div

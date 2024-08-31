@@ -1,9 +1,8 @@
 'use client';
-import Header from '@/layout/dashboard/Header';
-import Sidebar from '@/layout/dashboard/Sidebar';
-import React, { ReactNode, useState } from 'react';
+import Sidebar from '@/layout/dashboard/Sidebar/index';
+import { useState } from 'react';
 
-const DefaultLayout: React.FC<{ children: ReactNode }> = ({ children }) => {
+const DefaultLayout = ({ children }) => {
   const [sidebarOpen, setSidebarOpen] = useState(false);
 
   return (
