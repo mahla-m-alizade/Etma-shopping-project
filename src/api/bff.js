@@ -1,5 +1,5 @@
 
-const getBusinessListBff = async ({ data, isMobile }) => {
+export const getBusinessListBff = async (data) => {
   // { ID, Datetime, Name, IconLink, Type, Link, IsDeleted }
   return data?.map(
     ({ ID, Datetime, Name, IconLink, Type, Link, IsDeleted }) => {
@@ -13,7 +13,7 @@ const getBusinessListBff = async ({ data, isMobile }) => {
   );
 };
 
-const getProductListBff = async ({ data }) => {
+export const getProductListBff = async (data) => {
   return data?.map(
     ({
       ID,
@@ -56,7 +56,7 @@ const getProductListBff = async ({ data }) => {
   );
 };
 
-const getCategoryListBff = async ({ data }) => {
+export const getCategoryListBff = async (data) => {
   return data?.map(
     ({ ID,
       BusinessID,
@@ -83,6 +83,7 @@ const getCategoryListBff = async ({ data }) => {
     },
   );
 };
-
-export { getBusinessListBff, getCategoryListBff, getProductListBff };
+export const getProductParameterBff = async (data) => {
+  return data
+};
 

@@ -1,4 +1,4 @@
-import AuthButton from './AuthButton';
+import AuthButton from './auth/AuthButton';
 import NavbarBrand from './Brand';
 import Card from './card/Card';
 import NavbarManu from './navbar/NavbarManu';

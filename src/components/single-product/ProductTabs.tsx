@@ -7,7 +7,6 @@ const ProductTabs = () => {
 
   const tabs = ['مشخصات', 'توضیحات', 'دیدگاه ها'];
 
-  console.log(activeTab);
   return (
     <div className="text-sm font-medium text-center mb-6">
       <ul className="flex flex-wrap -mb-px">
@@ -26,10 +25,12 @@ const ProductTabs = () => {
         ))}
       </ul>
       {activeTab === tabs[0] && (
-        <div>
-          <span className="font-bold text-gray-700 dark:text-gray-300">
-            مشخصات
-          </span>
+        <div className="mt-8">
+          <div className="text-right">
+            <h3 className="font-bold text-base text-gray-700 dark:text-gray-300">
+              {tabs[0]}
+            </h3>
+          </div>
           <div className="overflow-x-auto mt-4">
             <table className="w-full text-sm text-left rtl:text-right text-gray-500 dark:text-gray-400">
               <thead className="text-xs text-gray-700 uppercase bg-gray-50 dark:bg-gray-700 dark:text-gray-400">
@@ -90,26 +91,34 @@ const ProductTabs = () => {
       {/* description */}
       {activeTab === tabs[1] && (
         <div className="mt-8 w-12/12">
-          <span className="font-bold text-gray-700 dark:text-gray-300">
-            توضیحات
-          </span>
-          <p className="text-gray-600 dark:text-gray-300 text-sm mt-2">
-            Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed sed
-            ante justo. Integer euismod libero id mauris malesuada tincidunt.
-            Vivamus commodo nulla ut lorem rhoncus aliquet. Duis dapibus augue
-            vel ipsum pretium, et venenatis sem blandit. Quisque ut erat vitae
-            nisi ultrices placerat non eget velit. Integer ornare mi sed ipsum
-            lacinia, non sagittis mauris blandit. Morbi fermentum libero vel
-            nisl suscipit, nec tincidunt mi consectetur.
-          </p>
+          <div className="text-right">
+            <h3 className="font-bold text-base text-gray-700 dark:text-gray-300">
+              {tabs[1]}
+            </h3>
+          </div>
+          <div>
+            <p className="text-gray-600 dark:text-gray-300 text-sm mt-2">
+              لورم ایپسوم متن ساختگی با تولید سادگی نامفهوم از صنعت چاپ و با
+              استفاده از طراحان گرافیک است چاپگرها و متون بلکه روزنامه و مجله در
+              ستون و سطرآنچنان که لازم است و برای شرایط فعلی تکنولوژی مورد نیاز
+              و کاربردهای متنوع با هدف بهبود ابزارهای کاربردی می باشد
+            </p>
+          </div>
         </div>
       )}
       {/* comment */}
       {activeTab === tabs[2] && (
         <div className="mt-8 w-12/12">
-          <span className="font-bold text-gray-700 dark:text-gray-300">
-            دیدگاه ها
-          </span>
+          <div className="text-right">
+            <h3 className="font-bold text-base text-gray-700 dark:text-gray-300">
+              {tabs[2]}
+            </h3>
+          </div>
+          <div>
+            <span className="font-bold text-gray-700 dark:text-gray-300 text-left">
+              دیدگاه ها
+            </span>
+          </div>
         </div>
       )}
     </div>

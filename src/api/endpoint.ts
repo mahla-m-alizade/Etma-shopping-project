@@ -2,55 +2,67 @@ import {
   getBusinessListBff,
   getCategoryListBff,
   getProductListBff,
+  getProductParameterBff,
 } from './bff';
 import {
   getBusinessListData,
   getCategoryListData,
   getProductListData,
+  getProductParameterData,
 } from './data';
-import api from './fetch';
-import { url } from './urls';
+import { post } from './fetch';
+import {
+  getBusinessListUrl,
+  getCategoryListUrl,
+  getProductListUrl,
+  getProductParameterUrl,
+} from './urls';
 
-const getBusinessList = async (data = {}) => {
-  const { result } = await api.post(
-    `${process.env.NEXT_PUBLIC_API_URL}${url.getBusinessList}`,
+export const getBusinessList = async (data = {}) => {
+  const { result } = await post(
+    `${process.env.NEXT_PUBLIC_API_URL}${getBusinessListUrl}`,
     {
       ...getBusinessListData,
       ...data,
     },
     { Authorization: `${process.env.NEXT_PUBLIC_API_AUTH_TOKEN}` },
-    { next: { revalidate: 1000 } },
   );
-  return getBusinessListBff({ data: result });
+  return getBusinessListBff(result);
 };
 
-const getProductList = async (data: object) => {
-  const { result } = await api.post(
-    `${process.env.NEXT_PUBLIC_API_URL}${url.getProductList}`,
+export const getProductList = async (data: object) => {
+  const { result } = await post(
+    `${process.env.NEXT_PUBLIC_API_URL}${getProductListUrl}`,
     {
       ...getProductListData,
       ...data,
     },
     { Authorization: `${process.env.NEXT_PUBLIC_API_AUTH_TOKEN}` },
-    { next: { revalidate: 1000 } },
   );
 
-  return getProductListBff({ data: result });
+  return getProductListBff(result);
 };
 
-const getCategoryList = async () => {
-  const { result } = await api.post(
-    `${process.env.NEXT_PUBLIC_API_URL}${url.getCategoryList}`,
+export const getCategoryList = async () => {
+  const { result } = await post(
+    `${process.env.NEXT_PUBLIC_API_URL}${getCategoryListUrl}`,
     getCategoryListData,
     {
       Authorization: `${process.env.NEXT_PUBLIC_API_AUTH_TOKEN}`,
     },
-    { next: { revalidate: 1000 } },
   );
 
-  return getCategoryListBff({
-    data: result,
-  });
+  return getCategoryListBff(result);
 };
 
-export { getBusinessList, getCategoryList, getProductList };
+export const getProductParameter = async () => {
+  const { result } = await post(
+    `${process.env.NEXT_PUBLIC_API_URL}${getProductParameterUrl}`,
+    getProductParameterData,
+    {
+      Authorization: `${process.env.NEXT_PUBLIC_API_AUTH_TOKEN}`,
+    },
+  );
+
+  return getProductParameterBff(result);
+};
