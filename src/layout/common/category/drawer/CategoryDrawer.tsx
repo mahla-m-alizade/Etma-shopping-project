@@ -37,7 +37,7 @@ const CategoryDrawer = ({ handleOpen, isOpen }) => {
             }}
           >
             <div className="h-4 w-4 mt-1">
-              <LinkrrowRightIcon />
+              <ArrowRightIcon />
             </div>
             <p className="text-thin">{clickedTitle}</p>
           </div>

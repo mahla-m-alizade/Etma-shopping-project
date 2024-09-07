@@ -2,7 +2,7 @@ type RequestConfig = {
   method: 'GET' | 'POST' | 'PUT' | 'DELETE' | 'PATCH';
   headers?: Record<string, string>;
   body?: string;
-  nextConfig?: RequestInit; // Additional config options for Next.js
+  nextConfig?: RequestInit; 
 };
 
 const apiConfig = (
@@ -11,10 +11,10 @@ const apiConfig = (
 ) => ({
   headers: {
     'Content-Type': 'application/json',
-    ...customHeaders, // Merge custom headers with default headers
+    ...customHeaders,
   },
   nextConfig: {
-    ...nextConfig, // Include Next.js specific options like caching, revalidation, etc.
+    ...nextConfig,
   },
 });
 
@@ -25,7 +25,7 @@ export const request = async (url: string, config: RequestConfig) => {
       config.nextConfig,
     );
     const response = await fetch(url, {
-      ...nextConfig, // Apply Next.js specific config (caching, revalidate, etc.)
+      ...nextConfig,
       method: config.method,
       headers: headers,
       body: config.body,
@@ -51,7 +51,7 @@ export const get = (
         `${encodeURIComponent(key)}=${encodeURIComponent(params[key])}`,
     )
     .join('&');
-  return api.request(`${url}?${queryString}`, {
+  return request(`${url}?${queryString}`, {
     method: 'GET',
     headers,
     nextConfig,
@@ -64,7 +64,7 @@ export const post = (
   headers?: Record<string, string>,
   nextConfig?: RequestInit,
 ) => {
-  return api.request(url, {
+  return request(url, {
     method: 'POST',
     body: JSON.stringify(data),
     headers,
@@ -78,7 +78,7 @@ export const put = (
   headers?: Record<string, string>,
   nextConfig?: RequestInit,
 ) => {
-  return api.request(url, {
+  return request(url, {
     method: 'PUT',
     body: JSON.stringify(data),
     headers,
@@ -92,7 +92,7 @@ export const patch = (
   headers?: Record<string, string>,
   nextConfig?: RequestInit,
 ) => {
-  return api.request(url, {
+  return request(url, {
     method: 'PATCH',
     body: JSON.stringify(data),
     headers,
