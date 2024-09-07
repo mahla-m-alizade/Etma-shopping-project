@@ -1,4 +1,5 @@
 import MultiSelectFilterProduct from './MultiSelectFilterProduct';
+import SelectFilterProduct from './SelectFilterProduct';
 import SortFilterProduct from './SortFilterProduct';
 
 const FilterProductDialog = () => {
@@ -24,6 +25,7 @@ const FilterProductDialog = () => {
               items={[{ title: 'قرمز', key: 'red', id: '1' }]}
               onChange={() => {}}
             />
+            <SelectFilterProduct mainTitle="رنگ" />
           </form>
         </div>
       </div>

@@ -13,12 +13,12 @@ const MultiSelectFilterProduct = ({
       <h3 className="flow-root mb-3">
         <button
           type="button"
-          className="flex w-full items-center justify-between bg-white pt-3 text-gray-400 hover:text-gray-500"
+          className="flex w-full items-center justify-between bg-white pt-3 hover:text-gray-500 text-gray-700"
           aria-controls="filter-section-mobile-0"
           aria-expanded="false"
           onClick={() => setOpen((prev) => !prev)}
         >
-          <span className="font-medium text-gray-900">{mainTitle}</span>
+          <span className="text-sm font-extrabold">{mainTitle}</span>
           <span className="flex items-center">
             {isOpen ? (
               <svg
@@ -59,7 +59,7 @@ const MultiSelectFilterProduct = ({
           </div>
           <div
             className={`space-y-1 mt-4 max-h-28 ${
-              items && 'overflow-y-scroll'
+              items.length > 3 && 'overflow-y-scroll'
             }`}
           >
             {items.map(({ title, key, id }) => (
@@ -78,7 +78,7 @@ const MultiSelectFilterProduct = ({
                 />
                 <label
                   htmlFor="filter-mobile-color-0"
-                  className="mr-3 min-w-0 flex-1 text-gray-500"
+                  className="mr-3 min-w-0 flex-1 text-gray-500 font-medium text-sm"
                 >
                   {title}
                 </label>

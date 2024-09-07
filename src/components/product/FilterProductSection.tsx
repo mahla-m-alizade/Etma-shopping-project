@@ -1,4 +1,5 @@
 import MultiSelectFilterProduct from './MultiSelectFilterProduct';
+import SelectFilterProduct from './SelectFilterProduct';
 import SortFilterProduct from './SortFilterProduct';
 
 const FilterProductSection = () => {
@@ -7,7 +8,7 @@ const FilterProductSection = () => {
       <SortFilterProduct />
       <MultiSelectFilterProduct
         key="color"
-        mainTitle="مرتب بر اساس:"
+        mainTitle="سایز"
         selectedItems={['red']}
         items={[{ title: 'قرمز', key: 'red', id: '1' }]}
         onChange={() => {}}
@@ -19,6 +20,7 @@ const FilterProductSection = () => {
         items={[{ title: 'قرمز', key: 'red', id: '1' }]}
         onChange={() => {}}
       />
+      <SelectFilterProduct mainTitle="رنگ" />
     </form>
   );
 };

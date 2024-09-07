@@ -19,8 +19,10 @@ const SortFilterProduct = ({
           aria-expanded="false"
           onClick={() => setOpen((prev) => !prev)}
         >
-          <span className="font-medium text-gray-900">{mainTitle}</span>
-          <span className="flex items-center">
+          <span className="text-sm font-extrabold text-gray-900">
+            {mainTitle}
+          </span>
+          <span className="flex items-center text-gray-900">
             {isOpen ? (
               <svg
                 className="h-5 w-5"
@@ -50,15 +52,15 @@ const SortFilterProduct = ({
       {isOpen && (
         <ul
           role="list"
-          className="font-medium text-gray-900 gap-1 flex flex-col"
+          className="font-medium text-sm text-gray-900 gap-1 flex flex-col"
         >
-          <li className="text-sm">
+          <li>
             <Link href="#">محبوترین</Link>
           </li>
-          <li className="text-sm">
+          <li>
             <Link href="#">قیمت: کم به زیاد</Link>
           </li>
-          <li className="text-sm">
+          <li>
             <Link href="#">قیمت: زیاد به کم</Link>
           </li>
         </ul>
