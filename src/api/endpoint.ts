@@ -1,68 +1,68 @@
 import {
-  getBusinessListBff,
-  getCategoryListBff,
-  getProductListBff,
-  getProductParameterBff,
+  getBusinessBff,
+  getCategoriesBff,
+  getFiltersBff,
+  getProductsBff,
 } from './bff';
 import {
-  getBusinessListData,
-  getCategoryListData,
-  getProductListData,
-  getProductParameterData,
+  getBusinessData,
+  getCategoriesData,
+  getFiltersData,
+  getProductsData,
 } from './data';
 import { post } from './fetch';
 import {
-  getBusinessListUrl,
-  getCategoryListUrl,
-  getProductListUrl,
-  getProductParameterUrl,
+  getBusinessUrl,
+  getCategoriesUrl,
+  getFiltersUrl,
+  getProductsUrl,
 } from './urls';
 
-export const getBusinessList = async (data = {}) => {
+export const getBusiness = async (data = {}) => {
   const { result } = await post(
-    `${process.env.NEXT_PUBLIC_API_URL}${getBusinessListUrl}`,
+    `${process.env.NEXT_PUBLIC_API_URL}${getBusinessUrl}`,
     {
-      ...getBusinessListData,
+      ...getBusinessData,
       ...data,
     },
     { Authorization: `${process.env.NEXT_PUBLIC_API_AUTH_TOKEN}` },
   );
-  return getBusinessListBff(result);
+  return getBusinessBff(result);
 };
 
 export const getProductList = async (data: object) => {
   const { result } = await post(
-    `${process.env.NEXT_PUBLIC_API_URL}${getProductListUrl}`,
+    `${process.env.NEXT_PUBLIC_API_URL}${getProductsUrl}`,
     {
-      ...getProductListData,
+      ...getProductsData,
       ...data,
     },
     { Authorization: `${process.env.NEXT_PUBLIC_API_AUTH_TOKEN}` },
   );
 
-  return getProductListBff(result);
+  return getProductsBff(result);
 };
 
 export const getCategoryList = async () => {
   const { result } = await post(
-    `${process.env.NEXT_PUBLIC_API_URL}${getCategoryListUrl}`,
-    getCategoryListData,
+    `${process.env.NEXT_PUBLIC_API_URL}${getCategoriesUrl}`,
+    getCategoriesData,
     {
       Authorization: `${process.env.NEXT_PUBLIC_API_AUTH_TOKEN}`,
     },
   );
 
-  return getCategoryListBff(result);
+  return getCategoriesBff(result);
 };
 
-export const getProductParameter = async () => {
+export const getFilters = async () => {
   const { result } = await post(
-    `${process.env.NEXT_PUBLIC_API_URL}${getProductParameterUrl}`,
-    getProductParameterData,
+    `${process.env.NEXT_PUBLIC_API_URL}${getFiltersUrl}`,
+    getFiltersData,
     {
       Authorization: `${process.env.NEXT_PUBLIC_API_AUTH_TOKEN}`,
     },
   );
 
-  return getProductParameterBff(result);
+  return getFiltersBff(result);
 };

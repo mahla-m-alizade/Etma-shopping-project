@@ -2,7 +2,6 @@ import MultiSelectFilterProduct from './MultiSelectFilter';
 import PriceFilter from './PriceFilter';
 import SelectFilterProduct from './SelectFilter';
 import SortFilterProduct from './SortFilter';
-import MultiRangeSlider from './multiRangeSlider/DoublePriceRangeSlider';
 
 const FilterProductSection = () => {
   return (
@@ -22,8 +21,8 @@ const FilterProductSection = () => {
         items={[{ title: 'قرمز', key: 'red', id: '1' }]}
         onChange={() => {}}
       />
-      <SelectFilterProduct mainTitle="رنگ" />
-      <PriceFilter  />
+      <SelectFilterProduct mainTitle="فقط محصولات موجود" />
+      <PriceFilter />
     </form>
   );
 };

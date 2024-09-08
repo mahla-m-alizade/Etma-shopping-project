@@ -1,4 +1,4 @@
-export const getBusinessListData = {
+export const getBusinessData = {
   actcode: '1',
   AppToken: 'FC7501D5-23CC-4BC7-BB6B-93F3A00076D0',
   BusinessID: null,
@@ -6,7 +6,7 @@ export const getBusinessListData = {
   LnID: 1,
 };
 
-export const getCategoryListData = {
+export const getCategoriesData = {
   actcode: '1',
   CategoryID: null,
   BusinessID: 1,
@@ -15,7 +15,7 @@ export const getCategoryListData = {
   LnID: 1,
 };
 
-export const getProductListData = {
+export const getProductsData = {
   actcode: '1',
   BusinessID: 1,
   AppToken: 'FC7501D5-23CC-4BC7-BB6B-93F3A00076D0',
@@ -30,7 +30,7 @@ export const getProductListData = {
   LnID: 1,
 };
 
-export const getProductParameterData = {
+export const getFiltersData = {
   actcode: "1",
   CategoryID: 18,
   ProductID: null,

@@ -1,6 +1,6 @@
 import Breadcrumb from '@/components/common/Breadcrumb';
+import ColorFilter from '@/components/filters/ColorFilter';
 import BestSeller from '@/components/single-product/BestSeller';
-import ColorFilter from '@/components/single-product/ColorFilter';
 import ProductGalleries from '@/components/single-product/ProductGalleries';
 import ProductTabs from '@/components/single-product/ProductTabs';
 import Seller from '@/components/single-product/Seller';

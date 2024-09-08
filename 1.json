@@ -1,0 +1,20 @@
+{
+  "result": [
+    {
+      "ID": 1,
+      "Datetime": "2024-05-26T23:45:40.277",
+      "Title": "برند",
+      "BusinessID": 1,
+      "FormID": 1,
+      "TypeInput": 6,
+      "SelectableValues": "[1,2,3]",
+      "DefaultValue": null,
+      "MaskValue": null,
+      "EffectiveInPrice": true,
+      "IsNecessary": 0,
+      "SetDetail": "[{\"ID\":1,\"Datetime\":\"2024-05-26T23:27:14.493\",\"Name\":\"پژو\",\"BusinessID\":1,\"MasterID\":1,\"IsDeleted\":0},{\"ID\":2,\"Datetime\":\"2024-05-26T23:27:21.817\",\"Name\":\"رنو\",\"BusinessID\":1,\"MasterID\":1,\"IsDeleted\":0},{\"ID\":3,\"Datetime\":\"2024-05-26T23:27:29.577\",\"Name\":\"بنز\",\"BusinessID\":1,\"MasterID\":1,\"IsDeleted\":0}]",
+      "SelectedValues": null,
+      "IsDeleted": 0
+    }
+  ]
+}

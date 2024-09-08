@@ -1,6 +1,6 @@
 'use client';
 
-import { getBusinessList } from '@/api/endpoint';
+import { getBusiness } from '@/api/endpoint';
 import ServiceCard from '@/components/ServiceCard';
 import { useEffect, useState } from 'react';
 
@@ -13,7 +13,7 @@ export default function Home() {
 
   useEffect(() => {
     (async () => {
-      const result = await getBusinessList();
+      const result = await getBusiness();
       setBusinessList(result);
     })();
   }, []);

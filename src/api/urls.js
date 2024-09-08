@@ -1,4 +1,4 @@
-export const getBusinessListUrl = '/services/v0/General/SalesManagement/SpGetBusinessList';
-export const getProductListUrl = '/services/v0/General/SalesManagement/SpGetProductList';
-export const getCategoryListUrl = '/services/v0/General/SalesManagement/SpGetCategoryList';
-export const getProductParameterUrl = '/services/v0/General/SalesManagement/SpGetProductParametr';
+export const getBusinessUrl = '/services/v0/General/SalesManagement/SpgetBusiness';
+export const getProductsUrl = '/services/v0/General/SalesManagement/SpGetProductList';
+export const getCategoriesUrl = '/services/v0/General/SalesManagement/SpGetCategoryList';
+export const getFiltersUrl = '/services/v0/General/SalesManagement/SpGetProductParametr';

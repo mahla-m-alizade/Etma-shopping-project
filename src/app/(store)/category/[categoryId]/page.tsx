@@ -1,7 +1,7 @@
 'use client';
-import PriceFilter from '@/components/product/filters/FilterProductDialog';
-import FilterProductSection from '@/components/product/filters/FilterProductSection';
-import Pagination from '@/components/product/Pagination';
+import PriceFilter from '@/components/filters/FilterProductDialog';
+import FilterProductSection from '@/components/filters/FilterProductSection';
+import Pagination from '@/components/common/Pagination';
 import ProductList from '@/components/product/ProductList';
 import { useState } from 'react';
 
