@@ -14,7 +14,7 @@ const SortFilterProduct = ({
       <h3 className="flow-root mb-3">
         <button
           type="button"
-          className="flex w-full items-center justify-between bg-white text-gray-400 hover:text-gray-500"
+          className="flex w-full items-center justify-between bg-white text-gray-400"
           aria-controls="filter-section-mobile-0"
           aria-expanded="false"
           onClick={() => setOpen((prev) => !prev)}
@@ -23,7 +23,7 @@ const SortFilterProduct = ({
             {mainTitle}
           </span>
           <span className="flex items-center text-gray-900">
-            {isOpen ? (
+            {!isOpen ? (
               <svg
                 className="h-5 w-5"
                 viewBox="0 0 20 20"

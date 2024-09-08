@@ -1,6 +1,6 @@
-import MultiSelectFilterProduct from './MultiSelectFilterProduct';
-import SelectFilterProduct from './SelectFilterProduct';
-import SortFilterProduct from './SortFilterProduct';
+import PriceFilter from './PriceFilter';
+import SelectFilterProduct from './SelectFilter';
+import SortFilterProduct from './SortFilter';
 
 const FilterProductDialog = () => {
   return (
@@ -22,10 +22,16 @@ const FilterProductDialog = () => {
             <MultiSelectFilterProduct
               mainTItle="رنگ"
               selectedItems={['red']}
-              items={[{ title: 'قرمز', key: 'red', id: '1' }]}
+              items={[
+                { title: 'قرمز', key: 'red', id: '1' },
+                { title: 'قرمز', key: 'red', id: '2' },
+                { title: 'قرمز', key: 'red', id: '3' },
+                { title: 'قرمز', key: 'red', id: '4' },
+              ]}
               onChange={() => {}}
             />
             <SelectFilterProduct mainTitle="رنگ" />
+            <PriceFilter />
           </form>
         </div>
       </div>

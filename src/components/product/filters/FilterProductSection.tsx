@@ -1,6 +1,8 @@
-import MultiSelectFilterProduct from './MultiSelectFilterProduct';
-import SelectFilterProduct from './SelectFilterProduct';
-import SortFilterProduct from './SortFilterProduct';
+import MultiSelectFilterProduct from './MultiSelectFilter';
+import PriceFilter from './PriceFilter';
+import SelectFilterProduct from './SelectFilter';
+import SortFilterProduct from './SortFilter';
+import MultiRangeSlider from './multiRangeSlider/DoublePriceRangeSlider';
 
 const FilterProductSection = () => {
   return (
@@ -21,6 +23,7 @@ const FilterProductSection = () => {
         onChange={() => {}}
       />
       <SelectFilterProduct mainTitle="رنگ" />
+      <PriceFilter  />
     </form>
   );
 };

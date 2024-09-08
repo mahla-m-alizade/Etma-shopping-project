@@ -1,6 +1,6 @@
 'use client';
-import FilterProductDialog from '@/components/product/FilterProductDialog';
-import FilterProductSection from '@/components/product/FilterProductSection';
+import PriceFilter from '@/components/product/filters/FilterProductDialog';
+import FilterProductSection from '@/components/product/filters/FilterProductSection';
 import Pagination from '@/components/product/Pagination';
 import ProductList from '@/components/product/ProductList';
 import { useState } from 'react';
@@ -20,7 +20,7 @@ export default function Products() {
               <div className="relative inline-block text-left"></div>
               <button
                 type="button"
-                className="ml-4 p-2 text-cyan-800  hover:text-gray-500 sm:ml-6 lg:hidden"
+                className="ml-4 p-2 text-cyan-800 sm:ml-6 lg:hidden"
                 onClick={() => setFilterProductDialogOpen(true)}
               >
                 <span className="sr-only">Filters</span>
@@ -57,7 +57,7 @@ export default function Products() {
         </div>
         <Pagination />
       </div>
-      {isFilterProductDialogOpen && <FilterProductDialog />}
+      {isFilterProductDialogOpen && <PriceFilter />}
     </>
   );
 }
