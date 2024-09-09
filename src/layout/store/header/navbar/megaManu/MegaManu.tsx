@@ -1,4 +1,4 @@
-import { getCategoryList } from '@/api/endpoint';
+import { getCategories } from '@/api/endpoint';
 import Modal from '@/components/common/Modal';
 import CategoryItem from '@/layout/common/category/CategoryListItem';
 import { categorySlice } from '@/utils/utils';
@@ -13,7 +13,7 @@ const MegaManu = () => {
 
   useEffect(() => {
     (async () => {
-      const result = await getCategoryList();
+      const result = await getCategories();
       setCategoryList(result);
     })();
   }, []);
@@ -63,28 +63,19 @@ const MegaManu = () => {
                   className="space-y-4 pt-500"
                   aria-labelledby="mega-menu-dropdown-button"
                 >
-                  {categorySlice(categoryList, 1, 0).map(({ title, id }) => (
-                    // <Link href={`/category/${id}`} key={id}>
-                    //   <li
-                    //     className={`flex flex-row justify-between items-center align-center text-gray-400  hover:text-white ${
-                    //       id === selectedCategoryId && 'text-white'
-                    //     }`}
-                    //   >
-                    //     <p className="text-base">{title}</p>
-                    //     <div className="w-3 h-min">
-                    //       <ChevronLeftIcon />
-                    //     </div>
-                    //   </li>
-                    // </Link>
-                    <CategoryItem
-                      title={title}
-                      id={id}
-                      isIconAfter={true}
-                      onClick={() => {
-                        setSelectedCategoryId(id);
-                      }}
-                    />
-                  ))}
+                  {categorySlice(categoryList, 1, 0).map(
+                    ({ title, id }, key) => (
+                      <CategoryItem
+                        key={key}
+                        title={title}
+                        id={id}
+                        isIconAfter={true}
+                        onClick={() => {
+                          setSelectedCategoryId(id);
+                        }}
+                      />
+                    ),
+                  )}
                 </ul>
               </div>
               <div

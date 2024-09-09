@@ -30,7 +30,7 @@ export const getBusiness = async (data = {}) => {
   return getBusinessBff(result);
 };
 
-export const getProductList = async (data: object) => {
+export const getProducts = async (data: object) => {
   const { result } = await post(
     `${process.env.NEXT_PUBLIC_API_URL}${getProductsUrl}`,
     {
@@ -43,10 +43,13 @@ export const getProductList = async (data: object) => {
   return getProductsBff(result);
 };
 
-export const getCategoryList = async () => {
+export const getCategories = async (data = {}) => {
   const { result } = await post(
     `${process.env.NEXT_PUBLIC_API_URL}${getCategoriesUrl}`,
-    getCategoriesData,
+    {
+      ...getCategoriesData,
+      ...data,
+    },
     {
       Authorization: `${process.env.NEXT_PUBLIC_API_AUTH_TOKEN}`,
     },
@@ -55,10 +58,13 @@ export const getCategoryList = async () => {
   return getCategoriesBff(result);
 };
 
-export const getFilters = async () => {
+export const getFilters = async (data = {}) => {
   const { result } = await post(
     `${process.env.NEXT_PUBLIC_API_URL}${getFiltersUrl}`,
-    getFiltersData,
+    {
+      ...getFiltersData,
+      ...data,
+    },
     {
       Authorization: `${process.env.NEXT_PUBLIC_API_AUTH_TOKEN}`,
     },

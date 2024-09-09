@@ -1,4 +1,4 @@
-import { getCategoryList } from '@/api/endpoint';
+import { getCategories } from '@/api/endpoint';
 import { categorySlice } from '@/utils/utils';
 import { ArrowRightIcon, ChevronLeftIcon } from '@heroicons/react/outline';
 import { useEffect, useState } from 'react';
@@ -12,7 +12,7 @@ const CategoryDrawer = ({ handleOpen, isOpen }) => {
   const [activeId, setActiveId] = useState(0);
   useEffect(() => {
     (async () => {
-      const result = await getCategoryList();
+      const result = await getCategories();
       setCategoryList(result);
     })();
   }, []);

@@ -1,28 +1,69 @@
+import { getFilters } from '@/api/endpoint';
+import { useEffect, useState } from 'react';
 import MultiSelectFilterProduct from './MultiSelectFilter';
 import PriceFilter from './PriceFilter';
 import SelectFilterProduct from './SelectFilter';
 import SortFilterProduct from './SortFilter';
 
-const FilterProductSection = () => {
+const FilterProductSection = ({
+  selectedItems,
+  minPrice,
+  maxPrice,
+  handleSelectedId,
+  handleMinPrice,
+  handleMaxPrice,
+}: any) => {
+  const [filters, setFilters] = useState([]);
+
+  useEffect(() => {
+    (async () => {
+      try {
+        const result = await getFilters();
+        setFilters(result);
+      } catch (error) {
+        console.error('Error fetching filters:', error);
+      }
+    })();
+  }, [selectedItems]);
+
   return (
     <form className="hidden lg:block">
       <SortFilterProduct />
-      <MultiSelectFilterProduct
-        key="color"
-        mainTitle="سایز"
-        selectedItems={['red']}
-        items={[{ title: 'قرمز', key: 'red', id: '1' }]}
-        onChange={() => {}}
-      />
-      <MultiSelectFilterProduct
-        key="color"
-        mainTitle="رنگ"
-        selectedItems={['red']}
-        items={[{ title: 'قرمز', key: 'red', id: '1' }]}
-        onChange={() => {}}
+      <PriceFilter
+        minPrice={minPrice}
+        maxPrice={maxPrice}
+        handleMinPrice={handleMinPrice}
+        handleMaxPrice={handleMaxPrice}
       />
       <SelectFilterProduct mainTitle="فقط محصولات موجود" />
-      <PriceFilter />
+      {filters?.map((item) => {
+        let setDetail = [];
+        let selectableValues = [];
+        try {
+          setDetail = JSON.parse(item.SetDetail);
+          selectableValues = JSON.parse(item.SelectableValues);
+        } catch (error) {
+          console.error('Error parsing JSON:', error);
+        }
+
+        const items = setDetail?.filter((detail) =>
+          selectableValues.includes(detail.ID),
+        );
+
+        return (
+          <div key={item.ID}>
+            {item.TypeInput === 6 ? (
+              <MultiSelectFilterProduct
+                key={item.ID}
+                mainTitle={item.Title}
+                selectedItems={selectedItems}
+                items={items}
+                handleSelectedId={handleSelectedId}
+              />
+            ) : null}
+          </div>
+        );
+      })}
     </form>
   );
 };

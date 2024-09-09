@@ -1,6 +1,6 @@
 const SelectFilterProduct = ({ mainTitle, onChecked, checked }) => {
   return (
-    <div className={`border-t border-gray-200 pb-4`}>
+    <div className="border-t border-gray-200 pb-4">
       <div className="pt-2" id="filter-section-mobile-0">
         <div className={`space-y-1 mt-4 max-h-28`}>
           <div

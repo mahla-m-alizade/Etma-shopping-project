@@ -1,3 +1,4 @@
+import MultiSelectFilterProduct from './MultiSelectFilter';
 import PriceFilter from './PriceFilter';
 import SelectFilterProduct from './SelectFilter';
 import SortFilterProduct from './SortFilter';

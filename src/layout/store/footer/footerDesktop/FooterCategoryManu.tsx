@@ -1,5 +1,5 @@
 'use client';
-import { getCategoryList } from '@/api/endpoint';
+import { getCategories } from '@/api/endpoint';
 import { categorySlice } from '@/utils/utils';
 import { ChevronLeftIcon } from '@heroicons/react/outline';
 import Link from 'next/link';
@@ -9,7 +9,7 @@ const FooterCategoryManu = () => {
   const [categoryList, setCategoryList] = useState([]);
   useEffect(() => {
     (async () => {
-      const result = await getCategoryList();
+      const result = await getCategories();
       setCategoryList(categorySlice(result, 1, 0));
     })();
   }, []);

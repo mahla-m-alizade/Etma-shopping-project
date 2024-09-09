@@ -10,7 +10,7 @@ const PriceFilter = ({
   const [isOpen, setOpen] = useState(false);
 
   return (
-    <div className={`border-t border-gray-200`}>
+    <div className="border-t border-gray-200 pb-4">
       <h3 className="flow-root mb-3">
         <button
           type="button"
@@ -33,7 +33,6 @@ const PriceFilter = ({
               required
             />
           </div>
-          <p>-</p>
         </div>
         <div className="flex-1 gap-y-1">
           <div className="font-bold text-xs mb-1">قیمت تا</div>

@@ -1,13 +1,33 @@
 'use client';
 import PriceFilter from '@/components/filters/FilterProductDialog';
 import FilterProductSection from '@/components/filters/FilterProductSection';
-import Pagination from '@/components/common/Pagination';
 import ProductList from '@/components/product/ProductList';
-import { useState } from 'react';
+import { toggleItem } from '@/utils/utils';
+import { useCallback, useEffect, useRef, useState } from 'react';
 
 export default function Products() {
   const [isFilterProductDialogOpen, setFilterProductDialogOpen] =
     useState(false);
+  const [selectedItems, setSelectedItems] = useState([]);
+  const [minPrice, setMinPrice] = useState(0);
+  const [maxPrice, setMaxPrice] = useState();
+  const [pageIndex, setPageIndex] = useState();
+  const [pageCount] = useState(12);
+  const containerRef = useRef<HTMLElement | null>(null);
+
+  const handleScroll = useCallback(() => {
+    const isAtBottom =
+      window.scrollY + window.innerHeight + 200 >= document.body.scrollHeight;
+    console.log(isAtBottom);
+  }, []);
+
+  useEffect(() => {
+    window.addEventListener('scroll', handleScroll);
+    return () => {
+      window.removeEventListener('scroll', handleScroll);
+    };
+  }, [handleScroll]);
+
   return (
     <>
       <div className="flex flex-col justify-center mx-4 lg:mx-44">
@@ -44,18 +64,32 @@ export default function Products() {
               Products
             </h2>
             <div className="grid grid-cols-1 gap-x-8 gap-y-10 lg:grid-cols-4">
-              <FilterProductSection />
+              <FilterProductSection
+                selectedItems={selectedItems}
+                minPrice={minPrice}
+                maxPrice={maxPrice}
+                handleSelectedId={(id) => {
+                  setSelectedItems((prev) => toggleItem(prev, id));
+                }}
+                handleMinPrice={(price) => setMinPrice(price)}
+                handleMaxPrice={(price) => setMaxPrice(price)}
+              />
               <div className="lg:col-span-3">
                 <div className="bg-white">
                   <div className="mx-auto max-w-2xl sm:px-6 sm:py-24 lg:py-0 lg:max-w-7xl lg:px-8">
-                    <ProductList />
+                    <ProductList
+                      selectedItems={selectedItems}
+                      minPrice={minPrice}
+                      maxPrice={maxPrice}
+                      pageIndex={pageIndex}
+                      pageCount={pageCount}
+                    />
                   </div>
                 </div>
               </div>
             </div>
           </section>
         </div>
-        <Pagination />
       </div>
       {isFilterProductDialogOpen && <PriceFilter />}
     </>

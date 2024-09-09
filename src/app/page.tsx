@@ -30,7 +30,7 @@ export default function Home() {
           محصولات ما
         </h1>
         <div className="grid grid-cols-2 xl:grid-cols-3 justify-center items-center content-center gap-x-6 gap-y-5 lg:gap-x-20 lg:gap-y-3 lg:grid-cols-3">
-          {businessList.map(({ backGround, imgSrc, title, navigateTo }) => (
+          {businessList?.map(({ backGround, imgSrc, title, navigateTo }) => (
             <ServiceCard
               key={imgSrc}
               backGround={backGround}
