@@ -1,6 +1,7 @@
 import { getCategories } from '@/api/endpoint';
 import { categorySlice } from '@/utils/utils';
-import { ArrowRightIcon, ChevronLeftIcon } from '@heroicons/react/outline';
+import { HiOutlineChevronLeft,HiOutlineChevronRight } from "react-icons/hi";
+
 import { useEffect, useState } from 'react';
 import Drawer from '../../../../components/common/Drawer';
 
@@ -37,7 +38,7 @@ const CategoryDrawer = ({ handleOpen, isOpen }) => {
             }}
           >
             <div className="h-4 w-4 mt-1">
-              <ArrowRightIcon />
+            <HiOutlineChevronRight />
             </div>
             <p className="text-thin">{clickedTitle}</p>
           </div>
@@ -58,7 +59,7 @@ const CategoryDrawer = ({ handleOpen, isOpen }) => {
           >
             <p className="text-sm hover:text-white">{title}</p>
             <div className="w-3 mt-2 ml-2">
-              <ChevronLeftIcon />
+            <HiOutlineChevronLeft />
             </div>
           </li>
         ))}
