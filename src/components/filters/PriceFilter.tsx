@@ -5,8 +5,8 @@ const PriceFilter = ({
   minPrice,
   maxPrice,
   handleMinPrice,
-  handleMaxPrice,
-}) => {
+  handleMaxPrice
+}: any) => {
   const [isOpen, setOpen] = useState(false);
 
   return (
@@ -29,8 +29,8 @@ const PriceFilter = ({
               type="text"
               id="first_name"
               className="bg-gray-50 border border-gray-300 text-gray-900 text-sm block w-full p-2.5"
+              value={maxPrice}
               placeholder={`از 0 تومان`}
-              required
             />
           </div>
         </div>
@@ -41,8 +41,8 @@ const PriceFilter = ({
               type="text"
               id="first_name"
               className="bg-gray-50 border border-gray-300 text-gray-900 text-sm block w-full p-2.5"
+              value={minPrice}
               placeholder={`تا - تومان`}
-              required
             />
           </div>
         </div>
