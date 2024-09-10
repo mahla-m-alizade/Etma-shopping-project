@@ -1,9 +1,11 @@
 import { getFilters } from '@/api/endpoint';
 import { useEffect, useState } from 'react';
+import ColorFilterPorducts from './ColorFilterProducts';
 import MultiSelectFilterProduct from './MultiSelectFilter';
 import PriceFilter from './PriceFilter';
 import SelectFilterProduct from './SelectFilter';
 import SortFilterProduct from './SortFilter';
+import ColorFilterProducts from './ColorFilterProducts';
 
 const FilterProductSection = ({
   selectedItems,
@@ -11,7 +13,7 @@ const FilterProductSection = ({
   maxPrice,
   handleSelectedId,
   handleMinPrice,
-  handleMaxPrice,
+  handleMaxPrice
 }: any) => {
   const [filters, setFilters] = useState([]);
 
@@ -47,12 +49,12 @@ const FilterProductSection = ({
         }
 
         const items = setDetail?.filter((detail) =>
-          selectableValues.includes(detail.ID),
+          selectableValues.includes(detail.ID)
         );
 
         return (
           <div key={item.ID}>
-            {item.TypeInput === 6 ? (
+            {item.TypeInput === 6 && (
               <MultiSelectFilterProduct
                 key={item.ID}
                 mainTitle={item.Title}
@@ -60,7 +62,16 @@ const FilterProductSection = ({
                 items={items}
                 handleSelectedId={handleSelectedId}
               />
-            ) : null}
+            )}
+            {item.TypeInput === 5 && (
+              <ColorFilterProducts
+                key={item.ID}
+                mainTitle={item.Title}
+                selectedItems={selectedItems}
+                items={items}
+                handleSelectedId={handleSelectedId}
+              />
+            )}
           </div>
         );
       })}

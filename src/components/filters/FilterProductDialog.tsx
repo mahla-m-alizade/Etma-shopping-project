@@ -14,6 +14,7 @@ const FilterProductDialog = () => {
         <div className="relative ml-auto flex h-full w-full max-w-xs flex-col overflow-y-auto bg-white py-4 pb-12 shadow-xl">
           <form className="mt-4 border-t border-gray-200">
             <SortFilterProduct />
+            <FilterColorProducts />
             <MultiSelectFilterProduct
               mainTItle="رنگ"
               selectedItems={['red']}
@@ -27,7 +28,7 @@ const FilterProductDialog = () => {
                 { title: 'قرمز', key: 'red', id: '1' },
                 { title: 'قرمز', key: 'red', id: '2' },
                 { title: 'قرمز', key: 'red', id: '3' },
-                { title: 'قرمز', key: 'red', id: '4' },
+                { title: 'قرمز', key: 'red', id: '4' }
               ]}
               onChange={() => {}}
             />
