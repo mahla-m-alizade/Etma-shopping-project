@@ -1,3 +1,72 @@
 {
-  "extends": "next/core-web-vitals"
+  "env": {
+    "browser": true,
+    "es2021": true
+  },
+  "extends": ["plugin:react/recommended", "airbnb"],
+  "parser": "@babel/eslint-parser",
+  "parserOptions": {
+    "ecmaVersion": 6,
+    "babelOptions": {
+      "presets": ["@babel/preset-react"]
+    },
+    "requireConfigFile": false,
+    "ecmaFeatures": {
+      "jsx": true
+    },
+    "allowImportExportEverywhere": true,
+    "settings": {
+      "import/parsers": {
+        "espree": [".js", ".jsx"]
+      }
+    }
+  },
+  "plugins": ["react"],
+  "rules": {
+    // these rules remain here
+    "linebreak-style": "off",
+    "react/jsx-filename-extension": "off",
+    "comma-dangle": ["error", "never"],
+    "react/function-component-definition": "off",
+    "react/prop-types": "off",
+    "react/jsx-props-no-spreading": "off",
+    "no-plusplus": "off",
+    "max-len": "off",
+
+    // remainig rules
+    "react/no-unstable-nested-components": "off", // need modification
+    "no-use-before-define": "off", // need modification
+
+    "react/jsx-no-duplicate-props": "off", // duplicated inputProps
+    "no-restricted-syntax": "off", // need modification but must be tested
+    "no-param-reassign": "off", // some errors in redux files
+
+    "indent": "off", // eslint not detect some indentions
+    "react/jsx-indent": "off", // eslint not detect some indentions
+    "react/no-array-index-key": "off", // don't use index in keys
+    "react/jsx-no-bind": "off", // don't allow use arrow functions in jsx props
+    "no-underscore-dangle": "off", // don't allow use dangle underscore in identifiers
+    "radix": "off", // add radix in parseInt functions
+    "no-console": "off", // no need just when debugging => better to be as warn
+    "no-alert": "off", // no need just when debugging => better to be as warn
+    "no-nested-ternary": "off",
+
+    // throw Error: Definition for rule 'no-unsafe-optional-chaining' was not found
+    "no-unsafe-optional-chaining": "off",
+
+    // throw Error: Definition for rule 'no-nonoctal-decimal-escape' was not found
+    "no-nonoctal-decimal-escape": "off",
+
+    // these rules must be deleted but when deleting prettier conflicts with them
+    "object-curly-newline": "off",
+    "operator-linebreak": "off",
+    "react/jsx-curly-newline": "off",
+    "implicit-arrow-linebreak": "off",
+    "function-paren-newline": "off",
+    "react/jsx-wrap-multilines": "off",
+    "react/jsx-one-expression-per-line": "off",
+    "no-confusing-arrow": "off",
+    // this rule must be deleted but eslint not able to detect pretty import of the framework/desktop directory
+    "import/no-unresolved": "off"
+  }
 }
