@@ -1,4 +1,5 @@
-import { ChevronLeftIcon } from '@heroicons/react/outline';
+import { HiOutlineChevronLeft } from 'react-icons/hi';
+
 import Link from 'next/link';
 
 const CategoryItem = ({ title, id, isIconAfter = false, onClick }) => {
@@ -12,13 +13,13 @@ const CategoryItem = ({ title, id, isIconAfter = false, onClick }) => {
       >
         {!isIconAfter && (
           <div className="w-3 mt-2 ml-2">
-            <ChevronLeftIcon />
+            <HiOutlineChevronLeft />
           </div>
         )}
         <p className="text-sm hover:text-white">{title}</p>
         {isIconAfter && (
           <div className="w-3 mt-2 ml-2">
-            <ChevronLeftIcon />
+            <HiOutlineChevronLeft />
           </div>
         )}
       </li>
