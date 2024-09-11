@@ -1,4 +1,5 @@
-import { TrashIcon } from '@heroicons/react/outline';
+import { HiOutlineTrash } from "react-icons/hi";
+
 import Image from 'next/image';
 
 const NavbarCardItem = () => {
@@ -15,7 +16,7 @@ const NavbarCardItem = () => {
       </div>
       <p className="max-h-4 mt-4">تیشرت - قیمت :12000</p>
       <div className="w-[25px] h-[25px] mt-4">
-        <TrashIcon />
+        <HiOutlineTrash size={25}/>
       </div>
     </div>
   );

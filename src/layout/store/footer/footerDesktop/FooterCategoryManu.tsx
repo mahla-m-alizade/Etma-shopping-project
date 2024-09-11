@@ -1,7 +1,8 @@
 'use client';
 import { getCategories } from '@/api/endpoint';
 import { categorySlice } from '@/utils/utils';
-import { ChevronLeftIcon } from '@heroicons/react/outline';
+import { HiOutlineChevronLeft } from 'react-icons/hi';
+
 import Link from 'next/link';
 import { useEffect, useState } from 'react';
 
@@ -22,7 +23,7 @@ const FooterCategoryManu = () => {
           <Link href={`/category/${id}`} key={id}>
             <li className="text-right flex align-middle items-start">
               <div className="w-3 mt-2 ml-2">
-                <ChevronLeftIcon />
+                <HiOutlineChevronLeft size={12} />
               </div>
               <p className="text-sm text-gray-400  hover:text-white">{title}</p>
             </li>
