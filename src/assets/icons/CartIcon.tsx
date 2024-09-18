@@ -9,7 +9,7 @@ const CardIcon = () => {
       stroke="currentColor"
       strokeWidth="2"
       strokeLinecap="round"
-      strokeLinejoin="round"
+      clipRule="round"
       className="feather feather-shopping-cart w-6 h-6 mt-2 text-gray-300  hover:text-white"
     >
       <circle cx="9" cy="21" r="1"></circle>

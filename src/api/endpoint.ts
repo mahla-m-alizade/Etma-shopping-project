@@ -2,20 +2,23 @@ import {
   getBusinessBff,
   getCategoriesBff,
   getFiltersBff,
-  getProductsBff,
+  getGeoBff,
+  getProductsBff
 } from './bff';
 import {
   getBusinessData,
   getCategoriesData,
   getFiltersData,
-  getProductsData,
+  getGeoData,
+  getProductsData
 } from './data';
 import { post } from './fetch';
 import {
   getBusinessUrl,
   getCategoriesUrl,
   getFiltersUrl,
-  getProductsUrl,
+  getGeoUrl,
+  getProductsUrl
 } from './urls';
 
 export const getBusiness = async (data = {}) => {
@@ -23,9 +26,9 @@ export const getBusiness = async (data = {}) => {
     `${process.env.NEXT_PUBLIC_API_URL}${getBusinessUrl}`,
     {
       ...getBusinessData,
-      ...data,
+      ...data
     },
-    { Authorization: `${process.env.NEXT_PUBLIC_API_AUTH_TOKEN}` },
+    { Authorization: `${process.env.NEXT_PUBLIC_API_AUTH_TOKEN}` }
   );
   return getBusinessBff(result);
 };
@@ -35,9 +38,9 @@ export const getProducts = async (data: object) => {
     `${process.env.NEXT_PUBLIC_API_URL}${getProductsUrl}`,
     {
       ...getProductsData,
-      ...data,
+      ...data
     },
-    { Authorization: `${process.env.NEXT_PUBLIC_API_AUTH_TOKEN}` },
+    { Authorization: `${process.env.NEXT_PUBLIC_API_AUTH_TOKEN}` }
   );
 
   return getProductsBff(result);
@@ -48,11 +51,11 @@ export const getCategories = async (data = {}) => {
     `${process.env.NEXT_PUBLIC_API_URL}${getCategoriesUrl}`,
     {
       ...getCategoriesData,
-      ...data,
+      ...data
     },
     {
-      Authorization: `${process.env.NEXT_PUBLIC_API_AUTH_TOKEN}`,
-    },
+      Authorization: `${process.env.NEXT_PUBLIC_API_AUTH_TOKEN}`
+    }
   );
 
   return getCategoriesBff(result);
@@ -63,12 +66,27 @@ export const getFilters = async (data = {}) => {
     `${process.env.NEXT_PUBLIC_API_URL}${getFiltersUrl}`,
     {
       ...getFiltersData,
-      ...data,
+      ...data
     },
     {
-      Authorization: `${process.env.NEXT_PUBLIC_API_AUTH_TOKEN}`,
-    },
+      Authorization: `${process.env.NEXT_PUBLIC_API_AUTH_TOKEN}`
+    }
   );
 
   return getFiltersBff(result);
+};
+
+export const getGeo = async (data = {}) => {
+  const { result } = await post(
+    `${process.env.NEXT_PUBLIC_API_URL}${getGeoUrl}`,
+    {
+      ...getGeoData,
+      ...data
+    },
+    {
+      Authorization: `${process.env.NEXT_PUBLIC_API_AUTH_TOKEN}`
+    }
+  );
+
+  return getGeoBff(result);
 };

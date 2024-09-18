@@ -29,8 +29,12 @@ const PriceFilter = ({
               type="text"
               id="first_name"
               className="bg-gray-50 border border-gray-300 text-gray-900 text-sm block w-full p-2.5"
-              value={maxPrice}
+              value={minPrice}
               placeholder={`از 0 تومان`}
+              onChange={(e) => {
+                console.log(e.target.value);
+                handleMinPrice(e.target.value);
+              }}
             />
           </div>
         </div>
@@ -41,8 +45,11 @@ const PriceFilter = ({
               type="text"
               id="first_name"
               className="bg-gray-50 border border-gray-300 text-gray-900 text-sm block w-full p-2.5"
-              value={minPrice}
+              value={maxPrice}
               placeholder={`تا - تومان`}
+              onChange={(e) => {
+                handleMaxPrice(e.target.value);
+              }}
             />
           </div>
         </div>

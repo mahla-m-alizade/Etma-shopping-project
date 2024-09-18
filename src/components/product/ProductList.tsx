@@ -10,7 +10,11 @@ const ProductList = ({
   maxPrice,
   pageIndex,
   search,
+  isExist,
   pageCount,
+  country,
+  province,
+  city
 }: any) => {
   const params = useParams();
   const { categoryId } = params;
@@ -26,6 +30,10 @@ const ProductList = ({
         Param: search,
         PageSelected: pageIndex,
         PageSize: pageCount,
+        ExistStatus: +isExist,
+        CountryArray: country,
+        Province: province,
+        CityArray: city
       });
       setProductList(result);
     })();
@@ -37,6 +45,10 @@ const ProductList = ({
     search,
     pageCount,
     pageIndex,
+    isExist,
+    country,
+    province,
+    city
   ]);
 
   return (

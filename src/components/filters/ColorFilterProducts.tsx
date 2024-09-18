@@ -1,9 +1,11 @@
-import { useState } from 'react';
 import ColorFilter from './ColorFilter';
 
-const ColorFilterProducts = ({ mainTitle = 'رنگ', items }: any) => {
-  const [isOpen, setOpen] = useState(false);
-
+const ColorFilterProducts = ({
+  mainTitle = 'رنگ',
+  items,
+  handleSelectedId,
+  selectedItems
+}: any) => {
   return (
     <div className="border-t border-gray-200 pb-4">
       <h3 className="flow-root mb-3">
@@ -17,7 +19,12 @@ const ColorFilterProducts = ({ mainTitle = 'رنگ', items }: any) => {
         </button>
       </h3>
       <div className="pt-2 flex gap-4 text-gray-500">
-        <ColorFilter title="" items={items} />
+        <ColorFilter
+          title=""
+          items={items}
+          handleSelectedId={handleSelectedId}
+          selectedItems={selectedItems}
+        />
       </div>
     </div>
   );

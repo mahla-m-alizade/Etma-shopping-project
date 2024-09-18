@@ -4,7 +4,7 @@ const MultiSelectFilterProduct = ({
   mainTitle,
   items,
   selectedItems,
-  handleSelectedId,
+  handleSelectedId
 }) => {
   const [isOpen, setOpen] = useState(false);
   const [search, setSearch] = useState('');
@@ -75,7 +75,7 @@ const MultiSelectFilterProduct = ({
                 <path
                   fillRule="evenodd"
                   d="M4 10a.75.75 0 01.75-.75h10.5a.75.75 0 010 1.5H4.75A.75.75 0 014 10z"
-                  clip-rule="evenodd"
+                  clipRule="evenodd"
                 />
               </svg>
             )}
@@ -90,7 +90,6 @@ const MultiSelectFilterProduct = ({
               id="first_name"
               className="bg-gray-50 border border-gray-300 text-gray-900 text-sm block w-full p-2.5"
               placeholder={`جستجو بر اساس ${mainTitle}`}
-              required
               onChange={(e) => setSearch(e.target.value)}
             />
           </div>

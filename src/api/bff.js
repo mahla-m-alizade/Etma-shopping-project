@@ -83,7 +83,29 @@ export const getCategoriesBff = async (data) => {
     },
   );
 };
+
 export const getFiltersBff = async (data) => {
   return data
 };
 
+export const getGeoBff = async (data) => {
+  return data?.map(
+    ({
+      ID,
+      Datetime,
+      IsDeleted,
+      CountryID,
+      Name,
+      Tel_prefix
+    }) => {
+      return {
+        id: ID,
+        dateTime: Datetime,
+        isDeleted: IsDeleted,
+        name: Name,
+        countryID: CountryID,
+        telPrefix: Tel_prefix,
+      }
+    },
+  );
+};

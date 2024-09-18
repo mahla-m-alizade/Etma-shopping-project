@@ -1,5 +1,3 @@
-import Image from 'next/image';
-import Link from 'next/link';
 import CategoryItems from './drawer/CategoryItems';
 
 const Category = () => {
@@ -28,7 +26,7 @@ const Category = () => {
                 >
                   <path
                     strokeLinecap="round"
-                    strokeLinejoin="round"
+                    clipRule="round"
                     d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"
                   ></path>
                 </svg>
@@ -49,7 +47,7 @@ const Category = () => {
                 >
                   <path
                     strokeLinecap="round"
-                    strokeLinejoin="round"
+                    clipRule="round"
                     d="M10.5 19.5L3 12m0 0l7.5-7.5M3 12h18"
                   ></path>
                 </svg>

@@ -2,3 +2,4 @@ export const getBusinessUrl = '/services/v0/General/SalesManagement/SpGetBusines
 export const getProductsUrl = '/services/v0/General/SalesManagement/SpGetProductList';
 export const getCategoriesUrl = '/services/v0/General/SalesManagement/SpGetCategoryList';
 export const getFiltersUrl = '/services/v0/General/SalesManagement/SpGetProductParametr';
+export const getGeoUrl = '/services/v0/General/SalesManagement/SpGetLocationParam';

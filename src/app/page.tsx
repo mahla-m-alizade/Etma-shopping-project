@@ -8,7 +8,7 @@ export default function Home() {
   const [businessList, setBusinessList] = useState([]);
   const isMobile =
     /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(
-      navigator.userAgent,
+      navigator.userAgent
     );
 
   useEffect(() => {
@@ -22,7 +22,7 @@ export default function Home() {
     <div
       className="py-10 lg:py-24 px-4 lg:px-1"
       style={{
-        minHeight: '100vh',
+        minHeight: '100vh'
       }}
     >
       <div className="container mx-auto px-[12px] md:px-24 xl:px-12 max-w-[550px] flex items-center align-center justify-center flex-col">
