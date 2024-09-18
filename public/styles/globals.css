@@ -75,8 +75,8 @@ body {
   background-repeat: no-repeat !important;
   background-size: cover !important;
   background-position: 0 0 !important;
-  background-color: #ff416c !important;
-  background: linear-gradient(to right, #FF4B2B, #FF416C);
+  background-color: #155e75  !important;
+  background: linear-gradient(to right, #155e75 , #168baf );
 }
 
 .sign-in-up-box-shadow{
