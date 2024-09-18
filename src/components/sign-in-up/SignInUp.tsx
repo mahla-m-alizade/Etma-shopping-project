@@ -3,7 +3,6 @@ import React, { useState } from 'react';
 
 export default function SignInUp() {
   const [signIn, setSignIn] = useState(false);
-  console.log(signIn)
   return (
     <div className="sign-in-up-direction py-10 max-md:px-4">
       <div
