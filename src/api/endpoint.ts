@@ -3,13 +3,14 @@ import {
   getCategoriesBff,
   getFiltersBff,
   getGeoBff,
-  getProductsBff
+  getProductBff
 } from './bff';
 import {
   getBusinessData,
   getCategoriesData,
   getFiltersData,
   getGeoData,
+  getProductData,
   getProductsData
 } from './data';
 import { post } from './fetch';
@@ -18,7 +19,8 @@ import {
   getCategoriesUrl,
   getFiltersUrl,
   getGeoUrl,
-  getProductsUrl
+  getProductsUrl,
+  getProductUrl
 } from './urls';
 
 export const getBusiness = async (data = {}) => {
@@ -42,8 +44,19 @@ export const getProducts = async (data: object) => {
     },
     { Authorization: `${process.env.NEXT_PUBLIC_API_AUTH_TOKEN}` }
   );
+};
 
-  return getProductsBff(result);
+export const getProduct = async (data: object) => {
+  const { result } = await post(
+    `${process.env.NEXT_PUBLIC_API_URL}${getProductUrl}`,
+    {
+      ...getProductData,
+      ...data
+    },
+    { Authorization: `${process.env.NEXT_PUBLIC_API_AUTH_TOKEN}` }
+  );
+
+  return getProductBff(result);
 };
 
 export const getCategories = async (data = {}) => {

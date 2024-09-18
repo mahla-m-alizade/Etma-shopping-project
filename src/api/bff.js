@@ -56,6 +56,11 @@ export const getProductsBff = async (data) => {
   );
 };
 
+
+export const getProductBff = async (data) => {
+  return data
+};
+
 export const getCategoriesBff = async (data) => {
   return data?.map(
     ({ ID,

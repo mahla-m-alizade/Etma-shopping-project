@@ -7,7 +7,7 @@ const GeoFilter = ({ mainTitle, items, selectedItems, handleSelectedId }) => {
   const [search, setSearch] = useState('');
   const [cities, setCities] = useState();
   const [provinces, setProvinces] = useState([]);
-  const [clickedId, setClickedId] = useState([]);
+  const [clickedId, setClickedId] = useState();
 
   useEffect(() => {
     (async () => {
@@ -29,6 +29,9 @@ const GeoFilter = ({ mainTitle, items, selectedItems, handleSelectedId }) => {
       setCities(citiesData);
     })();
   }, []);
+  useEffect(() => {
+    setClickedId();
+  }, [search]);
 
   function fuzzySearch(items, searchValue) {
     const lowerCaseSearchValue = searchValue.toLowerCase();
@@ -79,7 +82,7 @@ const GeoFilter = ({ mainTitle, items, selectedItems, handleSelectedId }) => {
       <h3 className="flow-root mb-3">
         <button
           type="button"
-          className="flex w-full items-center justify-between bg-white pt-3  text-gray-700"
+          className="flex w-full items-center justify-between bg-white pt-3 text-gray-700"
           aria-controls="filter-section-mobile-0"
           aria-expanded="false"
           onClick={() => setOpen((prev) => !prev)}
@@ -119,12 +122,12 @@ const GeoFilter = ({ mainTitle, items, selectedItems, handleSelectedId }) => {
               type="text"
               id="first_name"
               className="bg-gray-50 border border-gray-300 text-gray-900 text-sm block w-full p-2.5"
-              placeholder={`جستجو بر اساس ${mainTitle}`}
+              placeholder={`جستجو بر اساس  نام استان`}
               onChange={(e) => setSearch(e.target.value)}
             />
           </div>
           <div
-            className={`space-y-1 mt-2 max-h-48 ${
+            className={`space-y-1 mt-2 h-48 ${
               provinces?.length > 3 && 'overflow-y-scroll'
             }`}
           >
