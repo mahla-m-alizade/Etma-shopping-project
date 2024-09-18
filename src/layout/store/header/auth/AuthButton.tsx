@@ -1,5 +1,6 @@
 'use client';
-import { UserCircleIcon } from '@heroicons/react/outline';
+import { HiOutlineUserCircle } from "react-icons/hi";
+
 import { useState } from 'react';
 import AuthDropDown from './AuthDropDown';
 
@@ -8,7 +9,8 @@ const AuthButton = () => {
   return (
     <div className="w-full flex mt-16  justify-end">
       <div onClick={() => setOpen(true)}>
-        <UserCircleIcon className="h-8 text-gray-300  hover:text-white" />
+        <HiOutlineUserCircle size={31} className="h-8 text-gray-300  hover:text-white"/>
+
       </div>
       <AuthDropDown isOpen={isOpen} setOpen={(prev: any) => setOpen(!prev)} />
     </div>

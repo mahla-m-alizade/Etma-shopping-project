@@ -1,5 +1,6 @@
-import { ShieldCheckIcon, TruckIcon } from '@heroicons/react/outline';
+import { HiOutlineTruck,HiOutlineShieldCheck  } from "react-icons/hi";
 import Image from 'next/image';
+import { ShieldCheckIcon, TruckIcon } from "@heroicons/react/outline";
 
 const SellerItem = () => {
   return (
@@ -18,7 +19,7 @@ const SellerItem = () => {
       </div>
       <div className="w-3/12 flex justify-center items-center gap-2 text-blue-400">
         <div className="aspect-square w-7 lg:h-7 rounded-lg">
-          <TruckIcon />
+        <HiOutlineTruck size={28}/>
         </div>
         <div>
           <p className="text-sm mt-1">7 روز از تکمیل مدارک</p>
@@ -26,7 +27,7 @@ const SellerItem = () => {
       </div>
       <div className="w-3/12 flex justify-center items-center gap-2 text-green-500">
         <div className="aspect-square w-7 lg:h-7 rounded-lg">
-          <ShieldCheckIcon />
+        <HiOutlineShieldCheck size={28}/>
         </div>
         <div>
           <p className="text-sm  mt-1">گارانتی 24 ماهه یوتکث</p>

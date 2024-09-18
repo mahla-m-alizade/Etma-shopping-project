@@ -1,5 +1,7 @@
-import { ShieldCheckIcon, TruckIcon } from "@heroicons/react/outline";
+import { HiOutlineTruck,HiOutlineShieldCheck  } from "react-icons/hi";
+
 import Image from "next/image";
+import { TruckIcon } from "@heroicons/react/outline";
 
 const BestSeller = () => {
   return (
@@ -27,7 +29,7 @@ const BestSeller = () => {
       </div>
       <div className="flex gap-2 text-green-500 mt-2">
         <div className="aspect-square w-5 lg:h-5 rounded-lg">
-          <TruckIcon />
+          <HiOutlineTruck size={20}/>
         </div>
         <div>
           <p className="text-xs mt-1">گارانتی 24 ماهه یوتکث</p>
@@ -35,7 +37,7 @@ const BestSeller = () => {
       </div>
       <div className="flex gap-2 border-b-2 border-gray-200 pb-2 mt-2 text-blue-400">
         <div className="aspect-square w-5 lg:h-5 rounded-lg">
-          <ShieldCheckIcon />
+          <HiOutlineShieldCheck size={20}/>
         </div>
         <div>
           <p className="text-xs mt-1">7 روز پس از تکمیل مدارک</p>
