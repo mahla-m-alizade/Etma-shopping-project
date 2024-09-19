@@ -2,22 +2,13 @@ import { getFilters } from '@/api/endpoint';
 import { memo, useEffect, useState } from 'react';
 import ColorFilterProducts from './ColorFilterProducts';
 import GeoFilter from './GeoFilter';
-import MultiSelectFilterProduct from './MultiSelectFilter';
+import MultiSelectFilter from './MultiSelectFilter';
 import PriceFilter from './PriceFilter';
-import SelectFilterProduct from './SelectFilter';
 import SortFilterProduct from './SortFilter';
+import ToggleFilter from './ToggleFilter';
 
 const FilterProductSection = memo(
-  ({
-    selectedItems,
-    minPrice,
-    maxPrice,
-    handleSelectedId,
-    handleMinPrice,
-    handleMaxPrice,
-    isExist,
-    handleExist
-  }: any) => {
+  ({ productListParam, handleProductListParam }: any) => {
     const [filters, setFilters] = useState([]);
 
     useEffect(() => {
@@ -33,56 +24,60 @@ const FilterProductSection = memo(
 
     return (
       <form className="hidden lg:block">
-        <SortFilterProduct />
-        <GeoFilter mainTitle="موقعیت" />
+        <SortFilterProduct
+          mainTitle="مرتب سازی"
+          productListParam={productListParam}
+          handleProductListParam={handleProductListParam}
+        />
+        <GeoFilter
+          mainTitle="موقعیت"
+          productListParam={productListParam}
+          handleProductListParam={handleProductListParam}
+        />
         <PriceFilter
-          minPrice={minPrice}
-          maxPrice={maxPrice}
-          handleMinPrice={handleMinPrice}
-          handleMaxPrice={handleMaxPrice}
+          mainTitle="قیمت"
+          productListParam={productListParam}
+          handleProductListParam={handleProductListParam}
         />
-        <SelectFilterProduct
+        <ToggleFilter
           mainTitle="فقط محصولات موجود"
-          isExist={isExist}
-          handleExist={handleExist}
+          productListParam={productListParam}
+          handleProductListParam={handleProductListParam}
         />
-        {filters?.map((item) => {
-          let setDetail = [];
-          let selectableValues = [];
-          try {
-            setDetail = JSON.parse(item.SetDetail);
-            selectableValues = JSON.parse(item.SelectableValues);
-          } catch (error) {
-            console.error('Error parsing JSON:', error);
+        {filters?.map(
+          ({ ID, Title, SetDetail, SelectableValues, TypeInput }) => {
+            let setDetail = [];
+            let selectableValues = [];
+            setDetail = JSON.parse(SetDetail);
+            selectableValues = JSON.parse(SelectableValues);
+            const items = setDetail?.filter((detail: { ID: any }) =>
+              selectableValues.includes(detail.ID)
+            );
+
+            return (
+              <div key={ID}>
+                {TypeInput === 6 && (
+                  <MultiSelectFilter
+                    key={ID}
+                    mainTitle={Title}
+                    productListParam={productListParam}
+                    handleProductListParam={handleProductListParam}
+                    items={items}
+                  />
+                )}
+                {TypeInput === 5 && (
+                  <ColorFilterProducts
+                    key={ID}
+                    mainTitle={Title}
+                    productListParam={productListParam}
+                    handleProductListParam={handleProductListParam}
+                    items={items}
+                  />
+                )}
+              </div>
+            );
           }
-
-          const items = setDetail?.filter((detail) =>
-            selectableValues.includes(detail.ID)
-          );
-
-          return (
-            <div key={item.ID}>
-              {item.TypeInput === 6 && (
-                <MultiSelectFilterProduct
-                  key={item.ID}
-                  mainTitle={item.Title}
-                  selectedItems={selectedItems}
-                  items={items}
-                  handleSelectedId={handleSelectedId}
-                />
-              )}
-              {item.TypeInput === 5 && (
-                <ColorFilterProducts
-                  key={item.ID}
-                  mainTitle={item.Title}
-                  selectedItems={selectedItems}
-                  items={items}
-                  handleSelectedId={handleSelectedId}
-                />
-              )}
-            </div>
-          );
-        })}
+        )}
       </form>
     );
   }

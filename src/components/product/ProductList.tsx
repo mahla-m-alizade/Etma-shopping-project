@@ -5,16 +5,18 @@ import { useEffect, useState } from 'react';
 import ProductItem from './ProductItem';
 
 const ProductList = ({
-  selectedItems,
-  minPrice,
-  maxPrice,
-  pageIndex,
-  search,
-  isExist,
-  pageCount,
-  country,
-  province,
-  city
+  productListParam: {
+    selectedItems,
+    minPrice,
+    maxPrice,
+    pageIndex,
+    search,
+    isExist,
+    pageCount,
+    country,
+    province,
+    city
+  }
 }: any) => {
   const params = useParams();
   const { categoryId } = params;
@@ -30,11 +32,12 @@ const ProductList = ({
         Param: search,
         PageSelected: pageIndex,
         PageSize: pageCount,
-        ExistStatus: +isExist,
+        ExistStatus: +!isExist,
         CountryArray: country,
         Province: province,
         CityArray: city
       });
+      console.log(result);
       setProductList(result);
     })();
   }, [

@@ -2,9 +2,9 @@ import ColorFilter from './ColorFilter';
 
 const ColorFilterProducts = ({
   mainTitle = 'رنگ',
-  items,
-  handleSelectedId,
-  selectedItems
+  productListParam,
+  handleProductListParam,
+  items
 }: any) => {
   return (
     <div className="border-t border-gray-200 pb-4">
@@ -22,8 +22,8 @@ const ColorFilterProducts = ({
         <ColorFilter
           title=""
           items={items}
-          handleSelectedId={handleSelectedId}
-          selectedItems={selectedItems}
+          handleProductListParam={handleProductListParam}
+          productListParam={productListParam}
         />
       </div>
     </div>

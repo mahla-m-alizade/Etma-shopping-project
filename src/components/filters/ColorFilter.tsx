@@ -1,7 +1,9 @@
+import { toggleItem } from '@/utils/utils';
+
 const ColorFilter = ({
   title,
-  selectedItems,
-  handleSelectedId,
+  productListParam: { selectedItems },
+  handleProductListParam,
   items
 }: any) => {
   const hexToTailwindColor = {
@@ -19,9 +21,12 @@ const ColorFilter = ({
         return (
           <div
             className={`border-2 border-gray-300 rounded-full w-6 h-6 focus:outline-none ${tailwindValueColor} ${selectedItems?.includes(ID) && 'border-3 border-gray-950'}`}
-            onClick={() => {
-              handleSelectedId(ID);
-            }}
+            onClick={() =>
+              handleProductListParam(
+                'selectedItems',
+                toggleItem(selectedItems, ID)
+              )
+            }
             key={ID}
           ></div>
         );

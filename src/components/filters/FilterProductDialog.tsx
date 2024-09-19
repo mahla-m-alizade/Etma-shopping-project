@@ -1,6 +1,4 @@
-import MultiSelectFilterProduct from './MultiSelectFilter';
 import PriceFilter from './PriceFilter';
-import SelectFilterProduct from './SelectFilter';
 import SortFilterProduct from './SortFilter';
 
 const FilterProductDialog = () => {
@@ -15,13 +13,13 @@ const FilterProductDialog = () => {
           <form className="mt-4 border-t border-gray-200">
             <SortFilterProduct />
             <FilterColorProducts />
-            <MultiSelectFilterProduct
+            <MultiSelectFilter
               mainTItle="رنگ"
               selectedItems={['red']}
               items={[{ title: 'قرمز', key: 'red', id: '1' }]}
               onChange={() => {}}
             />
-            <MultiSelectFilterProduct
+            <MultiSelectFilter
               mainTItle="رنگ"
               selectedItems={['red']}
               items={[
@@ -32,7 +30,7 @@ const FilterProductDialog = () => {
               ]}
               onChange={() => {}}
             />
-            <SelectFilterProduct mainTitle="رنگ" />
+            <ToggleFilter mainTitle="رنگ" />
             <PriceFilter />
           </form>
         </div>

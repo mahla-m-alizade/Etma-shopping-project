@@ -1,11 +1,17 @@
 import { getGeo } from '@/api/endpoint';
+import CloseIcon from '@/assets/icons/CloseIcon';
+import OpenIcon from '@/assets/icons/OpenIcon';
 import { useEffect, useState } from 'react';
 
-const GeoFilter = ({ mainTitle, items, selectedItems, handleSelectedId }) => {
+const GeoFilter = ({
+  mainTitle = 'مرتب بر اساس',
+  productListParam: { country, province, city },
+  handleProductListParam
+}: any) => {
   debugger;
   const [isOpen, setOpen] = useState(false);
   const [search, setSearch] = useState('');
-  const [cities, setCities] = useState();
+  const [cities, setCities] = useState([]);
   const [provinces, setProvinces] = useState([]);
   const [clickedId, setClickedId] = useState();
 
@@ -33,18 +39,18 @@ const GeoFilter = ({ mainTitle, items, selectedItems, handleSelectedId }) => {
     setClickedId();
   }, [search]);
 
-  function fuzzySearch(items, searchValue) {
+  function fuzzySearch(searchItems: any[], searchValue: string) {
     const lowerCaseSearchValue = searchValue.toLowerCase();
-    const exactMatch = items.find((item) => {
-      const lowerCaseItem = item.name.toLowerCase();
+    const exactMatch = searchItems.find(({ name }: any) => {
+      const lowerCaseItem = name.toLowerCase();
       return lowerCaseItem === lowerCaseSearchValue;
     });
 
     if (exactMatch) {
       return [exactMatch];
     } else {
-      return items.filter((item) => {
-        const lowerCaseItem = item.name.toLowerCase();
+      return searchItems.filter(({ name }: any) => {
+        const lowerCaseItem = name.toLowerCase();
         return (
           lowerCaseItem.includes(lowerCaseSearchValue) ||
           lowerCaseItem.startsWith(lowerCaseSearchValue) ||
@@ -55,7 +61,7 @@ const GeoFilter = ({ mainTitle, items, selectedItems, handleSelectedId }) => {
     }
   }
 
-  function fuzzyMatch(str1, str2) {
+  function fuzzyMatch(str1: string, str2: string) {
     const str1Array = str1.split('');
     const str2Array = str2.split('');
     let matchCount = 0;
@@ -89,29 +95,7 @@ const GeoFilter = ({ mainTitle, items, selectedItems, handleSelectedId }) => {
         >
           <span className="text-sm font-extrabold">{mainTitle}</span>
           <span className="flex items-center">
-            {!isOpen ? (
-              <svg
-                className="h-5 w-5"
-                viewBox="0 0 20 20"
-                fill="currentColor"
-                aria-hidden="true"
-              >
-                <path d="M10.75 4.75a.75.75 0 00-1.5 0v4.5h-4.5a.75.75 0 000 1.5h4.5v4.5a.75.75 0 001.5 0v-4.5h4.5a.75.75 0 000-1.5h-4.5v-4.5z" />
-              </svg>
-            ) : (
-              <svg
-                className="h-5 w-5"
-                viewBox="0 0 20 20"
-                fill="currentColor"
-                aria-hidden="true"
-              >
-                <path
-                  fillRule="evenodd"
-                  d="M4 10a.75.75 0 01.75-.75h10.5a.75.75 0 010 1.5H4.75A.75.75 0 014 10z"
-                  clipRule="evenodd"
-                />
-              </svg>
-            )}
+            {!isOpen ? <OpenIcon /> : <CloseIcon />}
           </span>
         </button>
       </h3>
@@ -138,13 +122,18 @@ const GeoFilter = ({ mainTitle, items, selectedItems, handleSelectedId }) => {
                     onClick={() =>
                       setClickedId((prev) => (prev === id ? '' : id))
                     }
+                    key={id}
                     className="cursor-pointer mt-1 font-medium"
                   >
                     {name}
                     {clickedId === id && (
                       <ul className="mr-4">
-                        {cities.map(({ name }: any) => {
-                          return <li className="mt-1">{name}</li>;
+                        {cities.map(({ name, id }: any) => {
+                          return (
+                            <li className="mt-1" key={id}>
+                              {name}
+                            </li>
+                          );
                         })}
                       </ul>
                     )}

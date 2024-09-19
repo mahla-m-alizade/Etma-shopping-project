@@ -3,7 +3,8 @@ import {
   getCategoriesBff,
   getFiltersBff,
   getGeoBff,
-  getProductBff
+  getProductBff,
+  getProductsBff
 } from './bff';
 import {
   getBusinessData,
@@ -44,6 +45,7 @@ export const getProducts = async (data: object) => {
     },
     { Authorization: `${process.env.NEXT_PUBLIC_API_AUTH_TOKEN}` }
   );
+  return getProductsBff(result);
 };
 
 export const getProduct = async (data: object) => {

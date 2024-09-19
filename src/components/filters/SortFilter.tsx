@@ -1,13 +1,31 @@
-import Link from 'next/link';
+import CloseIcon from '@/assets/icons/CloseIcon';
+import OpenIcon from '@/assets/icons/OpenIcon';
 import { useState } from 'react';
 
 const SortFilterProduct = ({
   mainTitle = 'مرتب بر اساس',
-  items = [],
-  selectedItems = [],
-  onClick
-}) => {
+  productListParam: { mostPopular, priceLowToHigh, priceHighToLow },
+  handleProductListParam
+}: any) => {
   const [isOpen, setOpen] = useState(false);
+
+  const sortItems = [
+    {
+      key: 'mostPopular',
+      name: 'محبوترین',
+      value: mostPopular
+    },
+    {
+      key: 'priceLowToHigh',
+      name: 'قیمت: کم به زیاد',
+      value: priceLowToHigh
+    },
+    {
+      key: 'priceHighToLow',
+      name: 'قیمت: زیاد به کم',
+      value: priceHighToLow
+    }
+  ];
 
   return (
     <div className="mb-3">
@@ -23,29 +41,7 @@ const SortFilterProduct = ({
             {mainTitle}
           </span>
           <span className="flex items-center text-gray-900">
-            {!isOpen ? (
-              <svg
-                className="h-5 w-5"
-                viewBox="0 0 20 20"
-                fill="currentColor"
-                aria-hidden="true"
-              >
-                <path d="M10.75 4.75a.75.75 0 00-1.5 0v4.5h-4.5a.75.75 0 000 1.5h4.5v4.5a.75.75 0 001.5 0v-4.5h4.5a.75.75 0 000-1.5h-4.5v-4.5z" />
-              </svg>
-            ) : (
-              <svg
-                className="h-5 w-5"
-                viewBox="0 0 20 20"
-                fill="currentColor"
-                aria-hidden="true"
-              >
-                <path
-                  fillRule="evenodd"
-                  d="M4 10a.75.75 0 01.75-.75h10.5a.75.75 0 010 1.5H4.75A.75.75 0 014 10z"
-                  clipRule="evenodd"
-                />
-              </svg>
-            )}
+            {!isOpen ? <OpenIcon /> : <CloseIcon />}
           </span>
         </button>
       </h3>
@@ -54,15 +50,14 @@ const SortFilterProduct = ({
           role="list"
           className="font-medium text-sm text-gray-900 gap-1 flex flex-col"
         >
-          <li>
-            <Link href="#">محبوترین</Link>
-          </li>
-          <li>
-            <Link href="#">قیمت: کم به زیاد</Link>
-          </li>
-          <li>
-            <Link href="#">قیمت: زیاد به کم</Link>
-          </li>
+          {sortItems.map(({ key, name, value }: any) => (
+            <li
+              className="cursor-pointer"
+              onClick={() => handleProductListParam(key, value)}
+            >
+              {name}
+            </li>
+          ))}
         </ul>
       )}
     </div>
