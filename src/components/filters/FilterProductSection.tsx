@@ -13,12 +13,8 @@ const FilterProductSection = memo(
 
     useEffect(() => {
       (async () => {
-        try {
-          const result = await getFilters();
-          setFilters(result);
-        } catch (error) {
-          console.error('Error fetching filters:', error);
-        }
+        const result = await getFilters();
+        setFilters(result);
       })();
     }, []);
 
@@ -45,30 +41,26 @@ const FilterProductSection = memo(
           handleProductListParam={handleProductListParam}
         />
         {filters?.map(
-          ({ ID, Title, SetDetail, SelectableValues, TypeInput }) => {
-            let setDetail = [];
-            let selectableValues = [];
-            setDetail = JSON.parse(SetDetail);
-            selectableValues = JSON.parse(SelectableValues);
+          ({ ID, title, setDetail, selectableValues, typeInput }: any) => {
             const items = setDetail?.filter((detail: { ID: any }) =>
               selectableValues.includes(detail.ID)
             );
 
             return (
               <div key={ID}>
-                {TypeInput === 6 && (
+                {typeInput === 6 && (
                   <MultiSelectFilter
                     key={ID}
-                    mainTitle={Title}
+                    mainTitle={title}
                     productListParam={productListParam}
                     handleProductListParam={handleProductListParam}
                     items={items}
                   />
                 )}
-                {TypeInput === 5 && (
+                {typeInput === 5 && (
                   <ColorFilterProducts
                     key={ID}
-                    mainTitle={Title}
+                    mainTitle={title}
                     productListParam={productListParam}
                     handleProductListParam={handleProductListParam}
                     items={items}

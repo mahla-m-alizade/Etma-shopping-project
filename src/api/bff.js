@@ -90,9 +90,18 @@ export const getCategoriesBff = async (data) => {
 };
 
 export const getFiltersBff = async (data) => {
-  return data
+  return data?.map(
+    ({ ID, Title, SetDetail, SelectableValues, TypeInput }) => {
+      return {
+        id: ID,
+        title: Title || 'عنوان پیدا نشد',
+        selectableValues: JSON.parse(SelectableValues) || [],
+        setDetail: JSON.parse(SetDetail) || [],
+        typeInput: TypeInput,
+      }
+    },
+  );
 };
-
 export const getGeoBff = async (data) => {
   return data?.map(
     ({
