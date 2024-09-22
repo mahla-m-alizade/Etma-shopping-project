@@ -87,7 +87,7 @@ export default function ProductTable() {
     setSlice(slice.filter((item: any) => item.id !== id));
   };
   return (
-    <div className=' max-xl:overflow-x-scroll'>
+    <div className=' max-xl:overflow-x-scroll flex flex-col justify-between h-[calc(100vh-170px)]'>
       <table className="w-full mt-4 min-w-[1280px]">
         <thead className="w-full">
           <tr>
@@ -108,7 +108,7 @@ export default function ProductTable() {
                 <input type="checkbox" />
               </td>
               <td className="p-4">
-                <img src={item.image} className="w-20 h-20" />
+                <img src={item.image} className="w-16 h-16" />
               </td>
               <td>{item.code}</td>
               <td>{item.title}</td>

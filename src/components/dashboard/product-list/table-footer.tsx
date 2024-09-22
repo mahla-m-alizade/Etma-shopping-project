@@ -14,7 +14,7 @@ const TableFooter:FC<Props> = ({ range, setPage, page, slice }) => {
     }
   }, [slice, page, setPage]);
   return (
-    <div className='bg-gray-100 p-2 font-medium text-left text-base text-[#2c3e50] flex items-center justify-center w-full min-w-[1280px]'>
+    <div className='bg-gray-100 p-2 font-medium text-left text-base text-[#2c3e50] flex items-center justify-center w-full min-w-[1280px] grow max-h-20'>
       {range.map((el:any, index:number) => (
         <button
           key={index}
