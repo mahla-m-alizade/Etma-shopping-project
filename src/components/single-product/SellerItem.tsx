@@ -1,8 +1,17 @@
-import { HiOutlineTruck,HiOutlineShieldCheck  } from "react-icons/hi";
 import Image from 'next/image';
-import { ShieldCheckIcon, TruckIcon } from "@heroicons/react/outline";
+import { HiOutlineShieldCheck, HiOutlineTruck } from 'react-icons/hi';
 
-const SellerItem = () => {
+const SellerItem = ({
+  seller: {
+    Count,
+    price,
+    arrayParametrId,
+    arrayParametrName,
+    periodSending,
+    ArrayParametrID,
+    ArrayParametrName
+  }
+}) => {
   return (
     <div className="h-20 border border-1 border-gray-300 flex text-gray-300 px-4 bg-gray-100">
       <div className="w-2/12 flex justify-center items-center">
@@ -19,18 +28,18 @@ const SellerItem = () => {
       </div>
       <div className="w-3/12 flex justify-center items-center gap-2 text-blue-400">
         <div className="aspect-square w-7 lg:h-7 rounded-lg">
-        <HiOutlineTruck size={28}/>
+          <HiOutlineTruck size={28} />
         </div>
         <div>
-          <p className="text-sm mt-1">7 روز از تکمیل مدارک</p>
+          <p className="text-sm mt-1">{`${Count} روز از تکمیل مدارک`}</p>
         </div>
       </div>
       <div className="w-3/12 flex justify-center items-center gap-2 text-green-500">
         <div className="aspect-square w-7 lg:h-7 rounded-lg">
-        <HiOutlineShieldCheck size={28}/>
+          <HiOutlineShieldCheck size={28} />
         </div>
         <div>
-          <p className="text-sm  mt-1">گارانتی 24 ماهه یوتکث</p>
+          <p className="text-sm  mt-1">{ArrayParametrName}</p>
         </div>
       </div>
       <div className="w-3/12 flex justify-center items-center flex-col">

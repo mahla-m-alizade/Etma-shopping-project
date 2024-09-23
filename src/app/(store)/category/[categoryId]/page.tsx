@@ -28,7 +28,6 @@ export default function Products() {
   const handleScroll = useCallback(() => {
     const isAtBottom =
       window.scrollY + window.innerHeight + 200 >= document.body.scrollHeight;
-    console.log(isAtBottom);
   }, []);
 
   useEffect(() => {

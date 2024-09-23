@@ -1,0 +1,41 @@
+import { useEffect } from 'react';
+
+const SelectFilter = ({ title, items, handleItems }: any) => {
+  useEffect(() => {
+    handleItems(items[0].Name, items[0].ID);
+  }, []);
+  return (
+    <div className="flex items-center gap-2">
+      <span className="mr-3 text-gray-600 font-medium text-base">{title}</span>
+      <div className="relative">
+        <select className="rounded border appearance-none border-gray-400 py-1 focus:outline-none focus:border-red-500 pl-2 pr-8 font-semibold text-sm text-gray-600">
+          {items.map(({ ID, Name }) => (
+            <option
+              className="py-1"
+              onClick={() => {
+                handleItems(Name, ID);
+              }}
+            >
+              {Name}
+            </option>
+          ))}
+        </select>
+        <span className="absolute right-0 top-0 h-full w-10 text-center text-gray-600 pointer-events-none flex items-center justify-center">
+          <svg
+            fill="none"
+            stroke="currentColor"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            strokeWidth="2"
+            className="w-4 h-4"
+            viewBox="0 0 24 24"
+          >
+            <path d="M6 9l6 6 6-6"></path>
+          </svg>
+        </span>
+      </div>
+    </div>
+  );
+};
+
+export default SelectFilter;

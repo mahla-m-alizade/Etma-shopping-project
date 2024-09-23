@@ -16,10 +16,15 @@ export function toggleItem(arr, item) {
   return Array.from(set);
 }
 
-export function generatePaginationArray(n) {
-  const arr = [];
-  for (let i = 1; i <= n; i++) {
-    arr.push(i);
+export function replaceArrayValue(arr, newValue, oldValue) {
+  let newArray = [...arr];
+
+  if (!oldValue) {
+    newArray.push(newValue);
+  } else {
+    newArray.map((item) => item === oldValue ? newValue : item)
   }
-  return arr;
+  return newArray;
 }
+
+

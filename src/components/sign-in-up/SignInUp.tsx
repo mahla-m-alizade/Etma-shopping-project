@@ -1,9 +1,8 @@
 'use client';
-import React, { useState } from 'react';
+import { useState } from 'react';
 
 export default function SignInUp() {
   const [signIn, setSignIn] = useState(false);
-  console.log(signIn)
   return (
     <div className="sign-in-up-direction py-10 max-md:px-4">
       <div
@@ -25,11 +24,11 @@ export default function SignInUp() {
               placeholder="موبایل"
               className="bg-[#eee] border-none py-2 px-4 my-2 mx-0 w-full text-sm"
             />
-              <input
-                type="password"
-                placeholder="رمز عبور"
-                className="bg-[#eee] border-none py-2 px-4 my-2 mx-0 w-full text-sm"
-              />
+            <input
+              type="password"
+              placeholder="رمز عبور"
+              className="bg-[#eee] border-none py-2 px-4 my-2 mx-0 w-full text-sm"
+            />
             <input
               type="email"
               placeholder="نام"
@@ -53,10 +52,18 @@ export default function SignInUp() {
             <button className="mt-4 rounded-[20px] border-[1px] border-cyan-800 bg-cyan-800 text-[#ffffff] text-xs font-bold py-3 px-11 tracking-[1px] transform ease-in delay-[80ms] active:scale-[.95] focus:outline-none">
               ثبت نام
             </button>
-            <div className='flex flex-col md:hidden'>
-             <span className='text-black mt-3 text-sm'>قبلا ثبت نام کردی؟</span>
-             <button type='button' className='mt-1 text-sm text-[#155e75] ' onClick={() => setSignIn(false)}>ورود</button>
-           </div>
+            <div className="flex flex-col md:hidden">
+              <span className="text-black mt-3 text-sm">
+                قبلا ثبت نام کردی؟
+              </span>
+              <button
+                type="button"
+                className="mt-1 text-sm text-[#155e75] "
+                onClick={() => setSignIn(false)}
+              >
+                ورود
+              </button>
+            </div>
           </form>
         </div>
         <div
@@ -77,7 +84,7 @@ export default function SignInUp() {
             <input
               type="password"
               placeholder="رمز عبور"
-              className="bg-[#eee] border-none py-2 px-4 my-2 mx-0 w-full text-sm" 
+              className="bg-[#eee] border-none py-2 px-4 my-2 mx-0 w-full text-sm"
             />
             <a href="#" className="text-[#333] text-sm no-underline my-4 mx-0">
               رمزت رو فراموش کردی؟
@@ -85,10 +92,18 @@ export default function SignInUp() {
             <button className=" rounded-[20px] border-[1px] border-cyan-800 bg-cyan-800 text-[#ffffff] text-xs font-bold py-3 px-11 tracking-[1px] transform ease-in delay-[80ms] active:scale-[.95] focus:outline-none">
               ورود
             </button>
-           <div className='flex flex-col md:hidden'>
-             <span className='text-black mt-3 text-sm'>هنوز ثبت نام نکردی؟</span>
-             <button type='button' className='mt-1 text-sm text-cyan-800' onClick={() => setSignIn(true)}>ثبت نام</button>
-           </div>
+            <div className="flex flex-col md:hidden">
+              <span className="text-black mt-3 text-sm">
+                هنوز ثبت نام نکردی؟
+              </span>
+              <button
+                type="button"
+                className="mt-1 text-sm text-cyan-800"
+                onClick={() => setSignIn(true)}
+              >
+                ثبت نام
+              </button>
+            </div>
           </form>
         </div>
         <div

@@ -37,7 +37,6 @@ const ProductList = ({
         Province: province,
         CityArray: city
       });
-      console.log(result);
       setProductList(result);
     })();
   }, [

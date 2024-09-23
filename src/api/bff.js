@@ -58,19 +58,18 @@ export const getProductsBff = async (data) => {
 
 export const getProductBff = async (data) => {
   return data?.map(
-    ({ ID,
+    ({
       ProductMaster,
       ProductParametr,
       SallerDetail
     }) => {
       return {
-        id: ID,
-        ProductMaster: JSON.parse(ProductMaster),
-        ProductParameter: JSON.parse(ProductParametr),
+        ProductMaster: JSON.parse(ProductMaster)[0],
+        ProductParameter: JSON.parse(ProductParametr) || [],
         SellerDetail: JSON.parse(SallerDetail),
       }
     },
-  );
+  )[0];
 };
 
 export const getCategoriesBff = async (data) => {

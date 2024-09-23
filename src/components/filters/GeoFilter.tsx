@@ -21,7 +21,6 @@ const GeoFilter = ({
         actcode: '2',
         IdSelected: null
       });
-      console.log(provincesData);
       setProvinces(provincesData);
     })();
   }, []);
