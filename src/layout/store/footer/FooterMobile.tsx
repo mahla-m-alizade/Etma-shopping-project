@@ -8,15 +8,20 @@ import {
 } from 'react-icons/hi';
 
 import { useRouter } from 'next/navigation';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import FooterManuItem from './footerMobile/FooterManuItem';
 
 const FooterMobile = () => {
   const [categoryModalOpen, setCategoryModalOpen] = useState(false);
   const router = useRouter();
-
+  useEffect(() => {
+    document.body.style.paddingBottom = `100px`;
+    return () => {
+      document.body.style.paddingBottom = "0px";
+    };
+  }, []);
   return (
-    <div className="h-20 bg-gray-900 lg:hidden flex items-center justify-center gap-1 px-4 sticky">
+    <div className="h-20 bg-gray-900 lg:hidden flex items-center justify-center gap-1 px-4 fixed right-0 left-0 bottom-0">
       <FooterManuItem
         title="فروشگاه"
         icon={<HiOutlineHome size={24} />}
