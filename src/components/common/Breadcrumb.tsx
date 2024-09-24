@@ -4,11 +4,11 @@ const Breadcrumb = () => {
   const routes = [
     { title: 'سواری', icon: '' },
     { title: 'فروش', icon: '/' },
-    { title: 'پژو', icon: '/' },
+    { title: 'پژو', icon: '/' }
   ];
   return (
     <nav
-      className="flex px-5 py-3 text-gray-700 rounded-lg dark:bg-gray-800"
+      className="flex text-gray-700 rounded-lg dark:bg-gray-800"
       aria-label="Breadcrumb"
     >
       <ol className="inline-flex items-center space-x-1 md:space-x-2 rtl:space-x-reverse">

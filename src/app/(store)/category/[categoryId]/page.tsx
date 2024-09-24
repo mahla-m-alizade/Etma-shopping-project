@@ -1,7 +1,7 @@
 'use client';
 import PriceFilter from '@/components/filters/FilterProductDialog';
 import FilterProductSection from '@/components/filters/FilterProductSection';
-import ProductList from '@/components/product/ProductList';
+import ProductList from '@/components/products/ProductList';
 import { FilterIcon } from '@heroicons/react/outline';
 import { useCallback, useEffect, useState } from 'react';
 
@@ -26,7 +26,6 @@ export default function Products() {
   });
 
   const handleScroll = useCallback(() => {
-    const isAtBottom =
       window.scrollY + window.innerHeight + 200 >= document.body.scrollHeight;
   }, []);
 

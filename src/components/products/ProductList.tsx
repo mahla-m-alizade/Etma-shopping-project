@@ -18,8 +18,7 @@ const ProductList = ({
     city
   }
 }: any) => {
-  const params = useParams();
-  const { categoryId } = params;
+  const { categoryId } = useParams();
   const [productList, setProductList] = useState([]);
 
   useEffect(() => {

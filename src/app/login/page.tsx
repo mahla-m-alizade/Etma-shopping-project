@@ -1,4 +1,4 @@
-import SignInUp from '@/components/sign-in-up/SignInUp'
+import SignInUp from '@/components/auth/SignInUp'
 import React from 'react'
 
 export default function Page() {

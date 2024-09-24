@@ -8,12 +8,11 @@ const GeoFilter = ({
   productListParam: { country, province, city },
   handleProductListParam
 }: any) => {
-  debugger;
   const [isOpen, setOpen] = useState(false);
   const [search, setSearch] = useState('');
   const [cities, setCities] = useState([]);
   const [provinces, setProvinces] = useState([]);
-  const [clickedId, setClickedId] = useState();
+  const [clickedId, setClickedId] = useState('');
 
   useEffect(() => {
     (async () => {
@@ -35,7 +34,7 @@ const GeoFilter = ({
     })();
   }, []);
   useEffect(() => {
-    setClickedId();
+    setClickedId('');
   }, [search]);
 
   function fuzzySearch(searchItems: any[], searchValue: string) {

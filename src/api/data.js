@@ -1,7 +1,6 @@
 export const getBusinessData = {
   actcode: '1',
   AppToken: 'FC7501D5-23CC-4BC7-BB6B-93F3A00076D0',
-  BusinessID: null,
   UserID: 0,
   LnID: 1,
 };
