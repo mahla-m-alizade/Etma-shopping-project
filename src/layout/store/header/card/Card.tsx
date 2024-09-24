@@ -73,7 +73,7 @@ const Card = () => {
         placement="bottom"
         open={open}
         onClose={closeDrawer}
-        className={` bg-cyan-800 fixed mb-20 ${open && '!h-fit !max-h-fit'}`}
+        className={` bg-cyan-800 fixed mb-20 ${open && '!h-fit !max-h-fit'} sm:hidden`}
         placeholder={undefined}
         onPointerEnterCapture={undefined}
         onPointerLeaveCapture={undefined}

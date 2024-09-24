@@ -45,14 +45,25 @@ const FooterMobile = () => {
   const openDrawer = () => setOpen(true);
   const closeDrawer = () => setOpen(false);
   useEffect(() => {
-    document.body.style.paddingBottom = `100px`;
+    const handleResize = () => {
+      if (window.innerWidth < 640) {
+        document.body.style.paddingBottom = `100px`;
+      } else {
+        document.body.style.paddingBottom = "0px";
+      }
+    };
+
+    handleResize();
+    window.addEventListener("resize", handleResize);
+
     return () => {
-      document.body.style.paddingBottom = '0px';
+      window.removeEventListener("resize", handleResize);
+      document.body.style.paddingBottom = "0px"; // حذف padding در unmount
     };
   }, []);
   return (
-   <div className='relative'>
-     <div className="h-20 bg-gray-900 lg:hidden flex items-center justify-center gap-1 px-4 fixed right-0 left-0 bottom-0">
+   <div className='sm:hidden'>
+     <div className="h-20 bg-gray-900 flex items-center justify-center gap-1 px-4 fixed right-0 left-0 bottom-0">
        {menuItems.map((item: any) => (
          <FooterManuItem
            key={item.id}
@@ -77,6 +88,7 @@ const FooterMobile = () => {
          onPointerEnterCapture={undefined}
          onPointerLeaveCapture={undefined}
          children={<CategoryDrawer />}
+         overlay={false}
        />
    </div>
   );
