@@ -45,7 +45,7 @@ const Card = () => {
                 placement="bottom-start"
               >
                 <MenuHandler>
-                  <div className="flex items-center space-x-3 w-full pb-4 max-sm:hidden">
+                  <div className="flex items-center space-x-3 w-full pb-6 max-sm:hidden">
                     <div slot="icon" className="relative">
                       <CardCount />
                       <CardIcon />
@@ -53,7 +53,7 @@ const Card = () => {
                   </div>
                 </MenuHandler>
                 <MenuList
-                  className="min-h-60 min-w-[300px]"
+                  className="min-h-60 min-w-[300px] bg-cyan-800"
                   placeholder={undefined}
                   onPointerEnterCapture={undefined}
                   onPointerLeaveCapture={undefined}
@@ -73,7 +73,7 @@ const Card = () => {
         placement="bottom"
         open={open}
         onClose={closeDrawer}
-        className={` bg-cyan-800 fixed mb-20 ${open && '!h-fit !max-h-fit'} sm:hidden`}
+        className={` bg-cyan-800 fixed mb-20 ${open && '!h-fit !max-h-fit p-10'} sm:hidden`}
         placeholder={undefined}
         onPointerEnterCapture={undefined}
         onPointerLeaveCapture={undefined}
