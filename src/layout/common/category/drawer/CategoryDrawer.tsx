@@ -5,12 +5,13 @@ import { HiOutlineChevronLeft,HiOutlineChevronRight } from "react-icons/hi";
 import { useEffect, useState } from 'react';
 import Drawer from '../../../../components/common/Drawer';
 
-const CategoryDrawer = ({ handleOpen, isOpen }) => {
+const CategoryDrawer = () => {
   const [categoryList, setCategoryList] = useState([]);
   const [parentIds, setParentIds] = useState<number[]>([]);
   const [filteredCategoryList, setFilteredCategoryList] = useState([]);
   const [clickedTitle, setClickedTitle] = useState([]);
   const [activeId, setActiveId] = useState(0);
+
   useEffect(() => {
     (async () => {
       const result = await getCategories();
@@ -27,8 +28,8 @@ const CategoryDrawer = ({ handleOpen, isOpen }) => {
   }, [parentIds, activeId, categoryList]);
 
   return (
-    <Drawer title="دسته بندی" handleOpen={handleOpen} isOpen={isOpen}>
-      <ul className="text-center flex flex-col gap-1">
+
+      <ul className="text-center flex flex-col gap-1 -z-10">
         {parentIds.length > 0 && (
           <div
             className="w-full flex flex-row gap-2"
@@ -49,7 +50,7 @@ const CategoryDrawer = ({ handleOpen, isOpen }) => {
             key={id}
             onClick={() => {
               if (parentIds.length > 1) {
-                handleOpen();
+                // handleOpen();
               } else {
                 setParentIds((prevIds) => [...prevIds, +parentId]);
                 setActiveId(id);
@@ -64,7 +65,7 @@ const CategoryDrawer = ({ handleOpen, isOpen }) => {
           </li>
         ))}
       </ul>
-    </Drawer>
+
   );
 };
 
