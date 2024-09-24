@@ -52,9 +52,14 @@ const Card = () => {
                     </div>
                   </div>
                 </MenuHandler>
-                <MenuList className="min-h-60 min-w-[300px]">
+                <MenuList
+                  className="min-h-60 min-w-[300px]"
+                  placeholder={undefined}
+                  onPointerEnterCapture={undefined}
+                  onPointerLeaveCapture={undefined}
+                >
                   <div className="w-full p-4">
-                    <CardContent isDrawer={false} />
+                    <CardContent />
                   </div>
                 </MenuList>
               </Menu>
@@ -69,6 +74,9 @@ const Card = () => {
         open={open}
         onClose={closeDrawer}
         className={` bg-cyan-800 fixed mb-20 ${open && '!h-fit !max-h-fit'}`}
+        placeholder={undefined}
+        onPointerEnterCapture={undefined}
+        onPointerLeaveCapture={undefined}
       >
         <CardContent />
       </Drawer>
