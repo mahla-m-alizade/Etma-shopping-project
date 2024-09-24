@@ -1,11 +1,9 @@
 import NavbarCardItem from './CardItem';
 
-const CardContent = ({ isDrawer }) => {
+const CardContent = () => {
   return (
     <div
-      className={`flex flex-col items-end content-between h-full min-w-full gap-y-10  ${
-        isDrawer ? 'text-gray-200' : 'text-black'
-      }`}
+      className={`flex flex-col items-end  h-full min-w-full gap-y-10 p-10`}
     >
       <div className="w-full">
         <NavbarCardItem />
@@ -17,11 +15,7 @@ const CardContent = ({ isDrawer }) => {
           <p>1200 تومان</p>
         </div>
         <button
-          className={`bg-transparent  font-semibold py-2 px-4 border hover:border-transparent rounded mt-4 ${
-            isDrawer
-              ? 'border-white hover:text-black hover:bg-white'
-              : 'border-black hover:text-white hover:bg-black'
-          }`}
+          className={`bg-transparent  font-semibold py-2 px-4 border hover:border-transparent rounded mt-4 `}
         >
           تسویه حساب
         </button>

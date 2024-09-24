@@ -1,13 +1,29 @@
 'use client';
 import CardIcon from '@/assets/icons/CartIcon';
-import Drawer from '@/components/common/Drawer';
-import { useState } from 'react';
+// import Drawer from '@/components/common/Drawer';
+import { useEffect, useState } from 'react';
 import CardContent from './CardContent';
 import CardCount from './CardCount';
-import Modal from '@/components/common/Modal';
+import { Drawer, Menu, MenuHandler, MenuList } from '@material-tailwind/react';
 
 const Card = () => {
-  const [isModalOpen, setModalOpen] = useState(false);
+  const [open, setOpen] = useState(false);
+
+  const openDrawer = () => setOpen(true);
+  const closeDrawer = () => setOpen(false);
+  const [openMenu, setOpenMenu] = useState(false);
+
+  useEffect(() => {
+    if (open) {
+      document.body.classList.add('overflow-hidden');
+    } else {
+      document.body.classList.remove('overflow-hidden');
+    }
+    return () => {
+      document.body.classList.remove('overflow-hidden');
+    };
+  }, [open]);
+
   return (
     <div className="w-full">
       <div className="lg:p-3">
@@ -15,35 +31,46 @@ const Card = () => {
           <div className="relative top-9">
             <div className="flex flex-row cursor-pointer truncate p-2 pt-3 rounded">
               <div
-                className="flex items-center space-x-3 w-full"
-                onClick={() => setModalOpen((prev) => !prev)}
+                className="flex items-center space-x-3 w-full pb-4 sm:hidden"
+                onClick={openDrawer}
               >
                 <div slot="icon" className="relative">
                   <CardCount />
                   <CardIcon />
                 </div>
               </div>
+              <Menu
+                open={openMenu}
+                handler={setOpenMenu}
+                placement="bottom-start"
+              >
+                <MenuHandler>
+                  <div className="flex items-center space-x-3 w-full pb-4 max-sm:hidden">
+                    <div slot="icon" className="relative">
+                      <CardCount />
+                      <CardIcon />
+                    </div>
+                  </div>
+                </MenuHandler>
+                <MenuList className="min-h-60 min-w-[300px]">
+                  <div className="w-full p-4">
+                    <CardContent isDrawer={false} />
+                  </div>
+                </MenuList>
+              </Menu>
             </div>
           </div>
         </div>
         <div className="h-32"></div>
       </div>
-      {isModalOpen && (
-        <Modal handleOpen={() => setModalOpen(false)}>
-          <div
-            id="mega-menu-dropdown"
-            className="absolute z-50 top-[6.5rem] left-48 w-2/12 text-sm border border-gray-100 shadow-lg bg-white px-5 py-3 min-h-60 hidden lg:block"
-          >
-            <CardContent isDrawer={false} />
-          </div>
-        </Modal>
-      )}
+
       <Drawer
-        title="سبد خرید"
-        handleOpen={() => setModalOpen(false)}
-        isOpen={isModalOpen}
+        placement="bottom"
+        open={open}
+        onClose={closeDrawer}
+        className={` bg-cyan-800 fixed mb-20 ${open && '!h-fit !max-h-fit'}`}
       >
-        <CardContent isDrawer />
+        <CardContent />
       </Drawer>
     </div>
   );
