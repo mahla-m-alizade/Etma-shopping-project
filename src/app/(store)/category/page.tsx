@@ -3,6 +3,69 @@
 import ProductSlider from '@/components/product/ProductSlider';
 
 export default function Store() {
+  const productGroup = [
+    {
+      imageUrl: `https://static.etma.ir/UserFiles/etmashop/Images/Banner/202311131419284802.png?w=70&h=70`,
+      title: 'لباس آستین کوتاه',
+      url: '/category/product/1'
+    },
+    {
+      imageUrl: `https://static.etma.ir/UserFiles/etmashop/Images/Banner/202311131419284802.png?w=70&h=70`,
+      title: 'لباس آستین کوتاه',
+      url: '/category/product/1'
+    },
+    {
+      imageUrl: `https://static.etma.ir/UserFiles/etmashop/Images/Banner/202311131419284802.png?w=70&h=70`,
+      title: 'لباس آستین کوتاه',
+      url: '/category/product/1'
+    },
+    {
+      imageUrl: `https://static.etma.ir/UserFiles/etmashop/Images/Banner/202311131419284802.png?w=70&h=70`,
+      title: 'لباس آستین کوتاه',
+      url: '/category/product/1'
+    },
+    {
+      imageUrl: `https://static.etma.ir/UserFiles/etmashop/Images/Banner/202311131419284802.png?w=70&h=70`,
+      title: 'لباس آستین کوتاه',
+      url: '/category/product/1'
+    },
+    {
+      imageUrl: `https://static.etma.ir/UserFiles/etmashop/Images/Banner/202311131419284802.png?w=70&h=70`,
+      title: 'لباس آستین کوتاه',
+      url: '/category/product/1'
+    },
+    {
+      imageUrl: `https://static.etma.ir/UserFiles/etmashop/Images/Banner/202311131419284802.png?w=70&h=70`,
+      title: 'لباس آستین کوتاه',
+      url: '/category/product/1'
+    },
+    {
+      imageUrl: `https://static.etma.ir/UserFiles/etmashop/Images/Banner/202311131419284802.png?w=70&h=70`,
+      title: 'لباس آستین کوتاه',
+      url: '/category/product/1'
+    },
+    {
+      imageUrl: `https://static.etma.ir/UserFiles/etmashop/Images/Banner/202311131419284802.png?w=70&h=70`,
+      title: 'لباس آستین کوتاه',
+      url: '/category/product/1'
+    },
+    {
+      imageUrl: `https://static.etma.ir/UserFiles/etmashop/Images/Banner/202311131419284802.png?w=70&h=70`,
+      title: 'لباس آستین کوتاه',
+      url: '/category/product/1'
+    },
+    {
+      imageUrl: `https://static.etma.ir/UserFiles/etmashop/Images/Banner/202311131419284802.png?w=70&h=70`,
+      title: 'لباس آستین کوتاه',
+      url: '/category/product/1'
+    },
+    {
+      imageUrl: `https://static.etma.ir/UserFiles/etmashop/Images/Banner/202311131419284802.png?w=70&h=70`,
+      title: 'لباس آستین کوتاه',
+      url: '/category/product/1'
+    }
+  ];
+
   return (
     <div className="flex flex-col justify-center mx-4 lg:mx-44">
       <div className="w-full">
@@ -12,9 +75,18 @@ export default function Store() {
           </h1>
         </div>
         <div className="mt-4">
-          <ProductSlider title="دسته بندی نوع اول" />
-          <ProductSlider title="دسته بندی نوع دوم" />
-          <ProductSlider title="دسته بندی نوع سوم" />
+          <ProductSlider
+            title="دسته بندی نوع اول"
+            productGroup={productGroup}
+          />
+          <ProductSlider
+            title="دسته بندی نوع دوم"
+            productGroup={productGroup}
+          />
+          <ProductSlider
+            title="دسته بندی نوع سوم"
+            productGroup={productGroup}
+          />
         </div>
       </div>
     </div>

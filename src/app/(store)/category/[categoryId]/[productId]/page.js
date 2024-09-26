@@ -18,6 +18,8 @@ export default function Store() {
   const { productId } = useParams();
   const [product, setProduct] = useState();
 
+  console.log({ product })
+
   const [productListParam, setProductListParam] = useState([]);
 
   useEffect(() => {
@@ -54,7 +56,13 @@ export default function Store() {
         </div>
         <BestSeller />
       </div>
-      <ProductSlider title="محصولات مرتبط" />
+      <div>
+        {
+          product?.groupDetail?.map(({ ProductGroup, Name, ID }) => (
+            <ProductSlider title={Name} key={ID} productGroup={ProductGroup} />
+          ))
+        }
+      </div>
     </div>
   );
 }
