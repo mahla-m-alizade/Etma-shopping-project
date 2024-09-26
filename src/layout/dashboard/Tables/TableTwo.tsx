@@ -1,18 +1,17 @@
 import Image from 'next/image';
-import { Product } from '../../types/product';
 import ProductOne from '/images/product/product-01.png';
 import ProductTwo from '/images/product/product-02.png';
 import ProductThree from '/images/product/product-03.png';
 import ProductFour from '/images/product/product-04.png';
 
-const productData: Product[] = [
+const productData = [
   {
     image: ProductOne,
     name: 'Apple Watch Series 7',
     category: 'Electronics',
     price: 296,
     sold: 22,
-    profit: 45,
+    profit: 45
   },
   {
     image: ProductTwo,
@@ -20,7 +19,7 @@ const productData: Product[] = [
     category: 'Electronics',
     price: 546,
     sold: 12,
-    profit: 125,
+    profit: 125
   },
   {
     image: ProductThree,
@@ -28,7 +27,7 @@ const productData: Product[] = [
     category: 'Electronics',
     price: 443,
     sold: 64,
-    profit: 247,
+    profit: 247
   },
   {
     image: ProductFour,
@@ -36,8 +35,8 @@ const productData: Product[] = [
     category: 'Electronics',
     price: 499,
     sold: 72,
-    profit: 103,
-  },
+    profit: 103
+  }
 ];
 
 const TableTwo = () => {
@@ -67,45 +66,41 @@ const TableTwo = () => {
         </div>
       </div>
 
-      {productData.map((product, key) => (
-        <div
-          className="grid grid-cols-6 border-t border-stroke py-4.5 px-4 dark:border-strokedark sm:grid-cols-8 md:px-6 2xl:px-7.5"
-          key={key}
-        >
-          <div className="col-span-3 flex items-center">
-            <div className="flex flex-col gap-4 sm:flex-row sm:items-center">
-              <div className="h-12.5 w-15 rounded-md">
-                <Image
-                  src={product.image}
-                  alt="Product"
-                  width={50}
-                  height={50}
-                  className="rounded-lg"
-                />
+      {productData.map(
+        ({ image, name, category, price, sold, profit }, key) => (
+          <div
+            className="grid grid-cols-6 border-t border-stroke py-4.5 px-4 dark:border-strokedark sm:grid-cols-8 md:px-6 2xl:px-7.5"
+            key={key}
+          >
+            <div className="col-span-3 flex items-center">
+              <div className="flex flex-col gap-4 sm:flex-row sm:items-center">
+                <div className="h-12.5 w-15 rounded-md">
+                  <Image
+                    src={image}
+                    alt="Product"
+                    width={50}
+                    height={50}
+                    className="rounded-lg"
+                  />
+                </div>
+                <p className="text-sm text-black dark:text-white">{name}</p>
               </div>
-              <p className="text-sm text-black dark:text-white">
-                {product.name}
-              </p>
+            </div>
+            <div className="col-span-2 hidden items-center sm:flex">
+              <p className="text-sm text-black dark:text-white">{category}</p>
+            </div>
+            <div className="col-span-1 flex items-center">
+              <p className="text-sm text-black dark:text-white">{price}</p>
+            </div>
+            <div className="col-span-1 flex items-center">
+              <p className="text-sm text-black dark:text-white">{sold}</p>
+            </div>
+            <div className="col-span-1 flex items-center">
+              <p className="text-sm text-meta-3">{profit}</p>
             </div>
           </div>
-          <div className="col-span-2 hidden items-center sm:flex">
-            <p className="text-sm text-black dark:text-white">
-              {product.category}
-            </p>
-          </div>
-          <div className="col-span-1 flex items-center">
-            <p className="text-sm text-black dark:text-white">
-              ${product.price}
-            </p>
-          </div>
-          <div className="col-span-1 flex items-center">
-            <p className="text-sm text-black dark:text-white">{product.sold}</p>
-          </div>
-          <div className="col-span-1 flex items-center">
-            <p className="text-sm text-meta-3">${product.profit}</p>
-          </div>
-        </div>
-      ))}
+        )
+      )}
     </div>
   );
 };

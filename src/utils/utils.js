@@ -27,4 +27,10 @@ export function replaceArrayValue(arr, newValue, oldValue) {
   return newArray;
 }
 
+export const isEffectiveInPriceProductParameter = (filters, isEffective) => {
+  return filters?.filter(
+    ({ EffectiveInPrice }) => EffectiveInPrice === isEffective
+  )
+}
+
 

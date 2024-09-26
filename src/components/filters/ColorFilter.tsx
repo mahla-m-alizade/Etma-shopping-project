@@ -6,7 +6,7 @@ const ColorFilter = ({
   handleProductListParam,
   items
 }: any) => {
-  const hexToTailwindColor = {
+  const hexToTailwindColor: any = {
     '#FFFFFF': 'bg-white',
     '#000000': 'bg-black',
     '#FF0000': 'bg-red-600',

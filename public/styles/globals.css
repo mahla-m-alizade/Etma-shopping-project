@@ -32,7 +32,7 @@
   font-family: 'Yekan-bold';
   src: url('/fonts/iranyekanwebboldfanum.woff') format('truetype');
   font-weight: bold;
-  font-style:normal;
+  font-style: normal;
 }
 
 * {
@@ -74,31 +74,61 @@ body {
   animation: scaleUp 5s infinite alternate;
 }
 
-.sign-in-up-bg-position{
+.sign-in-up-bg-position {
   background-repeat: no-repeat !important;
   background-size: cover !important;
   background-position: 0 0 !important;
-  background-color: #155e75  !important;
-  background: linear-gradient(to right, #155e75 , #168baf );
+  background-color: #155e75 !important;
+  background: linear-gradient(to right, #155e75, #168baf);
 }
 
-.sign-in-up-box-shadow{
-  box-shadow: 0 14px 28px rgba(0,0,0,0.25), 
-			0 10px 10px rgba(0,0,0,0.22);
+.sign-in-up-box-shadow {
+  box-shadow:
+    0 14px 28px rgba(0, 0, 0, 0.25),
+    0 10px 10px rgba(0, 0, 0, 0.22);
 }
 
 @keyframes show {
-	0%, 49.99% {
-		opacity: 0;
-		z-index: 1;
-	}
-	
-	50%, 100% {
-		opacity: 1;
-		z-index: 5;
-	}
+  0%,
+  49.99% {
+    opacity: 0;
+    z-index: 1;
+  }
+
+  50%,
+  100% {
+    opacity: 1;
+    z-index: 5;
+  }
 }
 
-.sign-in-up-aninmation-show{
+.sign-in-up-aninmation-show {
   animation: show 0.6s;
+}
+
+.swiper-wrapper {
+  height: 100%;
+}
+
+.swiper-slide {
+  font-size: 18px;
+  height: 100%;
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+  text-align: center;
+  z-index: 0;
+}
+
+.swiper-slide img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.swiper {
+  width: 100%;
+  height: 290px;
+  z-index: 0;
 }

@@ -47,7 +47,7 @@ const FilterProductSection = memo(
             );
 
             return (
-              <div key={ID}>
+              <div key={title}>
                 {typeInput === 6 && (
                   <MultiSelectFilter
                     key={ID}

@@ -1,30 +1,28 @@
-import { Package } from '../../types/package';
-
-const packageData: Package[] = [
+const packageData = [
   {
     name: 'Free package',
     price: 0.0,
     invoiceDate: `Jan 13,2023`,
-    status: 'Paid',
+    status: 'Paid'
   },
   {
     name: 'Standard Package',
     price: 59.0,
     invoiceDate: `Jan 13,2023`,
-    status: 'Paid',
+    status: 'Paid'
   },
   {
     name: 'Business Package',
     price: 99.0,
     invoiceDate: `Jan 13,2023`,
-    status: 'Unpaid',
+    status: 'Unpaid'
   },
   {
     name: 'Standard Package',
     price: 59.0,
     invoiceDate: `Jan 13,2023`,
-    status: 'Pending',
-  },
+    status: 'Pending'
+  }
 ];
 
 const TableThree = () => {
@@ -68,8 +66,8 @@ const TableThree = () => {
                       packageItem.status === 'Paid'
                         ? 'bg-success text-success'
                         : packageItem.status === 'Unpaid'
-                        ? 'bg-danger text-danger'
-                        : 'bg-warning text-warning'
+                          ? 'bg-danger text-danger'
+                          : 'bg-warning text-warning'
                     }`}
                   >
                     {packageItem.status}

@@ -54,6 +54,7 @@ const SortFilterProduct = ({
             <li
               className="cursor-pointer"
               onClick={() => handleProductListParam(key, value)}
+              key={key}
             >
               {name}
             </li>

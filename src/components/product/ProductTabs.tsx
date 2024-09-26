@@ -3,12 +3,12 @@
 import { useState } from 'react';
 import ProductComment from './ProductComment';
 import ProductDetail from './ProductDetail';
-import ProductInfo from './ProductInfo';
+import ProductReview from './ProductReview';
 
 const ProductTabs = ({ noneEffectiveParameter, memo }: any) => {
   const [activeTab, setActiveTab] = useState('مشخصات');
 
-  const tabs = ['مشخصات', 'توضیحات', 'دیدگاه ها'];
+  const tabs = ['مشخصات', 'نقد و بررسی', 'دیدگاه ها'];
 
   return (
     <div className="text-sm font-medium text-center mb-6">
@@ -17,8 +17,8 @@ const ProductTabs = ({ noneEffectiveParameter, memo }: any) => {
           <li
             className={`inline-block p-4 rounded-t-lg border-b-2 ${
               activeTab === item
-                ? 'text-red-600 border-red-600'
-                : 'text-gray-600'
+                ? 'font-bold text-base  text-red-600 border-red-600'
+                : 'font-bold text-base text-gray-600'
             }`}
             onClick={() => setActiveTab(item)}
             key={item}
@@ -48,7 +48,7 @@ const ProductTabs = ({ noneEffectiveParameter, memo }: any) => {
             </h3>
           </div>
           <div>
-            <ProductInfo memo={memo} />
+            <ProductReview memo={memo} />
           </div>
         </div>
       )}

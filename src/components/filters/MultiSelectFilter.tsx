@@ -12,7 +12,7 @@ const MultiSelectFilter = ({
   const [isOpen, setOpen] = useState(false);
   const [search, setSearch] = useState('');
 
-  function fuzzySearch(items, searchValue) {
+  function fuzzySearch(items: any[], searchValue: string) {
     return items.filter((item) => {
       const lowerCaseItem = item.Name.toLowerCase();
       const lowerCaseSearchValue = searchValue.toLowerCase();
@@ -25,7 +25,7 @@ const MultiSelectFilter = ({
     });
   }
 
-  function fuzzyMatch(str1, str2) {
+  function fuzzyMatch(str1: string, str2: string) {
     const str1Array = str1.split('');
     const str2Array = str2.split('');
     let matchCount = 0;
@@ -79,7 +79,7 @@ const MultiSelectFilter = ({
               items.length > 3 && 'overflow-y-scroll'
             }`}
           >
-            {fuzzySearch(items, search).map(({ Name, ID }) => (
+            {fuzzySearch(items, search).map(({ Name, ID }: any) => (
               <div
                 className="flex items-center"
                 onClick={() =>
