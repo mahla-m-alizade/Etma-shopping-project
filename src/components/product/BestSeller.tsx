@@ -5,7 +5,7 @@ import Image from 'next/image';
 const BestSeller = () => {
   return (
     <div className="w-12/12 lg:w-3/12 flex justify-center">
-      <div className="flex flex-col w-full bg-gray-100 rounded-lg border border-gray-300 text-gray-800 h-80 px-4 py-4 content-between justify-between">
+      <div className="flex flex-col w-full bg-gray-100 rounded-lg border border-gray-300 text-gray-800 h-80 px-4 py-4 content-between justify-between sticky top-7">
         <p className="text-sm font-medium mb-4">برترین فروشنده بر اساس فیلتر</p>
         <div className="flex justify-between gap-2">
           <div className="aspect-square w-9 lg:h-9 rounded-lg mt-2">
