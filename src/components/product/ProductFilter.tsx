@@ -13,7 +13,7 @@ const ProductFilter = ({ product, productListParam, handleFilter }: any) => {
   handleProductListParam={handleProductListParam}
   productListParam={productListParam}
   /> */}
-      {isEffectiveInPriceProductParameter(product?.ProductParameter, true)
+      {isEffectiveInPriceProductParameter(product?.productParameter, true)
         ?.filter(({ EffectiveInPrice }: any) => EffectiveInPrice)
         .map(({ Title, SetDetail }: any) => (
           <SelectFilter
@@ -23,11 +23,11 @@ const ProductFilter = ({ product, productListParam, handleFilter }: any) => {
             handleItems={(title: any, id: any) => {
               const obj = {
                 title,
-                id
+                id: +id
               };
               handleFilter(() => {
                 const index = productListParam.findIndex(
-                  (item: { title: any }) => item.title === title
+                  (item: { id: any }) => item.id === id
                 );
 
                 if (index !== -1) {
@@ -39,7 +39,7 @@ const ProductFilter = ({ product, productListParam, handleFilter }: any) => {
                   ];
                 } else {
                   // Add new item if not found
-                  return [...productListParam, { ...obj, id }];
+                  return [...productListParam, { ...obj, id: +id }];
                 }
               });
             }}

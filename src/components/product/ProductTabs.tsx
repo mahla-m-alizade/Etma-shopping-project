@@ -29,7 +29,7 @@ const ProductTabs = ({ noneEffectiveParameter, memo }: any) => {
       </ul>
       {activeTab === tabs[0] && (
         <div className="mt-8">
-          <div className="text-right">
+          <div className="text-right cursor-pointer">
             <h3 className="font-bold text-base text-gray-700 dark:text-gray-300">
               {tabs[0]}
             </h3>
@@ -42,7 +42,7 @@ const ProductTabs = ({ noneEffectiveParameter, memo }: any) => {
       {/* description */}
       {activeTab === tabs[1] && (
         <div className="mt-8 w-12/12">
-          <div className="text-right">
+          <div className="text-right cursor-pointer">
             <h3 className="font-bold text-base text-gray-700 dark:text-gray-300">
               {tabs[1]}
             </h3>
@@ -55,7 +55,7 @@ const ProductTabs = ({ noneEffectiveParameter, memo }: any) => {
       {/* comment */}
       {activeTab === tabs[2] && (
         <div className="mt-8 w-12/12">
-          <div className="text-right">
+          <div className="text-right cursor-pointer">
             <h3 className="font-bold text-base text-gray-700 dark:text-gray-300">
               {tabs[2]}
             </h3>
