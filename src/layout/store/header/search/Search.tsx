@@ -5,7 +5,7 @@ import PhoneSearch from './PhoneSearch';
 
 export default function Search() {
   return (
-    <div className='w-[500px]'>
+    <div className='w-[500px] max-sm:w-full'>
       <DesktopSearch/>
       <PhoneSearch/>
     </div>

@@ -17,7 +17,7 @@ export default function PhoneSearch() {
     };
   }, [open]);
   return (
-    <div className='sm:hidden'>
+    <div className="sm:hidden">
       <div className="relative">
         <div className="flex absolute inset-y-0 left-0 items-center pl-3 pointer-events-none">
           <IoIosSearch className=" text-gray-500" size={24} />
@@ -32,7 +32,7 @@ export default function PhoneSearch() {
         />
         <button
           className="text-white absolute right-0.5 bottom-0.5 bg-cyan-800 focus:ring-4 focus:outline-nonefont-medium px-1.5 py-2.5 text-xs lg:text-base"
-            onClick={openDrawer}
+          onClick={openDrawer}
         >
           جستجو
         </button>
