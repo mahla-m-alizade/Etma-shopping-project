@@ -132,3 +132,42 @@ body {
   height: 290px;
   z-index: 0;
 }
+
+/* Customize Scroll */
+
+::-webkit-scrollbar {
+  width: 2px;
+}
+
+/* Track */
+::-webkit-scrollbar-track {
+  background: #f1f1f1;
+}
+
+/* Handle */
+::-webkit-scrollbar-thumb {
+  background: black;
+}
+
+/* Handle on hover */
+::-webkit-scrollbar-thumb:hover {
+  background: var(--tg-heading-font-color);
+}
+.scrollbar {
+  width: 2px;
+}
+
+/* Track */
+.scrollbar-track {
+  background: #f1f1f1;
+}
+
+/* Handle */
+.scrollbar-thumb {
+  background: var(--tg-primary-color);
+}
+
+/* Handle on hover */
+.scrollbar-thumb:hover {
+  background: var(--tg-heading-font-color);
+}

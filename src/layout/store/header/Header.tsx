@@ -2,7 +2,7 @@ import AuthButton from './auth/AuthButton';
 import NavbarBrand from './Brand';
 import Card from './card/Card';
 import NavbarManu from './navbar/NavbarManu';
-import NavbarSearchBox from './search/SearchBox';
+import Search from './search/Search';
 
 const Header = () => {
   return (
@@ -14,7 +14,7 @@ const Header = () => {
         </div>
         <div className="w-1/12"></div>
         <div className="w-full lg:w-5/12">
-          <NavbarSearchBox />
+          <Search/>
         </div>
         <div className="lg:flex lg:flex-row lg:w-2/12 gap-4">
           <div className="hidden lg:block lg:w-6/12">
