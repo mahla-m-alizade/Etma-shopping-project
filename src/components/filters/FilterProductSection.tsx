@@ -1,5 +1,4 @@
-import { getFilters } from '@/api/endpoint';
-import { memo, useEffect, useState } from 'react';
+import { memo } from 'react';
 import ColorFilterProducts from './ColorFilterProducts';
 import GeoFilter from './GeoFilter';
 import MultiSelectFilter from './MultiSelectFilter';
@@ -8,18 +7,9 @@ import SortFilterProduct from './SortFilter';
 import ToggleFilter from './ToggleFilter';
 
 const FilterProductSection = memo(
-  ({ productListParam, handleProductListParam }: any) => {
-    const [filters, setFilters] = useState([]);
-
-    useEffect(() => {
-      (async () => {
-        const result = await getFilters();
-        setFilters(result);
-      })();
-    }, []);
-
+  ({ productListParam, handleProductListParam, filters }: any) => {
     return (
-      <form className="hidden lg:block">
+      <form className="hidden lg:block border rounded-lg border-gray-300 py-8 px-4">
         <SortFilterProduct
           mainTitle="مرتب سازی"
           productListParam={productListParam}
@@ -39,7 +29,7 @@ const FilterProductSection = memo(
           mainTitle="فقط محصولات موجود"
           value={productListParam.isExist}
           handleProductListParam={(value: any) => {
-            handleProductListParam('isExist', !value)
+            handleProductListParam('isExist', !value);
           }}
         />
         {filters?.map(
