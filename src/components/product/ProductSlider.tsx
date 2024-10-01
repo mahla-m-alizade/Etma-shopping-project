@@ -41,7 +41,7 @@ const ProductSlider = ({ title, productGroup }: any) => {
           }}
         >
           {productGroup?.map(({ MainPhotoLink, Name, ID }: any) => (
-            <SwiperSlide className="w-full h-full">
+            <SwiperSlide className="w-full h-full" key={ID}>
               <ProductSliderItem
                 imageUrl={MainPhotoLink}
                 title={Name}

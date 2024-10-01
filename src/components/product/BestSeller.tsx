@@ -1,8 +1,9 @@
-import { HiOutlineShieldCheck, HiOutlineTruck } from 'react-icons/hi';
+import { HiOutlineShieldCheck } from 'react-icons/hi';
 
 import Image from 'next/image';
+import { RiAlignItemLeftLine } from 'react-icons/ri';
 
-const BestSeller = () => {
+const BestSeller = ({ bestSeller }) => {
   return (
     <div className="w-12/12 lg:w-3/12 flex justify-center">
       <div className="flex flex-col w-full bg-gray-100 rounded-lg border border-gray-300 text-gray-800 h-80 px-4 py-4 content-between justify-between sticky top-7">
@@ -29,10 +30,10 @@ const BestSeller = () => {
         </div>
         <div className="flex gap-2 text-green-500 mt-2">
           <div className="aspect-square w-5 lg:h-5 rounded-lg">
-            <HiOutlineTruck size={20} />
+            <RiAlignItemLeftLine size={20} />
           </div>
           <div>
-            <p className="text-xs mt-1">گارانتی 24 ماهه یوتکث</p>
+            <p className="text-xs mt-1">{bestSeller?.ArrayParametrName}</p>
           </div>
         </div>
         <div className="flex gap-2 border-b-2 border-gray-200 pb-2 mt-2 text-blue-400">
@@ -40,20 +41,22 @@ const BestSeller = () => {
             <HiOutlineShieldCheck size={20} />
           </div>
           <div>
-            <p className="text-xs mt-1">7 روز پس از تکمیل مدارک</p>
+            <p className="text-xs mt-1">
+              {`${bestSeller?.PeriodSending} روز پس از تکمیل مدارک`}
+            </p>
           </div>
         </div>
         <div className="flex flex-col my-2">
-          <div className="flex justify-end">
+          {/* <div className="flex justify-end">
             <p className="text-xs rounded-lg text-gray-400 px-1 py-1 line-through">
               8,030,000 تومان
             </p>
             <p className="text-xs bg-red-500 text-white rounded-lg px-1 py-1">
               17%
             </p>
-          </div>
+          </div> */}
           <div className="flex justify-end">
-            <p className="text-base">8,030,000 تومان</p>
+            <p className="text-base">{`${bestSeller?.Price} تومان`}</p>
           </div>
         </div>
         <div className="w-full">

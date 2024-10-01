@@ -16,7 +16,7 @@ const ProductDetail = ({ noneEffectiveParameter }: any) => {
           {noneEffectiveParameter?.map(
             ({ Title, SetDetail, SelectedValues }: any) => {
               const value = SetDetail
-                ? SetDetail.map(({ Name }) => Name)?.join('-')
+                ? SetDetail.map(({ Name }: any) => Name)?.join('-')
                 : SelectedValues;
               return (
                 <tr

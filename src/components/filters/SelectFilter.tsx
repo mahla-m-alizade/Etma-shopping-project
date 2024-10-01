@@ -2,7 +2,7 @@ import { useEffect } from 'react';
 
 const SelectFilter = ({ title, items, handleItems }: any) => {
   useEffect(() => {
-    handleItems(title, items[0].ID + '');
+    handleItems({ title, id: items[0].ID });
   }, []);
   return (
     <div className="flex items-center gap-1 flex-col">
@@ -12,11 +12,11 @@ const SelectFilter = ({ title, items, handleItems }: any) => {
           className="rounded border appearance-none border-gray-400 py-1 focus:outline-none focus:border-red-500 pl-2 pr-8 font-medium text-sm text-gray-600"
           onClick={(e) => {
             const clickedItemIndex = e.target.value;
-            handleItems(title, clickedItemIndex);
+            handleItems({ title, id: +clickedItemIndex });
           }}
         >
-          {items.map(({ ID, Name }) => (
-            <option className="py-1" value={ID}>
+          {items.map(({ ID, Name }: any) => (
+            <option className="py-1" value={ID} key={ID}>
               {Name}
             </option>
           ))}

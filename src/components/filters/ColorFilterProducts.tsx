@@ -1,7 +1,8 @@
+import { toggleItem } from '@/utils/utils';
 import ColorFilter from './ColorFilter';
 
 const ColorFilterProducts = ({
-  mainTitle = 'رنگ',
+  title = 'رنگ',
   productListParam,
   handleProductListParam,
   items
@@ -15,15 +16,20 @@ const ColorFilterProducts = ({
           aria-controls="filter-section-mobile-0"
           aria-expanded="false"
         >
-          <span className="text-sm font-extrabold">{mainTitle}</span>
+          <span className="text-sm font-extrabold">{title}</span>
         </button>
       </h3>
       <div className="pt-2 flex gap-4 text-gray-500">
         <ColorFilter
           title=""
           items={items}
-          handleProductListParam={handleProductListParam}
-          productListParam={productListParam}
+          handleItems={({ id }: any) =>
+            handleProductListParam(
+              'selectedItems',
+              toggleItem(productListParam.selectedItems, id)
+            )
+          }
+          selectedItems={productListParam.selectedItems}
         />
       </div>
     </div>

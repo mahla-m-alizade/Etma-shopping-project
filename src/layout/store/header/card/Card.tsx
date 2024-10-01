@@ -1,10 +1,10 @@
 'use client';
 import CardIcon from '@/assets/icons/CartIcon';
 // import Drawer from '@/components/common/Drawer';
+import { Drawer, Menu, MenuHandler, MenuList } from '@material-tailwind/react';
 import { useEffect, useState } from 'react';
 import CardContent from './CardContent';
 import CardCount from './CardCount';
-import { Drawer, Menu, MenuHandler, MenuList } from '@material-tailwind/react';
 
 const Card = () => {
   const [open, setOpen] = useState(false);
@@ -55,8 +55,12 @@ const Card = () => {
                 <MenuList
                   className="min-h-60 min-w-[300px] bg-cyan-800"
                   placeholder={undefined}
-                  onPointerEnterCapture={undefined}
-                  onPointerLeaveCapture={undefined}
+                  onPointerEnterCapture={(event: any) =>
+                    console.log('Pointer enter capture:', event)
+                  }
+                  onPointerLeaveCapture={(event: any) =>
+                    console.log('Pointer leave capture:', event)
+                  }
                 >
                   <div className="w-full p-4">
                     <CardContent />
@@ -68,15 +72,18 @@ const Card = () => {
         </div>
         <div className="h-32"></div>
       </div>
-
       <Drawer
         placement="bottom"
         open={open}
         onClose={closeDrawer}
         className={` bg-cyan-800 fixed mb-20 ${open && '!h-fit !max-h-fit p-10'} sm:hidden`}
         placeholder={undefined}
-        onPointerEnterCapture={undefined}
-        onPointerLeaveCapture={undefined}
+        onPointerEnterCapture={(event: any) =>
+          console.log('Pointer enter capture:', event)
+        }
+        onPointerLeaveCapture={(event: any) =>
+          console.log('Pointer leave capture:', event)
+        }
       >
         <CardContent />
       </Drawer>

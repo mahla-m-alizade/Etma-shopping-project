@@ -3,17 +3,8 @@ import { BiCartAdd } from 'react-icons/bi';
 import { HiOutlineTruck } from 'react-icons/hi';
 import { RiAlignItemLeftLine } from 'react-icons/ri';
 
-const SellerItem = ({
-  seller: {
-    Count,
-    price,
-    arrayParametrId,
-    arrayParametrName,
-    periodSending,
-    ArrayParametrID,
-    ArrayParametrName
-  }
-}) => {
+const SellerItem = ({ seller }: any) => {
+  console.log({ seller });
   return (
     <div className="h-20 border border-1 border-gray-300 flex text-gray-300 px-4 bg-gray-100 justify-between">
       <div className="w-2/12 flex justify-right items-center">
@@ -33,7 +24,7 @@ const SellerItem = ({
           <HiOutlineTruck size={28} />
         </div>
         <div>
-          <p className="text-sm mt-1">{`${Count} روز از تکمیل مدارک`}</p>
+          <p className="text-sm mt-1">{`${seller?.PeriodSending} روز از تکمیل مدارک`}</p>
         </div>
       </div>
       <div className="w-5/12 flex justify-start items-center gap-2 text-green-600">
@@ -41,20 +32,20 @@ const SellerItem = ({
           <RiAlignItemLeftLine size={28} />
         </div>
         <div>
-          <p className="text-sm  mt-1">{ArrayParametrName}</p>
+          <p className="text-sm  mt-1">{seller?.ArrayParametrName}</p>
         </div>
       </div>
       <div className="w-auto flex justify-center items-center flex-col">
-        <div className="flex justify-start">
+        {/* <div className="flex justify-start">
           <p className="text-xs rounded-lg text-gray-400 px-1 py-1 line-through">
             8,030,000 تومان
           </p>
           <p className="text-xs bg-red-500 text-white rounded-lg px-1 py-1">
             17%
           </p>
-        </div>
+        </div> */}
         <div className="flex justify-end">
-          <p className="text-sm text-gray-800">8,030,000 تومان</p>
+          <p className="text-sm text-gray-800">{`${seller?.Price} تومان`}</p>
         </div>
       </div>
       <div className="w-auto flex justify-center items-center text-center">

@@ -15,28 +15,28 @@ import { useParams } from 'next/navigation';
 import { useEffect, useState } from 'react';
 
 export default function Store() {
-  debugger;
   const { productId } = useParams();
   const [product, setProduct] = useState();
 
   const [productListParam, setProductListParam] = useState([]);
-  const [sellers, setSellers] = useState();
+  const [sellers, setSellers] = useState([]);
+  const [bestSeller, setBestSellers] = useState();
   const [hasFilterSeller, setHasFilterSeller] = useState(true);
   useEffect(() => {
     (async () => {
       const productData = await getProduct({
         ProductID: productId
       });
-      console.log({ productData })
       setProduct(productData);
     })();
   }, [productId]);
 
   useEffect(() => {
     const sellectedIds = productListParam.map(({ id }) => id);
-    const bestMatchedSeller = product?.sellerDetail.filter(({ ArrayParametrID }) => sellectedIds.every(val => JSON.parse(ArrayParametrID).includes(val)));
-    setSellers(bestMatchedSeller);
-  }, [productListParam, product])
+    const filteredSeller = product?.sellerDetail.filter(({ ArrayParametrID }) => !hasFilterSeller || (JSON.parse(ArrayParametrID).length !== product?.sellerDetail.length ? JSON.parse(ArrayParametrID).every(val => sellectedIds.includes(val)) : JSON.parse(ArrayParametrID).some(val => sellectedIds.includes(val))));
+    setSellers(filteredSeller);
+    setBestSellers(filteredSeller?.[0]);
+  }, [productListParam?.length, productListParam, product, hasFilterSeller])
 
   return (
     <div className="w-11/12 lg:w-9/12 mx-auto flex flex-col justify-center mt-10 lg:mt-4 min-h-96">
@@ -47,15 +47,19 @@ export default function Store() {
             <div className="w-full lg:w-8/12 flex flex-col gap-y-4">
               <Breadcrumb />
               <ProductInfo name={product?.productMaster?.Name} id={product?.productMaster?.ID} />
-              <ProductStatus isAvailable={true} />
+              <ProductStatus isAvailable={product?.sellerDetail.length} />
               <ProductFilter product={product} productListParam={productListParam} handleFilter={(items) => setProductListParam(items)} />
               <ProductDescription description={product?.productMaster?.Memo} />
             </div>
           </div>
-          <Seller sellers={sellers} />
+          <Seller sellers={sellers} hasFilterSeller={hasFilterSeller} handleFilterSeller={() => setHasFilterSeller(prev => !prev)} />
           <ProductTabs memo={product?.productMaster?.Memo} noneEffectiveParameter={isEffectiveInPriceProductParameter(product?.productParameter, false)} />
         </div>
-        <BestSeller />
+        {
+          bestSeller && (
+            <BestSeller bestSeller={bestSeller} />
+          )
+        }
       </div>
       <div>
         {
