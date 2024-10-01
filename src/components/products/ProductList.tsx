@@ -16,7 +16,8 @@ const ProductList = ({
     country,
     province,
     city
-  }
+  },
+  filters
 }: any) => {
   const { categoryId } = useParams();
   const [productList, setProductList] = useState([]);
@@ -53,16 +54,20 @@ const ProductList = ({
   ]);
 
   return (
-    <div className="mt-6 lg:mt-0 grid grid-cols-3 gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-4 xl:gap-x-8">
-      {productList?.map(({ id, name, price, mainPhoto }) => (
-        <ProductItem
-          id={id}
-          key={id}
-          name={name}
-          price={price}
-          mainPhoto={mainPhoto}
-        />
-      ))}
+    <div className="mt-6 lg:mt-0 grid gap-x-6 gap-y-10 grid-cols-2 sm:grid-cols-2 lg:grid-cols-4 xl:gap-x-8">
+      {productList
+        ?.sort((a, b) =>
+          filters.byPrice ? a.price - b.price : b.price - a.price
+        )
+        ?.map(({ id, name, price, mainPhoto }) => (
+          <ProductItem
+            id={id}
+            key={id}
+            name={name}
+            price={price}
+            mainPhoto={mainPhoto}
+          />
+        ))}
     </div>
   );
 };

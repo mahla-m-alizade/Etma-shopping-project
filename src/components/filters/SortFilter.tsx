@@ -4,26 +4,16 @@ import { useState } from 'react';
 
 const SortFilterProduct = ({
   mainTitle = 'مرتب بر اساس',
-  productListParam: { mostPopular, priceLowToHigh, priceHighToLow },
+  productListParam: { byPrice },
   handleProductListParam
 }: any) => {
   const [isOpen, setOpen] = useState(false);
 
   const sortItems = [
     {
-      key: 'mostPopular',
-      name: 'محبوترین',
-      value: mostPopular
-    },
-    {
-      key: 'priceLowToHigh',
-      name: 'قیمت: کم به زیاد',
-      value: priceLowToHigh
-    },
-    {
-      key: 'priceHighToLow',
-      name: 'قیمت: زیاد به کم',
-      value: priceHighToLow
+      key: 'byPrice',
+      name: 'بر اساس قیمت',
+      value: byPrice
     }
   ];
 
@@ -53,7 +43,7 @@ const SortFilterProduct = ({
           {sortItems.map(({ key, name, value }: any) => (
             <li
               className="cursor-pointer"
-              onClick={() => handleProductListParam(key, value)}
+              onClick={() => handleProductListParam(key, !value)}
               key={key}
             >
               {name}

@@ -1,3 +1,4 @@
+import { IoMdClose } from 'react-icons/io';
 import ColorFilterProducts from './ColorFilterProducts';
 import GeoFilter from './GeoFilter';
 import MultiSelectFilter from './MultiSelectFilter';
@@ -8,17 +9,27 @@ import ToggleFilter from './ToggleFilter';
 const FilterProductDialog = ({
   productListParam,
   handleProductListParam,
-  filters
+  filters,
+  handleOpenDialog
 }: any) => {
   return (
-    <div className="relative z-40 lg:hidden" role="dialog" aria-modal="true">
+    <div
+      className="z-40 h-full lg:hidden bg-white fixed inset-0 py-8 px-4"
+      role="dialog"
+      aria-modal="true"
+    >
       <div
-        className="fixed inset-0 bg-black bg-opacity-25"
+        className="text-gray-700 flex flex-row justify-between"
         aria-hidden="true"
-      ></div>
-      <div className="fixed inset-0 z-40 flex">
-        <div className="relative ml-auto flex h-full w-full max-w-xs flex-col overflow-y-auto bg-white py-4 pb-12 shadow-xl">
-          <form className="hidden lg:block border rounded-lg border-gray-300 py-8 px-4">
+      >
+        <div>فیلتر محصولات</div>
+        <div>
+          <IoMdClose onClick={() => handleOpenDialog()} />
+        </div>
+      </div>
+      <div className="flex">
+        <div className="relative ml-auto flex h-full w-full max-w-xs flex-col overflow-y-auto  py-4 pb-12">
+          <form className="rounded-lg py-8 px-4">
             <SortFilterProduct
               mainTitle="مرتب سازی"
               productListParam={productListParam}

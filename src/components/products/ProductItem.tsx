@@ -16,12 +16,9 @@ const ProductItem = ({ id, name, price, mainPhoto }) => {
         </div>
         <div className="mt-4 flex flex-col justify-between">
           <div>
-            <h3 className="text-sm text-gray-700">
-              <span aria-hidden="true" className="absolute inset-0"></span>
-              {name}
-            </h3>
+            <h3 className="text-sm text-gray-700">{name}</h3>
           </div>
-          <p className="text-sm font-medium text-gray-900">{price}</p>
+          <p className="text-sm font-medium text-gray-900">{`${price}`}</p>
         </div>
       </div>
     </Link>

@@ -1,6 +1,6 @@
 'use client';
 import { getFilters } from '@/api/endpoint';
-import PriceFilter from '@/components/filters/FilterProductDialog';
+import FilterProductDialog from '@/components/filters/FilterProductDialog';
 import FilterProductSection from '@/components/filters/FilterProductSection';
 import ProductList from '@/components/products/ProductList';
 import { useCallback, useEffect, useState } from 'react';
@@ -29,10 +29,10 @@ export default function Products() {
     ProvincesArray: null,
     CityArray: null,
     PlaceArray: null,
-    mostPopular: false,
-    priceLowToHigh: false,
-    priceHighToLow: false
+    byPrice: false
   });
+
+  console.log({ productListParam });
 
   const handleScroll = useCallback(() => {
     window.scrollY + window.innerHeight + 200 >= document.body.scrollHeight;
@@ -49,17 +49,17 @@ export default function Products() {
     <div>
       <div className="flex flex-col justify-center mx-4 lg:mx-44">
         <div className="w-full">
-          <div className="flex items-baseline justify-between border-b border-gray-300 lg:pb-6 lg:pt-12 pt-8">
+          <div className="flex items-baseline justify-between border-b border-gray-300 lg:pb-6 lg:pt-12 pt-8 pb-2">
             <h1 className="text-lg lg:text-2xl font-bold tracking-tight text-cyan-800  mt-0">
               پوشاک
             </h1>
             <div className="flex items-right">
               <button
                 type="button"
-                className="p-2 text-sm text-cyan-800 inline-flex items-center border-2 border-cyan-700 gap-2"
+                className="p-2 text-sm text-cyan-800 inline-flex items-center lg:border-2 lg:border-cyan-700 gap-2"
                 onClick={() => setFilterProductDialogOpen((prev) => !prev)}
               >
-                <span>{` ${isFilterProductDialogOpen ? 'عدم' : ''} نمایش فیلتر`}</span>
+                <span className="hidden lg:block">{` ${isFilterProductDialogOpen ? 'عدم' : ''} نمایش فیلتر`}</span>
                 <FaFilter />
               </button>
             </div>
@@ -80,8 +80,11 @@ export default function Products() {
               )}
               <div className="lg:col-span-3">
                 <div className="bg-white">
-                  <div className="mx-auto max-w-2xl sm:px-6 sm:py-24 lg:py-0 lg:max-w-7xl lg:px-8">
-                    <ProductList productListParam={productListParam} />
+                  <div className="mx-auto">
+                    <ProductList
+                      productListParam={productListParam}
+                      filters={filters}
+                    />
                   </div>
                 </div>
               </div>
@@ -90,7 +93,7 @@ export default function Products() {
         </div>
       </div>
       {isFilterProductDialogOpen && (
-        <PriceFilter
+        <FilterProductDialog
           productListParam={productListParam}
           handleProductListParam={(key: any, value: any) => {
             setProductListParam((prev) => ({
@@ -99,6 +102,7 @@ export default function Products() {
             }));
           }}
           filters={filters}
+          handleOpenDialog={() => setFilterProductDialogOpen(false)}
         />
       )}
     </div>
