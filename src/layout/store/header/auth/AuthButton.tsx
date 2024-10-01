@@ -7,7 +7,7 @@ import AuthDropDown from './AuthDropDown';
 const AuthButton = () => {
   const [isOpen, setOpen] = useState(false);
   return (
-    <div className="w-full flex mt-16  justify-end">
+    <div className="w-full flex mt-2 max-sm:hidden">
       <div onClick={() => setOpen(true)}>
         <HiOutlineUserCircle size={31} className="h-8 text-gray-300  hover:text-white"/>
 
