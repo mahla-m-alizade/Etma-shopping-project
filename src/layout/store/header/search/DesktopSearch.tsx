@@ -31,7 +31,7 @@ export default function DesktopSearch() {
           </div>
         </MenuHandler>
         <MenuList
-          className="max-h-60 bg-cyan-800 w-[500px] overflow-y-scroll rounded border-none"
+          className="max-h-60 bg-cyan-800 w-[500px] max-lg:w-[300px] overflow-y-scroll rounded-none"
           placeholder={undefined}
           onPointerEnterCapture={undefined}
           onPointerLeaveCapture={undefined}

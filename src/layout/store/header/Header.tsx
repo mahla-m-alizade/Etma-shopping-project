@@ -6,21 +6,20 @@ import Search from './search/Search';
 
 const Header = () => {
   return (
-    <div className="bg-cyan-800 px-auto px-4 lg:px-32 shadow-md">
-      <div className="flex items-center justify-between w-full z-50 h-20 lg:h-24 lg:h-18 gap-3 lg:gap-9">
-        <div className="w-1/12 lg:w-2/12 flex flex-row gap-16">
+    <div className="bg-cyan-800 px-auto px-4 xl:px-32 shadow-md">
+      <div className="flex items-center justify-between w-full z-50 h-20 lg:h-24 lg:h-18 ">
+        <div className="w-4/12 max-lg:w-5/12 flex flex-row gap-16 max-sm:w-1/12">
           <NavbarBrand />
           <NavbarManu />
         </div>
-        <div className="w-1/12"></div>
-        <div className="w-full lg:w-5/12">
+        <div className="w-6/12 max-lg:w-4/12 max-sm:w-8/12">
           <Search/>
         </div>
-        <div className="lg:flex lg:flex-row lg:w-2/12 gap-4">
-          <div className="hidden lg:block lg:w-6/12">
+        <div className="flex w-1/12 items-center">
+          <div className="">
             <AuthButton />
           </div>
-          <div className="lg:w-2/12">
+          <div className="">
             <Card />
           </div>
         </div>
