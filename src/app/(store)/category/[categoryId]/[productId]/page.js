@@ -32,11 +32,19 @@ export default function Store() {
   }, [productId]);
 
   useEffect(() => {
-    const sellectedIds = productListParam.map(({ id }) => id);
-    const filteredSeller = product?.sellerDetail.filter(({ ArrayParametrID }) => !hasFilterSeller || (JSON.parse(ArrayParametrID).length !== product?.sellerDetail.length ? JSON.parse(ArrayParametrID).every(val => sellectedIds.includes(val)) : JSON.parse(ArrayParametrID).some(val => sellectedIds.includes(val))));
+    console.log(product?.sellerDetail)
+    const selectedIds = productListParam.filter(({ id }) => id !== 0).map(({ id }) => id);
+    console.log({ selectedIds })
+    const filteredSeller = product?.sellerDetail.filter(({ ArrayParametrID: ArrayParameterID }) => {
+      const parsedArray = JSON.parse(ArrayParameterID);
+      if (!hasFilterSeller) return true;
+      if (selectedIds.length === 1) return parsedArray.includes(selectedIds[0]);
+      return parsedArray.every(val => selectedIds.includes(val));
+    });
+    console.log({ filteredSeller })
     setSellers(filteredSeller);
     setBestSellers(filteredSeller?.[0]);
-  }, [productListParam?.length, productListParam, product, hasFilterSeller])
+  }, [productListParam, product, hasFilterSeller])
 
   return (
     <div className="w-11/12 lg:w-9/12 mx-auto flex flex-col justify-center mt-10 lg:mt-4 min-h-96">

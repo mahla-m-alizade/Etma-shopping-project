@@ -1,9 +1,4 @@
-import { useEffect } from 'react';
-
 const SelectFilter = ({ title, items, handleItems }: any) => {
-  useEffect(() => {
-    handleItems({ title, id: items[0].ID });
-  }, []);
   return (
     <div className="flex items-center gap-1 flex-col">
       <span className="mr-3 text-gray-600 font-medium text-sm">{title}</span>
@@ -15,7 +10,7 @@ const SelectFilter = ({ title, items, handleItems }: any) => {
             handleItems({ title, id: +clickedItemIndex });
           }}
         >
-          {items.map(({ ID, Name }: any) => (
+          {[{ ID: 0, Name: 'همه' }, ...items].map(({ ID, Name }: any) => (
             <option className="py-1" value={ID} key={ID}>
               {Name}
             </option>

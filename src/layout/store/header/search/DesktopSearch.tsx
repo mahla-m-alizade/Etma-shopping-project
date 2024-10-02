@@ -1,13 +1,13 @@
 'use client';
 import { Menu, MenuHandler, MenuList } from '@material-tailwind/react';
-import React, { useState } from 'react';
+import { useState } from 'react';
 import { IoIosSearch } from 'react-icons/io';
 import SearchResultContent from './SearchResultContent';
 
 export default function DesktopSearch() {
   const [openMenu, setOpenMenu] = useState(false);
   return (
-    <div className='max-sm:hidden'>
+    <div className="max-sm:hidden">
       <Menu open={openMenu} handler={setOpenMenu} placement="bottom-start">
         <MenuHandler>
           <div className="relative">
@@ -31,7 +31,7 @@ export default function DesktopSearch() {
           </div>
         </MenuHandler>
         <MenuList
-          className="max-h-60 bg-cyan-800 w-[500px] overflow-y-scroll rounded-none"
+          className="max-h-60 bg-cyan-800 w-[500px] overflow-y-scroll rounded border-none"
           placeholder={undefined}
           onPointerEnterCapture={undefined}
           onPointerLeaveCapture={undefined}

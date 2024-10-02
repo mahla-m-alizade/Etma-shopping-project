@@ -4,7 +4,6 @@ import { HiOutlineTruck } from 'react-icons/hi';
 import { RiAlignItemLeftLine } from 'react-icons/ri';
 
 const SellerItem = ({ seller }: any) => {
-  console.log({ seller });
   return (
     <div className="h-20 border border-1 border-gray-300 flex text-gray-300 px-4 bg-gray-100 justify-between">
       <div className="w-2/12 flex justify-right items-center">
