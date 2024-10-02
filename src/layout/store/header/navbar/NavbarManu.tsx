@@ -14,7 +14,7 @@ const NavbarManu = () => {
   }, []);
 
   return (
-    <div className="flex justify-start font-medium gap-4 text-white">
+    <div className="flex justify-start font-medium gap-4 text-white max-sm:hidden">
       <NavbarManuItem href="/category/product" title="فروشگاه" active />
       <MegaManu />
       <NavbarManuItem href="/category" title="گروه" active={false} />
