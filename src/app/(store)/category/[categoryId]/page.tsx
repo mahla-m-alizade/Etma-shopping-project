@@ -32,8 +32,6 @@ export default function Products() {
     byPrice: false
   });
 
-  console.log({ productListParam });
-
   const handleScroll = useCallback(() => {
     window.scrollY + window.innerHeight + 200 >= document.body.scrollHeight;
   }, []);

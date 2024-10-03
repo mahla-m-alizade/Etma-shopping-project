@@ -1,7 +1,6 @@
 'use client';
 import { getProduct } from '@/api/endpoint';
 import Breadcrumb from '@/components/common/Breadcrumb';
-import BestSeller from '@/components/product/BestSeller';
 import ProductDescription from '@/components/product/ProductDescription';
 import ProductFilter from '@/components/product/ProductFilter';
 import ProductGalleries from '@/components/product/ProductGalleries';
@@ -9,7 +8,8 @@ import ProductInfo from '@/components/product/ProductInfo';
 import ProductSlider from '@/components/product/ProductSlider';
 import ProductStatus from '@/components/product/ProductStatus';
 import ProductTabs from '@/components/product/ProductTabs';
-import Seller from '@/components/product/Seller';
+import Sellers from '@/components/product/Sellers';
+import SingleCardSeller from '@/components/product/SingleCardSeller';
 import { isEffectiveInPriceProductParameter } from '@/utils/utils';
 import { useParams } from 'next/navigation';
 import { useEffect, useState } from 'react';
@@ -32,16 +32,13 @@ export default function Store() {
   }, [productId]);
 
   useEffect(() => {
-    console.log(product?.sellerDetail)
     const selectedIds = productListParam.filter(({ id }) => id !== 0).map(({ id }) => id);
-    console.log({ selectedIds })
     const filteredSeller = product?.sellerDetail.filter(({ ArrayParametrID: ArrayParameterID }) => {
       const parsedArray = JSON.parse(ArrayParameterID);
       if (!hasFilterSeller) return true;
       if (selectedIds.length === 1) return parsedArray.includes(selectedIds[0]);
       return parsedArray.every(val => selectedIds.includes(val));
     });
-    console.log({ filteredSeller })
     setSellers(filteredSeller);
     setBestSellers(filteredSeller?.[0]);
   }, [productListParam, product, hasFilterSeller])
@@ -60,12 +57,14 @@ export default function Store() {
               <ProductDescription description={product?.productMaster?.Memo} />
             </div>
           </div>
-          <Seller sellers={sellers} hasFilterSeller={hasFilterSeller} handleFilterSeller={() => setHasFilterSeller(prev => !prev)} />
+          <Sellers sellers={sellers} hasFilterSeller={hasFilterSeller} handleFilterSeller={() => setHasFilterSeller(prev => !prev)} />
           <ProductTabs memo={product?.productMaster?.Memo} noneEffectiveParameter={isEffectiveInPriceProductParameter(product?.productParameter, false)} />
         </div>
         {
           bestSeller && (
-            <BestSeller bestSeller={bestSeller} />
+            <div className="hidden md:block w-auto w-12/12 lg:w-3/12">
+              <SingleCardSeller seller={bestSeller} />
+            </div>
           )
         }
       </div>

@@ -28,7 +28,7 @@ const FilterProductDialog = ({
         </div>
       </div>
       <div className="flex">
-        <div className="relative ml-auto flex h-full w-full max-w-xs flex-col overflow-y-auto  py-4 pb-12">
+        <div className="relative ml-auto flex h-full w-full md:max-w-xs flex-col overflow-y-auto md:py-4 md:pb-12">
           <form className="rounded-lg py-8 px-4">
             <SortFilterProduct
               mainTitle="مرتب سازی"
