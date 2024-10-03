@@ -1,11 +1,9 @@
 import SearchResultItem from './SearchResultItem';
 
-const SearchResultContent = ({ isDrawer }:any) => {
+const SearchResultContent = () => {
   return (
       <div
-        className={`flex flex-col items-end content-start h-full min-w-full gap-y-2  ${
-          isDrawer ? 'text-gray-200' : 'text-black'
-        }`}
+        className={`flex flex-col items-end content-start h-full min-w-full gap-y-2`}
       >
           <SearchResultItem />
           <SearchResultItem />

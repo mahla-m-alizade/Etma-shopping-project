@@ -4,7 +4,7 @@ import Image from 'next/image';
 
 const NavbarCardItem = () => {
   return (
-    <div className="flex w-full align-center justify-between">
+    <div className="flex w-full align-center justify-between my-2">
       <div className="aspect-h-1 aspect-w-1 w-12 overflow-hidden rounded-md bg-gray-200 lg:aspect-1 group-hover:opacity-75 lg:h-14">
         <Image
           src="/images/product-image.jpg"

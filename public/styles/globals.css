@@ -171,3 +171,7 @@ body {
 .scrollbar-thumb:hover {
   background: var(--tg-heading-font-color);
 }
+
+.backdrop-blur-sm{
+  background-color: rgba(0, 0, 0, 0.3);
+}

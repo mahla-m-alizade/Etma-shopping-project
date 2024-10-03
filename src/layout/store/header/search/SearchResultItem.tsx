@@ -2,13 +2,13 @@ import Image from 'next/image';
 
 const SearchResultItem = () => {
   return (
-    <div className="flex w-full align-center justify-start gap-4">
+    <div className="flex w-full align-center justify-start gap-4 py-2">
       <div className="aspect-h-1 aspect-w-1 w-12 overflow-hidden rounded-md bg-gray-200 h-10 lg:aspect-1 group-hover:opacity-75 lg:h-14 gap-2">
         <Image
           src="/images/product-image.jpg"
           alt="Front of men&#039;s Basic Tee in black."
-          width={100}
-          height={100}
+          width={120}
+          height={120}
           className="h-full w-full object-cover object-center lg:h-full lg:w-full"
         />
       </div>

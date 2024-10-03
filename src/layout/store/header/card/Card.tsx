@@ -61,8 +61,9 @@ const Card = () => {
                   onPointerLeaveCapture={(event: any) =>
                     console.log('Pointer leave capture:', event)
                   }
+                 
                 >
-                  <div className="w-full p-4">
+                  <div className="w-full p-4 focus-visible:outline-none">
                     <CardContent />
                   </div>
                 </MenuList>
@@ -76,7 +77,7 @@ const Card = () => {
         placement="bottom"
         open={open}
         onClose={closeDrawer}
-        className={` bg-cyan-800 fixed mb-20 ${open && '!h-fit !max-h-fit p-10'} sm:hidden`}
+        className={` bg-cyan-800 fixed mb-20 ${open && '!h-fit !max-h-fit p-10 !z-[9999]'} sm:hidden z-0`}
         placeholder={undefined}
         onPointerEnterCapture={(event: any) =>
           console.log('Pointer enter capture:', event)
