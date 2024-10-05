@@ -2,20 +2,18 @@ import NavbarCardItem from './CardItem';
 
 const CardContent = () => {
   return (
-    <div
-      className={`flex flex-col items-end  h-full min-w-full gap-y-10`}
-    >
+    <div className={`flex flex-col items-start h-auto min-w-full gap-y-10`}>
       <div className="w-full">
         <NavbarCardItem />
         <NavbarCardItem />
       </div>
       <div className="text-center w-full">
-        <div className="flex flex-row justify-between">
+        <div className="flex flex-row justify-between text-gray-800">
           <p>جمع کل:</p>
           <p>1200 تومان</p>
         </div>
         <button
-          className={`bg-transparent  font-semibold py-2 px-4 border hover:border-transparent rounded mt-4 `}
+          className={`bg-transparent font-semibold py-2 px-4 border border-gray-500 hover:border-transparent rounded mt-4 text-gray-800`}
         >
           تسویه حساب
         </button>

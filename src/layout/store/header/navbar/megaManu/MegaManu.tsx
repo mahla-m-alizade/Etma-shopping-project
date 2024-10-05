@@ -29,7 +29,7 @@ const MegaManu = () => {
         placement="bottom-end"
       >
         <MenuHandler>
-          <div className="w-full flex cursor-pointer text-sm md:text-md items-center py-1 px-2 gap-1">
+          <div className="w-full flex cursor-pointer text-sm lg:text-md items-center py-1 px-2 gap-1">
             دسته بندی
             <HiOutlineChevronDown
               strokeWidth={2.5}
@@ -40,15 +40,15 @@ const MegaManu = () => {
           </div>
         </MenuHandler>
         <MenuList
-          className="w-8/12 max-xl:w-9/12 max-md:w-full rounded-xl max-sm:hidden"
+          className="w-8/12 max-xl:w-9/12 max-lg:w-full max-sm:hidden p-0 focus:border-none shadow-xl rounded-md"
           placeholder={undefined}
           onPointerEnterCapture={undefined}
           onPointerLeaveCapture={undefined}
         >
-          <div className="flex flex-row w-full min-h-96">
-            <div className="w-1/5 max-md:w-2/6 bg-cyan-800 p-5">
+          <div className="flex flex-row w-full min-h-96" tabIndex={1}>
+            <div className="w-1/5 max-lg:w-2/6 bg-cyan-800 p-5 rounded-r-md">
               <ul
-                className="space-y-4 pt-500"
+                className="gap-y-10 pt-500"
                 aria-labelledby="mega-menu-dropdown-button"
               >
                 {categorySlice(categoryList, 1, 0).map(
@@ -68,7 +68,7 @@ const MegaManu = () => {
             </div>
             <div
               id=""
-              className="flex-1 grid grid-cols-4 md:grid-cols-6 bg-white"
+              className="flex-1 grid grid-cols-4 md:grid-cols-6 bg-white rounded-l-md"
             >
               {categorySlice(categoryList, 2, selectedCategoryId).map(
                 ({ title, id }: any) => (
@@ -84,80 +84,6 @@ const MegaManu = () => {
           </div>
         </MenuList>
       </Menu>
-      {/* <Link
-        href="#"
-        id="mega-menu-dropdown-button"
-        data-dropdown-toggle="mega-menu-dropdown"
-        className={`flex items-center justify-between w-full font-normal  text-gray-400  hover:text-white text-sm border-b md:w-[100px] md:hover:bg-transparent md:border-0 py-1 px-2 ${
-          isMegaMenuOpen && 'text-white'
-        }`}
-        onClick={() => setIsMegaMenuOpen((prev) => !prev)}
-      >
-        دسته بندی
-        <svg
-          className="w-2.5 h-2.5"
-          aria-hidden="true"
-          xmlns="http://www.w3.org/2000/svg"
-          fill="none"
-          viewBox="0 0 10 6"
-        >
-          <path
-            stroke="currentColor"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            strokeWidth="2"
-            d="m1 1 4 4 4-4"
-          />
-        </svg>
-      </Link>
-      {isMegaMenuOpen && (
-        <Modal handleOpen={() => setIsMegaMenuOpen(false)}>
-          <div
-            id="mega-menu-dropdown"
-            className={`absolute z-50 top-[6.5rem] w-8/12 text-sm shadow-lg dark:border-gray-700 dark:bg-gray-700 ${
-              isMegaMenuOpen ? 'translate-y-0' : 'translate-y-full'
-            }`}
-          >
-            <div className="flex flex-row w-full min-h-96">
-              <div className="w-1/5 bg-cyan-800 p-5">
-                <ul
-                  className="space-y-4 pt-500"
-                  aria-labelledby="mega-menu-dropdown-button"
-                >
-                  {categorySlice(categoryList, 1, 0).map(
-                    ({ title, id }, key) => (
-                      <CategoryItem
-                        key={key}
-                        title={title}
-                        id={id}
-                        isIconAfter={true}
-                        onClick={() => {
-                          setSelectedCategoryId(id);
-                        }}
-                      />
-                    )
-                  )}
-                </ul>
-              </div>
-              <div
-                id=""
-                className="flex-1 grid grid-cols-4 md:grid-cols-6 bg-white"
-              >
-                {categorySlice(categoryList, 2, selectedCategoryId).map(
-                  ({ title, id }) => (
-                    <MegaMnuSection
-                      id={id}
-                      title={title}
-                      key={id}
-                      categoryList={categoryList}
-                    />
-                  )
-                )}
-              </div>
-            </div>
-          </div>
-        </Modal>
-      )} */}
     </div>
   );
 };

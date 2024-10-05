@@ -6,7 +6,7 @@ const CategoryItem = ({ title, id, isIconAfter = false, onClick }) => {
   return (
     <Link href={`/category/${id}`} key={id}>
       <li
-        className={`text-right flex align-middle items-start text-gray-400 hover:text-white  ${
+        className={`text-right flex align-middle items-start text-gray-200 hover:text-white  ${
           isIconAfter && 'justify-between'
         }`}
         onClick={onClick}

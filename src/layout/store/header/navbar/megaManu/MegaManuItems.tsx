@@ -6,7 +6,7 @@ const MegaManuItems = ({ title, id }) => {
       <li>
         <Link
           href={`/category/${id}`}
-          className="text-gray-500 dark:text-gray-400 hover:text-blue-600 dark:hover:text-blue-500"
+          className="text-gray-800 dark:text-gray-400 hover:text-blue-600 dark:hover:text-blue-500"
         >
           {title}
         </Link>

@@ -17,21 +17,22 @@ export default function DesktopSearch() {
             <input
               type="search"
               id="default-search"
-              className="p-3 pl-7 md:pl-10 px-20 w-full text-xs text-gray-900 bg-gray-50 md:text-base"
+              className="p-3 pl-7 lg:pl-10 px-20 w-full text-xs text-gray-900 bg-gray-50 lg:text-base"
               placeholder=""
               required
               title="لطفا عبارت موردنظر خود را تایپ کنید"
             />
-            <button
-              className="text-white absolute right-0.5 bottom-0.5 bg-cyan-800 focus:ring-4 focus:outline-nonefont-medium px-1.5 py-2.5 text-xs md:text-base"
-              //   onClick={handleOpen}
-            >
+            <button className="text-white absolute right-0.5 bottom-0.5 bg-cyan-800 focus:ring-4 focus:outline-nonefont-medium px-1.5 py-2.5 text-xs lg:text-base">
               جستجو
             </button>
           </div>
         </MenuHandler>
         <MenuList
-          className="max-h-60 bg-cyan-800 w-[500px] max-md:w-[300px] overflow-y-scroll rounded-none"
+          className="max-h-60  shadow-xl rounded-md w-[500px] max-lg:w-[300px] overflow-y-scroll  [&::-webkit-scrollbar]:w-2
+  [&::-webkit-scrollbar-track]:rounded-full
+  [&::-webkit-scrollbar-track]:bg-gray-100
+  [&::-webkit-scrollbar-thumb]:rounded-full
+  [&::-webkit-scrollbar-thumb]:bg-gray-300"
           placeholder={undefined}
           onPointerEnterCapture={undefined}
           onPointerLeaveCapture={undefined}

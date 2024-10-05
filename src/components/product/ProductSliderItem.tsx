@@ -16,14 +16,6 @@ const ProductSliderItem = ({ imageUrl, title, url }: any) => {
           {title}
         </p>
         <div>
-          {/* <div>
-            <p className="text-center text-xs font-medium text-gray-700 rounded-lg py-1 w-full">
-              {title}
-            </p>
-          </div>
-          <div>
-            <span>5%</span>
-          </div> */}
           <div>
             <p className="text-center text-sm font-medium text-gray-700 rounded-lg py-1 w-full">
               3,000,000 تومان

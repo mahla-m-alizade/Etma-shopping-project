@@ -5,7 +5,7 @@ const ProductItem = ({ id, name, price, mainPhoto }) => {
   return (
     <Link href={`/category/product/${id}`}>
       <div className="group relative">
-        <div className="aspect-h-1 aspect-w-2 w-full overflow-hidden rounded-md bg-gray-200 md:aspect-none group-hover:opacity-75 md:h-52">
+        <div className="aspect-h-1 aspect-w-2 w-full overflow-hidden rounded-sm bg-gray-200 md:aspect-none group-hover:opacity-75 md:h-52">
           <Image
             src={mainPhoto}
             alt="Front of men&#039;s Basic Tee in black."
@@ -16,9 +16,9 @@ const ProductItem = ({ id, name, price, mainPhoto }) => {
         </div>
         <div className="mt-4 flex flex-col justify-between">
           <div>
-            <h3 className="text-sm text-gray-700">{name}</h3>
+            <h3 className="text-sm lg:text-base text-gray-700">{name}</h3>
           </div>
-          <p className="text-sm font-medium text-gray-900">{`${price}`}</p>
+          <p className="text-sm lg:text-base font-medium text-gray-900">{`${price} تومان`}</p>
         </div>
       </div>
     </Link>

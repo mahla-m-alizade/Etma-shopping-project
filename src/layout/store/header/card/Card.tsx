@@ -53,7 +53,7 @@ const Card = () => {
                   </div>
                 </MenuHandler>
                 <MenuList
-                  className="min-h-60 min-w-[300px] bg-cyan-800"
+                  className="min-h-60 min-w-[300px] shadow-xl"
                   placeholder={undefined}
                   onPointerEnterCapture={(event: any) =>
                     console.log('Pointer enter capture:', event)
@@ -61,9 +61,8 @@ const Card = () => {
                   onPointerLeaveCapture={(event: any) =>
                     console.log('Pointer leave capture:', event)
                   }
-                 
                 >
-                  <div className="w-full p-4 focus-visible:outline-none">
+                  <div className="w-full px-4 focus-visible:outline-none">
                     <CardContent />
                   </div>
                 </MenuList>
