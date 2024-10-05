@@ -28,7 +28,7 @@ export default function DesktopSearch() {
           </div>
         </MenuHandler>
         <MenuList
-          className="max-h-60  shadow-xl rounded-md w-[500px] max-lg:w-[300px] overflow-y-scroll  [&::-webkit-scrollbar]:w-2
+          className="max-h-60 !top-[98px]  shadow-xl rounded-md w-[500px] max-lg:w-[300px] overflow-y-scroll  [&::-webkit-scrollbar]:w-2
   [&::-webkit-scrollbar-track]:rounded-full
   [&::-webkit-scrollbar-track]:bg-gray-100
   [&::-webkit-scrollbar-thumb]:rounded-full
