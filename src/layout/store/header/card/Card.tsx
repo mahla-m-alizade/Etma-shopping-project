@@ -26,7 +26,7 @@ const Card = () => {
 
   return (
     <div className="w-full">
-      <div className="lg:p-3">
+      <div className="md:p-3">
         <div className="flex h-0 justify-center">
           <div className="relative top-9">
             <div className="flex flex-row cursor-pointer truncate p-2 pt-3 rounded">

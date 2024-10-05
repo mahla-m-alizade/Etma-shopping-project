@@ -11,7 +11,7 @@ const Sellers = ({ sellers, hasFilterSeller, handleFilterSeller }: any) => {
       <div className="w-12/12 py-4 mt-2 min-h-4">
         <div className="flex row gap-4">
           <div className="w-auto inline align-middle h-min">
-            <span className="font-bold text-gray-700 dark:text-gray-300">
+            <span className="font-semibold text-base md:text-base md:font-bold text-gray-700 dark:text-gray-300">
               فروشندگان
             </span>
           </div>

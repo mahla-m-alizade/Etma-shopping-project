@@ -6,7 +6,7 @@ const Drawer = ({ title, isOpen, handleOpen, children }) => {
       <Modal handleOpen={handleOpen}>
         <div
           id="drawer-bottom-example"
-          className="fixed bottom-0 left-0 right-0  w-full p-4 overflow-y-auto transition-transform dark:bg-gray-800 transform-none shadow-lg lg:hidden pb-5 bg-cyan-800 rounded-t-lg z-50"
+          className="fixed bottom-0 left-0 right-0  w-full p-4 overflow-y-auto transition-transform dark:bg-gray-800 transform-none shadow-lg md:hidden pb-5 bg-cyan-800 rounded-t-lg z-50"
           tabIndex={-1}
           aria-labelledby="drawer-bottom-label"
         >

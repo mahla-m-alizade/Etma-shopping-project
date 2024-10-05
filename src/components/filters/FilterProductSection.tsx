@@ -9,7 +9,7 @@ import ToggleFilter from './ToggleFilter';
 const FilterProductSection = memo(
   ({ productListParam, handleProductListParam, filters }: any) => {
     return (
-      <form className="hidden lg:block border rounded-lg border-gray-300 py-8 px-4">
+      <form className="hidden md:block border rounded-lg border-gray-300 py-8 px-4">
         <SortFilterProduct
           mainTitle="مرتب سازی"
           productListParam={productListParam}
@@ -28,7 +28,7 @@ const FilterProductSection = memo(
         <ToggleFilter
           title="فقط محصولات موجود"
           value={productListParam.isExist}
-          handleCheck ={(value: any) => {
+          handleCheck={(value: any) => {
             handleProductListParam('isExist', !value);
           }}
           hasBorder

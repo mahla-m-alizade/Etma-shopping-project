@@ -21,7 +21,7 @@ const ColorFilter = ({
   }, []);
 
   return (
-    <div className="flex gap-2 flex-col">
+    <div className="flex gap-2 flex-row">
       <span className="mr-3 text-gray-600 font-medium text-sm">{title}</span>
       <div className="flex flex-row gap-2">
         {items.map(({ Memo, ID }: any) => {

@@ -1,6 +1,6 @@
 const SelectFilter = ({ title, items, handleItems }: any) => {
   return (
-    <div className="flex items-center gap-1 flex-col w-full">
+    <div className="flex items-center gap-1 flex-row">
       <span className="mr-3 text-gray-600 font-medium text-sm">{title}</span>
       <div className="relative">
         <select

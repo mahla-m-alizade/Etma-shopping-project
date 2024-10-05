@@ -23,12 +23,12 @@ const ProductSlider = ({ title, productGroup }: any) => {
           className="mySwiper h-44 my-0"
           breakpoints={{
             320: {
-              slidesPerView: 1.1,
-              spaceBetween: 4
+              slidesPerView: 1.5,
+              spaceBetween: 2
             },
             640: {
-              slidesPerView: 2.1,
-              spaceBetween: 10
+              slidesPerView: 2.5,
+              spaceBetween: 5
             },
             768: {
               slidesPerView: 4,

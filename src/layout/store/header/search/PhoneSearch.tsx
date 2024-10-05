@@ -1,5 +1,5 @@
 import { Drawer } from '@material-tailwind/react';
-import React, { useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { IoIosSearch } from 'react-icons/io';
 import SearchResultContent from './SearchResultContent';
 export default function PhoneSearch() {
@@ -25,13 +25,13 @@ export default function PhoneSearch() {
         <input
           type="search"
           id="default-search"
-          className="p-3 pl-7 lg:pl-10 px-20 w-full text-xs text-gray-900 bg-gray-50 lg:text-base"
+          className="p-3 pl-7 md:pl-10 px-20 w-full text-xs text-gray-900 bg-gray-50 md:text-base"
           placeholder=""
           required
           title="لطفا عبارت موردنظر خود را تایپ کنید"
         />
         <button
-          className="text-white absolute right-0.5 bottom-0.5 bg-cyan-800 focus:ring-4 focus:outline-nonefont-medium px-1.5 py-2.5 text-xs lg:text-base"
+          className="text-white absolute right-0.5 bottom-0.5 bg-cyan-800 focus:ring-4 focus:outline-nonefont-medium px-1.5 py-2.5 text-xs md:text-base"
           onClick={openDrawer}
         >
           جستجو

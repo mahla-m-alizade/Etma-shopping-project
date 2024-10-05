@@ -5,11 +5,13 @@ import { RiAlignItemLeftLine } from 'react-icons/ri';
 
 const SingleCardSeller = ({ seller, title }: any) => {
   return (
-    <div className="justify-center flex">
+    <div className="justify-center flex mb-4">
       <div className="flex flex-col w-full bg-gray-100 rounded-lg border border-gray-300 text-gray-800 h-80 px-4 py-4 content-between justify-between sticky top-7">
-        <p className="text-sm font-bold mb-2">{title || 'فروشنده'}</p>
+        <p className="text-sm font-semibold md:font-bold mb-2">
+          {title || 'فروشنده'}
+        </p>
         <div className="flex justify-between gap-2">
-          <div className="aspect-square w-9 lg:h-9 rounded-lg mt-2">
+          <div className="aspect-square w-9 md:h-9 rounded-lg mt-2">
             <Image
               src="/images/product-image.jpg"
               width={100}
@@ -29,7 +31,7 @@ const SingleCardSeller = ({ seller, title }: any) => {
           </div>
         </div>
         <div className="flex gap-2 text-green-500 mt-2">
-          <div className="aspect-square w-5 lg:h-5 rounded-lg">
+          <div className="aspect-square w-5 md:h-5 rounded-lg">
             <RiAlignItemLeftLine size={20} />
           </div>
           <div>
@@ -37,7 +39,7 @@ const SingleCardSeller = ({ seller, title }: any) => {
           </div>
         </div>
         <div className="flex gap-2 border-b-2 border-gray-200 pb-2 mt-2 text-blue-400">
-          <div className="aspect-square w-5 lg:h-5 rounded-lg">
+          <div className="aspect-square w-5 md:h-5 rounded-lg">
             <HiOutlineShieldCheck size={20} />
           </div>
           <div>

@@ -1,10 +1,10 @@
 import { getCategories } from '@/api/endpoint';
 import CategoryItem from '@/layout/common/category/CategoryListItem';
 import { categorySlice } from '@/utils/utils';
-import { useEffect, useState } from 'react';
-import MegaMnuSection from './MegaMnuSection';
-import { HiOutlineChevronDown } from 'react-icons/hi';
 import { Menu, MenuHandler, MenuList } from '@material-tailwind/react';
+import { useEffect, useState } from 'react';
+import { HiOutlineChevronDown } from 'react-icons/hi';
+import MegaMnuSection from './MegaMnuSection';
 
 const MegaManu = () => {
   const [categoryList, setCategoryList] = useState([]);
@@ -29,7 +29,7 @@ const MegaManu = () => {
         placement="bottom-end"
       >
         <MenuHandler>
-          <div className="w-full flex cursor-pointer text-sm lg:text-md items-center py-1 px-2 gap-1">
+          <div className="w-full flex cursor-pointer text-sm md:text-md items-center py-1 px-2 gap-1">
             دسته بندی
             <HiOutlineChevronDown
               strokeWidth={2.5}
@@ -40,13 +40,13 @@ const MegaManu = () => {
           </div>
         </MenuHandler>
         <MenuList
-          className="w-8/12 max-xl:w-9/12 max-lg:w-full rounded-xl max-sm:hidden"
+          className="w-8/12 max-xl:w-9/12 max-md:w-full rounded-xl max-sm:hidden"
           placeholder={undefined}
           onPointerEnterCapture={undefined}
           onPointerLeaveCapture={undefined}
         >
           <div className="flex flex-row w-full min-h-96">
-            <div className="w-1/5 max-lg:w-2/6 bg-cyan-800 p-5">
+            <div className="w-1/5 max-md:w-2/6 bg-cyan-800 p-5">
               <ul
                 className="space-y-4 pt-500"
                 aria-labelledby="mega-menu-dropdown-button"
@@ -88,7 +88,7 @@ const MegaManu = () => {
         href="#"
         id="mega-menu-dropdown-button"
         data-dropdown-toggle="mega-menu-dropdown"
-        className={`flex items-center justify-between w-full font-normal  text-gray-400  hover:text-white text-sm border-b lg:w-[100px] md:hover:bg-transparent md:border-0 py-1 px-2 ${
+        className={`flex items-center justify-between w-full font-normal  text-gray-400  hover:text-white text-sm border-b md:w-[100px] md:hover:bg-transparent md:border-0 py-1 px-2 ${
           isMegaMenuOpen && 'text-white'
         }`}
         onClick={() => setIsMegaMenuOpen((prev) => !prev)}

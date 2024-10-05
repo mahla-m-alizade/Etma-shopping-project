@@ -15,10 +15,10 @@ const ProductTabs = ({ noneEffectiveParameter, memo }: any) => {
       <ul className="flex flex-wrap -mb-px">
         {tabs.map((item) => (
           <li
-            className={`inline-block p-4 rounded-t-lg border-b-2 ${
+            className={`inline-block p-2 md:p-4 rounded-t-lg border-b-2 font-semibold md:font-bold md:text-base ${
               activeTab === item
-                ? 'font-bold text-base  text-red-600 border-red-600'
-                : 'font-bold text-base text-gray-600'
+                ? 'text-red-600 border-red-600'
+                : ' text-gray-600'
             }`}
             onClick={() => setActiveTab(item)}
             key={item}
@@ -30,7 +30,7 @@ const ProductTabs = ({ noneEffectiveParameter, memo }: any) => {
       {activeTab === tabs[0] && (
         <div className="mt-8">
           <div className="text-right cursor-pointer">
-            <h3 className="font-bold text-base text-gray-700 dark:text-gray-300">
+            <h3 className="font-semibold text-sm text-gray-700 dark:text-gray-300">
               {tabs[0]}
             </h3>
           </div>
@@ -43,7 +43,7 @@ const ProductTabs = ({ noneEffectiveParameter, memo }: any) => {
       {activeTab === tabs[1] && (
         <div className="mt-8 w-12/12">
           <div className="text-right cursor-pointer">
-            <h3 className="font-bold text-base text-gray-700 dark:text-gray-300">
+            <h3 className="font-semibold text-sm text-gray-700 dark:text-gray-300">
               {tabs[1]}
             </h3>
           </div>
@@ -56,12 +56,12 @@ const ProductTabs = ({ noneEffectiveParameter, memo }: any) => {
       {activeTab === tabs[2] && (
         <div className="mt-8 w-12/12">
           <div className="text-right cursor-pointer">
-            <h3 className="font-bold text-base text-gray-700 dark:text-gray-300">
+            <h3 className="font-semibold text-sm text-gray-700 dark:text-gray-300">
               {tabs[2]}
             </h3>
           </div>
           <div>
-            <span className="font-bold text-gray-700 dark:text-gray-300 text-left">
+            <span className="font-bold text-xl text-gray-700 text-left">
               <ProductComment />
             </span>
           </div>

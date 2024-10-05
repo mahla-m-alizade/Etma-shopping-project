@@ -1,15 +1,15 @@
 'use client';
 import { getProduct } from '@/api/endpoint';
 import Breadcrumb from '@/components/common/Breadcrumb';
+import BestSeller from '@/components/product/BestSeller';
 import ProductDescription from '@/components/product/ProductDescription';
 import ProductFilter from '@/components/product/ProductFilter';
 import ProductGalleries from '@/components/product/ProductGalleries';
 import ProductInfo from '@/components/product/ProductInfo';
-import ProductSlider from '@/components/product/ProductSlider';
+import ProductRelated from '@/components/product/ProductRelated';
 import ProductStatus from '@/components/product/ProductStatus';
 import ProductTabs from '@/components/product/ProductTabs';
 import Sellers from '@/components/product/Sellers';
-import SingleCardSeller from '@/components/product/SingleCardSeller';
 import { isEffectiveInPriceProductParameter } from '@/utils/utils';
 import { useParams } from 'next/navigation';
 import { useEffect, useState } from 'react';
@@ -44,12 +44,12 @@ export default function Store() {
   }, [productListParam, product, hasFilterSeller])
 
   return (
-    <div className="w-11/12 lg:w-9/12 mx-auto flex flex-col justify-center mt-10 lg:mt-4 min-h-96">
-      <div className="flex w-full flex-col lg:flex-row gap-4 mt-4">
-        <div className="w-12/12 lg:w-9/12">
-          <div className='w-12/12 flex flex-col lg:flex-row gap-4'>
+    <div className="w-11/12 md:w-9/12 mx-auto flex flex-col justify-center mt-4 md:mt-4 min-h-96">
+      <div className="flex flex-col md:flex-row gap-4 mt-4">
+        <div className="w-12/12 md:w-9/12">
+          <div className='w-12/12 flex flex-col md:flex-row gap-4'>
             <ProductGalleries main={product?.productMaster?.MainPhotoLink} />
-            <div className="w-full lg:w-8/12 flex flex-col gap-y-4">
+            <div className="w-full md:w-8/12 flex flex-col gap-y-4">
               <Breadcrumb />
               <ProductInfo name={product?.productMaster?.Name} id={product?.productMaster?.ID} />
               <ProductStatus isAvailable={product?.sellerDetail.length} />
@@ -60,21 +60,9 @@ export default function Store() {
           <Sellers sellers={sellers} hasFilterSeller={hasFilterSeller} handleFilterSeller={() => setHasFilterSeller(prev => !prev)} />
           <ProductTabs memo={product?.productMaster?.Memo} noneEffectiveParameter={isEffectiveInPriceProductParameter(product?.productParameter, false)} />
         </div>
-        {
-          bestSeller && (
-            <div className="hidden md:block w-auto w-12/12 lg:w-3/12">
-              <SingleCardSeller seller={bestSeller} />
-            </div>
-          )
-        }
+        <BestSeller bestSeller={bestSeller} />
       </div>
-      <div>
-        {
-          product?.groupDetail?.map(({ ProductGroup, Name, ID }) => (
-            <ProductSlider title={Name} key={ID} productGroup={ProductGroup} />
-          ))
-        }
-      </div>
+      <ProductRelated product={product} />
     </div>
   );
 }

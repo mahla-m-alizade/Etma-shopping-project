@@ -45,25 +45,25 @@ export default function Products() {
 
   return (
     <div>
-      <div className="flex flex-col justify-center mx-4 lg:mx-44">
+      <div className="flex flex-col justify-center mx-4 md:mx-44">
         <div className="w-full">
-          <div className="flex items-baseline justify-between border-b border-gray-300 lg:pb-6 lg:pt-12 pt-8 pb-2">
-            <h1 className="text-lg lg:text-2xl font-bold tracking-tight text-cyan-800  mt-0">
+          <div className="flex items-baseline justify-between border-b border-gray-300 md:pb-6 md:pt-12 pt-8 pb-2">
+            <h1 className="text-lg md:text-2xl font-bold tracking-tight text-cyan-800  mt-0">
               پوشاک
             </h1>
             <div className="flex items-right">
               <button
                 type="button"
-                className="p-2 text-sm text-cyan-800 inline-flex items-center lg:border-2 lg:border-cyan-700 gap-2"
+                className="p-2 text-sm text-cyan-800 inline-flex items-center md:border-2 md:border-cyan-700 gap-2"
                 onClick={() => setFilterProductDialogOpen((prev) => !prev)}
               >
-                <span className="hidden lg:block">{` ${isFilterProductDialogOpen ? 'عدم' : ''} نمایش فیلتر`}</span>
+                <span className="hidden md:block">{` ${isFilterProductDialogOpen ? 'عدم' : ''} نمایش فیلتر`}</span>
                 <FaFilter />
               </button>
             </div>
           </div>
-          <section aria-labelledby="products-heading" className="lg:pt-6 pt-1">
-            <div className="grid grid-cols-1 gap-x-8 gap-y-10 lg:grid-cols-4">
+          <section aria-labelledby="products-heading" className="md:pt-6 pt-1">
+            <div className="grid grid-cols-1 gap-x-8 gap-y-10 md:grid-cols-4">
               {isFilterProductDialogOpen && (
                 <FilterProductSection
                   productListParam={productListParam}
@@ -76,7 +76,7 @@ export default function Products() {
                   filters={filters}
                 />
               )}
-              <div className="lg:col-span-3">
+              <div className="md:col-span-3">
                 <div className="bg-white">
                   <div className="mx-auto">
                     <ProductList

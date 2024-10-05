@@ -14,7 +14,7 @@ const FilterProductDialog = ({
 }: any) => {
   return (
     <div
-      className="z-40 h-full lg:hidden bg-white fixed inset-0 py-8 px-4"
+      className="z-40 h-full md:hidden bg-white fixed inset-0 py-8 px-4"
       role="dialog"
       aria-modal="true"
     >

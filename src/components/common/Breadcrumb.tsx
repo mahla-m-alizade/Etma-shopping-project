@@ -7,9 +7,9 @@ const Breadcrumb = () => {
     { title: 'پژو', icon: '/' }
   ];
   return (
-    <div className="w-12/12 lg:w-3/12">
+    <div className="w-12/12 md:w-3/12">
       <nav
-        className="flex text-gray-700 rounded-lg dark:bg-gray-800"
+        className="flex justify-center sm:justify-start text-gray-700 rounded-lg dark:bg-gray-800"
         aria-label="Breadcrumb"
       >
         <ol className="inline-flex items-center space-x-1 md:space-x-2 rtl:space-x-reverse">

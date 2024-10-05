@@ -1,8 +1,7 @@
 import Link from 'next/link';
 import React, { useEffect, useRef, useState } from 'react';
+import { MdOutlineFormatListBulleted } from 'react-icons/md';
 import SidebarLinkGroup from './SidebarLinkGroup';
-import { CiViewList } from 'react-icons/ci';
-import { MdOutlineFormatListBulleted } from "react-icons/md";
 
 interface SidebarProps {
   sidebarOpen: boolean;
@@ -58,7 +57,7 @@ const Sidebar = ({ sidebarOpen, setSidebarOpen }: SidebarProps) => {
   return (
     <div
       ref={sidebar}
-      className={`absolute left-0 top-0 z-9999 flex h-screen w-72.5 flex-col overflow-y-hidden bg-gray-900 duration-300 ease-linear dark:bg-boxdark lg:static lg:translate-x-0 ${
+      className={`absolute left-0 top-0 z-9999 flex h-screen w-72.5 flex-col overflow-y-hidden bg-gray-900 duration-300 ease-linear dark:bg-boxdark md:static md:translate-x-0 ${
         sidebarOpen ? 'translate-x-0' : '-translate-x-full'
       }`}
     >
@@ -67,7 +66,7 @@ const Sidebar = ({ sidebarOpen, setSidebarOpen }: SidebarProps) => {
         onClick={() => setSidebarOpen(!sidebarOpen)}
         aria-controls="sidebar"
         aria-expanded={sidebarOpen}
-        className="block lg:hidden"
+        className="block md:hidden"
       >
         <svg
           className="fill-current"
@@ -86,7 +85,7 @@ const Sidebar = ({ sidebarOpen, setSidebarOpen }: SidebarProps) => {
       {/* <!-- SIDEBAR HEADER --> */}
       <div className="no-scrollbar flex flex-col overflow-y-auto duration-300 ease-linear">
         {/* <!-- Sidebar Menu --> */}
-        <nav className="mt-5 py-4 px-4 lg:mt-9 lg:px-6">
+        <nav className="mt-5 py-4 px-4 md:mt-9 md:px-6">
           {/* <!-- Menu Group --> */}
           <div>
             <h3 className="mb-4 ml-4 text-sm font-semibold text-bodydark2">
@@ -194,7 +193,7 @@ const Sidebar = ({ sidebarOpen, setSidebarOpen }: SidebarProps) => {
                     pathname.includes('tables') && 'bg-graydark dark:bg-meta-4'
                   }`}
                 >
-                  <MdOutlineFormatListBulleted size={24}/>
+                  <MdOutlineFormatListBulleted size={24} />
                   لیست محصولات
                 </Link>
               </li>

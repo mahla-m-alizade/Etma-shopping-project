@@ -1,7 +1,7 @@
 const ProductComment = () => {
   return (
     <div className="min-h-64">
-      <section className="bg-white dark:bg-gray-900 py-4 lg:py-4 antialiased">
+      <section className="bg-white dark:bg-gray-900 py-4 md:py-4 antialiased">
         <div className="">
           <form className="mb-6">
             <div className="py-2 px-4 mb-4 bg-white rounded-lg rounded-t-lg border border-gray-200 dark:bg-gray-800 dark:border-gray-700">
@@ -120,7 +120,7 @@ const ProductComment = () => {
               </button>
             </div>
           </article>
-          <article className="p-6 mb-3 ml-6 lg:ml-12 text-base bg-white rounded-lg dark:bg-gray-900">
+          <article className="p-6 mb-3 ml-6 md:ml-12 text-base bg-white rounded-lg dark:bg-gray-900">
             <footer className="flex justify-between items-center mb-2">
               <div className="flex items-center">
                 <p className="inline-flex items-center mr-3 text-sm text-gray-900 dark:text-white font-semibold">

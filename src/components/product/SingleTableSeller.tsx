@@ -7,7 +7,7 @@ const SingleTableSeller = ({ seller }: any) => {
   return (
     <div className="h-20 border border-1 border-gray-300 flex text-gray-300 px-4 bg-gray-100 justify-between">
       <div className="w-2/12 flex justify-right items-center">
-        <div className="aspect-square w-9 lg:h-9 rounded-lg mt-2 flex flex-row gap-4">
+        <div className="aspect-square w-9 md:h-9 rounded-lg mt-2 flex flex-row gap-4">
           <Image
             src="/images/product-image.jpg"
             width={100}
@@ -19,7 +19,7 @@ const SingleTableSeller = ({ seller }: any) => {
         <p className="text-sm text-gray-800">اتما شاپ</p>
       </div>
       <div className="w-auto flex justify-center items-center gap-2 text-blue-600">
-        <div className="aspect-square w-7 lg:h-7 rounded-lg">
+        <div className="aspect-square w-7 md:h-7 rounded-lg">
           <HiOutlineTruck size={28} />
         </div>
         <div>
@@ -27,7 +27,7 @@ const SingleTableSeller = ({ seller }: any) => {
         </div>
       </div>
       <div className="w-5/12 flex justify-start items-center gap-2 text-green-600">
-        <div className="aspect-square w-7 lg:h-7 rounded-lg">
+        <div className="aspect-square w-7 md:h-7 rounded-lg">
           <RiAlignItemLeftLine size={28} />
         </div>
         <div>

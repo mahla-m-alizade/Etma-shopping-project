@@ -7,7 +7,7 @@ const ProductFilter = ({ product, productListParam, handleFilter }: any) => {
   const selectedItems = productListParam.map(({ id }) => id);
 
   return (
-    <div className="flex items-center justify-start py-5 border-y-2 border-gray-100 gap-2 flex-col lg:flex-row">
+    <div className="flex items-center justify-start py-5 border-y-2 border-gray-100 gap-2 flex-col md:flex-row">
       <span className="font-bold text-sm text-gray-700 dark:text-gray-300">
         فیلتر محصول:
       </span>
