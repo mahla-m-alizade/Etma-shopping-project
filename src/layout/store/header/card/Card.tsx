@@ -45,7 +45,7 @@ const Card = () => {
                 placement="bottom-start"
               >
                 <MenuHandler>
-                  <div className="flex items-center space-x-3 w-full pb-6 max-sm:hidden">
+                  <div className="flex items-center space-x-3 w-full pb-7 max-md:pb-5 max-sm:hidden">
                     <div slot="icon" className="relative">
                       <CardCount />
                       <CardIcon />
