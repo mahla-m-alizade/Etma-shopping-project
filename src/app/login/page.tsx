@@ -1,10 +1,9 @@
-import SignInUp from '@/components/auth/SignInUp'
-import React from 'react'
+import SignInUp from '@/components/auth/SignInUp';
 
 export default function Page() {
   return (
-    <div className='flex items-center justify-center min-h-screen'>
-        <SignInUp/>
+    <div className="flex items-center justify-center min-h-screen">
+      <SignInUp />
     </div>
-  )
+  );
 }

@@ -4,3 +4,5 @@ export const getProductUrl = '/services/v0/General/SalesManagement/SpGetProductP
 export const getCategoriesUrl = '/services/v0/General/SalesManagement/SpGetCategoryList';
 export const getFiltersUrl = '/services/v0/General/SalesManagement/SpGetProductParametr';
 export const getGeoUrl = '/services/v0/General/SalesManagement/SpGetLocationParam';
+export const getGroupsUrl = '/services/v0/General/SalesManagement/SpGetMainPage';
+export const handleSendAndCheckMessageUrl = '/services/v0/General/SalesManagement/SpSendAndCheckMessage';

@@ -32,6 +32,6 @@
     "src/api/data.js",
     "src/utils/urls.js",
     "src/utils/utils.js"
-, "src/app/(store)/category/[categoryId]/[productId]/page.js"  ],
+, "src/app/(store)/category/[categoryId]/[productId]/page.js", "src/components/modal/LoginModal.js"  ],
   "exclude": ["node_modules"]
 }

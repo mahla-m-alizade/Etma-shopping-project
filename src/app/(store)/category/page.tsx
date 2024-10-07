@@ -1,8 +1,21 @@
 'use client';
 
+import { getGroups } from '@/api/endpoint';
 import ProductSlider from '@/components/product/ProductSlider';
+import { useEffect, useState } from 'react';
 
 export default function Store() {
+  const [groups, setGroups] = useState([]);
+
+  useEffect(() => {
+    (async () => {
+      const result = await getGroups();
+      setGroups(result);
+    })();
+  }, []);
+
+  console.log({ groups });
+
   const productGroup = [
     {
       imageUrl: `https://static.etma.ir/UserFiles/etmashop/Images/Banner/202311131419284802.png?w=70&h=70`,
@@ -75,18 +88,9 @@ export default function Store() {
           </h1>
         </div>
         <div className="mt-4">
-          <ProductSlider
-            title="دسته بندی نوع اول"
-            productGroup={productGroup}
-          />
-          <ProductSlider
-            title="دسته بندی نوع دوم"
-            productGroup={productGroup}
-          />
-          <ProductSlider
-            title="دسته بندی نوع سوم"
-            productGroup={productGroup}
-          />
+          {groups.map(({ Name, ProductGroup }) => (
+            <ProductSlider title={Name} productGroup={ProductGroup} />
+          ))}
         </div>
       </div>
     </div>

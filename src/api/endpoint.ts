@@ -3,16 +3,20 @@ import {
   getCategoriesBff,
   getFiltersBff,
   getGeoBff,
+  getGroupsBff,
   getProductBff,
-  getProductsBff
+  getProductsBff,
+  handleLoginBff
 } from './bff';
 import {
   getBusinessData,
   getCategoriesData,
   getFiltersData,
   getGeoData,
+  getGroupsData,
   getProductData,
-  getProductsData
+  getProductsData,
+  handleLoginData
 } from './data';
 import { post } from './fetch';
 import {
@@ -20,8 +24,11 @@ import {
   getCategoriesUrl,
   getFiltersUrl,
   getGeoUrl,
+  getGroupsUrl,
   getProductsUrl,
-  getProductUrl
+  getProductUrl,
+  handleLoginUrl,
+  handleSendAndCheckMessageUrl
 } from './urls';
 
 export const getBusiness = async (data = {}) => {
@@ -104,4 +111,34 @@ export const getGeo = async (data = {}) => {
   );
 
   return getGeoBff(result);
+};
+
+export const getGroups = async (data = {}) => {
+  const { result } = await post(
+    `${process.env.NEXT_PUBLIC_API_URL}${getGroupsUrl}`,
+    {
+      ...getGroupsData,
+      ...data
+    },
+    {
+      Authorization: `${process.env.NEXT_PUBLIC_API_AUTH_TOKEN}`
+    }
+  );
+
+  return getGroupsBff(result);
+};
+
+export const handleLogin = async (data = {}) => {
+  const { result } = await post(
+    `${process.env.NEXT_PUBLIC_API_URL}${handleSendAndCheckMessageUrl}`,
+    {
+      ...handleLoginData,
+      ...data
+    },
+    {
+      Authorization: `${process.env.NEXT_PUBLIC_API_AUTH_TOKEN}`
+    }
+  );
+
+  return handleLoginBff(result);
 };

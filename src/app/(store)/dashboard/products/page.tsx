@@ -1,19 +1,17 @@
-import ProductTable from '@/components/dashboard/product-list/product-table'
+import ProductTable from '@/components/dashboard/product-list/product-table';
 import Link from 'next/link';
-import React from 'react'
-import { IoMdAddCircle } from "react-icons/io";
+import { IoMdAddCircle } from 'react-icons/io';
 
 export default function Page() {
   return (
-    <div className='text-black'>
-    <div className='flex items-center justify-between'>
-    <h1>لیست محصولات</h1>
-   <Link href="products/addproduct">
-     <IoMdAddCircle size={26} className=' text-green-600'/>
-   </Link>
-
+    <div className="text-black">
+      <div className="flex items-center justify-between">
+        <h1>لیست محصولات</h1>
+        <Link href="products/addproduct">
+          <IoMdAddCircle size={26} className=" text-green-600" />
+        </Link>
+      </div>
+      <ProductTable />
     </div>
-    <ProductTable/>
-    </div>
-  )
+  );
 }

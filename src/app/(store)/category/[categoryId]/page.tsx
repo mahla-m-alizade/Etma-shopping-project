@@ -8,7 +8,7 @@ import { FaFilter } from 'react-icons/fa';
 
 export default function Products() {
   const [isFilterProductDialogOpen, setFilterProductDialogOpen] =
-    useState(false);
+    useState(true);
   const [filters, setFilters] = useState([]);
 
   useEffect(() => {

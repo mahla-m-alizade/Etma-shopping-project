@@ -1,9 +1,11 @@
+import { useMediaQueryWrapper } from '@/hooks/useBreakpoints';
 import { Key, useState } from 'react';
 import ToggleFilter from '../filters/ToggleFilter';
 import SellersItem from './SellersItem';
 
 const Sellers = ({ sellers, hasFilterSeller, handleFilterSeller }: any) => {
-  const [showAll, setShowAll] = useState(false);
+  const isMobile = useMediaQueryWrapper();
+  const [showAll, setShowAll] = useState(!isMobile);
 
   const sellersItems = showAll ? sellers : sellers?.slice(0, 1);
   return (
@@ -28,7 +30,7 @@ const Sellers = ({ sellers, hasFilterSeller, handleFilterSeller }: any) => {
             <SellersItem seller={seller} key={index} index={index} />
           ))}
         </div>
-        {sellers?.length > 1 && (
+        {isMobile && sellers?.length > 1 && (
           <div>
             <button
               className="bg-blue-500 text-white py-2 px-4 w-full text-sm font-medium rounded-lg"

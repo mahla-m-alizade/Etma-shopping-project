@@ -2,7 +2,7 @@
 export const getBusinessBff = async (data) => {
   // { ID, Datetime, Name, IconLink, Type, Link, IsDeleted }
   return data?.map(
-    ({ ID, Datetime, Name, IconLink, Type, Link, IsDeleted }) => {
+    ({ Name, IconLink, Link }) => {
       return {
         backGround: 'bg-cyan-800',
         imgSrc: IconLink || '/images/businessCard/phone.png',
@@ -135,4 +135,16 @@ export const getGeoBff = async (data) => {
       }
     },
   );
+};
+
+export const getGroupsBff = async (data) => {
+  return data.map(({ GroupDetail }) => {
+    return {
+      groupDetail: JSON.parse(GroupDetail) || []
+    }
+  })[0].groupDetail
+};
+
+export const handleLoginBff = async (data) => {
+  return data
 };

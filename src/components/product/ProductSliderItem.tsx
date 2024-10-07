@@ -1,7 +1,7 @@
 import Image from 'next/image';
 import Link from 'next/link';
 
-const ProductSliderItem = ({ imageUrl, title, url }: any) => {
+const ProductSliderItem = ({ imageUrl, title, url, PriceMemu }: any) => {
   return (
     <Link href={url} className="w-full h-full">
       <div className="relative text-center m-4 h-48 w-48">
@@ -18,7 +18,7 @@ const ProductSliderItem = ({ imageUrl, title, url }: any) => {
         <div>
           <div>
             <p className="text-center text-sm font-medium text-gray-700 rounded-lg py-1 w-full">
-              3,000,000 تومان
+              {`${PriceMemu} تومان`}
             </p>
           </div>
         </div>
