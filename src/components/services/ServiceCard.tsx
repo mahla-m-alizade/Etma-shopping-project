@@ -34,7 +34,7 @@ const ServiceCard: FC<ServiceCardProps> = ({
           </div>
         </div>
         <div className="w-full mt-2 md:mb-2">
-          <p className="inline-block text-center w-full text-sm md:text-xl font-sans font-semibold leading-snug tracking-normal antialiased">
+          <p className="inline-block text-center w-full text-sm md:text-base font-light">
             {title}
           </p>
         </div>

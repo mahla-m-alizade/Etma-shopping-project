@@ -1,21 +1,22 @@
 'use client';
-import { HiOutlineUserCircle } from 'react-icons/hi';
-import { useState } from 'react';
-import { Menu, MenuHandler, MenuList } from '@material-tailwind/react';
+import LoginModal from '@/components/modal/LoginModal';
+import { Button, Menu, MenuHandler, MenuList } from '@material-tailwind/react';
 import Link from 'next/link';
+import { useState } from 'react';
+import { HiOutlineUserCircle } from 'react-icons/hi';
 
 const AuthButton = () => {
-  const [isOpen, setOpen] = useState(false);
   const [openMenu, setOpenMenu] = useState(false);
+  const [isOpen, handleOpen] = useState(false);
   return (
-    <div className="w-full flex mt-2 max-sm:hidden">
-      <div className="flex flex-row cursor-pointer truncate p-2 pt-3 rounded">
+    <div className="w-full h-full flex max-sm:hidden gap-4">
+      <div className="flex flex-row cursor-pointer truncate rounded h-auto">
         <Menu open={openMenu} handler={setOpenMenu} placement="bottom">
           <MenuHandler>
             <div>
               <HiOutlineUserCircle
                 size={31}
-                className="h-8 text-gray-100  hover:text-white"
+                className="h-auto text-gray-100  hover:text-white mt-2"
               />
             </div>
           </MenuHandler>
@@ -44,6 +45,21 @@ const AuthButton = () => {
           </MenuList>
         </Menu>
       </div>
+      <div className="h-full flex items-center">
+        <Button
+          variant="text"
+          className="border border-white w-20 h-10 text-white text-base font-medium p-0"
+          onClick={() => handleOpen(true)}
+        >
+          ورود
+        </Button>
+      </div>
+      <LoginModal
+        isOpen={isOpen}
+        handleOpen={(value: boolean | ((prevState: boolean) => boolean)) =>
+          handleOpen(value)
+        }
+      />
     </div>
   );
 };

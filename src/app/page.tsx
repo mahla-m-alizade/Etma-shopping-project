@@ -9,7 +9,7 @@ export default function Home() {
       }}
     >
       <div className="container mx-auto px-[12px] md:px-24 xl:px-12 max-w-[550px] flex items-center align-center justify-center flex-col">
-        <h1 className="text-black text-center text-blue-1 md:text-2xl pt-10 pb-16 md:pt-10 md:pb-14 font-sans font-bold text-xl">
+        <h1 className="text-black text-center text-blue-1 md:text-2xl pt-10 pb-16 md:pt-10 md:pb-14 font-bold text-xl">
           محصولات ما
         </h1>
       </div>

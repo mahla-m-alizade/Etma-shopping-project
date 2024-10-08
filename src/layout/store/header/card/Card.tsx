@@ -28,7 +28,7 @@ const Card = () => {
     <div className="w-full">
       <div className="md:p-3">
         <div className="flex h-0 justify-center">
-          <div className="relative top-9">
+          <div className="relative top-0">
             <div className="flex flex-row cursor-pointer truncate p-2 pt-3 rounded">
               <div
                 className="flex items-center space-x-3 w-full pb-4 sm:hidden"
@@ -45,7 +45,7 @@ const Card = () => {
                 placement="bottom-start"
               >
                 <MenuHandler>
-                  <div className="flex items-center space-x-3 w-full pb-7 max-md:pb-5 max-sm:hidden">
+                  <div className="flex items-center space-x-3 w-full max-md:pb-5 max-sm:hidden">
                     <div slot="icon" className="relative">
                       <CardCount />
                       <CardIcon />
@@ -70,7 +70,7 @@ const Card = () => {
             </div>
           </div>
         </div>
-        <div className="h-32"></div>
+        <div className="h-14"></div>
       </div>
       <Drawer
         placement="bottom"

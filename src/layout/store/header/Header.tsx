@@ -16,10 +16,10 @@ const Header = () => {
           <Search />
         </div>
         <div className="flex w-1/12 items-center">
-          <div className="">
+          <div>
             <AuthButton />
           </div>
-          <div className="">
+          <div>
             <Card />
           </div>
         </div>
