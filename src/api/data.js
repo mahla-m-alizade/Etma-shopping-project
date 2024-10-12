@@ -55,14 +55,9 @@ export const getGroupsData = {
 };
 
 export const handleLoginData = {
-  actcode: 3,
-  Mobile: "09306885720",
-  Message: "تست پیامک******",
-  TypeMessage: 1,
-  DeviceType: 1,
-  IdSelected: 55,
-  Param: 647152,
   AppToken: "FC7501D5-23CC-4BC7-BB6B-93F3A00076D0",
   UserID: 0,
-  LnID: 1
+  LnID: 1,
+  TypeMessage: 1,
+  DeviceType: 1,
 };

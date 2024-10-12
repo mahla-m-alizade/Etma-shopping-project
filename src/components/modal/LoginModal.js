@@ -1,3 +1,4 @@
+import { handleLogin } from '@/api/endpoint';
 import {
   Button,
   Dialog,
@@ -9,23 +10,60 @@ import {
 } from '@material-tailwind/react';
 import { useState } from 'react';
 import { FaPhoneAlt } from 'react-icons/fa';
-
+import ReactOtpInput from 'react-otp-input';
 
 const LoginModal = ({ isOpen, handleOpen }) => {
   const [isOtpStep, setOtpStep] = useState(false);
   const [phone, setPhone] = useState('');
+  const [otp, setOtp] = useState('');
+  const [otpInfo, setOtpInfo] = useState({});
+  const [authInfo, setAuthInfo] = useState();
+  const [loading, setLoading] = useState(false);
 
-  const handleLogin = () => {
-
+  const handleSendCode = async () => {
+    setLoading(true);
+    const res = await handleLogin({
+      actcode: 2,
+      Message: "تست پیامک******",
+      Mobile: phone,
+    })
+    setOtpInfo(res);
+    console.log(res)
+    if (res?.ID) {
+      setOtpStep(true);
+    }
+    setLoading(false);
   }
+
+  const handleAuth = async () => {
+    setLoading(true);
+    const res = await handleLogin({
+      actcode: 3,
+      Mobile: phone,
+      Param: otp,
+      IdSelected: otpInfo.ID
+    })
+    setAuthInfo(res);
+    console.log(res)
+    if (res.status) {
+      handleOpen(false);
+      const tokenString = JSON.stringify({
+        AccountToken: res.requestBody.AccountToken,
+        AppToken: res.requestBody.AppToken
+      });
+      document.cookie = `tokens=${tokenString}; path=/; expires=Fri, 31 Dec 9999 23:59:59 GMT`;
+    }
+    setLoading(false);
+  }
+
   return (
-    <Dialog open={isOpen} handler={() => handleOpen(false)} className='w-3/12'>
+    <Dialog open={isOpen} handler={() => handleOpen(false)} className='w-[26rem]'>
       <DialogHeader>
         <Typography variant="h5" className='text-gray-700 text-base'>
           ورود / ثبت نام
         </Typography>
       </DialogHeader>
-      <DialogBody divider className="grid place-items-center gap-4 h-32">
+      <DialogBody divider className="grid place-items-center gap-4 h-auto">
         {
           !isOtpStep && (
             <div className="w-10/12" dir='ltr'>
@@ -36,55 +74,31 @@ const LoginModal = ({ isOpen, handleOpen }) => {
         }
         {
           isOtpStep && (
-            <div class="flex flex-col items-center space-y-4">
-              <p class="text-sm text-slate-600">6 رقم کد ارسالی به شماره <span class="font-bold">{phone}</span>وارد کنید.</p>
-              <div class="flex items-center space-x-2">
-                <input
-                  type="text"
-                  maxlength="1"
-                  class="w-10 h-10 bg-transparent text-center placeholder:text-slate-400 text-slate-700 text-lg border border-slate-200 rounded-md transition duration-300 ease focus:outline-none focus:border-slate-400 hover:border-slate-300 shadow-sm focus:shadow"
-                  oninput="handleChange(this, 0)"
-                  onkeydown="handleBackspace(event, 0)"
-                />
-                <input
-                  type="text"
-                  maxlength="1"
-                  class="w-10 h-10 bg-transparent text-center placeholder:text-slate-400 text-slate-700 text-lg border border-slate-200 rounded-md transition duration-300 ease focus:outline-none focus:border-slate-400 hover:border-slate-300 shadow-sm focus:shadow"
-                  oninput="handleChange(this, 1)"
-                  onkeydown="handleBackspace(event, 1)"
-                />
-                <input
-                  type="text"
-                  maxlength="1"
-                  class="w-10 h-10 bg-transparent text-center placeholder:text-slate-400 text-slate-700 text-lg border border-slate-200 rounded-md transition duration-300 ease focus:outline-none focus:border-slate-400 hover:border-slate-300 shadow-sm focus:shadow"
-                  oninput="handleChange(this, 2)"
-                  onkeydown="handleBackspace(event, 2)"
-                />
-                <span class="text-2xl mx-2 text-slate-700">-</span>
-                <input
-                  type="text"
-                  maxlength="1"
-                  class="w-10 h-10 bg-transparent text-center placeholder:text-slate-400 text-slate-700 text-lg border border-slate-200 rounded-md transition duration-300 ease focus:outline-none focus:border-slate-400 hover:border-slate-300 shadow-sm focus:shadow"
-                  oninput="handleChange(this, 3)"
-                  onkeydown="handleBackspace(event, 3)"
-                />
-                <input
-                  type="text"
-                  maxlength="1"
-                  class="w-10 h-10 bg-transparent text-center placeholder:text-slate-400 text-slate-700 text-lg border border-slate-200 rounded-md transition duration-300 ease focus:outline-none focus:border-slate-400 hover:border-slate-300 shadow-sm focus:shadow"
-                  oninput="handleChange(this, 4)"
-                  onkeydown="handleBackspace(event, 4)"
-                />
-                <input
-                  type="text"
-                  maxlength="1"
-                  class="w-10 h-10 bg-transparent text-center placeholder:text-slate-400 text-slate-700 text-lg border border-slate-200 rounded-md transition duration-300 ease focus:outline-none focus:border-slate-400 hover:border-slate-300 shadow-sm focus:shadow"
-                  oninput="handleChange(this, 5)"
-                  onkeydown="handleBackspace(event, 5)"
+            <div className="flex flex-col items-center space-y-4">
+              <p className="text-sm text-slate-600">6 رقم کد ارسالی به شماره <span className="font-bold py-2">{phone}</span>وارد کنید.</p>
+              {
+                authInfo?.Msg && (
+                  <p className="text-sm text-right text-red-500">{authInfo?.Msg}</p>
+                )
+              }
+              <div className="flex items-center space-x-2" dir='ltr'>
+                <ReactOtpInput
+                  value={otp}
+                  onChange={setOtp}
+                  numInputs={6}
+                  renderSeparator={<span>-</span>}
+                  inputStyle={{
+                    border: '1px #155e75 solid',
+                    width: '30px',
+                    height: '35px',
+                    color: 'black',
+                    borderRadius: '50'
+                  }}
+                  renderInput={(props) => <input {...props} />}
                 />
               </div>
-              <p class="text-xs text-slate-400 mt-4">
-                کد را دریافت نکردید? <span class="font-bold cursor-pointer" onClick={() => setOtpStep(false)}>ارسال دوباره</span>
+              <p className="text-xs text-gray-500 mt-4 mb-4">
+                کد را دریافت نکردید? <span className="font-bold cursor-pointer" onClick={() => setOtpStep(false)}>ارسال دوباره</span>
               </p>
             </div>
           )
@@ -95,7 +109,7 @@ const LoginModal = ({ isOpen, handleOpen }) => {
           بستن
         </Button>
         {!isOtpStep && (
-          <Button className="bg-cyan-700" onClick={() => setOtpStep(true)}>
+          <Button className="bg-cyan-700 disabled:bg-gray-600" onClick={() => handleSendCode(true)} disabled={phone.length < 11} loading={loading}>
             تایید و ادامه
           </Button>
         )
@@ -103,7 +117,7 @@ const LoginModal = ({ isOpen, handleOpen }) => {
         }
         {
           isOtpStep && (
-            <Button className="bg-cyan-700" onClick={handleLogin}>
+            <Button className="bg-cyan-700" onClick={handleAuth}>
               ورود
             </Button>
           )

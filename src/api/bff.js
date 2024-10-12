@@ -146,5 +146,12 @@ export const getGroupsBff = async (data) => {
 };
 
 export const handleLoginBff = async (data) => {
-  return data
+  return data.map(({ Status, Msg, ID, RequestBody }) => {
+    return {
+      status: Status,
+      Msg,
+      ID,
+      requestBody: JSON.parse(RequestBody)?.[0] || [],
+    }
+  })[0]
 };
