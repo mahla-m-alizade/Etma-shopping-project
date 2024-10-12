@@ -83,7 +83,7 @@ const FooterMobile = () => {
          placement="bottom"
          open={open}
          onClose={closeDrawer}
-         className={` bg-cyan-800 ${open && '!h-fit !max-h-fit block bottom-20 p-4'} absolote`}
+         className={` bg-white ${open && '!h-fit !max-h-fit block bottom-20 p-4'} absolote`}
          placeholder={undefined}
          onPointerEnterCapture={undefined}
          onPointerLeaveCapture={undefined}

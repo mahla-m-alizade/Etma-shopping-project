@@ -53,7 +53,7 @@ const Card = () => {
                   </div>
                 </MenuHandler>
                 <MenuList
-                  className="min-h-60 min-w-[300px] shadow-xl"
+                  className="min-h-60 min-w-[300px] shadow-xl !top-[97px]"
                   placeholder={undefined}
                   onPointerEnterCapture={(event: any) =>
                     console.log('Pointer enter capture:', event)
@@ -76,7 +76,7 @@ const Card = () => {
         placement="bottom"
         open={open}
         onClose={closeDrawer}
-        className={` bg-cyan-800 fixed mb-20 ${open && '!h-fit !max-h-fit p-10 !z-[9999]'} sm:hidden z-0`}
+        className={` bg-white fixed mb-20 ${open && '!h-fit !max-h-fit p-10 !z-[9999]'} sm:hidden z-0`}
         placeholder={undefined}
         onPointerEnterCapture={(event: any) =>
           console.log('Pointer enter capture:', event)
