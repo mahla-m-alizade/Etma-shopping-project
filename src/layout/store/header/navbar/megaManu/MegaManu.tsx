@@ -58,7 +58,7 @@ const MegaManu = () => {
                       title={title}
                       id={id}
                       isIconAfter={true}
-                      onClick={() => {
+                      onMouseEnter={() => {
                         setSelectedCategoryId(id);
                       }}
                     />

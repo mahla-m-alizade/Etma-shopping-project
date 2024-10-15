@@ -25,7 +25,7 @@ const FooterMobile = () => {
       id: 2,
       title: 'گروه',
       icon: <HiOutlineViewGrid size={24} />,
-      link: '/dashboard'
+      link: '/category'
     },
     {
       id: 3,
@@ -61,6 +61,16 @@ const FooterMobile = () => {
       document.body.style.paddingBottom = "0px"; // حذف padding در unmount
     };
   }, []);
+  useEffect(() => {
+    if (open) {
+      document.body.classList.add('overflow-hidden');
+    } else {
+      document.body.classList.remove('overflow-hidden');
+    }
+    return () => {
+      document.body.classList.remove('overflow-hidden');
+    };
+  }, [open]);
   return (
    <div className='sm:hidden'>
      <div className="h-20 bg-gray-900 flex items-center justify-center gap-1 px-4 fixed right-0 left-0 bottom-0">
@@ -83,12 +93,14 @@ const FooterMobile = () => {
          placement="bottom"
          open={open}
          onClose={closeDrawer}
-         className={` bg-white ${open && '!h-fit !max-h-fit block bottom-20 p-4'} absolote`}
+         className={` bg-white fixed ${open && '!h-fit !max-h-fit block bottom-20 p-4 rounded-t-xl'} absolote`}
          placeholder={undefined}
          onPointerEnterCapture={undefined}
          onPointerLeaveCapture={undefined}
          children={<CategoryDrawer />}
-         overlay={false}
+         overlayProps={{
+          className: "custom-height",
+        }}
        />
    </div>
   );

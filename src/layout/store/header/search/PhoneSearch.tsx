@@ -41,10 +41,12 @@ export default function PhoneSearch() {
         placement="bottom"
         open={open}
         onClose={closeDrawer}
-        className={` bg-white fixed mb-20 ${open && '!h-fit !max-h-[300px] p-5 !z-[9999]'} sm:hidden overflow-y-scroll z-0`}
+        className={` bg-white fixed mb-20 ${open && '!h-fit !max-h-[300px] p-5 !z-[9999] rounded-t-xl'} sm:hidden overflow-y-scroll z-0`}
         placeholder={undefined}
         onPointerEnterCapture={undefined}
-        onPointerLeaveCapture={undefined}
+        onPointerLeaveCapture={undefined}overlayProps={{
+          className: "custom-height !z-[9999]",
+        }}
       >
         <SearchResultContent />
       </Drawer>
