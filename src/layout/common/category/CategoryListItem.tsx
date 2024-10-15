@@ -2,7 +2,7 @@ import { HiOutlineChevronLeft } from 'react-icons/hi';
 
 import Link from 'next/link';
 
-const CategoryItem = ({ title, id, isIconAfter = false, onClick }) => {
+const CategoryItem = ({ title, id, isIconAfter = false, onClick,onMouseEnter }) => {
   return (
     <Link href={`/category/${id}`} key={id}>
       <li
@@ -10,6 +10,7 @@ const CategoryItem = ({ title, id, isIconAfter = false, onClick }) => {
           isIconAfter && 'justify-between'
         }`}
         onClick={onClick}
+        onMouseEnter={onMouseEnter}
       >
         {!isIconAfter && (
           <div className="w-3 mt-2 ml-2">

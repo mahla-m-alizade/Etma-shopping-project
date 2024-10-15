@@ -42,6 +42,18 @@ export default function Products() {
       window.removeEventListener('scroll', handleScroll);
     };
   }, [handleScroll]);
+  useEffect(() => {
+    const handleResize = () => {
+      if (window.innerWidth < 640) {
+        setFilterProductDialogOpen(false);
+      } else {
+        setFilterProductDialogOpen(true);
+      }
+    };
+
+    handleResize();
+    window.addEventListener("resize", handleResize);
+  }, []);
 
   return (
     <div>

@@ -3,6 +3,7 @@ import { categorySlice } from '@/utils/utils';
 import { HiOutlineChevronLeft, HiOutlineChevronRight } from 'react-icons/hi';
 
 import { useEffect, useState } from 'react';
+import Link from 'next/link';
 
 const CategoryDrawer = () => {
   const [categoryList, setCategoryList] = useState([]);
@@ -10,7 +11,7 @@ const CategoryDrawer = () => {
   const [filteredCategoryList, setFilteredCategoryList] = useState([]);
   const [clickedTitle, setClickedTitle] = useState([]);
   const [activeId, setActiveId] = useState(0);
-
+  console.log(activeId);
   useEffect(() => {
     (async () => {
       const result = await getCategories();
@@ -29,22 +30,25 @@ const CategoryDrawer = () => {
   return (
     <ul className="text-center flex flex-col gap-1 -z-10">
       {parentIds.length > 0 && (
-        <div
-          className="w-full flex flex-row gap-2"
+        <Link
+          className="w-full flex flex-row gap-2 cursor-pointer hover:text-cyan-800"
           onClick={() => {
             setParentIds((prevIds) => [...prevIds.slice(0, -1)]);
             setActiveId(parentIds[parentIds.length - 1]);
           }}
+          href={`/category/${activeId}`}
         >
-          <div className="h-4 w-4 mt-1">
+          <div className="h-4 w-4 mt-1 text-gray-500">
             <HiOutlineChevronRight />
           </div>
-          <p className="text-thin">{clickedTitle}</p>
-        </div>
+          <Link href={``} className="text-thin text-gray-500">
+            {clickedTitle}
+          </Link>
+        </Link>
       )}
       {filteredCategoryList.map(({ title, id, parentId }) => (
         <li
-          className="text-right flex align-middle items-start text-gray-400 hover:text-white justify-between"
+          className=" cursor-pointer"
           key={id}
           onClick={() => {
             if (parentIds.length > 1) {
@@ -56,10 +60,15 @@ const CategoryDrawer = () => {
             }
           }}
         >
-          <p className="text-sm hover:text-white">{title}</p>
-          <div className="w-3 mt-2 ml-2">
-            <HiOutlineChevronLeft />
-          </div>
+          <Link
+            href={`/category/${activeId}`}
+            className="text-right flex align-middle items-start text-black hover:text-cyan-800 cursor-pointer justify-between"
+          >
+            <p className="text-sm hover:text-cyan-800">{title}</p>
+            <div className="w-3 mt-2 ml-2">
+              <HiOutlineChevronLeft />
+            </div>
+          </Link>
         </li>
       ))}
     </ul>
