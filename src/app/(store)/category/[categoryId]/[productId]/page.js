@@ -33,7 +33,7 @@ export default function Store() {
 
   useEffect(() => {
     const selectedIds = productListParam.filter(({ id }) => id !== 0).map(({ id }) => id);
-    const filteredSeller = product?.sellerDetail.filter(({ ArrayParametrID: ArrayParameterID }) => {
+    const filteredSeller = product?.sellerDetail?.filter(({ ArrayParametrID: ArrayParameterID }) => {
       const parsedArray = JSON.parse(ArrayParameterID);
       if (!hasFilterSeller) return true;
       if (selectedIds.length === 1) return parsedArray.includes(selectedIds[0]);
@@ -52,7 +52,7 @@ export default function Store() {
             <div className="w-full md:w-8/12 flex flex-col gap-y-4">
               <Breadcrumb />
               <ProductInfo name={product?.productMaster?.Name} id={product?.productMaster?.ID} />
-              <ProductStatus isAvailable={product?.sellerDetail.length} />
+              <ProductStatus isAvailable={product?.sellerDetail?.length} />
               <ProductFilter product={product} productListParam={productListParam} handleFilter={(items) => setProductListParam(items)} />
               <ProductDescription description={product?.productMaster?.Memo} />
             </div>

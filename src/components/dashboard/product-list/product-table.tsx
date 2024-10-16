@@ -8,7 +8,7 @@ import useTable from './use-table';
 export default function ProductTable() {
   const [page, setPage] = useState(1);
   const tableHeader = [
-    { id: 1, name: 'عکس' },
+    { id: 1, name: 'تصویر' },
     { id: 2, name: 'کد' },
     { id: 3, name: 'عنوان' },
     { id: 4, name: 'موجودی' },

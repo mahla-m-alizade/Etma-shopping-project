@@ -3,7 +3,7 @@ import FooterCategoryManu from './footerDesktop/FooterCategoryManu';
 
 const FooterDesktop = () => {
   return (
-    <div className=" bg-gray-900 md:flex flex-col items-center justify-center hidden mt-16 pt-12 pb-12">
+    <div className="bg-gray-900 md:flex flex-col items-center justify-center hidden pt-12 pb-12">
       <div className="flex mx-auto text-white md:w-10/12">
         <div className="flex-1 text-center flex justify-center">
           <FooterCategoryManu />
