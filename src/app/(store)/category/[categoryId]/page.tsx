@@ -29,7 +29,8 @@ export default function Products() {
     ProvincesArray: null,
     CityArray: null,
     PlaceArray: null,
-    byPrice: false
+    byPrice: false,
+    BusinessID: 1
   });
 
   const handleScroll = useCallback(() => {
@@ -52,7 +53,7 @@ export default function Products() {
     };
 
     handleResize();
-    window.addEventListener("resize", handleResize);
+    window.addEventListener('resize', handleResize);
   }, []);
 
   return (

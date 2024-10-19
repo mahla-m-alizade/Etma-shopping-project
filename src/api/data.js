@@ -17,7 +17,6 @@ export const getCategoriesData = {
 export const getProductsData = {
   AppToken: 'FC7501D5-23CC-4BC7-BB6B-93F3A00076D0',
   actcode: '1',
-  BusinessID: 1,
   UserID: null,
   LnID: null,
 };

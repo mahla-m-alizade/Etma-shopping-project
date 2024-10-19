@@ -48,6 +48,14 @@ const Sidebar = ({ sidebarOpen, setSidebarOpen }: SidebarProps) => {
           target: 'dashboard/products'
         },
         {
+          title: 'دسته بندی',
+          target: 'dashboard/products'
+        },
+        {
+          title: 'برند',
+          target: 'dashboard/products'
+        },
+        {
           title: 'تنظیمات سامانه',
           target: 'dashboard/setting-panel'
         }

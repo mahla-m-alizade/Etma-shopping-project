@@ -3,12 +3,15 @@
     "lib": ["dom", "dom.iterable", "esnext"],
     "allowJs": true,
     "skipLibCheck": true,
-    "strict": true,
     "noEmit": true,
     "esModuleInterop": true,
     "module": "esnext",
     "moduleResolution": "bundler",
+    "strict": false,
+    "noImplicitAny": false,
+    "strictNullChecks": false,
     "resolveJsonModule": true,
+    "allowSyntheticDefaultImports": true,
     "isolatedModules": true,
     "jsx": "preserve",
     "incremental": true,
@@ -31,7 +34,9 @@
     "src/api/endpoint.ts",
     "src/api/data.js",
     "src/utils/urls.js",
-    "src/utils/utils.js"
-, "src/app/(store)/category/[categoryId]/[productId]/page.js", "src/components/modal/LoginModal.js"  ],
+    "src/utils/utils.js",
+    "src/app/(store)/category/[categoryId]/[productId]/page.js",
+    "src/components/modal/LoginModal.js"
+  ],
   "exclude": ["node_modules"]
 }
