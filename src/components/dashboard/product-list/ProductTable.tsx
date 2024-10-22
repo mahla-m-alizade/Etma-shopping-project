@@ -4,8 +4,19 @@ import { useMemo, useState } from 'react';
 import { MdDelete, MdEditSquare } from 'react-icons/md';
 import TableFooter from './table-footer';
 import useTable from './use-table';
-
+import {
+  Button,
+  Dialog,
+  DialogBody,
+  DialogFooter
+} from '@material-tailwind/react';
 export default function ProductTable() {
+  const [open, setOpen] = useState(false);
+  const [id, setId] = useState();
+  const handleOpen = (id:any) => {
+    setOpen(!open);
+    setId(id)
+  };
   const [page, setPage] = useState(1);
   const tableHeader = [
     { id: 1, name: 'تصویر' },
@@ -85,6 +96,7 @@ export default function ProductTable() {
 
   const handleDelete = (id: number) => {
     setSlice(slice.filter((item: any) => item.id !== id));
+    setOpen(!open)
   };
   return (
     <div className=" max-xl:overflow-x-scroll flex flex-col justify-between h-[calc(100vh-170px)]">
@@ -130,7 +142,7 @@ export default function ProductTable() {
                   <MdDelete
                     size={30}
                     className="inline-block text-red-600 cursor-pointer"
-                    onClick={() => handleDelete(id)}
+                    onClick={()=>handleOpen(id)}
                   />
                   <Link href={`products/editproduct?id=${id}`}>
                     <MdEditSquare
@@ -152,6 +164,26 @@ export default function ProductTable() {
           page={page}
         />
       )}
+      <Dialog open={open} handler={handleOpen} className=' w-96 max-[500px]:w-10/12 text-black p-5 max-[500px]:p-1'>
+        <DialogBody>آیا از حذف محصول اطمینان دارید؟</DialogBody>
+        <DialogFooter>
+          <Button
+            variant="text"
+            color="red"
+            onClick={handleOpen}
+            className="mr-1"
+          >
+            <span>خیر</span>
+          </Button>
+          <Button
+            variant="gradient"
+            color="green"
+            onClick={() => handleDelete(id)}
+          >
+            <span className='text-green-700'>مطمئنم</span>
+          </Button>
+        </DialogFooter>
+      </Dialog>
     </div>
   );
 }
