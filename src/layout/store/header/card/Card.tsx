@@ -43,6 +43,9 @@ const Card = () => {
                 open={openMenu}
                 handler={setOpenMenu}
                 placement="bottom-start"
+                dismiss={{
+                  itemPress: false,
+                }}
               >
                 <MenuHandler>
                   <div className="flex items-center space-x-3 w-full max-md:pb-5 max-sm:hidden">
@@ -76,7 +79,7 @@ const Card = () => {
         placement="bottom"
         open={open}
         onClose={closeDrawer}
-        className={` bg-white fixed mb-20 ${open && '!h-fit !max-h-fit p-10 !z-[9999] rounded-t-xl'} sm:hidden z-0`}
+        className={` bg-white fixed mb-20 ${open && '!h-fit !max-h-fit p-10 max-[300px]:p-4 !z-[9999] rounded-t-xl'} sm:hidden z-0`}
         placeholder={undefined}
         onPointerEnterCapture={(event: any) =>
           console.log('Pointer enter capture:', event)

@@ -57,7 +57,7 @@ const LoginModal = ({ isOpen, handleOpen }) => {
   }
 
   return (
-    <Dialog open={isOpen} handler={() => handleOpen(false)} className='w-[26rem]'>
+    <Dialog open={isOpen} handler={() => handleOpen(false)} className='sm:w-[26rem] max-sm:w-11/12'>
       <DialogHeader>
         <Typography variant="h5" className='text-gray-700 text-base'>
           ورود / ثبت نام

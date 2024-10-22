@@ -4,9 +4,10 @@ import {
   HiOutlineHome,
   HiOutlineViewGrid,
   HiOutlineViewList,
-  HiOutlineUser
+  HiOutlineUser,
+  HiOutlineLogin
 } from 'react-icons/hi';
-
+import LoginModal from '@/components/modal/LoginModal';
 import { useRouter } from 'next/navigation';
 import { useEffect, useState } from 'react';
 import FooterManuItem from './footerMobile/FooterManuItem';
@@ -35,30 +36,31 @@ const FooterMobile = () => {
     },
     {
       id: 4,
-      title: 'حساب کاربری',
-      icon: <HiOutlineUser size={24} />,
-      link: '/dashboard'
+      title: 'ورود',
+      icon: <HiOutlineLogin size={24} />,
+      link: ''
     }
   ];
   const [open, setOpen] = useState(false);
 
   const openDrawer = () => setOpen(true);
   const closeDrawer = () => setOpen(false);
+  const [isOpen, handleOpen] = useState(false);
   useEffect(() => {
     const handleResize = () => {
       if (window.innerWidth < 640) {
         document.body.style.paddingBottom = `100px`;
       } else {
-        document.body.style.paddingBottom = "0px";
+        document.body.style.paddingBottom = '0px';
       }
     };
 
     handleResize();
-    window.addEventListener("resize", handleResize);
+    window.addEventListener('resize', handleResize);
 
     return () => {
-      window.removeEventListener("resize", handleResize);
-      document.body.style.paddingBottom = "0px"; // حذف padding در unmount
+      window.removeEventListener('resize', handleResize);
+      document.body.style.paddingBottom = '0px'; // حذف padding در unmount
     };
   }, []);
   useEffect(() => {
@@ -72,37 +74,45 @@ const FooterMobile = () => {
     };
   }, [open]);
   return (
-   <div className='sm:hidden'>
-     <div className="h-20 bg-gray-900 flex items-center justify-center gap-1 px-4 fixed right-0 left-0 bottom-0">
-       {menuItems.map((item: any) => (
-         <FooterManuItem
-           key={item.id}
-           title={item.title}
-           icon={item.icon}
-           onClick={() => {
-             if (item.link) {
-               router.push(item.link);
-             } else {
-               openDrawer()
-             }
-           }}
-         />
-       ))}
-     </div>
-       <Drawer
-         placement="bottom"
-         open={open}
-         onClose={closeDrawer}
-         className={` bg-white fixed ${open && '!h-fit !max-h-fit block bottom-20 p-4 rounded-t-xl'} absolote`}
-         placeholder={undefined}
-         onPointerEnterCapture={undefined}
-         onPointerLeaveCapture={undefined}
-         children={<CategoryDrawer />}
-         overlayProps={{
-          className: "custom-height",
+    <div className="sm:hidden">
+      <div className="h-20 bg-gray-900 flex items-center justify-center gap-1 px-4 fixed right-0 left-0 bottom-0">
+        {menuItems.map((item: any) => (
+          <FooterManuItem
+            key={item.id}
+            title={item.title}
+            icon={item.icon}
+            onClick={() => {
+              if (item.id === 3) {
+                openDrawer();
+              } else if (item.id === 4) {
+                handleOpen(true);
+              } else {
+                router.push(item.link);
+              }
+            }}
+          />
+        ))}
+      </div>
+      <Drawer
+        placement="bottom"
+        open={open}
+        onClose={closeDrawer}
+        className={` bg-white fixed ${open && '!h-fit !max-h-fit block bottom-20 p-4 rounded-t-xl shadow-lg'} absolote`}
+        placeholder={undefined}
+        onPointerEnterCapture={undefined}
+        onPointerLeaveCapture={undefined}
+        children={<CategoryDrawer />}
+        overlayProps={{
+          className: 'custom-height'
         }}
-       />
-   </div>
+      />
+      <LoginModal
+        isOpen={isOpen}
+        handleOpen={(value: boolean | ((prevState: boolean) => boolean)) =>
+          handleOpen(value)
+        }
+      />
+    </div>
   );
 };
 
