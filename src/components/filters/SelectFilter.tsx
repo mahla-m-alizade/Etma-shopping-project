@@ -1,12 +1,12 @@
-const SelectFilter = ({ title, items, handleItems }: any) => {
+const SelectFilter = ({ title, items, handleItems, className }: any) => {
   return (
-    <div className="flex items-center gap-1 flex-row">
-      <span className="mr-3 text-gray-600 font-medium text-sm">{title}</span>
-      <div className="relative">
+    <div className={`flex items-center  gap-y-4 mt-2 ${className}`}>
+      <span className="text-gray-600 font-medium text-sm">{title}</span>
+      <div className={`relative w-full ${className}`}>
         <select
-          className="rounded border appearance-none border-gray-400 py-1 focus:outline-none focus:border-red-500 pl-2 pr-8 font-medium text-sm text-gray-600"
+          className={`rounded border appearance-none border-gray-200 py-1 focus:outline-none focus:border-red-500 pl-2 pr-8 font-medium text-sm text-gray-600 w-full ${className}`}
           onClick={(e) => {
-            const clickedItemIndex = e.target.value;
+            const clickedItemIndex = (e.target as HTMLInputElement).value;
             handleItems({ title, id: +clickedItemIndex });
           }}
         >

@@ -3,6 +3,7 @@ export const getBusinessData = {
   actcode: '1',
   UserID: 0,
   LnID: 1,
+  BusinessID: null
 };
 
 export const getCategoriesData = {

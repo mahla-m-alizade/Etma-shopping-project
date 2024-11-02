@@ -1,7 +1,7 @@
 import { isEffectiveInPriceProductParameter } from '@/utils/utils';
 import React from 'react';
-import ColorFilter from '../filters/ColorFilter';
-import SelectFilter from '../filters/SelectFilter';
+import ColorFilter from '../../filters/ColorFilter';
+import SelectFilter from '../../filters/SelectFilter';
 
 const ProductFilter = ({ product, productListParam, handleFilter }: any) => {
   const selectedItems = productListParam.map(({ id }) => id);
@@ -57,6 +57,7 @@ const ProductFilter = ({ product, productListParam, handleFilter }: any) => {
                   key={Title}
                   title={Title}
                   items={SetDetail}
+                  style="flex-row gap-1"
                   handleItems={({ title, id }: any) => {
                     const obj = { title, id };
                     handleFilter(() => {

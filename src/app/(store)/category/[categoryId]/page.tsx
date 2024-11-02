@@ -2,7 +2,7 @@
 import { getFilters } from '@/api/endpoint';
 import FilterProductDialog from '@/components/filters/FilterProductDialog';
 import FilterProductSection from '@/components/filters/FilterProductSection';
-import ProductList from '@/components/products/ProductList';
+import ProductList from '@/components/pages/products/ProductList';
 import { useCallback, useEffect, useState } from 'react';
 import { FaFilter } from 'react-icons/fa';
 

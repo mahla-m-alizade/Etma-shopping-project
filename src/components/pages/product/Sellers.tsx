@@ -1,6 +1,6 @@
 import { useMediaQueryWrapper } from '@/hooks/useBreakpoints';
 import { Key, useState } from 'react';
-import ToggleFilter from '../filters/ToggleFilter';
+import ToggleFilter from '../../filters/ToggleFilter';
 import SellersItem from './SellersItem';
 
 const Sellers = ({ sellers, hasFilterSeller, handleFilterSeller }: any) => {

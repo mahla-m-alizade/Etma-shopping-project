@@ -2,12 +2,16 @@
 export const getBusinessBff = async (data) => {
   // { ID, Datetime, Name, IconLink, Type, Link, IsDeleted }
   return data?.map(
-    ({ Name, IconLink, Link }) => {
+    ({ Name, IconLink, Link, Type, Datetime, ID }) => {
       return {
         backGround: 'bg-cyan-800',
         imgSrc: IconLink || '/images/businessCard/phone.png',
         title: Name || 'Unknown',
         navigateTo: Link,
+        dateTime: Datetime,
+        id: ID,
+        name: Name,
+        type: Type
       };
     },
   );

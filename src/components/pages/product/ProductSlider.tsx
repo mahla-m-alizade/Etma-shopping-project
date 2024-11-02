@@ -1,4 +1,4 @@
-import ProductSliderItem from '@/components/product/ProductSliderItem';
+import ProductSliderItem from '@/components/pages/product/ProductSliderItem';
 import { useState } from 'react';
 import { Navigation, Pagination } from 'swiper/modules';
 import { Swiper, SwiperSlide } from 'swiper/react';

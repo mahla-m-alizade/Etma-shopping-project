@@ -27,7 +27,6 @@ import {
   getGroupsUrl,
   getProductsUrl,
   getProductUrl,
-  handleLoginUrl,
   handleSendAndCheckMessageUrl
 } from './urls';
 

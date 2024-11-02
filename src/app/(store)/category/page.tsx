@@ -1,7 +1,7 @@
 'use client';
 
 import { getGroups } from '@/api/endpoint';
-import ProductSlider from '@/components/product/ProductSlider';
+import ProductSlider from '@/components/pages/product/ProductSlider';
 import { useEffect, useState } from 'react';
 
 export default function Store() {

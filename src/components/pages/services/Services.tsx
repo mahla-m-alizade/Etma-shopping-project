@@ -14,9 +14,7 @@ const Services = () => {
 
   useEffect(() => {
     (async () => {
-      const result = await getBusiness({
-        BusinessID: businessID
-      });
+      const result = await getBusiness();
       setBusinessList(result);
     })();
   }, []);
