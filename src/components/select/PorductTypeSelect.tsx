@@ -20,9 +20,9 @@ const ProductTypeSelect = ({ title, value, onClick }) => {
       >
         {title}
       </label>
-      <div className={`relative w-full`}>
+      <div className={`relative w-full mt-2`}>
         <select
-          className={`rounded border appearance-none border-gray-200 py-1 focus:outline-none focus:border-red-500 pl-2 pr-8 font-medium text-sm text-gray-600 w-full`}
+          className={`rounded border appearance-none border-gray-200 py-2 focus:outline-none focus:border-red-500 pl-2 pr-8 font-medium text-sm text-gray-600 w-full`}
           onClick={onClick}
           value={value}
         >

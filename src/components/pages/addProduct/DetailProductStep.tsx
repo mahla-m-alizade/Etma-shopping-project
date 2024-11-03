@@ -12,7 +12,7 @@ const DetailProductStep = () => {
   });
 
   return (
-    <div className="flex-1 flex flex-col gap-y-2 mx-28">
+    <div className="flex-1 flex flex-col gap-y-4 mx-28">
       <BusinessSelect
         title="بیزینس"
         value={formInfo.businessID}
@@ -20,15 +20,11 @@ const DetailProductStep = () => {
       />
       <CategorySelect
         title="دسته بندی"
-        values={formInfo.selectedIds}
-        onClick={(id, level) =>
+        id={formInfo.selectedIds[0]}
+        handleClickedId={(id) =>
           setFormInfo((prev) => ({
             ...prev,
-            selectedIds: [
-              ...prev.selectedIds.slice(0, level), // Keep elements up to the current level
-              id, // Insert or replace the element at the current level
-              ...prev.selectedIds.slice(level + 1) // Keep the rest after the current level
-            ]
+            selectedIds: [id]
           }))
         }
       />

@@ -32,11 +32,11 @@
 * {
   font-family: 'Yekan';
   box-sizing: border-box;
+  direction: rtl;
 }
 
 body {
   color: #f0f0f1;
-  direction: rtl;
 }
 
 @layer utilities {

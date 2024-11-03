@@ -1,9 +1,9 @@
 import { getBusiness } from '@/api/endpoint';
-import { Option, Select } from '@material-tailwind/react';
 import { useEffect, useState } from 'react';
 
 const BusinessSelect = ({ title, value, onClick }) => {
   const [businessList, setBusinessList] = useState([]);
+  const [isOpen, setOpen] = useState([]);
 
   useEffect(() => {
     (async () => {
@@ -15,25 +15,41 @@ const BusinessSelect = ({ title, value, onClick }) => {
   console.log(businessList);
 
   return (
-    <div className="text-right gap-4">
+    <div className="text-right">
       <label
         htmlFor="select"
         className="text-sm font-semibold text-gray-900 w-full"
       >
         {title}
       </label>
-      <div className={`relative w-full`}>
-        <Select
-          // className={`rounded border appearance-none border-gray-200 py-1 focus:outline-none focus:border-red-500 pl-2 pr-8 font-medium text-sm text-gray-600 w-full`}
-          onClick={onClick}
+      <div className={`relative w-full mt-2 flex flex-row gap-4`}>
+        <select
+          className={`rounded border appearance-none border-gray-200 py-2 focus:outline-none focus:border-red-500 pl-2 pr-8 font-medium text-sm text-gray-600 w-full`}
+          onClick={() => {
+            setOpen((prev) => !prev);
+            onClick();
+          }}
           value={value}
         >
-          {businessList?.map(({ title, id }: any) => (
-            <Option value={id} key={id}>
+          {businessList?.map(({ title, id }, index) => (
+            <option value={id} key={id} selected={index === 0}>
               {title}
-            </Option>
+            </option>
           ))}
-        </Select>
+        </select>
+        <span className="absolute right-0 top-0 h-full w-10 text-center text-gray-600 pointer-events-none flex items-center justify-center">
+          <svg
+            fill="none"
+            stroke="currentColor"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            strokeWidth="2"
+            className="w-4 h-4"
+            viewBox="0 0 24 24"
+          >
+            <path d="M6 9l6 6 6-6"></path>
+          </svg>
+        </span>
       </div>
     </div>
   );

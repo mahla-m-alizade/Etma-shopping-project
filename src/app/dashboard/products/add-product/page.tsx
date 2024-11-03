@@ -1,5 +1,6 @@
 'use client';
 import DetailProductStep from '@/components/pages/addProduct/DetailProductStep';
+import Stepper from '@/components/pages/addProduct/Stepper';
 import { useRouter } from 'next/navigation';
 import { useState } from 'react';
 import { FaInfoCircle } from 'react-icons/fa';
@@ -36,29 +37,8 @@ export default function Page() {
       <div className="flex items-center justify-between w-full mb-10">
         <h1 className="font-bold text-xl">ثبت و ویرایش محصولات</h1>
       </div>
-      <div className="w-9/12 bg-white shadow-lg rounded-lg px-36 pt-4 pb-8 h-[calc(100vh-190px)] border border-gray-100 flex flex-col gap-8">
-        <div className="relative flex items-center justify-between w-full min-h-28">
-          {stepperConfig.map(({ title, step, icon }) => (
-            <>
-              <div className="absolute left-0 top-2/4 h-0.5 w-full -translate-y-2/4 bg-gray-300"></div>
-              <div
-                className={`absolute left-0 top-2/4 h-0.5 w-full -translate-y-2/4 transition-all duration-500 ${step < activeStep + 1 ? 'bg-gray-900' : 'bg-gray-400'}`}
-              ></div>
-              <div
-                className={`relative z-10 grid w-10 h-10 font-bold text-white transition-all duration-300 rounded-full place-items-center  ${step < activeStep + 1 ? 'bg-gray-900' : 'bg-gray-400'}`}
-              >
-                {icon}
-                <div className="absolute -bottom-[2rem] w-max text-center">
-                  <h6
-                    className={`block font-sans text-base antialiased font-semibold leading-relaxed tracking-normal  ${step < activeStep + 1 ? 'text-gray-900' : 'text-gray-400'}`}
-                  >
-                    {title}
-                  </h6>
-                </div>
-              </div>
-            </>
-          ))}
-        </div>
+      <div className="w-9/12 bg-white shadow-lg rounded-lg px-36 pt-4 pb-8 h-[calc(100vh-)]  border border-gray-100 flex flex-col gap-8">
+        <Stepper stepperConfig={stepperConfig} activeStep={activeStep} />
         {activeStep === 1 && <DetailProductStep />}
         <div
           className={`flex mt-auto ${activeStep > 1 ? 'justify-between' : 'justify-end'}`}
