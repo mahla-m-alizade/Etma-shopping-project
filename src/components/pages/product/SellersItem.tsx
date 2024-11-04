@@ -2,7 +2,6 @@ import SingleCardSeller from './SingleCardSeller';
 import SingleTableSeller from './SingleTableSeller';
 
 const SellersItem = ({ seller, index }: any) => {
-  console.log(index);
   return (
     <div>
       <div className="md:hidden">

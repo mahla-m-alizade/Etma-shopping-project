@@ -5,7 +5,6 @@ import { Swiper, SwiperSlide } from 'swiper/react';
 
 const ProductSlider = ({ title, productGroup }: any) => {
   const [swiperRef, setSwiperRef] = useState(null);
-  console.log({ productGroup });
 
   return (
     <div className="my-8 p-4 text-xs text-gray-700 bg-gray-50 border border-1 border-gray-300 rounded-lg shadow">

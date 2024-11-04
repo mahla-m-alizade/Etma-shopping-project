@@ -1,9 +1,8 @@
 import { getBusiness } from '@/api/endpoint';
 import { useEffect, useState } from 'react';
 
-const BusinessSelect = ({ title, value, onClick }) => {
+const BusinessSelect = ({ title, value, handleChangeValue }) => {
   const [businessList, setBusinessList] = useState([]);
-  const [isOpen, setOpen] = useState([]);
 
   useEffect(() => {
     (async () => {
@@ -11,8 +10,6 @@ const BusinessSelect = ({ title, value, onClick }) => {
       setBusinessList(result);
     })();
   }, []);
-
-  console.log(businessList);
 
   return (
     <div className="text-right">
@@ -25,14 +22,15 @@ const BusinessSelect = ({ title, value, onClick }) => {
       <div className={`relative w-full mt-2 flex flex-row gap-4`}>
         <select
           className={`rounded border appearance-none border-gray-200 py-2 focus:outline-none focus:border-red-500 pl-2 pr-8 font-medium text-sm text-gray-600 w-full`}
-          onClick={() => {
-            setOpen((prev) => !prev);
-            onClick();
-          }}
           value={value}
         >
           {businessList?.map(({ title, id }, index) => (
-            <option value={id} key={id} selected={index === 0}>
+            <option
+              value={id}
+              key={id}
+              selected={index === 0}
+              onClick={() => handleChangeValue(id)}
+            >
               {title}
             </option>
           ))}

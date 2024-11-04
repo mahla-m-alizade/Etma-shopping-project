@@ -5,7 +5,7 @@ import { useEffect, useState } from 'react';
 import { FaMinus, FaPlus } from 'react-icons/fa';
 import { IoIosArrowDown, IoIosArrowUp } from 'react-icons/io';
 
-const CategorySelect = ({ title, id, handleClickedId }) => {
+const CategorySelect = ({ title, id, handleChangeValue }) => {
   const [categoryList, setCategoryList] = useState([]);
   const [isOpen, setOpen] = useState(false);
   const [selectedValues, setSelectedValues] = useState([null, null, null]);
@@ -13,7 +13,6 @@ const CategorySelect = ({ title, id, handleClickedId }) => {
   useEffect(() => {
     (async () => {
       const result = await getCategories();
-      console.log(result);
       setCategoryList(result || []);
     })();
   }, []);
@@ -106,7 +105,7 @@ const CategorySelect = ({ title, id, handleClickedId }) => {
                   className="pl-8 cursor-pointer py-1 font-normal text-xs mx-16"
                   onClick={() => {
                     setOpen((prev) => !prev);
-                    handleClickedId(id);
+                    handleChangeValue(id);
                   }}
                 >
                   {title}

@@ -149,8 +149,23 @@ export const getGroupsBff = async (data) => {
   })[0].groupDetail
 };
 
+export const getProductParameterBff = async (data) => {
+  return data
+};
+
 export const handleLoginBff = async (data) => {
   return data.map(({ Status, Msg, ID, RequestBody }) => {
+    return {
+      status: Status,
+      Msg,
+      ID,
+      requestBody: JSON.parse(RequestBody)?.[0] || [],
+    }
+  })[0]
+};
+
+export const handleInsertEditProductBff = async (data) => {
+  return data?.map(({ Status, Msg, ID, RequestBody }) => {
     return {
       status: Status,
       Msg,

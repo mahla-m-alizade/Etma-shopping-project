@@ -5,7 +5,9 @@ import {
   getGeoBff,
   getGroupsBff,
   getProductBff,
+  getProductParameterBff,
   getProductsBff,
+  handleInsertEditProductBff,
   handleLoginBff
 } from './bff';
 import {
@@ -15,7 +17,9 @@ import {
   getGeoData,
   getGroupsData,
   getProductData,
+  getProductParameterData,
   getProductsData,
+  handleInsertEditProductData,
   handleLoginData
 } from './data';
 import { post } from './fetch';
@@ -25,10 +29,14 @@ import {
   getFiltersUrl,
   getGeoUrl,
   getGroupsUrl,
+  getProductParameterUrl,
   getProductsUrl,
   getProductUrl,
+  handleInsertEditProductUrl,
   handleSendAndCheckMessageUrl
 } from './urls';
+
+/*************************************************************.GET.*********************************************************************/
 
 export const getBusiness = async (data = {}) => {
   const { result } = await post(
@@ -127,6 +135,23 @@ export const getGroups = async (data = {}) => {
   return getGroupsBff(result);
 };
 
+export const getProductParameter = async (data = {}) => {
+  const { result } = await post(
+    `${process.env.NEXT_PUBLIC_API_URL}${getProductParameterUrl}`,
+    {
+      ...getProductParameterData,
+      ...data
+    },
+    {
+      Authorization: `${process.env.NEXT_PUBLIC_API_AUTH_TOKEN}`
+    }
+  );
+
+  return getProductParameterBff(result);
+};
+
+/*************************************************************.POST.*********************************************************************/
+
 export const handleLogin = async (data = {}) => {
   const { result } = await post(
     `${process.env.NEXT_PUBLIC_API_URL}${handleSendAndCheckMessageUrl}`,
@@ -140,4 +165,19 @@ export const handleLogin = async (data = {}) => {
   );
 
   return handleLoginBff(result);
+};
+
+export const handleInsertEditProduct = async (data = {}) => {
+  const { result } = await post(
+    `${process.env.NEXT_PUBLIC_API_URL}${handleInsertEditProductUrl}`,
+    {
+      ...handleInsertEditProductData,
+      ...data
+    },
+    {
+      Authorization: `${process.env.NEXT_PUBLIC_API_AUTH_TOKEN}`
+    }
+  );
+
+  return handleInsertEditProductBff(result);
 };

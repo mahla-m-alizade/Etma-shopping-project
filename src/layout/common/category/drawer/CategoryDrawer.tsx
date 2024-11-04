@@ -11,7 +11,6 @@ const CategoryDrawer = () => {
   const [filteredCategoryList, setFilteredCategoryList] = useState([]);
   const [clickedTitle, setClickedTitle] = useState([]);
   const [activeId, setActiveId] = useState(0);
-  console.log(activeId);
   useEffect(() => {
     (async () => {
       const result = await getCategories();

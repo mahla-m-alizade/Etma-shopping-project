@@ -28,7 +28,6 @@ const LoginModal = ({ isOpen, handleOpen }) => {
       Mobile: phone,
     })
     setOtpInfo(res);
-    console.log(res)
     if (res?.ID) {
       setOtpStep(true);
     }
@@ -44,7 +43,6 @@ const LoginModal = ({ isOpen, handleOpen }) => {
       IdSelected: otpInfo.ID
     })
     setAuthInfo(res);
-    console.log(res)
     if (res.status) {
       handleOpen(false);
       const tokenString = JSON.stringify({

@@ -1,13 +1,43 @@
 'use client';
+import { handleInsertEditProduct } from '@/api/endpoint';
 import DetailProductStep from '@/components/pages/addProduct/DetailProductStep';
+import FeatureProductStep from '@/components/pages/addProduct/FeatureProductStep';
 import Stepper from '@/components/pages/addProduct/Stepper';
-import { useRouter } from 'next/navigation';
+import StepperButtonContainer from '@/components/pages/addProduct/StepperButtonContainer';
 import { useState } from 'react';
 import { FaInfoCircle } from 'react-icons/fa';
 
 export default function Page() {
-  const router = useRouter();
+  // const router = useRouter();
   const [activeStep, setActiveStep] = useState(1);
+  const [reqInfo, setReqInfo] = useState();
+  const [formInfo, setFormInfo] = useState({
+    businessID: 1,
+    categoryID: 1,
+    productType: 1,
+    productName: 'موبایل',
+    productMemo: 'سالم'
+  });
+
+  const handleRegisterProduct = async () => {
+    try {
+      const res = await handleInsertEditProduct({
+        BusinessID: formInfo.businessID,
+        CategoryID: formInfo.categoryID,
+        ProductType: formInfo.productType,
+        ProductName: formInfo.productName,
+        ProductMemo: formInfo.productMemo
+      });
+      setReqInfo(res);
+      if (res?.ID) {
+        setReqInfo(true);
+      }
+    } catch (error) {
+      console.error('Error registering product:', error);
+    } finally {
+      // setLoading(false);
+    }
+  };
 
   const stepperConfig = [
     {
@@ -32,42 +62,39 @@ export default function Page() {
     }
   ];
 
+  const handleStepActions = ({ step }) => {
+    setActiveStep(step);
+    if (activeStep === 1) {
+      handleRegisterProduct();
+    }
+  };
+
   return (
     <div className="text-black text-center flex justify-center align-center flex-col items-center">
       <div className="flex items-center justify-between w-full mb-10">
         <h1 className="font-bold text-xl">ثبت و ویرایش محصولات</h1>
       </div>
-      <div className="w-9/12 bg-white shadow-lg rounded-lg px-36 pt-4 pb-8 h-[calc(100vh-)]  border border-gray-100 flex flex-col gap-8">
+      <div className="w-9/12 bg-white shadow-lg rounded-lg px-36 pt-4 pb-8 h-[calc(100vh-)] min-h-[calc(100vh-190px)] border border-gray-100 flex flex-col gap-8">
         <Stepper stepperConfig={stepperConfig} activeStep={activeStep} />
-        {activeStep === 1 && <DetailProductStep />}
-        <div
-          className={`flex mt-auto ${activeStep > 1 ? 'justify-between' : 'justify-end'}`}
-        >
-          {activeStep > 1 && (
-            <button
-              className="select-none rounded-lg bg-white-900 py-3 px-10 text-center align-middle font-sans text-sm font-bold uppercase border-2 bg-gray-900 text-white shadow-md shadow-gray-900/10 transition-all hover:shadow-lg hover:shadow-gray-900/20 focus:opacity-[0.85] focus:shadow-none active:opacity-[0.85] active:shadow-none disabled:pointer-events-none disabled:opacity-50 disabled:shadow-none"
-              type="button"
-              onClick={() => {
-                setActiveStep((prev) => (prev > 0 ? prev - 1 : prev));
-              }}
-            >
-              قبلی
-            </button>
-          )}
-          {stepperConfig.length + 1 > activeStep && (
-            <button
-              className="select-none rounded-lg bg-white-900 py-3 px-10 text-center align-middle font-sans text-xs font-bold uppercase border-2 bg-gray-900 text-white shadow-md shadow-gray-900/10 transition-all hover:shadow-lg hover:shadow-gray-900/20 focus:opacity-[0.85] focus:shadow-none active:opacity-[0.85] active:shadow-none disabled:pointer-events-none disabled:opacity-50 disabled:shadow-none"
-              type="button"
-              onClick={() => {
-                setActiveStep((prev) =>
-                  stepperConfig.length + 1 > activeStep ? prev + 1 : prev
-                );
-              }}
-            >
-              ثبت و ادامه
-            </button>
-          )}
-        </div>
+        {activeStep === 1 && (
+          <DetailProductStep
+            formInfo={formInfo}
+            handleRegisterFrom={(key, value) => {
+              setFormInfo((prev) => ({
+                ...prev,
+                [key]: value
+              }));
+            }}
+          />
+        )}
+        {activeStep === 1 && <FeatureProductStep />}
+        <StepperButtonContainer
+          stepperConfig={stepperConfig}
+          activeStep={activeStep}
+          handleActiveStep={(step) => {
+            handleStepActions({ step });
+          }}
+        />
       </div>
     </div>
   );
