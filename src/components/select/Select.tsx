@@ -1,4 +1,5 @@
 const Select = ({ title, items, value, onClick }) => {
+  console.log('items', items);
   return (
     <div className="text-right gap-4">
       <label
@@ -7,12 +8,12 @@ const Select = ({ title, items, value, onClick }) => {
       >
         {title}
       </label>
-      <div className={`relative w-full`}>
+      <div className={`relative w-full mt-2`}>
         <select
-          className={`rounded border appearance-none border-gray-200 py-1 focus:outline-none focus:border-red-500 pl-2 pr-8 font-medium text-sm text-gray-600 w-full`}
+          className={`rounded border appearance-none border-gray-200 py-2 focus:outline-none focus:border-red-500 pl-2 pr-8 font-medium text-sm text-gray-600 w-full`}
           onClick={onClick}
         >
-          {items.map(({ title, id }: any) => (
+          {items?.map(({ title, id }: any) => (
             <option className="py-1" value={id} key={id}>
               {title}
             </option>

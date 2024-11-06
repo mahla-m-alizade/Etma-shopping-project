@@ -8,3 +8,4 @@ export const getGroupsUrl = '/services/v0/General/SalesManagement/SpGetMainPage'
 export const getProductParameterUrl = '/services/v0/General/SalesManagement/SpGetProductParametr';
 export const handleSendAndCheckMessageUrl = '/services/v0/General/SalesManagement/SpSendAndCheckMessage';
 export const handleInsertEditProductUrl = '/services/v0/General/SalesManagement/SpInsertEditProduct';
+export const handleInsertEditFormUrl = '/services/v0/General/SalesManagement/SpInsertEditFormData';

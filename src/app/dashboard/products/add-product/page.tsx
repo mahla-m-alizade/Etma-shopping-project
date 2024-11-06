@@ -2,8 +2,10 @@
 import { handleInsertEditProduct } from '@/api/endpoint';
 import DetailProductStep from '@/components/pages/addProduct/DetailProductStep';
 import FeatureProductStep from '@/components/pages/addProduct/FeatureProductStep';
-import Stepper from '@/components/pages/addProduct/Stepper';
-import StepperButtonContainer from '@/components/pages/addProduct/StepperButtonContainer';
+import ForwardingProduct from '@/components/pages/addProduct/ForwardingProduct';
+import PricingProduct from '@/components/pages/addProduct/PricingProduct';
+import Stepper from '@/components/stepper/Stepper';
+import StepperButtonContainer from '@/components/stepper/StepperButtonContainer';
 import { useState } from 'react';
 import { FaInfoCircle } from 'react-icons/fa';
 
@@ -87,7 +89,9 @@ export default function Page() {
             }}
           />
         )}
-        {activeStep === 1 && <FeatureProductStep />}
+        {activeStep === 2 && <FeatureProductStep />}
+        {activeStep === 3 && <PricingProduct />}
+        {activeStep === 4 && <ForwardingProduct />}
         <StepperButtonContainer
           stepperConfig={stepperConfig}
           activeStep={activeStep}

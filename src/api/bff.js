@@ -150,8 +150,58 @@ export const getGroupsBff = async (data) => {
 };
 
 export const getProductParameterBff = async (data) => {
-  return data
+  return data?.map(({
+    ID,
+    Title,
+    FormID,
+    TypeInput,
+    SelectableValues,
+    DefaultValue,
+    MaskValue,
+    EffectiveInPrice,
+    IsNecessary,
+    SetDetail,
+    SelectedValues,
+    IsDeleted,
+  }) => ({
+    ID: ID,
+    title: Title,
+    formID: FormID,
+    typeInput: TypeInput,
+    selectableValues: SelectableValues ? JSON.parse(SelectableValues) : [],
+    defaultValue: DefaultValue,
+    maskValue: MaskValue,
+    effectiveInPrice: EffectiveInPrice,
+    isNecessary: IsNecessary,
+    selectedValues: SelectedValues ? JSON.parse(SelectedValues) : [],
+    isDeleted: IsDeleted,
+    items: SetDetail ? JSON.parse(SetDetail)?.map(({
+      ID,
+      Datetime,
+      Name,
+      BusinessID,
+      MasterID,
+      IsDeleted
+    }) => ({
+      ID: ID,
+      datetime: Datetime,
+      title: Name,
+      businessID: BusinessID,
+      masterID: MasterID,
+      isDeleted: IsDeleted
+    })) : [{
+      ID: 0,
+      datetime: null,
+      title: 'آیتمی وجود ندارد',
+      businessID: null,
+      masterID: null,
+      isDeleted: false
+    }]
+  }));
+
+  return res;
 };
+
 
 export const handleLoginBff = async (data) => {
   return data.map(({ Status, Msg, ID, RequestBody }) => {
@@ -173,4 +223,8 @@ export const handleInsertEditProductBff = async (data) => {
       requestBody: JSON.parse(RequestBody)?.[0] || [],
     }
   })[0]
+};
+
+export const handleInsertEditFormBff = async (data) => {
+  return data
 };

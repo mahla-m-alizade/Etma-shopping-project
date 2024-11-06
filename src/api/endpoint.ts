@@ -7,6 +7,7 @@ import {
   getProductBff,
   getProductParameterBff,
   getProductsBff,
+  handleInsertEditFormBff,
   handleInsertEditProductBff,
   handleLoginBff
 } from './bff';
@@ -19,6 +20,7 @@ import {
   getProductData,
   getProductParameterData,
   getProductsData,
+  handleInsertEditFormData,
   handleInsertEditProductData,
   handleLoginData
 } from './data';
@@ -32,6 +34,7 @@ import {
   getProductParameterUrl,
   getProductsUrl,
   getProductUrl,
+  handleInsertEditFormUrl,
   handleInsertEditProductUrl,
   handleSendAndCheckMessageUrl
 } from './urls';
@@ -147,7 +150,7 @@ export const getProductParameter = async (data = {}) => {
     }
   );
 
-  return getProductParameterBff(result);
+  return await getProductParameterBff(result);
 };
 
 /*************************************************************.POST.*********************************************************************/
@@ -180,4 +183,19 @@ export const handleInsertEditProduct = async (data = {}) => {
   );
 
   return handleInsertEditProductBff(result);
+};
+
+export const handleInsertEditForm = async (data = {}) => {
+  const { result } = await post(
+    `${process.env.NEXT_PUBLIC_API_URL}${handleInsertEditFormUrl}`,
+    {
+      ...handleInsertEditFormData,
+      ...data
+    },
+    {
+      Authorization: `${process.env.NEXT_PUBLIC_API_AUTH_TOKEN}`
+    }
+  );
+
+  return handleInsertEditFormBff(result);
 };

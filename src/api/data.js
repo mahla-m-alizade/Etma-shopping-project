@@ -79,3 +79,16 @@ export const handleInsertEditProductData = {
   AccountToken: "BCDF8644-6970-47A8-AA59-B7083EFAF2F5",
   LnID: 1,
 };
+
+export const handleInsertEditFormData = {
+  actcode: 1,
+  FormType: 1,
+  BusinessID: 1,
+  RelationID: null,
+  FormDetailID: null,
+  SelectedValues: null,
+  FormData: null,
+  AppToken: "BCDF8644-6970-47A8-AA59-B7083EFAF2F5",
+  AccountToken: "BCDF8644-6970-47A8-AA59-B7083EFAF2F5",
+  LnID: 1
+};
