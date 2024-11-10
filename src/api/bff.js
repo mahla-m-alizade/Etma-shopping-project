@@ -199,32 +199,33 @@ export const getProductParameterBff = async (data) => {
     }]
   }));
 
-  return res;
 };
 
-
-export const handleLoginBff = async (data) => {
-  return data.map(({ Status, Msg, ID, RequestBody }) => {
-    return {
-      status: Status,
-      Msg,
-      ID,
-      requestBody: JSON.parse(RequestBody)?.[0] || [],
-    }
-  })[0]
-};
 
 export const handleInsertEditProductBff = async (data) => {
-  return data?.map(({ Status, Msg, ID, RequestBody }) => {
-    return {
-      status: Status,
-      Msg,
-      ID,
-      requestBody: JSON.parse(RequestBody)?.[0] || [],
-    }
-  })[0]
+  return data
 };
 
 export const handleInsertEditFormBff = async (data) => {
+  return data
+};
+
+export const handleDeliveringBff = async (data) => {
+  return data
+};
+
+export const handleLoginBff = async (data) => {
+  return data
+};
+
+export const handleInsertEditProductPricingBff = async (data) => {
+  return data
+};
+
+export const getProductPricingBff = async (data) => {
+  return data
+};
+
+export const getProductPricing = async (data) => {
   return data
 };

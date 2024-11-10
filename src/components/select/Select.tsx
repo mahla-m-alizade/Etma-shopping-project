@@ -1,5 +1,4 @@
 const Select = ({ title, items, value, onClick }) => {
-  console.log('items', items);
   return (
     <div className="text-right gap-4">
       <label

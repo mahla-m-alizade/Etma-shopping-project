@@ -93,7 +93,7 @@ export default function ProductTable() {
     setSlice(slice.filter((item: any) => item.id !== id));
   };
   return (
-    <div className=" max-xl:overflow-x-scroll flex flex-col justify-between h-[calc(100vh-170px)] border border-gray-200 mt-4 shadow-sm">
+    <div className=" max-xl:overflow-x-scroll flex flex-col justify-between h-[calc(100vh-170px)] mt-4">
       <table className="w-full min-w-[1280px]">
         <thead className="w-full rounded-t-lg">
           <tr className="rounded-t-lg">

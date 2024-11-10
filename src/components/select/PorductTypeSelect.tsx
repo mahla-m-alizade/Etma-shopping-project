@@ -1,7 +1,6 @@
-import { useState } from 'react';
-
-const ProductTypeSelect = ({ title, value, onClick }) => {
-  const [productTypeList] = useState([
+const ProductTypeSelect = ({ title, value, handleChangeValue, required }) => {
+  console.log(value);
+  const productTypeList = [
     {
       title: 'خدماتی',
       id: 1
@@ -10,20 +9,23 @@ const ProductTypeSelect = ({ title, value, onClick }) => {
       title: 'کالا',
       id: 2
     }
-  ]);
+  ];
 
   return (
     <div className="text-right gap-4">
       <label
-        htmlFor="select"
-        className="text-sm font-semibold text-gray-900 w-full"
+        for="category"
+        className="text-sm font-semibold text-gray-900 w-full flex flex-row gap-1"
       >
-        {title}
+        <span>{title}</span>
+        <span className="text-red-500">{required && '*'}</span>
       </label>
       <div className={`relative w-full mt-2`}>
         <select
           className={`rounded border appearance-none border-gray-200 py-2 focus:outline-none focus:border-red-500 pl-2 pr-8 font-medium text-sm text-gray-600 w-full`}
-          onClick={onClick}
+          onChange={(e) => {
+            handleChangeValue(e.target.value);
+          }}
           value={value}
         >
           {productTypeList?.map(({ title, id }: any) => (

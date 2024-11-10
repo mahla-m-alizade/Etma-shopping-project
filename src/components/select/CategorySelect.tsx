@@ -5,7 +5,7 @@ import { useEffect, useState } from 'react';
 import { FaMinus, FaPlus } from 'react-icons/fa';
 import { IoIosArrowDown, IoIosArrowUp } from 'react-icons/io';
 
-const CategorySelect = ({ title, id, handleChangeValue }) => {
+const CategorySelect = ({ title, id, handleChangeValue, required }) => {
   const [categoryList, setCategoryList] = useState([]);
   const [isOpen, setOpen] = useState(false);
   const [selectedValues, setSelectedValues] = useState([null, null, null]);
@@ -29,10 +29,11 @@ const CategorySelect = ({ title, id, handleChangeValue }) => {
     <div className="text-right">
       <div className="relative w-full  gap-4">
         <label
-          htmlFor="select"
-          className="text-sm font-semibold text-gray-900 w-full"
+          for="category"
+          className="text-sm font-semibold text-gray-900 w-full flex flex-row gap-1"
         >
-          {title}
+          <span>{title}</span>
+          <span className="text-red-500">{required && '*'}</span>
         </label>
         <div className="mt-2">
           <Input

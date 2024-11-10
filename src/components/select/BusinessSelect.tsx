@@ -1,7 +1,7 @@
 import { getBusiness } from '@/api/endpoint';
 import { useEffect, useState } from 'react';
 
-const BusinessSelect = ({ title, value, handleChangeValue }) => {
+const BusinessSelect = ({ title, value, handleChangeValue, required }) => {
   const [businessList, setBusinessList] = useState([]);
 
   useEffect(() => {
@@ -14,23 +14,23 @@ const BusinessSelect = ({ title, value, handleChangeValue }) => {
   return (
     <div className="text-right">
       <label
-        htmlFor="select"
-        className="text-sm font-semibold text-gray-900 w-full"
+        for="business"
+        className="text-sm font-semibold text-gray-900 w-full flex flex-row gap-1"
       >
-        {title}
+        <span>{title}</span>
+        <span className="text-red-500">{required && '*'}</span>
       </label>
       <div className={`relative w-full mt-2 flex flex-row gap-4`}>
         <select
           className={`rounded border appearance-none border-gray-200 py-2 focus:outline-none focus:border-red-500 pl-2 pr-8 font-medium text-sm text-gray-600 w-full`}
           value={value}
+          onChange={(e) => {
+            console.log(e.target.value);
+            handleChangeValue(e.target.value);
+          }}
         >
           {businessList?.map(({ title, id }, index) => (
-            <option
-              value={id}
-              key={id}
-              selected={index === 0}
-              onClick={() => handleChangeValue(id)}
-            >
+            <option value={id} key={id}>
               {title}
             </option>
           ))}

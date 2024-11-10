@@ -17,7 +17,9 @@ export default function Page() {
           محصول جدید
         </Button>
       </div>
-      <ProductTable />
+      <div className="w-12/12 bg-white shadow-lg rounded-lg p-6 h-[calc(100vh-)] min-h-[calc(100vh-190px)] border border-gray-100 flex flex-col mt-6">
+        <ProductTable />
+      </div>
     </div>
   );
 }

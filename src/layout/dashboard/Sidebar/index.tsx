@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import React, { useEffect, useRef, useState } from 'react';
+import { IoClose } from 'react-icons/io5';
 import SidebarLinkGroup from './SidebarLinkGroup';
-import { IoClose } from "react-icons/io5";
 
 interface SidebarProps {
   sidebarOpen?: boolean;
@@ -94,7 +94,7 @@ const Sidebar = ({ sidebarOpen, setSidebarOpen }: SidebarProps) => {
   return (
     <div
       ref={sidebar}
-      className={`absolute left-0 top-0 z-[9999] flex h-screen w-72.5 flex-col overflow-y-hidden bg-gray-900 duration-300 ease-linear dark:bg-boxdark md:static translate-x-0 md:min-w-64 max-md:w-full ${
+      className={`absolute left-0 top-0 z-[9999] flex h-screen w-72.5 flex-col overflow-y-hidden bg-gray-700 duration-300 ease-linear dark:bg-boxdark md:static translate-x-0 md:min-w-72 max-md:w- px-5 pt-24 ${
         sidebarOpen ? 'translate-x-0' : '-translate-x-full'
       }`}
     >
@@ -105,13 +105,13 @@ const Sidebar = ({ sidebarOpen, setSidebarOpen }: SidebarProps) => {
         aria-expanded={sidebarOpen}
         className="md:hidden flex justify-end m-2"
       >
-        <IoClose size={30}/>
+        <IoClose size={30} />
       </button>
       <div className="no-scrollbar flex flex-col overflow-y-auto duration-300 ease-linear">
         <nav className="mt-5 py-1 px-2">
           <div className="flex flex-col gap-4">
             {manuItems.map(({ title, items }) => (
-              <div>
+              <div key={title}>
                 <h3 className="mb-4 ml-2 py-1 px-2 font-semibold text-base bg-gray-600">
                   {title}
                 </h3>

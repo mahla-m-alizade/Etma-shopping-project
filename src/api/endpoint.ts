@@ -6,9 +6,11 @@ import {
   getGroupsBff,
   getProductBff,
   getProductParameterBff,
+  getProductPricingBff,
   getProductsBff,
   handleInsertEditFormBff,
   handleInsertEditProductBff,
+  handleInsertEditProductPricingBff,
   handleLoginBff
 } from './bff';
 import {
@@ -19,9 +21,11 @@ import {
   getGroupsData,
   getProductData,
   getProductParameterData,
+  getProductPricingData,
   getProductsData,
   handleInsertEditFormData,
   handleInsertEditProductData,
+  handleInsertEditProductPricingData,
   handleLoginData
 } from './data';
 import { post } from './fetch';
@@ -32,9 +36,11 @@ import {
   getGeoUrl,
   getGroupsUrl,
   getProductParameterUrl,
+  getProductPricingUrl,
   getProductsUrl,
   getProductUrl,
   handleInsertEditFormUrl,
+  handleInsertEditProductPricingUrl,
   handleInsertEditProductUrl,
   handleSendAndCheckMessageUrl
 } from './urls';
@@ -153,10 +159,25 @@ export const getProductParameter = async (data = {}) => {
   return await getProductParameterBff(result);
 };
 
+export const getProductPricing = async (data = {}) => {
+  const { result } = await post(
+    `${process.env.NEXT_PUBLIC_API_URL}${getProductPricingUrl}`,
+    {
+      ...getProductPricingData,
+      ...data
+    },
+    {
+      Authorization: `${process.env.NEXT_PUBLIC_API_AUTH_TOKEN}`
+    }
+  );
+
+  return await getProductPricingBff(result);
+};
+
 /*************************************************************.POST.*********************************************************************/
 
 export const handleLogin = async (data = {}) => {
-  const { result } = await post(
+  const result = await post(
     `${process.env.NEXT_PUBLIC_API_URL}${handleSendAndCheckMessageUrl}`,
     {
       ...handleLoginData,
@@ -171,7 +192,7 @@ export const handleLogin = async (data = {}) => {
 };
 
 export const handleInsertEditProduct = async (data = {}) => {
-  const { result } = await post(
+  const result = await post(
     `${process.env.NEXT_PUBLIC_API_URL}${handleInsertEditProductUrl}`,
     {
       ...handleInsertEditProductData,
@@ -181,12 +202,11 @@ export const handleInsertEditProduct = async (data = {}) => {
       Authorization: `${process.env.NEXT_PUBLIC_API_AUTH_TOKEN}`
     }
   );
-
   return handleInsertEditProductBff(result);
 };
 
 export const handleInsertEditForm = async (data = {}) => {
-  const { result } = await post(
+  const result = await post(
     `${process.env.NEXT_PUBLIC_API_URL}${handleInsertEditFormUrl}`,
     {
       ...handleInsertEditFormData,
@@ -198,4 +218,19 @@ export const handleInsertEditForm = async (data = {}) => {
   );
 
   return handleInsertEditFormBff(result);
+};
+
+export const handleInsertEditProductPricing = async (data = {}) => {
+  const result = await post(
+    `${process.env.NEXT_PUBLIC_API_URL}${handleInsertEditProductPricingUrl}`,
+    {
+      ...handleInsertEditProductPricingData,
+      ...data
+    },
+    {
+      Authorization: `${process.env.NEXT_PUBLIC_API_AUTH_TOKEN}`
+    }
+  );
+
+  return handleInsertEditProductPricingBff(result);
 };

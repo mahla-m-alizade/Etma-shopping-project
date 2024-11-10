@@ -1,10 +1,26 @@
+import TextInput from '../input/TextInput';
 import Select from '../select/Select';
 
-const FromCreator = ({ fromInfo }) => {
+const FromCreator = ({ parameters, handler, effectiveInPrice }) => {
   return (
     <div className="flex-1 flex flex-col gap-y-4 mx-28">
-      {fromInfo?.map(({ items, title }) => (
-        <Select title={title} items={items} />
+      {parameters?.map(({ effectiveInPrice, items, title }) => (
+        <div className="flex flex-row gap-4">
+          <div className={`${effectiveInPrice ? 'w-6/12' : 'w-full'}`}>
+            <Select title={title} items={items} onClick={handler} />
+          </div>
+          {effectiveInPrice && (
+            <div className="w-6/12">
+              <TextInput
+                title="قیمت"
+                value=""
+                handleChangeValue={(value) =>
+                  handleRegisterFrom('productName', value)
+                }
+              />
+            </div>
+          )}
+        </div>
       ))}
     </div>
   );

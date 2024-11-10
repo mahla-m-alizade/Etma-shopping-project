@@ -1,18 +1,21 @@
 import { Textarea } from '@material-tailwind/react';
 
-const TextField = () => {
+const TextField = ({ title, required, value, handleChangeValue }) => {
   return (
     <div className="text-right">
       <label
-        for="text-field"
-        className="text-sm font-semibold text-gray-900 w-full  mt-2"
+        for="category"
+        className="text-sm font-semibold text-gray-900 w-full flex flex-row gap-1"
       >
-        توضیحات
+        <span>{title}</span>
+        <span className="text-red-500">{required && '*'}</span>
       </label>
       <Textarea
         name="text-field"
         variant="outlined"
         className="mt-2 min-h-28"
+        value={value}
+        onChange={(e) => handleChangeValue(e.target.value)}
       />
     </div>
   );
