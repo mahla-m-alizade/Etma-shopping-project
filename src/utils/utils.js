@@ -33,4 +33,39 @@ export const isEffectiveInPriceProductParameter = (filters, isEffective) => {
   )
 }
 
+export const toggleValueByTypeInput = (value, currentValues, typeInput) => {
+  let valuesArray = JSON.parse(currentValues);
+  switch (typeInput) {
+    case 1: // متن کوتاه (Short text)
+      return String(value);
+    case 2: // متن بلند (Long text)
+      return String(value);
+    case 3: // عدد (Number)
+      return Number(value);
+    case 4: // تاریخ (Date)
+      return new Date(value).toISOString();
+    case 5: // رنگ (Color)
+      return value; // Assuming hex color like '#ff5733'
+    case 6: // انتخابی تک گزینه ای (Single Select)
+      // For single select, replace the entire array with the selected value
+      return JSON.stringify([value]);
+    case 7: // انتخابی چند گزینه ای (Multi Select)
+      // For multi-select, toggle the value in the array
+      if (valuesArray.includes(value)) {
+        // Remove the value if it exists
+        valuesArray = valuesArray.filter((item) => item !== value);
+      } else {
+        // Add the value if it doesn't exist
+        valuesArray.push(value);
+      }
+      return JSON.stringify(valuesArray);
+    case 9: // ویدیو (Video)
+      return value; // Assuming URL or file path as a string
+    case 10: // صوت (Audio)
+      return value; // Assuming URL or file path as a string
+    default:
+      return currentValues;
+  }
+}
+
 

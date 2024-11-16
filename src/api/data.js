@@ -81,11 +81,12 @@ export const handleLoginData = {
 };
 
 export const handleInsertEditProductData = {
-  Actcode: 1,
-  MainPhotoLink: "https://static.etma.ir/UserFiles/etmashop/Images/Product/202404200905302942.png?w=632&h=632",
   AppToken: "BCDF8644-6970-47A8-AA59-B7083EFAF2F5",
   AccountToken: "BCDF8644-6970-47A8-AA59-B7083EFAF2F5",
+  actcode: "1",
   LnID: 1,
+  FormData: null,
+  FormType: 1,
 };
 
 export const handleInsertEditFormData = {

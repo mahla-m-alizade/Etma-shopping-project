@@ -2,34 +2,32 @@ import StepperButton from './StepperButton';
 
 const StepperButtonContainer = ({
   loading,
-  disabled,
   stepperConfig,
-  activeStep,
-  handleActiveStep
+  step,
+  disabled = false,
+  handleStep
 }) => {
   return (
     <div
-      className={`flex mt-auto align-middle items-end ${activeStep > 1 ? 'justify-between' : 'justify-end'}`}
+      className={`flex mt-auto align-middle items-end ${step > 1 ? 'justify-between' : 'justify-end'}`}
     >
-      {activeStep > 1 && (
+      {step > 1 && (
         <StepperButton
           label="قبلی"
           loading={loading}
           disabled={disabled}
           onClick={() => {
-            handleActiveStep(activeStep > 0 ? activeStep - 1 : activeStep);
+            handleStep(step > 0 ? step - 1 : step);
           }}
         />
       )}
-      {stepperConfig.length + 1 > activeStep && (
+      {stepperConfig.length + 1 > step && (
         <StepperButton
           label="ثبت و ادامه"
           loading={loading}
           disabled={disabled}
           onClick={() => {
-            handleActiveStep(
-              stepperConfig.length > activeStep ? activeStep + 1 : activeStep
-            );
+            handleStep(stepperConfig.length > step ? step + 1 : step);
           }}
           helperText="این فرآیند ممکن است زمانبر باشد."
         />

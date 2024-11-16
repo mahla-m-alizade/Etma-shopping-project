@@ -1,4 +1,4 @@
-const Stepper = ({ stepperConfig, activeStep }) => {
+const Stepper = ({ stepperConfig, step: activeStep }) => {
   return (
     <div className="relative flex items-center justify-between w-full min-h-28">
       {stepperConfig.map(({ title, step, icon }) => (

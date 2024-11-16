@@ -16,7 +16,7 @@ const StepperButton = ({ label, onClick, disabled, loading, helperText }) => (
       disabled={disabled}
       loading={loading}
     >
-      {label}
+      {!loading && label}
     </Button>
   </div>
 );
