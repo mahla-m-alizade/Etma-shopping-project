@@ -1,7 +1,6 @@
 import Select from '../select/Select';
 
 const FromCreator = ({ parameters, info, handleInfo }) => {
-  console.log('parameters', parameters);
   return (
     <div className="flex-1 flex flex-col gap-y-4 mx-28">
       {parameters?.map((parameter) => (
@@ -12,7 +11,13 @@ const FromCreator = ({ parameters, info, handleInfo }) => {
             <Select
               title={parameter.title}
               items={parameter.items}
-              onClick={(value) => handleInfo({ parameter, value })}
+              onClick={(e) =>
+                handleInfo({
+                  ...parameter,
+                  items: parameter.items.map((item) => item.ID),
+                  value: e.target.value
+                })
+              }
             />
           </div>
         </div>

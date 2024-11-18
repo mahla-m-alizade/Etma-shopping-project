@@ -2,6 +2,7 @@
 import DeliveringProduct from '@/components/pages/addProduct/DeliveringProduct';
 import DetailProductStep from '@/components/pages/addProduct/DetailProductStep';
 import FeatureProductStep from '@/components/pages/addProduct/FeatureProductStep';
+import PricingProductStep from '@/components/pages/addProduct/PricingProductStep';
 import Stepper from '@/components/stepper/Stepper';
 import StepperButtonContainer from '@/components/stepper/StepperButtonContainer';
 import { useParams } from 'next/navigation';
@@ -79,7 +80,7 @@ export default function Page() {
           />
         )}
         {step === 3 && (
-          <FeatureProductStep
+          <PricingProductStep
             handleLoading={handleLoading}
             productId={productId}
             ref={childRef}

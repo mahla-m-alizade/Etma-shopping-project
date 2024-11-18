@@ -5,25 +5,16 @@ import { forwardRef, useEffect, useImperativeHandle, useState } from 'react';
 const FeatureProductStep = forwardRef(
   ({ handleLoading, productId }: any, ref) => {
     const [error, setError] = useState('');
-    const [item, setItems] = useState([]);
     const [info, setInfo] = useState({
-      ID: 1,
-      Datetime: '2024-05-26T23:45:40.277',
-      Title: 'برند',
+      FormType: 2,
       BusinessID: 1,
-      FormID: 1,
-      TypeInput: 6,
-      SelectableValues: '[1,2,3]',
-      DefaultValue: null,
-      MaskValue: null,
-      EffectiveInPrice: true,
-      IsNecessary: 0,
-      SetDetail:
-        '[{"ID":1,"Datetime":"2024-05-26T23:27:14.493","Name":"پژو","BusinessID":1,"MasterID":1,"IsDeleted":0},{"ID":2,"Datetime":"2024-05-26T23:27:21.817","Name":"رنو","BusinessID":1,"MasterID":1,"IsDeleted":0},{"ID":3,"Datetime":"2024-05-26T23:27:29.577","Name":"بنز","BusinessID":1,"MasterID":1,"IsDeleted":0}]',
-      SelectedValues: '[1]',
-      IsDeleted: 0
+      RelationID: 895,
+      FormDetailID: null,
+      SelectedValues: '[]'
     });
     const [filters, setFilters] = useState();
+
+    console.log(info);
 
     useEffect(() => {
       (async () => {
@@ -36,31 +27,45 @@ const FeatureProductStep = forwardRef(
       })();
     }, [productId]);
 
-    const handleInfo = (values) => {
-      console.log(values);
-      // setInfo((prevFilters) =>
-      //   prevFilters.map((filter) =>
-      //     filter.FormID === formID
-      //       ? {
-      //           ...filter,
-      //           SelectableValues: toggleValueByTypeInput(
-      //             typeInput,
-      //             filter.SelectableValues,
-      //             value
-      //           )
-      //         }
-      //       : filter
-      //   )
-      // );
+    const handleInfo = (clickedItem) => {
+      console.log('clickedItem', clickedItem);
+      const { ID, typeInput } = clickedItem;
+      const areAllItemsInArray = (arr1, arr2) =>
+        arr1?.some((item) => arr2.includes(+item));
+
+      setInfo((prev) => {
+        let prevArrayParameterID = JSON.parse(prev.SelectedValues);
+
+        const isItemInArray = areAllItemsInArray(
+          prevArrayParameterID,
+          clickedItem.items
+        );
+
+        let updatedArray;
+
+        if (isItemInArray) {
+          updatedArray = prevArrayParameterID.map((id) =>
+            clickedItem.items.includes(+id) ? clickedItem.value : id
+          );
+        } else {
+          updatedArray = [...prevArrayParameterID, clickedItem.value];
+        }
+
+        return {
+          ...prev,
+          SelectedValues: JSON.stringify(updatedArray),
+          FormType: typeInput,
+          RelationID: productId,
+          FormDetailID: ID
+        };
+      });
     };
 
     useImperativeHandle(ref, () => ({
-      async handleFinalizeFeature() {
+      async handleFeature() {
         try {
           handleLoading(true);
-          const res = await handleInsertEditForm({
-            FormData: info
-          });
+          const res = await handleInsertEditForm(info);
           if (res?.error) {
             setError(res?.error.message);
           }
