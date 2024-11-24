@@ -8,7 +8,7 @@ import TextField from '@/components/textField/TextField';
 import { forwardRef, useEffect, useImperativeHandle, useState } from 'react';
 
 const DetailProductStep = forwardRef(
-  ({ handleLoading, productId }: any, ref) => {
+  ({ handleLoading, productId, handleProductId, handleStep }: any, ref) => {
     const [error, setError] = useState('');
     const [registerInfo, setRegisterInfo] = useState({
       businessID: null,
@@ -51,9 +51,12 @@ const DetailProductStep = forwardRef(
             ProductName: registerInfo.productName,
             ProductMemo: registerInfo.productMemo
           });
-          setRegisterInfo(res);
           if (res?.error) {
             setError(res?.error.message);
+          } else {
+            setRegisterInfo(res);
+            handleProductId(res.productId);
+            handleStep(2);
           }
         } catch (error) {
           console.error('Error registering product:', error);

@@ -14,7 +14,7 @@ const BusinessSelect = ({ title, value, handleChangeValue, required }) => {
   return (
     <div className="text-right">
       <label
-        for="business"
+        htmlFor="business"
         className="text-sm font-semibold text-gray-900 w-full flex flex-row gap-1"
       >
         <span>{title}</span>

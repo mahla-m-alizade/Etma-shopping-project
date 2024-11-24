@@ -14,7 +14,7 @@ const ProductTypeSelect = ({ title, value, handleChangeValue, required }) => {
   return (
     <div className="text-right gap-4">
       <label
-        for="category"
+        htmlFor="category"
         className="text-sm font-semibold text-gray-900 w-full flex flex-row gap-1"
       >
         <span>{title}</span>

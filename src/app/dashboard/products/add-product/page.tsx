@@ -11,7 +11,8 @@ import { FaInfoCircle } from 'react-icons/fa';
 
 export default function Page() {
   const { productId } = useParams();
-  const [step, setStep] = useState(2);
+  const [registeredProductId, setRegisteredProductId] = useState(productId);
+  const [step, setStep] = useState(3);
   const [loading, setLoading] = useState(false);
   const childRef = useRef();
 
@@ -51,7 +52,6 @@ export default function Page() {
     if (step === 5) {
       childRef.current.handleDelivering();
     }
-    setStep(step);
   };
 
   const handleLoading = (value) => {
@@ -63,42 +63,57 @@ export default function Page() {
       <div className="flex items-center justify-between w-full mb-10">
         <h1 className="font-bold text-xl">ثبت و ویرایش محصولات</h1>
       </div>
-      <div className="w-full bg-white shadow-lg rounded-lg px-64 pt-4 pb-8 h-[calc(100vh-)] min-h-[calc(100vh-190px)] border border-gray-100 flex flex-col gap-8">
-        <Stepper stepperConfig={stepperConfig} step={step} />
-        {step === 1 && (
-          <DetailProductStep
-            handleLoading={handleLoading}
-            productId={productId}
-            ref={childRef}
-          />
-        )}
-        {step === 2 && (
-          <FeatureProductStep
-            handleLoading={handleLoading}
-            productId={productId}
-            ref={childRef}
-          />
-        )}
-        {step === 3 && (
-          <PricingProductStep
-            handleLoading={handleLoading}
-            productId={productId}
-            ref={childRef}
-          />
-        )}
-        {step === 4 && (
-          <DeliveringProduct
-            handleLoading={handleLoading}
-            productId={productId}
-            ref={childRef}
-          />
-        )}
-        <StepperButtonContainer
-          loading={loading}
-          stepperConfig={stepperConfig}
-          step={step}
-          handleStep={handleStepActions}
-        />
+      <div className="w-full bg-white shadow-lg rounded-lg px-64 pt-4 pb-8 h-[calc(100vh-120px)] min-h-[calc(100vh-190px)] border border-gray-100 flex flex-col gap-8">
+        <div className="flex flex-col h-full">
+          <div>
+            <Stepper stepperConfig={stepperConfig} step={step} />
+          </div>
+          <div className="flex-1">
+            <div className="flex justify-center align-middle h-full w-full">
+              {step === 1 && (
+                <DetailProductStep
+                  handleLoading={handleLoading}
+                  handleStep={(step) => setStep(step)}
+                  productId={registeredProductId}
+                  handleProductId={(id) => setRegisteredProductId(id)}
+                  ref={childRef}
+                />
+              )}
+              {step === 2 && (
+                <FeatureProductStep
+                  handleLoading={handleLoading}
+                  handleStep={(step) => setStep(step)}
+                  productId={registeredProductId}
+                  ref={childRef}
+                />
+              )}
+              {step === 3 && (
+                <PricingProductStep
+                  handleLoading={handleLoading}
+                  handleStep={(step) => setStep(step)}
+                  productId={registeredProductId}
+                  ref={childRef}
+                />
+              )}
+              {step === 4 && (
+                <DeliveringProduct
+                  handleLoading={handleLoading}
+                  handleStep={(step) => setStep(step)}
+                  productId={registeredProductId}
+                  ref={childRef}
+                />
+              )}
+            </div>
+          </div>
+          <div>
+            <StepperButtonContainer
+              loading={loading}
+              stepperConfig={stepperConfig}
+              step={step}
+              handleStep={handleStepActions}
+            />
+          </div>
+        </div>
       </div>
     </div>
   );

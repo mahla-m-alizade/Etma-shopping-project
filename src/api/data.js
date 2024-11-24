@@ -63,11 +63,11 @@ export const getProductParameterData = {
 };
 
 export const getProductPricingData = {
-  AppToken: "FC7501D5-23CC-4BC7-BB6B-93F3A00076D0",
-  actcode: 1,
-  BusinessID: 1,
-  UserID: 0,
-  LnID: 1
+  Actcode: '1',
+  IsDeleted: 0,
+  AppToken: 'BCDF8644-6970-47A8-AA59-B7083EFAF2F5',
+  AccountToken: 'BCDF8644-6970-47A8-AA59-B7083EFAF2F5',
+  LnID: 1,
 };
 
 /*************************************************************.POST.*********************************************************************/
@@ -85,8 +85,6 @@ export const handleInsertEditProductData = {
   AccountToken: "BCDF8644-6970-47A8-AA59-B7083EFAF2F5",
   actcode: "1",
   LnID: 1,
-  FormData: null,
-  FormType: 1,
 };
 
 export const handleInsertEditFormData = {

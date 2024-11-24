@@ -4,7 +4,7 @@ const TextField = ({ title, required, value, handleChangeValue }) => {
   return (
     <div className="text-right">
       <label
-        for="category"
+        htmlFor="category"
         className="text-sm font-semibold text-gray-900 w-full flex flex-row gap-1"
       >
         <span>{title}</span>

@@ -29,7 +29,7 @@ const CategorySelect = ({ title, id, handleChangeValue, required }) => {
     <div className="text-right">
       <div className="relative w-full  gap-4">
         <label
-          for="category"
+          htmlFor="category"
           className="text-sm font-semibold text-gray-900 w-full flex flex-row gap-1"
         >
           <span>{title}</span>

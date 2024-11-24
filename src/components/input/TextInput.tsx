@@ -1,10 +1,10 @@
 import { Input } from '@material-tailwind/react';
 
-const TextInput = ({ title, required, handleChangeValue }) => {
+const TextInput = ({ title, required, handleChangeValue, className }) => {
   return (
-    <div className="text-right">
+    <div className={`text-right ${className}`}>
       <label
-        for="name"
+        htmlFor="name"
         className="text-sm font-semibold text-gray-900 w-full flex flex-row gap-1"
       >
         <span>{title}</span>

@@ -9,7 +9,7 @@ const StepperButtonContainer = ({
 }) => {
   return (
     <div
-      className={`flex mt-auto align-middle items-end ${step > 1 ? 'justify-between' : 'justify-end'}`}
+      className={`flex align-middle items-end ${step > 1 ? 'justify-between' : 'justify-end'}`}
     >
       {step > 1 && (
         <StepperButton

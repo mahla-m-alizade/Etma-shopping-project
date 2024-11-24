@@ -3,7 +3,7 @@ import FromCreator from '@/components/form/FromCreator';
 import { forwardRef, useEffect, useImperativeHandle, useState } from 'react';
 
 const FeatureProductStep = forwardRef(
-  ({ handleLoading, productId }: any, ref) => {
+  ({ handleLoading, productId, handleStep }: any, ref) => {
     const [error, setError] = useState('');
     const [info, setInfo] = useState({
       FormType: 2,
@@ -13,8 +13,6 @@ const FeatureProductStep = forwardRef(
       SelectedValues: '[]'
     });
     const [filters, setFilters] = useState();
-
-    console.log(info);
 
     useEffect(() => {
       (async () => {
@@ -28,7 +26,6 @@ const FeatureProductStep = forwardRef(
     }, [productId]);
 
     const handleInfo = (clickedItem) => {
-      console.log('clickedItem', clickedItem);
       const { ID, typeInput } = clickedItem;
       const areAllItemsInArray = (arr1, arr2) =>
         arr1?.some((item) => arr2.includes(+item));
@@ -68,6 +65,8 @@ const FeatureProductStep = forwardRef(
           const res = await handleInsertEditForm(info);
           if (res?.error) {
             setError(res?.error.message);
+          } else {
+            handleStep(3);
           }
         } catch (error) {
           console.error('Error registering product:', error);
@@ -78,7 +77,10 @@ const FeatureProductStep = forwardRef(
     }));
 
     return (
-      <FromCreator parameters={filters} info={info} handleInfo={handleInfo} />
+      <div>
+        <p className="text-red-500">{error}</p>
+        <FromCreator parameters={filters} info={info} handleInfo={handleInfo} />
+      </div>
     );
   }
 );

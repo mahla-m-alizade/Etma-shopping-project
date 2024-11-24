@@ -221,6 +221,7 @@ export const handleInsertEditForm = async (data = {}) => {
 };
 
 export const handleInsertEditProductPricing = async (data = {}) => {
+  debugger;
   const result = await post(
     `${process.env.NEXT_PUBLIC_API_URL}${handleInsertEditProductPricingUrl}`,
     {

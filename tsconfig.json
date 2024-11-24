@@ -37,6 +37,6 @@
     "src/utils/utils.js",
     "src/app/(store)/category/[categoryId]/[productId]/page.js",
     "src/components/modal/LoginModal.js"
-  ],
+, "src/components/pages/addProduct/PricingProductModal.تس"  ],
   "exclude": ["node_modules"]
 }

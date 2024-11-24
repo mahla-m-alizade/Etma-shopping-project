@@ -1,78 +1,131 @@
-import { getProductPricing } from '@/api/bff';
-import {
-  getProductParameter,
-  handleInsertEditProductPricing
-} from '@/api/endpoint';
-import FromCreator from '@/components/form/FromCreator';
+import { getProductPricing } from '@/api/endpoint';
+import PricingProductModal from '@/components/modal/PricingProductModal';
+import { Button } from '@material-tailwind/react';
 import { forwardRef, useEffect, useImperativeHandle, useState } from 'react';
 
 const PricingProductStep = forwardRef(
-  ({ handleLoading, productId }: any, ref) => {
-    const [error, setError] = useState('');
-    const [item, setItems] = useState({
-      ProductId: 1,
-      OrginalPrice: 1000,
-      Price: 900,
-      ArrayParametrID: '[12,18]',
-      AccountProductCode: '123456',
-      Count: 1,
-      BusinessID: 1
-    });
-
-    const [info, setInfo] = useState();
-    const [filters, setFilters] = useState();
+  ({ handleLoading, productId, handleStep }: any, ref) => {
+    const [open, setOpen] = useState(false);
+    const [productPricing, setProductPricing] = useState([]);
+    const [selectedItem, setSelectedItem] = useState();
 
     useEffect(() => {
       (async () => {
-        const productData = await getProductPricing({
-          ProductID: productId
+        const result = await getProductPricing({
+          ProductId: 1,
+          BusinessID: 1
         });
-        const result = await getProductParameter({
-          ProductID: productId || 430
-        });
-        setItems(productData?.productMaster);
-        setFilters(
-          result?.filter(({ effectiveInPrice }) => effectiveInPrice === true)
-        );
+        console.log(result);
+        setProductPricing(result);
       })();
     }, [productId]);
 
-    const handleInfo = (formId, paramID) => {
-      setItems((prev) => {
-        // Parse ArrayParametrID into an array
-        const parsedArray = JSON.parse(prev.ArrayParametrID);
-
-        // Toggle the value
-        const updatedArray = parsedArray.includes(paramID)
-          ? parsedArray.filter((id) => id !== paramID) // Remove if exists
-          : [...parsedArray, paramID]; // Add if not exists
-
-        // Update the state with the new array as a string
-        return {
-          ...prev,
-          ArrayParametrID: JSON.stringify(updatedArray)
-        };
-      });
-    };
-
     useImperativeHandle(ref, () => ({
-      async handleFinalizeProductPricing() {
-        try {
-          handleLoading(true);
-          const res = await handleInsertEditProductPricing(item);
-          if (res?.error) {
-            setError(res?.error.message);
-          }
-        } catch (error) {
-          console.error('Error registering product:', error);
-        } finally {
-          handleLoading(false);
-        }
+      async handleInfo() {
+        handleStep(4);
+        handleLoading(true);
       }
     }));
 
+    console.log(productPricing);
+
     return (
-      <FromCreator info={info} parameters={filters} handleInfo={handleInfo} />
+      <div className="w-full h-full">
+        {productPricing.length > 0 ? (
+          <>
+            <div className="flex items-center justify-between w-full flex-row mt-8">
+              <div>
+                <p className="text-base font-bold">قیمت های موجود</p>
+              </div>
+              <div>
+                <Button
+                  className="inline-flex items-center px-4 py-3 text-sm font-medium text-center text-white bg-yellow-700 rounded-lg hover:bg-yellow-800 focus:ring-4 focus:outline-none focus:ring-yellow-300 dark:bg-yellow-600 dark:hover:bg-yellow-700 dark:focus:ring-yellow-800"
+                  onClick={() => setOpen(true)}
+                >
+                  افزودن قیمت
+                </Button>
+              </div>
+            </div>
+            <div className="flex row gap-4 w-full h-full mt-8">
+              {productPricing.map(
+                (
+                  {
+                    OrginalPrice,
+                    Price,
+                    ArrayParametrID,
+                    AccountProductCode,
+                    Count,
+                    BusinessID
+                  },
+                  index
+                ) => (
+                  <div
+                    className="w-3/12 h-fit max-w-sm p-6 bg-white border border-gray-200 rounded-lg shadow dark:bg-gray-800 dark:border-gray-700"
+                    key={index}
+                  >
+                    <div className="flex row justify-between text-sm">
+                      <p>کد محصول</p>
+                      <p className="mb-3 font-normal text-gray-700 dark:text-gray-400">
+                        {AccountProductCode}
+                      </p>
+                    </div>
+                    <div className="flex row justify-between text-sm">
+                      <p>تعداد</p>
+                      <p className="mb-3 font-normal text-gray-700 dark:text-gray-400">
+                        {Count}
+                      </p>
+                    </div>
+                    <div className="flex row justify-between text-sm">
+                      <p>قیمت</p>
+                      <p className="mb-3 font-normal text-gray-700 dark:text-gray-400">
+                        {OrginalPrice} تومن
+                      </p>
+                    </div>
+                    <div className="flex row justify-between text-sm">
+                      <p>قیمت با تخفیف</p>
+                      <p className="mb-3 font-normal text-gray-700 dark:text-gray-400">
+                        {Price} تومن
+                      </p>
+                    </div>
+                    <div className="flex gap-2 justify-end">
+                      <Button
+                        className="inline-flex items-center px-3 py-2 text-xs font-medium text-center text-white bg-blue-700 rounded-lg hover:bg-blue-800 focus:ring-4 focus:outline-none focus:ring-blue-300 dark:bg-blue-600 dark:hover:bg-blue-700 dark:focus:ring-blue-800"
+                        onClick={() => {
+                          // setSelectedItem();
+                          setOpen(true);
+                        }}
+                      >
+                        ویرایش
+                      </Button>
+                      <Button className="inline-flex items-center px-3 py-2 text-sm font-medium text-center text-white bg-red-700 rounded-lg hover:bg-red-800 focus:ring-4 focus:outline-none focus:ring-red-300 dark:bg-red-600 dark:hover:bg-red-700 dark:focus:ring-red-800">
+                        حذف
+                      </Button>
+                    </div>
+                  </div>
+                )
+              )}
+            </div>
+          </>
+        ) : (
+          <div className="h-full flex items-center flex-col justify-center">
+            <p className="text-lg font-medium">
+              برای این محصول قیمتی تعیین نکرده اید.
+            </p>
+            <Button
+              className="inline-flex items-center px-4 py-3 text-sm font-medium text-center text-white bg-yellow-700 rounded-lg hover:bg-yellow-800 focus:ring-4 focus:outline-none focus:ring-yellow-300 dark:bg-yellow-600 dark:hover:bg-yellow-700 dark:focus:ring-yellow-800 mt-4"
+              onClick={() => setOpen(true)}
+            >
+              افزودن قیمت
+            </Button>
+          </div>
+        )}
+
+        <PricingProductModal
+          open={open}
+          handleOpen={() => setOpen((prev) => !prev)}
+          productId={productId}
+        />
+      </div>
     );
   }
 );
