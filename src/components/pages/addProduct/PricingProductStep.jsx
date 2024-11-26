@@ -4,21 +4,23 @@ import { Button } from '@material-tailwind/react';
 import { forwardRef, useEffect, useImperativeHandle, useState } from 'react';
 
 const PricingProductStep = forwardRef(
-  ({ handleLoading, productId, handleStep }: any, ref) => {
+  ({ handleLoading, productId, businessID, handleStep }: any, ref) => {
     const [open, setOpen] = useState(false);
     const [productPricing, setProductPricing] = useState([]);
-    const [selectedItem, setSelectedItem] = useState();
+    // const [selectedItem, setSelectedItem] = useState();
 
     useEffect(() => {
-      (async () => {
-        const result = await getProductPricing({
-          ProductId: 1,
-          BusinessID: 1
-        });
-        console.log(result);
-        setProductPricing(result);
-      })();
-    }, [productId]);
+      handleProductPricing(productId, businessID);
+    }, [productId, businessID]);
+
+    const handleProductPricing = async (productId, businessID) => {
+      const result = await getProductPricing({
+        ProductId: productId || 1,
+        BusinessID: businessID || 1
+      });
+      console.log(result);
+      setProductPricing(result);
+    };
 
     useImperativeHandle(ref, () => ({
       async handleInfo() {

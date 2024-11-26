@@ -10,7 +10,10 @@ import { forwardRef, useEffect, useImperativeHandle } from 'react';
 import * as Yup from 'yup';
 
 const DetailProductStep = forwardRef(
-  ({ handleLoading, productId, handleProductId, handleStep }, ref) => {
+  (
+    { handleLoading, productId, handleProductId, handleBusinessID, handleStep },
+    ref
+  ) => {
     useEffect(() => {
       if (!productId) return;
       (async () => {
@@ -76,9 +79,10 @@ const DetailProductStep = forwardRef(
             <BusinessSelect
               title="بیزینس"
               value={formik.values.businessID}
-              handleChangeValue={(value) =>
-                formik.setFieldValue('businessID', value)
-              }
+              handleChangeValue={(value) => {
+                formik.setFieldValue('businessID', value);
+                handleBusinessID(value);
+              }}
               error={formik.errors.businessID}
               required
             />

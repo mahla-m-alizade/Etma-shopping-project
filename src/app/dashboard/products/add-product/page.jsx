@@ -12,8 +12,8 @@ import { FaInfoCircle } from 'react-icons/fa';
 export default function Page() {
   const { productId } = useParams();
   const [registeredProductId, setRegisteredProductId] = useState(productId);
+  const [registeredBusinessID, setRegisteredBusinessID] = useState(productId);
   const [step, setStep] = useState(3);
-  const [loading, setLoading] = useState(false);
   const childRef = useRef(null);
 
   const stepperConfig = [
@@ -78,16 +78,15 @@ export default function Page() {
           </div>
           {step === 1 && (
             <DetailProductStep
-              handleLoading={handleLoading}
               handleStep={handleStep}
               productId={registeredProductId}
               handleProductId={(id) => setRegisteredProductId(id)}
+              handleBusinessID={(id) => setRegisteredBusinessID(id)}
               ref={childRef}
             />
           )}
           {step === 2 && (
             <FeatureProductStep
-              handleLoading={handleLoading}
               handleStep={handleStep}
               productId={registeredProductId}
               ref={childRef}
@@ -95,15 +94,14 @@ export default function Page() {
           )}
           {step === 3 && (
             <PricingProductStep
-              handleLoading={handleLoading}
               handleStep={handleStep}
               productId={registeredProductId}
+              businessID={registeredBusinessID}
               ref={childRef}
             />
           )}
           {step === 4 && (
             <DeliveringProduct
-              handleLoading={handleLoading}
               handleStep={handleStep}
               productId={registeredProductId}
               ref={childRef}
