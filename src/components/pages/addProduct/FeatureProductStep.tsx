@@ -77,9 +77,17 @@ const FeatureProductStep = forwardRef(
     }));
 
     return (
-      <div>
-        <p className="text-red-500">{error}</p>
-        <FromCreator parameters={filters} info={info} handleInfo={handleInfo} />
+      <div className="flex-1">
+        <div className="flex flex-1 justify-center align-middle h-full w-full">
+          <div className="w-full mx-28">
+            <p className="text-red-500 my-4">{error}</p>
+            <FromCreator
+              parameters={filters}
+              info={info}
+              handleInfo={handleInfo}
+            />
+          </div>
+        </div>
       </div>
     );
   }

@@ -1,31 +1,41 @@
 import { getBusiness } from '@/api/endpoint';
 import { useEffect, useState } from 'react';
 
-const BusinessSelect = ({ title, value, handleChangeValue, required }) => {
+const BusinessSelect = ({
+  title,
+  value,
+  error,
+  handleChangeValue,
+  required
+}) => {
   const [businessList, setBusinessList] = useState([]);
 
   useEffect(() => {
-    (async () => {
-      const result = await getBusiness();
+    getBusiness().then((result) => {
       setBusinessList(result);
-    })();
+      if (result.length && !value) {
+        handleChangeValue(result[0].id); // Set the first business as default
+      }
+    });
   }, []);
 
   return (
     <div className="text-right">
-      <label
-        htmlFor="business"
-        className="text-sm font-semibold text-gray-900 w-full flex flex-row gap-1"
-      >
-        <span>{title}</span>
-        <span className="text-red-500">{required && '*'}</span>
-      </label>
+      <div className="flex flex-row justify-between">
+        <label
+          htmlFor="business"
+          className="text-sm font-semibold text-gray-900 flex flex-row gap-1"
+        >
+          <span>{title}</span>
+          <span className="text-red-500">{required && '*'}</span>
+        </label>
+        <p className="text-red-500 text-xs">{error}</p>
+      </div>
       <div className={`relative w-full mt-2 flex flex-row gap-4`}>
         <select
           className={`rounded border appearance-none border-gray-200 py-2 focus:outline-none focus:border-red-500 pl-2 pr-8 font-medium text-sm text-gray-600 w-full`}
           value={value}
           onChange={(e) => {
-            console.log(e.target.value);
             handleChangeValue(e.target.value);
           }}
         >

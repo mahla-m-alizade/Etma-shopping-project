@@ -5,16 +5,13 @@ import { useEffect, useState } from 'react';
 import { FaMinus, FaPlus } from 'react-icons/fa';
 import { IoIosArrowDown, IoIosArrowUp } from 'react-icons/io';
 
-const CategorySelect = ({ title, id, handleChangeValue, required }) => {
+const CategorySelect = ({ title, id, error, handleChangeValue, required }) => {
   const [categoryList, setCategoryList] = useState([]);
   const [isOpen, setOpen] = useState(false);
   const [selectedValues, setSelectedValues] = useState([null, null, null]);
 
   useEffect(() => {
-    (async () => {
-      const result = await getCategories();
-      setCategoryList(result || []);
-    })();
+    getCategories().then((result) => setCategoryList(result || []));
   }, []);
 
   const handleCategoryClick = (selectedId, level) => {
@@ -28,13 +25,16 @@ const CategorySelect = ({ title, id, handleChangeValue, required }) => {
   return (
     <div className="text-right">
       <div className="relative w-full  gap-4">
-        <label
-          htmlFor="category"
-          className="text-sm font-semibold text-gray-900 w-full flex flex-row gap-1"
-        >
-          <span>{title}</span>
-          <span className="text-red-500">{required && '*'}</span>
-        </label>
+        <div className="flex flex-row justify-between">
+          <label
+            htmlFor="business"
+            className="text-sm font-semibold text-gray-900 flex flex-row gap-1"
+          >
+            <span>{title}</span>
+            <span className="text-red-500">{required && '*'}</span>
+          </label>
+          <p className="text-red-500 text-xs">{error}</p>
+        </div>
         <div className="mt-2">
           <Input
             className="rounded border appearance-none border-gray-200 focus:outline-none focus:border-red-500 text-gray-600 w-full read-only px-9"

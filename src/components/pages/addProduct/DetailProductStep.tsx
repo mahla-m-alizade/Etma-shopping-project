@@ -5,56 +5,46 @@ import BusinessSelect from '@/components/select/BusinessSelect';
 import CategorySelect from '@/components/select/CategorySelect';
 import ProductTypeSelect from '@/components/select/PorductTypeSelect';
 import TextField from '@/components/textField/TextField';
-import { forwardRef, useEffect, useImperativeHandle, useState } from 'react';
+import { useFormik } from 'formik';
+import { forwardRef, useEffect, useImperativeHandle } from 'react';
+import * as Yup from 'yup';
 
 const DetailProductStep = forwardRef(
-  ({ handleLoading, productId, handleProductId, handleStep }: any, ref) => {
-    const [error, setError] = useState('');
-    const [registerInfo, setRegisterInfo] = useState({
-      businessID: null,
-      categoryID: null,
-      productType: null,
-      productName: '',
-      productMemo: ''
-    });
-    const [uploadedFile, setUploadedFile] = useState(null);
-
+  ({ handleLoading, productId, handleProductId, handleStep }, ref) => {
     useEffect(() => {
+      if (!productId) return;
       (async () => {
-        const productData = await getProduct({
-          ProductID: productId
-        });
-        setRegisterInfo(productData);
+        const productData = await getProduct({ ProductID: productId });
+        formik.setValues(productData);
       })();
     }, [productId]);
 
-    const handleFileSelect = (file) => {
-      setUploadedFile(file);
-    };
-
-    const updateInfo = (key, value) => {
-      setError('');
-      setRegisterInfo((prev) => ({
-        ...prev,
-        [key]: value
-      }));
-    };
-
-    useImperativeHandle(ref, () => ({
-      async handleInfo() {
+    const formik = useFormik({
+      initialValues: {
+        businessID: '',
+        categoryID: '',
+        productType: '',
+        productName: '',
+        productMemo: '',
+        uploadedFile: null
+      },
+      validationSchema: Yup.object({
+        businessID: Yup.string().required('بیزینس الزامی است'),
+        categoryID: Yup.string().required('دسته بندی الزامی است'),
+        productType: Yup.string().required('نوع الزامی است'),
+        productName: Yup.string().required('عنوان الزامی است'),
+        productMemo: Yup.string().required('توضیحات الزامی است')
+      }),
+      validateOnChange: false,
+      validateOnBlur: false,
+      onSubmit: async (values) => {
+        handleLoading(true);
         try {
-          handleLoading(true);
-          const res = await handleInsertEditProduct({
-            BusinessID: registerInfo.businessID,
-            CategoryID: registerInfo.categoryID,
-            ProductType: registerInfo.productType,
-            ProductName: registerInfo.productName,
-            ProductMemo: registerInfo.productMemo
-          });
+          const res = await handleInsertEditProduct(values);
           if (res?.error) {
-            setError(res?.error.message);
+            formik.setFieldError('general', res.error.message);
           } else {
-            setRegisterInfo(res);
+            formik.resetForm();
             handleProductId(res.productId);
             handleStep(2);
           }
@@ -64,49 +54,77 @@ const DetailProductStep = forwardRef(
           handleLoading(false);
         }
       }
+    });
+
+    useImperativeHandle(ref, () => ({
+      handleInfo: formik.handleSubmit
     }));
 
+    const handleFileSelect = (file) =>
+      formik.setFieldValue('uploadedFile', file);
+
     return (
-      <div className="flex-1 flex flex-col gap-y-4 mx-28">
-        <p className="text-red-500">{error}</p>
-        <BusinessSelect
-          title="بیزینس"
-          value={registerInfo.businessID}
-          handleChangeValue={(value) => {
-            console.log(value);
-            updateInfo('businessID', value);
-          }}
-          required
-        />
-        <CategorySelect
-          title="دسته بندی"
-          id={registerInfo.categoryID}
-          handleChangeValue={(value) => updateInfo('categoryID', value)}
-          required
-        />
-        <ProductTypeSelect
-          title="نوع"
-          value={registerInfo.productType}
-          handleChangeValue={(value) => updateInfo('productType', value)}
-          required
-        />
-        <TextInput
-          title="عنوان"
-          value={registerInfo.productName}
-          handleChangeValue={(value) => updateInfo('productName', value)}
-          required
-        />
-        <TextField
-          title="توضیحات"
-          value={registerInfo.productMemo}
-          handleChangeValue={(value) => updateInfo('productMemo', value)}
-          required
-        />
-        <FileUploaderInput
-          onFileSelect={handleFileSelect}
-          title="تصاویر محصولات"
-          required
-        />
+      <div className="flex-1">
+        <div className="flex flex-1 justify-center align-middle h-full w-full">
+          <form
+            onSubmit={formik.handleSubmit}
+            className="flex-1 flex flex-col gap-y-4 mx-28"
+          >
+            {formik.errors.general && (
+              <p className="text-red-500 text-xs">{formik.errors.general}</p>
+            )}
+            <BusinessSelect
+              title="بیزینس"
+              value={formik.values.businessID}
+              handleChangeValue={(value) =>
+                formik.setFieldValue('businessID', value)
+              }
+              error={formik.errors.businessID}
+              required
+            />
+            <CategorySelect
+              title="دسته بندی"
+              error={formik.errors.categoryID}
+              id={formik.values.categoryID}
+              handleChangeValue={(value) =>
+                formik.setFieldValue('categoryID', value)
+              }
+              required
+            />
+            <ProductTypeSelect
+              title="نوع"
+              value={formik.values.productType}
+              error={formik.errors.productType}
+              handleChangeValue={(value) =>
+                formik.setFieldValue('productType', value)
+              }
+              required
+            />
+            <TextInput
+              title="عنوان"
+              value={formik.values.productName}
+              error={formik.errors.productName}
+              handleChangeValue={(value) =>
+                formik.setFieldValue('productName', value)
+              }
+              required
+            />
+            <TextField
+              title="توضیحات"
+              value={formik.values.productMemo}
+              error={formik.errors.productMemo}
+              handleChangeValue={(value) =>
+                formik.setFieldValue('productMemo', value)
+              }
+              required
+            />
+            <FileUploaderInput
+              onFileSelect={handleFileSelect}
+              title="تصاویر محصولات"
+              required
+            />
+          </form>
+        </div>
       </div>
     );
   }

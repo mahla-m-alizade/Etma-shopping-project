@@ -1,17 +1,26 @@
 import { Input } from '@material-tailwind/react';
 
-const TextInput = ({ title, required, handleChangeValue, className }) => {
+const TextInput = ({
+  title,
+  required,
+  error,
+  handleChangeValue,
+  className
+}) => {
   return (
     <div className={`text-right ${className}`}>
-      <label
-        htmlFor="name"
-        className="text-sm font-semibold text-gray-900 w-full flex flex-row gap-1"
-      >
-        <span>{title}</span>
-        <span className="text-red-500">{required && '*'}</span>
-      </label>
+      <div className="flex flex-row justify-between">
+        <label
+          htmlFor="business"
+          className="text-sm font-semibold text-gray-900 flex flex-row gap-1"
+        >
+          <span>{title}</span>
+          <span className="text-red-500">{required && '*'}</span>
+        </label>
+        <p className="text-red-500 text-xs">{error}</p>
+      </div>
       <Input
-        className="my-2"
+        className="my-2 text-black"
         onChange={(e) => handleChangeValue(e.target.value)}
       />
     </div>

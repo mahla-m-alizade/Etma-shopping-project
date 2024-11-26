@@ -1,5 +1,12 @@
-const ProductTypeSelect = ({ title, value, handleChangeValue, required }) => {
-  console.log(value);
+import { useEffect } from 'react';
+
+const ProductTypeSelect = ({
+  title,
+  value,
+  error,
+  handleChangeValue,
+  required
+}) => {
   const productTypeList = [
     {
       title: 'خدماتی',
@@ -11,15 +18,24 @@ const ProductTypeSelect = ({ title, value, handleChangeValue, required }) => {
     }
   ];
 
+  useEffect(() => {
+    if (productTypeList.length && !value) {
+      handleChangeValue(productTypeList[0].id);
+    }
+  }, []);
+
   return (
     <div className="text-right gap-4">
-      <label
-        htmlFor="category"
-        className="text-sm font-semibold text-gray-900 w-full flex flex-row gap-1"
-      >
-        <span>{title}</span>
-        <span className="text-red-500">{required && '*'}</span>
-      </label>
+      <div className="flex flex-row justify-between">
+        <label
+          htmlFor="business"
+          className="text-sm font-semibold text-gray-900 flex flex-row gap-1"
+        >
+          <span>{title}</span>
+          <span className="text-red-500">{required && '*'}</span>
+        </label>
+        <p className="text-red-500 text-xs">{error}</p>
+      </div>
       <div className={`relative w-full mt-2`}>
         <select
           className={`rounded border appearance-none border-gray-200 py-2 focus:outline-none focus:border-red-500 pl-2 pr-8 font-medium text-sm text-gray-600 w-full`}

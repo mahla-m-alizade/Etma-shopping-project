@@ -18,11 +18,11 @@ const PricingProductModal = ({ open, handleOpen, productId }) => {
   const [filters, setFilters] = useState();
   const [pricingInfo, setPricingInfo] = useState({
     ProductId: productId,
-    OrginalPrice: 1000,
-    Price: 900,
+    OrginalPrice: null,
+    Price: null,
     ArrayParametrID: '["10"]',
-    AccountProductCode: '123456',
-    Count: 1,
+    AccountProductCode: '',
+    Count: null,
     BusinessID: 1
   });
 
@@ -60,6 +60,7 @@ const PricingProductModal = ({ open, handleOpen, productId }) => {
     const res = await handleInsertEditProductPricing(pricingInfo);
     if (res?.error) {
       setError(res?.error.message);
+      handleLoading(false);
     }
   }
 
@@ -72,7 +73,7 @@ const PricingProductModal = ({ open, handleOpen, productId }) => {
     >
       <DialogHeader>
         <Typography variant="h5" className="text-gray-700 text-base">
-          ثبت قیمت گذاری جدید
+          {productId ? 'ویرایش قیمت گذاری' : 'ثبت قیمت گذاری جدید'}
         </Typography>
       </DialogHeader>
       <DialogBody divider className="grid place-items-center gap-4 h-auto">
@@ -96,7 +97,7 @@ const PricingProductModal = ({ open, handleOpen, productId }) => {
           handleChangeValue={(value) =>
             setPricingInfo((prevState) => ({
               ...prevState,
-              Count: value
+              Count: +value
             }))
           }
           className="w-full"
@@ -108,7 +109,7 @@ const PricingProductModal = ({ open, handleOpen, productId }) => {
           handleChangeValue={(value) =>
             setPricingInfo((prevState) => ({
               ...prevState,
-              OrginalPrice: value
+              OrginalPrice: +value
             }))
           } className="w-full"
           required
@@ -119,7 +120,7 @@ const PricingProductModal = ({ open, handleOpen, productId }) => {
           handleChangeValue={(value) =>
             setPricingInfo((prevState) => ({
               ...prevState,
-              Price: value
+              Price: +value
             }))
           } className="w-full"
           required

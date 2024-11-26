@@ -14,7 +14,7 @@ export default function Page() {
   const [registeredProductId, setRegisteredProductId] = useState(productId);
   const [step, setStep] = useState(3);
   const [loading, setLoading] = useState(false);
-  const childRef = useRef();
+  const childRef = useRef(null);
 
   const stepperConfig = [
     {
@@ -40,72 +40,76 @@ export default function Page() {
   ];
 
   const handleStepActions = (step) => {
-    if (step === 2) {
-      childRef.current.handleInfo();
+    if (!childRef.current) {
+      console.error('childRef is not available');
+      return;
     }
-    if (step === 3) {
-      childRef.current.handleFeature();
-    }
-    if (step === 4) {
-      childRef.current.handlePricing();
-    }
-    if (step === 5) {
-      childRef.current.handleDelivering();
+
+    switch (step) {
+      case 2:
+        childRef.current.handleInfo?.();
+        break;
+      case 3:
+        childRef.current.handleFeature?.();
+        break;
+      case 4:
+        childRef.current.handlePricing?.();
+        break;
+      case 5:
+        childRef.current.handleDelivering?.();
+        break;
+      default:
+        console.warn('No action for this step');
     }
   };
 
-  const handleLoading = (value) => {
-    setLoading(value);
-  };
+  const handleLoading = (value) => setLoading(value);
+  const handleStep = (step) => setStep(step);
 
   return (
     <div className="text-black text-center flex justify-center align-center flex-col items-center">
       <div className="flex items-center justify-between w-full mb-10">
         <h1 className="font-bold text-xl">ثبت و ویرایش محصولات</h1>
       </div>
-      <div className="w-full bg-white shadow-lg rounded-lg px-64 pt-4 pb-8 h-[calc(100vh-120px)] min-h-[calc(100vh-190px)] border border-gray-100 flex flex-col gap-8">
-        <div className="flex flex-col h-full">
+      <div className="w-full bg-white shadow-lg rounded-lg px-64 pt-4 pb-8 h-fit min-h-[calc(100vh-190px)] border border-gray-100 flex flex-col gap-8">
+        <div className="flex flex-col h-full flex-1">
           <div>
             <Stepper stepperConfig={stepperConfig} step={step} />
           </div>
-          <div className="flex-1">
-            <div className="flex justify-center align-middle h-full w-full">
-              {step === 1 && (
-                <DetailProductStep
-                  handleLoading={handleLoading}
-                  handleStep={(step) => setStep(step)}
-                  productId={registeredProductId}
-                  handleProductId={(id) => setRegisteredProductId(id)}
-                  ref={childRef}
-                />
-              )}
-              {step === 2 && (
-                <FeatureProductStep
-                  handleLoading={handleLoading}
-                  handleStep={(step) => setStep(step)}
-                  productId={registeredProductId}
-                  ref={childRef}
-                />
-              )}
-              {step === 3 && (
-                <PricingProductStep
-                  handleLoading={handleLoading}
-                  handleStep={(step) => setStep(step)}
-                  productId={registeredProductId}
-                  ref={childRef}
-                />
-              )}
-              {step === 4 && (
-                <DeliveringProduct
-                  handleLoading={handleLoading}
-                  handleStep={(step) => setStep(step)}
-                  productId={registeredProductId}
-                  ref={childRef}
-                />
-              )}
-            </div>
-          </div>
-          <div>
+          {step === 1 && (
+            <DetailProductStep
+              handleLoading={handleLoading}
+              handleStep={handleStep}
+              productId={registeredProductId}
+              handleProductId={(id) => setRegisteredProductId(id)}
+              ref={childRef}
+            />
+          )}
+          {step === 2 && (
+            <FeatureProductStep
+              handleLoading={handleLoading}
+              handleStep={handleStep}
+              productId={registeredProductId}
+              ref={childRef}
+            />
+          )}
+          {step === 3 && (
+            <PricingProductStep
+              handleLoading={handleLoading}
+              handleStep={handleStep}
+              productId={registeredProductId}
+              ref={childRef}
+            />
+          )}
+          {step === 4 && (
+            <DeliveringProduct
+              handleLoading={handleLoading}
+              handleStep={handleStep}
+              productId={registeredProductId}
+              ref={childRef}
+            />
+          )}
+          <div className="mt-4">
             <StepperButtonContainer
               loading={loading}
               stepperConfig={stepperConfig}

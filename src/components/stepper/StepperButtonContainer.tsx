@@ -14,7 +14,6 @@ const StepperButtonContainer = ({
       {step > 1 && (
         <StepperButton
           label="قبلی"
-          loading={loading}
           disabled={disabled}
           onClick={() => {
             handleStep(step > 0 ? step - 1 : step);

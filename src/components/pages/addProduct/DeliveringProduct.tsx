@@ -42,7 +42,15 @@ const DeliveringProduct = forwardRef(
     }));
 
     return (
-      <FromCreator parameters={filters} info={info} handleInfo={handleInfo} />
+      <div className="flex-1">
+        <div className="flex flex-1 justify-center align-middle h-full w-full">
+          <FromCreator
+            parameters={filters}
+            info={info}
+            handleInfo={handleInfo}
+          />
+        </div>
+      </div>
     );
   }
 );
