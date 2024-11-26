@@ -7,26 +7,48 @@ import {
   DialogHeader,
   Typography
 } from '@material-tailwind/react';
+import { useFormik } from 'formik';
 import { useEffect, useState } from 'react';
+import * as Yup from 'yup';
 import FromCreator from '../form/FromCreator';
 import TextInput from '../input/TextInput';
 
 const PricingProductModal = ({ open, handleOpen, productId }) => {
-  const [error, setError] = useState('');
-  const [loading, handleLoading] = useState('');
-  const [info, setInfo] = useState();
   const [filters, setFilters] = useState();
-  const [pricingInfo, setPricingInfo] = useState({
-    ProductId: productId,
-    OrginalPrice: null,
-    Price: null,
-    ArrayParametrID: '["10"]',
-    AccountProductCode: '',
-    Count: null,
-    BusinessID: 1
+  const formik = useFormik({
+    initialValues: {
+      ProductId: productId || 430,
+      OrginalPrice: '',
+      Price: '',
+      ArrayParametrID: '[]',
+      AccountProductCode: '',
+      Count: '',
+      BusinessID: 1
+    },
+    validateOnChange: false,
+    validateOnBlur: false,
+    validationSchema: Yup.object({
+      AccountProductCode: Yup.string().required('کد محصول الزامی است'),
+      Count: Yup.number().required('موجودی الزامی است').min(1, 'موجودی باید حداقل 1 باشد'),
+      OrginalPrice: Yup.number().required('قیمت الزامی است').min(0, 'قیمت باید مثبت باشد'),
+      Price: Yup.number().required('قیمت بدون تخفیف الزامی است').min(0, 'قیمت بدون تخفیف باید مثبت باشد')
+    }),
+    onSubmit: async (values, { setSubmitting, setFieldError }) => {
+      try {
+        const res = await handleInsertEditProductPricing(values);
+        if (res?.error) {
+          setFieldError('general', res?.error.message);
+        } else {
+          handleOpen(false);
+        }
+      } catch (error) {
+        console.error('Error updating product pricing:', error);
+        setFieldError('general', 'An unexpected error occurred.');
+      } finally {
+        setSubmitting(false);
+      }
+    }
   });
-
-  console.log(pricingInfo)
 
   useEffect(() => {
     (async () => {
@@ -40,30 +62,14 @@ const PricingProductModal = ({ open, handleOpen, productId }) => {
   }, [productId]);
 
   const updateInfo = (formId, paramID) => {
-    setPricingInfo((prev) => {
-      const parsedArray = JSON.parse(prev.ArrayParametrID);
-
+    formik.setFieldValue('ArrayParametrID', (prev) => {
+      const parsedArray = JSON.parse(prev);
       const updatedArray = parsedArray.includes(paramID)
         ? parsedArray.filter((id) => id !== paramID)
         : [...parsedArray, paramID];
-
-      return {
-        ...prev,
-        ArrayParametrID: JSON.stringify(updatedArray)
-      };
+      return JSON.stringify(updatedArray);
     });
   };
-
-  const handleInfo = async (pricingInfo) => {
-    console.log(pricingInfo)
-    handleLoading(true);
-    const res = await handleInsertEditProductPricing(pricingInfo);
-    if (res?.error) {
-      setError(res?.error.message);
-      handleLoading(false);
-    }
-  }
-
 
   return (
     <Dialog
@@ -71,77 +77,65 @@ const PricingProductModal = ({ open, handleOpen, productId }) => {
       handler={() => handleOpen(false)}
       className="sm:w-[26rem] max-sm:w-11/12"
     >
-      <DialogHeader>
-        <Typography variant="h5" className="text-gray-700 text-base">
-          {productId ? 'ویرایش قیمت گذاری' : 'ثبت قیمت گذاری جدید'}
-        </Typography>
-      </DialogHeader>
-      <DialogBody divider className="grid place-items-center gap-4 h-auto">
-        <p className="text-red-500 text-xs">{error}</p>
-        <TextInput
-          title="کد محصول"
-          value={pricingInfo?.AccountProductCode}
-          handleChangeValue={(value) =>
-            setPricingInfo((prevState) => ({
-              ...prevState,
-              AccountProductCode: value
-            }))
-          }
-          className="w-full"
-          required
-        />
-        <FromCreator info={info} parameters={filters} handleInfo={updateInfo} />
-        <TextInput
-          title="موجودی"
-          value={pricingInfo?.Count}
-          handleChangeValue={(value) =>
-            setPricingInfo((prevState) => ({
-              ...prevState,
-              Count: +value
-            }))
-          }
-          className="w-full"
-          required
-        />
-        <TextInput
-          title="قیمت"
-          value={pricingInfo?.OrginalPrice}
-          handleChangeValue={(value) =>
-            setPricingInfo((prevState) => ({
-              ...prevState,
-              OrginalPrice: +value
-            }))
-          } className="w-full"
-          required
-        />
-        <TextInput
-          title="قیمت بدون تخفیف"
-          value={pricingInfo?.Price}
-          handleChangeValue={(value) =>
-            setPricingInfo((prevState) => ({
-              ...prevState,
-              Price: +value
-            }))
-          } className="w-full"
-          required
-        />
-      </DialogBody>
-      <DialogFooter className="space-x-2 gap-4">
-        <Button
-          variant="text"
-          className="border-2 border-cyan-700 text-cyan-700"
-          onClick={() => handleOpen(false)}
-        >
-          بستن
-        </Button>
-        <Button
-          className="bg-cyan-700 disabled:bg-gray-600"
-          onClick={() => handleInfo(pricingInfo)}
-          loading={loading}
-        >
-          ثبت
-        </Button>
-      </DialogFooter>
+      <form onSubmit={formik.handleSubmit}>
+        <DialogHeader>
+          <Typography variant="h5" className="text-gray-700 text-base">
+            {productId ? 'ویرایش قیمت گذاری' : 'ثبت قیمت گذاری جدید'}
+          </Typography>
+        </DialogHeader>
+        <DialogBody divider className="grid place-items-center gap-4 h-auto">
+          {formik.errors.general && <p className="text-red-500 text-xs">{formik.errors.general}</p>}
+          <TextInput
+            title="کد محصول"
+            value={formik.values.AccountProductCode}
+            handleChangeValue={(value) => formik.setFieldValue('AccountProductCode', value)}
+            className="w-full"
+            error={formik.errors.AccountProductCode}
+            required
+          />
+          <FromCreator info={formik.values.ArrayParametrID} parameters={filters} handleInfo={updateInfo} />
+          <TextInput
+            title="موجودی"
+            value={formik.values.Count}
+            handleChangeValue={(value) => formik.setFieldValue('Count', value)}
+            className="w-full"
+            error={formik.errors.Count}
+            required
+          />
+          <TextInput
+            title="قیمت"
+            value={formik.values.OrginalPrice}
+            handleChangeValue={(value) => formik.setFieldValue('OrginalPrice', value)}
+            className="w-full"
+            error={formik.errors.OrginalPrice}
+            required
+          />
+          <TextInput
+            title="قیمت بدون تخفیف"
+            value={formik.values.Price}
+            handleChangeValue={(value) => formik.setFieldValue('Price', value)}
+            className="w-full"
+            error={formik.errors.Price}
+            required
+          />
+        </DialogBody>
+        <DialogFooter className="space-x-2 gap-4">
+          <Button
+            variant="text"
+            className="border-2 border-cyan-700 text-cyan-700"
+            onClick={() => handleOpen(false)}
+          >
+            بستن
+          </Button>
+          <Button
+            type="submit"
+            className="bg-cyan-700 disabled:bg-gray-600"
+            disabled={formik.isSubmitting}
+          >
+            {formik.isSubmitting ? 'در حال ثبت...' : 'ثبت'}
+          </Button>
+        </DialogFooter>
+      </form>
     </Dialog>
   );
 };
