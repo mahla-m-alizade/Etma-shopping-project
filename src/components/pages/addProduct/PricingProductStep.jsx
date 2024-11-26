@@ -9,9 +9,7 @@ const PricingProductStep = forwardRef(
     const [productPricing, setProductPricing] = useState([]);
     // const [selectedItem, setSelectedItem] = useState();
 
-    useEffect(() => {
-      handleProductPricing(productId, businessID);
-    }, [productId, businessID]);
+    useEffect(() => {}, [productId, businessID]);
 
     const handleProductPricing = async (productId, businessID) => {
       const result = await getProductPricing({
@@ -31,6 +29,11 @@ const PricingProductStep = forwardRef(
 
     console.log(productPricing);
 
+    const handleRegisterPricing = () => {
+      setOpen(false);
+      handleProductPricing(productId, businessID);
+    };
+
     return (
       <>
         {productPricing.length > 1000 ? (
@@ -44,7 +47,9 @@ const PricingProductStep = forwardRef(
                   <div>
                     <Button
                       className="inline-flex items-center px-3 py-2 text-sm font-medium text-center text-white bg-yellow-700 rounded-lg hover:bg-yellow-800 focus:ring-4 focus:outline-none focus:ring-yellow-300 dark:bg-yellow-600 dark:hover:bg-yellow-700 dark:focus:ring-yellow-800"
-                      onClick={() => setOpen(true)}
+                      onClick={() => {
+                        setOpen(true);
+                      }}
                     >
                       افزودن قیمت
                     </Button>

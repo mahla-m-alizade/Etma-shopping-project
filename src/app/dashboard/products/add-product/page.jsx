@@ -11,11 +11,11 @@ import { FaInfoCircle } from 'react-icons/fa';
 
 export default function Page() {
   const { productId } = useParams();
+  const [loading, setLoading] = useState(false);
   const [registeredProductId, setRegisteredProductId] = useState(productId);
   const [registeredBusinessID, setRegisteredBusinessID] = useState(productId);
   const [step, setStep] = useState(3);
   const childRef = useRef(null);
-
   const stepperConfig = [
     {
       step: 1,
@@ -39,6 +39,10 @@ export default function Page() {
     }
   ];
 
+  const handleLoading = (value) => setLoading(value);
+  const handleStep = (step) => setStep(step);
+  const handleProductId = (step) => setRegisteredProductId(step);
+  const handleBusinessID = (step) => setRegisteredBusinessID(step);
   const handleStepActions = (step) => {
     if (!childRef.current) {
       console.error('childRef is not available');
@@ -63,9 +67,6 @@ export default function Page() {
     }
   };
 
-  const handleLoading = (value) => setLoading(value);
-  const handleStep = (step) => setStep(step);
-
   return (
     <div className="text-black text-center flex justify-center align-center flex-col items-center">
       <div className="flex items-center justify-between w-full mb-10">
@@ -80,8 +81,9 @@ export default function Page() {
             <DetailProductStep
               handleStep={handleStep}
               productId={registeredProductId}
-              handleProductId={(id) => setRegisteredProductId(id)}
-              handleBusinessID={(id) => setRegisteredBusinessID(id)}
+              handleProductId={handleProductId}
+              handleBusinessID={handleBusinessID}
+              handleLoading={handleLoading}
               ref={childRef}
             />
           )}
@@ -89,6 +91,8 @@ export default function Page() {
             <FeatureProductStep
               handleStep={handleStep}
               productId={registeredProductId}
+              businessID={registeredBusinessID}
+              handleLoading={handleLoading}
               ref={childRef}
             />
           )}
@@ -97,6 +101,7 @@ export default function Page() {
               handleStep={handleStep}
               productId={registeredProductId}
               businessID={registeredBusinessID}
+              handleLoading={handleLoading}
               ref={childRef}
             />
           )}
@@ -104,6 +109,8 @@ export default function Page() {
             <DeliveringProduct
               handleStep={handleStep}
               productId={registeredProductId}
+              businessID={registeredBusinessID}
+              handleLoading={handleLoading}
               ref={childRef}
             />
           )}

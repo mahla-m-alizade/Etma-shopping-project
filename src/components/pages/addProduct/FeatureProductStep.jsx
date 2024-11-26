@@ -3,11 +3,11 @@ import FromCreator from '@/components/form/FromCreator';
 import { forwardRef, useEffect, useImperativeHandle, useState } from 'react';
 
 const FeatureProductStep = forwardRef(
-  ({ handleLoading, productId, handleStep }, ref) => {
+  ({ handleLoading, productId, businessID, handleStep }, ref) => {
     const [error, setError] = useState('');
     const [info, setInfo] = useState({
       FormType: 2,
-      BusinessID: 1,
+      BusinessID: businessID,
       RelationID: 895,
       FormDetailID: null,
       SelectedValues: '[]'
@@ -17,7 +17,7 @@ const FeatureProductStep = forwardRef(
     useEffect(() => {
       (async () => {
         const result = await getProductParameter({
-          ProductID: productId || 430
+          ProductID: productId
         });
         setFilters(
           result?.filter(({ effectiveInPrice }) => effectiveInPrice === false)

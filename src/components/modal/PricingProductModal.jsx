@@ -1,4 +1,7 @@
-import { getProductParameter, handleInsertEditProductPricing } from '@/api/endpoint';
+import {
+  getProductParameter,
+  handleInsertEditProductPricing
+} from '@/api/endpoint';
 import {
   Button,
   Dialog,
@@ -29,9 +32,15 @@ const PricingProductModal = ({ open, handleOpen, productId }) => {
     validateOnBlur: false,
     validationSchema: Yup.object({
       AccountProductCode: Yup.string().required('کد محصول الزامی است'),
-      Count: Yup.number().required('موجودی الزامی است').min(1, 'موجودی باید حداقل 1 باشد'),
-      OrginalPrice: Yup.number().required('قیمت الزامی است').min(0, 'قیمت باید مثبت باشد'),
-      Price: Yup.number().required('قیمت بدون تخفیف الزامی است').min(0, 'قیمت بدون تخفیف باید مثبت باشد')
+      Count: Yup.number()
+        .required('موجودی الزامی است')
+        .min(1, 'موجودی باید حداقل 1 باشد'),
+      OrginalPrice: Yup.number()
+        .required('قیمت الزامی است')
+        .min(0, 'قیمت باید مثبت باشد'),
+      Price: Yup.number()
+        .required('قیمت بدون تخفیف الزامی است')
+        .min(0, 'قیمت بدون تخفیف باید مثبت باشد')
     }),
     onSubmit: async (values, { setSubmitting, setFieldError }) => {
       try {
@@ -84,16 +93,24 @@ const PricingProductModal = ({ open, handleOpen, productId }) => {
           </Typography>
         </DialogHeader>
         <DialogBody divider className="grid place-items-center gap-4 h-auto">
-          {formik.errors.general && <p className="text-red-500 text-xs">{formik.errors.general}</p>}
+          {formik.errors.general && (
+            <p className="text-red-500 text-xs">{formik.errors.general}</p>
+          )}
           <TextInput
             title="کد محصول"
             value={formik.values.AccountProductCode}
-            handleChangeValue={(value) => formik.setFieldValue('AccountProductCode', value)}
+            handleChangeValue={(value) =>
+              formik.setFieldValue('AccountProductCode', value)
+            }
             className="w-full"
             error={formik.errors.AccountProductCode}
             required
           />
-          <FromCreator info={formik.values.ArrayParametrID} parameters={filters} handleInfo={updateInfo} />
+          <FromCreator
+            info={formik.values.ArrayParametrID}
+            parameters={filters}
+            handleInfo={updateInfo}
+          />
           <TextInput
             title="موجودی"
             value={formik.values.Count}
@@ -105,7 +122,9 @@ const PricingProductModal = ({ open, handleOpen, productId }) => {
           <TextInput
             title="قیمت"
             value={formik.values.OrginalPrice}
-            handleChangeValue={(value) => formik.setFieldValue('OrginalPrice', value)}
+            handleChangeValue={(value) =>
+              formik.setFieldValue('OrginalPrice', value)
+            }
             className="w-full"
             error={formik.errors.OrginalPrice}
             required
