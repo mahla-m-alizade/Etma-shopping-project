@@ -80,7 +80,7 @@ export default function Products() {
               {isFilterProductDialogOpen && (
                 <FilterProductSection
                   productListParam={productListParam}
-                  handleProductListParam={(key: any, value: any) => {
+                  handleProductListParam={(key, value) => {
                     setProductListParam((prev) => ({
                       ...prev,
                       [key]: value
@@ -106,7 +106,7 @@ export default function Products() {
       {isFilterProductDialogOpen && (
         <FilterProductDialog
           productListParam={productListParam}
-          handleProductListParam={(key: any, value: any) => {
+          handleProductListParam={(keyue) => 
             setProductListParam((prev) => ({
               ...prev,
               [key]: value

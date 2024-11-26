@@ -1,6 +1,6 @@
 import SingleCardSeller from './SingleCardSeller';
 
-const BestSeller = ({ bestSeller }: any) => {
+const BestSeller = ({ bestSeller }) => {
   return (
     <div className="w-full md:w-3/12">
       {bestSeller && (

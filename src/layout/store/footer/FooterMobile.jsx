@@ -1,17 +1,16 @@
 'use client';
-import CategoryDrawer from '@/layout/common/category/drawer/CategoryDrawer';
-import {
-  HiOutlineHome,
-  HiOutlineViewGrid,
-  HiOutlineViewList,
-  HiOutlineUser,
-  HiOutlineLogin
-} from 'react-icons/hi';
 import LoginModal from '@/components/modal/LoginModal';
+import CategoryDrawer from '@/layout/common/category/drawer/CategoryDrawer';
+import { Drawer } from '@material-tailwind/react';
 import { useRouter } from 'next/navigation';
 import { useEffect, useState } from 'react';
+import {
+    HiOutlineHome,
+    HiOutlineLogin,
+    HiOutlineViewGrid,
+    HiOutlineViewList
+} from 'react-icons/hi';
 import FooterManuItem from './footerMobile/FooterManuItem';
-import { Drawer } from '@material-tailwind/react';
 
 const FooterMobile = () => {
   const router = useRouter();
@@ -76,7 +75,7 @@ const FooterMobile = () => {
   return (
     <div className="sm:hidden">
       <div className="h-20 bg-gray-900 flex items-center justify-center gap-1 px-4 fixed right-0 left-0 bottom-0">
-        {menuItems.map((item: any) => (
+        {menuItems.map((item) => (
           <FooterManuItem
             key={item.id}
             title={item.title}

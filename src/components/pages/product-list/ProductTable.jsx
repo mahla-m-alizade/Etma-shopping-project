@@ -90,7 +90,7 @@ export default function ProductTable() {
   const { slice, range, setSlice } = useTable(tableBodyTest, page, 15);
 
   const handleDelete = (id: number) => {
-    setSlice(slice.filter((item: any) => item.id !== id));
+    setSlice(slice.filter((item) => item.id !== id));
   };
   return (
     <div className=" max-xl:overflow-x-scroll flex flex-col justify-between h-[calc(100vh-170px)] mt-4">
@@ -118,7 +118,7 @@ export default function ProductTable() {
               price,
               category,
               publicationData
-            }: any) => (
+            }) => (
               <tr
                 key={id}
                 className="text-center border border-gray-200 px-4 text-sm"

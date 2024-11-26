@@ -6,7 +6,7 @@ const SortFilterProduct = ({
   mainTitle = 'مرتب بر اساس',
   productListParam: { byPrice },
   handleProductListParam
-}: any) => {
+}) => {
   const [isOpen, setOpen] = useState(false);
 
   const sortItems = [
@@ -40,7 +40,7 @@ const SortFilterProduct = ({
           role="list"
           className="font-medium text-sm text-gray-900 gap-1 flex flex-col"
         >
-          {sortItems.map(({ key, name, value }: any) => (
+          {sortItems.map(({ key, name, value }(
             <li
               className="cursor-pointer"
               onClick={() => handleProductListParam(key, !value)}

@@ -1,6 +1,6 @@
 import Image from 'next/image';
 
-const ProductGalleries = ({ main }: any) => {
+const ProductGalleries = ({ main }) => {
   return (
     <div className="w-full md:w-3/12 flex flex-col justify-center h-auto text-center">
       <div className="aspect-square w-6/12 md:w-9/12 text-center rounded-lg">
@@ -20,7 +20,8 @@ const ProductGalleries = ({ main }: any) => {
             height={100}
             className="h-full w-full object-cover object-center group-hover:opacity-75 rounded-lg"
             alt=""
-          />1
+          />
+          1
         </div>
         <div className="w-3/12 md:w-full md:h-16">
           <Image

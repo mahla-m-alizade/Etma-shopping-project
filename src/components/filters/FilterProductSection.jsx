@@ -7,7 +7,7 @@ import SortFilterProduct from './SortFilter';
 import ToggleFilter from './ToggleFilter';
 
 const FilterProductSection = memo(
-  ({ productListParam, handleProductListParam, filters }: any) => {
+  ({ productListParam, handleProductListParam, filters }) => {
     return (
       <form className="hidden md:block border rounded-lg border-gray-300 py-8 px-4">
         <SortFilterProduct
@@ -28,14 +28,14 @@ const FilterProductSection = memo(
         <ToggleFilter
           title="فقط محصولات موجود"
           value={productListParam.isExist}
-          handleCheck={(value: any) => {
+          handleCheck={(value{
             handleProductListParam('isExist', !value);
           }}
           hasBorder
         />
         {filters?.map(
-          ({ ID, title, setDetail, selectableValues, typeInput }: any) => {
-            const items = setDetail?.filter((detail: { ID: any }) =>
+          ({ ID, title, setDetail, selectableValues, typeInput }{
+            const items = setDetail?.filter((detail: { ID>
               selectableValues.includes(detail.ID)
             );
 

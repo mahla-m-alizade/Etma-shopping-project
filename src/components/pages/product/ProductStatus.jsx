@@ -1,4 +1,4 @@
-const ProductStatus = ({ isAvailable }: any) => {
+const ProductStatus = ({ isAvailable }) => {
   return (
     <div className="flex justify-center md:justify-start gap-2">
       <p className="text-center md:text-right text-gray-600">وضعیت:</p>

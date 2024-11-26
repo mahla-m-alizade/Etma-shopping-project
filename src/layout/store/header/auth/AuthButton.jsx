@@ -34,10 +34,10 @@ const AuthButton = () => {
             <MenuList
               className=" min-h-24 min-w-[200px] shadow-xl !top-[97px]"
               placeholder={undefined}
-              onPointerEnterCapture={(event: any) =>
+              onPointerEnterCapture={(event) =>
                 console.log('Pointer enter capture:', event)
               }
-              onPointerLeaveCapture={(event: any) =>
+              onPointerLeaveCapture={(event) =>
                 console.log('Pointer leave capture:', event)
               }
             >

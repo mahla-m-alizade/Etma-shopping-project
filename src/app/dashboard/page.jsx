@@ -1,12 +1,10 @@
 import Link from 'next/link';
 import { FaCircleUser } from 'react-icons/fa6';
-import { RxDashboard } from 'react-icons/rx';
-import { IoSettingsOutline, IoCloseCircleSharp } from 'react-icons/io5';
+import { IoCloseCircleSharp, IoSettingsOutline } from 'react-icons/io5';
 import { MdSupportAgent } from 'react-icons/md';
-
+import { RxDashboard } from 'react-icons/rx';
 
 const Dashboard = () => {
-
   const dashboardShortcut = [
     {
       id: 1,
@@ -57,9 +55,8 @@ const Dashboard = () => {
 
   return (
     <div className="md:flex">
-    
       <ul className="flex-column space-y space-y-4 text-sm font-medium text-gray-500 dark:text-gray-400 md:me-4 mb-4 md:mb-0">
-        {dashboardShortcut.map((item: any) => (
+        {dashboardShortcut.map((item) => (
           <li key={item.id}>
             <Link
               href={item.link}
@@ -87,7 +84,6 @@ const Dashboard = () => {
           styling.
         </p>
       </div>
-
     </div>
   );
 };

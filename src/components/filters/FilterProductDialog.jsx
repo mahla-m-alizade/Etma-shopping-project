@@ -11,7 +11,7 @@ const FilterProductDialog = ({
   handleProductListParam,
   filters,
   handleOpenDialog
-}: any) => {
+}) => {
   return (
     <div
       className="z-40 h-full md:hidden bg-white fixed inset-0 py-8 px-4"
@@ -48,13 +48,13 @@ const FilterProductDialog = ({
             <ToggleFilter
               mainTitle="فقط محصولات موجود"
               value={productListParam.isExist}
-              handleProductListParam={(value: any) => {
+              handleProductListParam={(value{
                 handleProductListParam('isExist', !value);
               }}
             />
             {filters?.map(
-              ({ ID, title, setDetail, selectableValues, typeInput }: any) => {
-                const items = setDetail?.filter((detail: { ID: any }) =>
+              ({ ID, title, setDetail, selectableValues, typeInput }{
+                const items = setDetail?.filter((detail: { ID>
                   selectableValues.includes(detail.ID)
                 );
 

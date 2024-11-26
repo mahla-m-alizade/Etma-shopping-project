@@ -95,7 +95,7 @@ export default function ProductTable() {
   const { slice, range, setSlice } = useTable(tableBodyTest, page, 4);
 
   const handleDelete = (id: number) => {
-    setSlice(slice.filter((item: any) => item.id !== id));
+    setSlice(slice.filter((item) => item.id !== id));
     setOpen(!open)
   };
   return (
@@ -124,7 +124,7 @@ export default function ProductTable() {
               price,
               category,
               publicationData
-            }: any) => (
+            }(
               <tr key={id} className="">
                 <td>
                   <input type="checkbox" />

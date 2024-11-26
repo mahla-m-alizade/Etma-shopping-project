@@ -59,7 +59,7 @@ export const getBusiness = async (data = {}) => {
   return getBusinessBff(result);
 };
 
-export const getProducts = async (data: object) => {
+export const getProducts = async (data) => {
   const { result } = await post(
     `${process.env.NEXT_PUBLIC_API_URL}${getProductsUrl}`,
     {
@@ -71,7 +71,7 @@ export const getProducts = async (data: object) => {
   return getProductsBff(result);
 };
 
-export const getProduct = async (data: object) => {
+export const getProduct = async (data) => {
   const { result } = await post(
     `${process.env.NEXT_PUBLIC_API_URL}${getProductUrl}`,
     {

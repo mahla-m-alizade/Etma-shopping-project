@@ -1,4 +1,4 @@
-const SelectFilter = ({ title, items, handleItems, className }: any) => {
+const SelectFilter = ({ title, items, handleItems, className }) => {
   return (
     <div className={`flex items-center  gap-y-4 mt-2 ${className}`}>
       <span className="text-gray-600 font-medium text-sm">{title}</span>
@@ -10,7 +10,7 @@ const SelectFilter = ({ title, items, handleItems, className }: any) => {
             handleItems({ title, id: +clickedItemIndex });
           }}
         >
-          {[{ ID: 0, Name: 'همه' }, ...items].map(({ ID, Name }: any) => (
+          {[{ ID: 0, Name: 'همه' }, ...items].map(({ ID, Name }(
             <option className="py-1" value={ID} key={ID}>
               {Name}
             </option>

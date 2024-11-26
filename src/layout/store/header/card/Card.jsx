@@ -44,7 +44,7 @@ const Card = () => {
                 handler={setOpenMenu}
                 placement="bottom-start"
                 dismiss={{
-                  itemPress: false,
+                  itemPress: false
                 }}
               >
                 <MenuHandler>
@@ -58,10 +58,10 @@ const Card = () => {
                 <MenuList
                   className="min-h-60 min-w-[300px] shadow-xl !top-[97px]"
                   placeholder={undefined}
-                  onPointerEnterCapture={(event: any) =>
+                  onPointerEnterCapture={(event) =>
                     console.log('Pointer enter capture:', event)
                   }
-                  onPointerLeaveCapture={(event: any) =>
+                  onPointerLeaveCapture={(event) =>
                     console.log('Pointer leave capture:', event)
                   }
                 >
@@ -81,14 +81,14 @@ const Card = () => {
         onClose={closeDrawer}
         className={` bg-white fixed mb-20 ${open && '!h-fit !max-h-fit p-10 max-[300px]:p-4 !z-[9999] rounded-t-xl'} sm:hidden z-0`}
         placeholder={undefined}
-        onPointerEnterCapture={(event: any) =>
+        onPointerEnterCapture={(event) =>
           console.log('Pointer enter capture:', event)
         }
-        onPointerLeaveCapture={(event: any) =>
+        onPointerLeaveCapture={(event) =>
           console.log('Pointer leave capture:', event)
         }
         overlayProps={{
-          className: "custom-height !z-[9999]",
+          className: 'custom-height !z-[9999]'
         }}
       >
         <CardContent />

@@ -7,7 +7,7 @@ const GeoFilter = ({
   mainTitle = 'مرتب بر اساس',
   productListParam: { country, province, city },
   handleProductListParam
-}: any) => {
+}) => {
   const [isOpen, setOpen] = useState(false);
   const [search, setSearch] = useState('');
   const [cities, setCities] = useState([]);
@@ -37,9 +37,9 @@ const GeoFilter = ({
     setClickedId('');
   }, [search]);
 
-  function fuzzySearch(searchItems: any[], searchValue: string) {
+  function fuzzySearch(searchItemsearchValue: string) {
     const lowerCaseSearchValue = searchValue.toLowerCase();
-    const exactMatch = searchItems.find(({ name }: any) => {
+    const exactMatch = searchItems.find(({ name }{
       const lowerCaseItem = name.toLowerCase();
       return lowerCaseItem === lowerCaseSearchValue;
     });
@@ -47,7 +47,7 @@ const GeoFilter = ({
     if (exactMatch) {
       return [exactMatch];
     } else {
-      return searchItems.filter(({ name }: any) => {
+      return searchItems.filter(({ name }{
         const lowerCaseItem = name.toLowerCase();
         return (
           lowerCaseItem.includes(lowerCaseSearchValue) ||
@@ -114,7 +114,7 @@ const GeoFilter = ({
             }`}
           >
             <ul className="list-none text-gray-800 text-sm">
-              {fuzzySearch(provinces, search).map(({ name, id }: any) => {
+              {fuzzySearch(provinces, search).map(({ name, id }{
                 return (
                   <li
                     onClick={() =>
@@ -126,7 +126,7 @@ const GeoFilter = ({
                     {name}
                     {clickedId === id && (
                       <ul className="mr-4">
-                        {cities.map(({ name, id }: any) => {
+                        {cities.map(({ name, id }{
                           return (
                             <li className="mt-1" key={id}>
                               {name}

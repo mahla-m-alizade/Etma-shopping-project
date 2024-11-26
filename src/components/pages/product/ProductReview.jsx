@@ -1,4 +1,4 @@
-const ProductReview = ({ memo }: any) => {
+const ProductReview = ({ memo }) => {
   return (
     <div className="min-h-64">
       <p className="text-gray-600 dark:text-gray-300 text-sm text-right mt-2">

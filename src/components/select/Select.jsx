@@ -14,7 +14,7 @@ const Select = ({ title, items, value, onClick }) => {
           value={value}
           defaultValue={items[0].ID}
         >
-          {items?.map(({ title, ID }: any) => (
+          {items?.map(({ title, ID }) => (
             <option className="py-1" value={ID} key={ID}>
               {title}
             </option>

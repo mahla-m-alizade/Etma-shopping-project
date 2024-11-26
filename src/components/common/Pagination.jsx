@@ -4,8 +4,8 @@ const Pagination = ({
   pageIndex,
   pageCount,
   handlePageIndex,
-  handlePageIndex,
-}: any) => {
+  handlePageIndex
+}) => {
   return (
     <nav aria-label="Page navigation example" className="text-center mt-4">
       <ul className="inline-flex -space-x-px text-base h-10">

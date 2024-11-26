@@ -6,7 +6,7 @@ const ColorFilterProducts = ({
   productListParam,
   handleProductListParam,
   items
-}: any) => {
+}) => {
   return (
     <div className="border-t border-gray-200 pb-4">
       <h3 className="flow-root mb-3">
@@ -23,7 +23,7 @@ const ColorFilterProducts = ({
         <ColorFilter
           title=""
           items={items}
-          handleItems={({ id }: any) =>
+          handleItems={({ id }
             handleProductListParam(
               'selectedItems',
               toggleItem(productListParam.selectedItems, id)

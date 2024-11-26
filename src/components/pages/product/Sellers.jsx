@@ -3,7 +3,7 @@ import { Key, useState } from 'react';
 import ToggleFilter from '../../filters/ToggleFilter';
 import SellersItem from './SellersItem';
 
-const Sellers = ({ sellers, hasFilterSeller, handleFilterSeller }: any) => {
+const Sellers = ({ sellers, hasFilterSeller, handleFilterSeller }) => {
   const isMobile = useMediaQueryWrapper();
   const [showAll, setShowAll] = useState(!isMobile);
 
@@ -26,7 +26,7 @@ const Sellers = ({ sellers, hasFilterSeller, handleFilterSeller }: any) => {
           </div>
         </div>
         <div className="inline-block min-w-full shadow rounded-lg mt-4 content-center overflow-x-auto">
-          {sellersItems?.map((seller: any, index: Key | null | undefined) => (
+          {sellersItems?.map((seller, index: Key | null | undefined) => (
             <SellersItem seller={seller} key={index} index={index} />
           ))}
         </div>

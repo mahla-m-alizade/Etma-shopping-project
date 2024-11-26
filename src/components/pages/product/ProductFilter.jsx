@@ -3,7 +3,7 @@ import React from 'react';
 import ColorFilter from '../../filters/ColorFilter';
 import SelectFilter from '../../filters/SelectFilter';
 
-const ProductFilter = ({ product, productListParam, handleFilter }: any) => {
+const ProductFilter = ({ product, productListParam, handleFilter }) => {
   const selectedItems = productListParam.map(({ id }) => id);
 
   return (
@@ -23,7 +23,7 @@ const ProductFilter = ({ product, productListParam, handleFilter }: any) => {
             TypeInput
           }: {
             Title: string;
-            SetDetail: any[];
+            SetDetail[];
             TypeInput: number;
           }) => (
             <React.Fragment key={Title}>
@@ -32,7 +32,7 @@ const ProductFilter = ({ product, productListParam, handleFilter }: any) => {
                   key={Title}
                   title={Title}
                   selectedItems={selectedItems}
-                  handleItems={({ title, id }: any) => {
+                  handleItems={({ title, id }) => {
                     const obj = { title, id };
                     handleFilter(() => {
                       const index = productListParam.findIndex(
@@ -58,7 +58,7 @@ const ProductFilter = ({ product, productListParam, handleFilter }: any) => {
                   title={Title}
                   items={SetDetail}
                   style="flex-row gap-1"
-                  handleItems={({ title, id }: any) => {
+                  handleItems={({ title, id }) => {
                     const obj = { title, id };
                     handleFilter(() => {
                       const index = productListParam.findIndex(

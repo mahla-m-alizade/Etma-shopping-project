@@ -18,7 +18,7 @@ const ProductList = ({
     city
   },
   filters
-}: any) => {
+}) => {
   const { categoryId } = useParams();
   const [productList, setProductList] = useState([]);
 

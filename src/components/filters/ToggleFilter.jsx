@@ -3,7 +3,7 @@ const ToggleFilter = ({
   value,
   handleCheck,
   hasBorder = false
-}: any) => {
+}) => {
   return (
     <div className={hasBorder ? 'border-t border-gray-200 py-4' : ''}>
       <div className="" id="filter-section-mobile-0">

@@ -1,4 +1,4 @@
-const ProductDescription = ({ title, description }: any) => {
+const ProductDescription = ({ title, description }) => {
   return (
     <div>
       <span className="font-semibold text-base md:font-bold md:text-sm text-gray-700">

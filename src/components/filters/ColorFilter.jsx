@@ -6,8 +6,8 @@ const ColorFilter = ({
   items,
   hasDefault,
   title
-}: any) => {
-  const hexToTailwindColor: any = {
+}) => {
+  const hexToTailwindColor
     '#FFFFFF': 'bg-white',
     '#000000': 'bg-black',
     '#FF0000': 'bg-red-600',
@@ -24,7 +24,7 @@ const ColorFilter = ({
     <div className="flex gap-2 flex-row">
       <span className="mr-3 text-gray-600 font-medium text-sm">{title}</span>
       <div className="flex flex-row gap-2">
-        {items.map(({ Memo, ID }: any) => {
+        {items.map(({ Memo, ID }{
           const tailwindValueColor = hexToTailwindColor[Memo];
           return (
             <div

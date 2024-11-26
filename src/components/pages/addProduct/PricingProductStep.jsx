@@ -4,7 +4,7 @@ import { Button } from '@material-tailwind/react';
 import { forwardRef, useEffect, useImperativeHandle, useState } from 'react';
 
 const PricingProductStep = forwardRef(
-  ({ handleLoading, productId, businessID, handleStep }: any, ref) => {
+  ({ handleLoading, productId, businessID, handleStep }, ref) => {
     const [open, setOpen] = useState(false);
     const [productPricing, setProductPricing] = useState([]);
     // const [selectedItem, setSelectedItem] = useState();

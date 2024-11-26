@@ -1,10 +1,10 @@
 import { FC, useEffect } from 'react';
 
 type Props = {
-  range: any;
-  setPage: any;
-  page: any;
-  slice: any;
+  range;
+  setPage;
+  page;
+  slice;
 };
 
 const TableFooter: FC<Props> = ({ range, setPage, page, slice }) => {
@@ -15,7 +15,7 @@ const TableFooter: FC<Props> = ({ range, setPage, page, slice }) => {
   }, [slice, page, setPage]);
   return (
     <div className="bg-gray-100 py-2 font-medium text-left text-base text-[#2c3e50] flex items-center justify-center w-full min-w-[1280px] grow max-h-14 rounded-sm">
-      {range.map((el: any, index: number) => (
+      {range.map((el, index: number) => (
         <button
           key={index}
           className={`border-none py-2 px-4 rounded-lg cursor-pointer mx-1 text-xs font-bold ${

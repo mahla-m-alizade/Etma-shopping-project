@@ -1,4 +1,4 @@
-const ProductInfo = ({ name, id }: any) => {
+const ProductInfo = ({ name, id }) => {
   return (
     <div className="gap-4 text-base">
       <h1 className=" text-gray-800 text-center text-base md:text-1xl md:text-right">

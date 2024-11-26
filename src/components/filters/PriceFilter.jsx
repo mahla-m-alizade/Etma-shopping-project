@@ -2,7 +2,7 @@ const PriceFilter = ({
   mainTitle = 'قیمت',
   productListParam: { minPrice, maxPrice },
   handleProductListParam
-}: any) => {
+}) => {
   return (
     <div className="border-t border-gray-200 pb-4">
       <h3 className="flow-root mb-3">

@@ -5,7 +5,7 @@ import ProductComment from './ProductComment';
 import ProductDetail from './ProductDetail';
 import ProductReview from './ProductReview';
 
-const ProductTabs = ({ noneEffectiveParameter, memo }: any) => {
+const ProductTabs = ({ noneEffectiveParameter, memo }) => {
   const [activeTab, setActiveTab] = useState('مشخصات');
 
   const tabs = ['مشخصات', 'نقد و بررسی', 'دیدگاه ها'];

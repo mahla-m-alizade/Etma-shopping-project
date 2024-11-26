@@ -1,4 +1,4 @@
-const ProductDetail = ({ noneEffectiveParameter }: any) => {
+const ProductDetail = ({ noneEffectiveParameter }) => {
   return (
     <div className="min-h-64">
       <table className="w-full text-sm text-left rtl:text-right text-gray-500 dark:text-gray-400">
@@ -14,9 +14,9 @@ const ProductDetail = ({ noneEffectiveParameter }: any) => {
         </thead>
         <tbody>
           {noneEffectiveParameter?.map(
-            ({ Title, SetDetail, SelectedValues }: any) => {
+            ({ Title, SetDetail, SelectedValues }) => {
               const value = SetDetail
-                ? SetDetail.map(({ Name }: any) => Name)?.join('-')
+                ? SetDetail.map(({ Name }) => Name)?.join('-')
                 : SelectedValues;
               return (
                 <tr

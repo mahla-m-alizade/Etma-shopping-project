@@ -3,7 +3,7 @@ import { useState } from 'react';
 import { Navigation, Pagination } from 'swiper/modules';
 import { Swiper, SwiperSlide } from 'swiper/react';
 
-const ProductSlider = ({ title, productGroup }: any) => {
+const ProductSlider = ({ title, productGroup }) => {
   const [swiperRef, setSwiperRef] = useState(null);
 
   return (
@@ -40,7 +40,7 @@ const ProductSlider = ({ title, productGroup }: any) => {
             }
           }}
         >
-          {productGroup?.map(({ MainPhotoLink, Name, ID, PriceMemu }: any) => (
+          {productGroup?.map(({ MainPhotoLink, Name, ID, PriceMemu }) => (
             <SwiperSlide className="w-full h-full" key={ID}>
               <ProductSliderItem
                 imageUrl={MainPhotoLink}

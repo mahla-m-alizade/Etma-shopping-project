@@ -1,14 +1,4 @@
-type RequestConfig = {
-  method: 'GET' | 'POST' | 'PUT' | 'DELETE' | 'PATCH';
-  headers?: Record<string, string>;
-  body?: string;
-  nextConfig?: RequestInit;
-};
-
-const apiConfig = (
-  customHeaders?: Record<string, string>,
-  nextConfig?: RequestInit
-) => ({
+const apiConfig = (customHeaders, nextConfig) => ({
   headers: {
     'Content-Type': 'application/json',
     ...customHeaders
@@ -18,12 +8,9 @@ const apiConfig = (
   }
 });
 
-export const request = async (url: string, config: RequestConfig) => {
+export const request = async (url, config) => {
   try {
-    const { headers, nextConfig } = apiConfig(
-      config.headers,
-      config.nextConfig
-    );
+    const { headers, nextConfig } = apiConfig(config.headers, config.nextConfig);
     const response = await fetch(url, {
       ...nextConfig,
       method: config.method,
@@ -38,16 +25,9 @@ export const request = async (url: string, config: RequestConfig) => {
   }
 };
 
-export const get = (
-  url: string,
-  params: Record<string, any> = {},
-  headers?: Record<string, string>,
-  nextConfig?: RequestInit
-) => {
+export const get = (url, params = {}, headers, nextConfig) => {
   const queryString = Object.keys(params)
-    .map(
-      (key) => `${encodeURIComponent(key)}=${encodeURIComponent(params[key])}`
-    )
+    .map((key) => `${encodeURIComponent(key)}=${encodeURIComponent(params[key])}`)
     .join('&');
   return request(`${url}?${queryString}`, {
     method: 'GET',
@@ -56,12 +36,7 @@ export const get = (
   });
 };
 
-export const post = (
-  url: string,
-  data: Record<string, any> = {},
-  headers?: Record<string, string>,
-  nextConfig?: RequestInit
-) => {
+export const post = (url, data = {}, headers, nextConfig) => {
   return request(url, {
     method: 'POST',
     body: JSON.stringify(data),
@@ -70,12 +45,7 @@ export const post = (
   });
 };
 
-export const put = (
-  url: string,
-  data: Record<string, any> = {},
-  headers?: Record<string, string>,
-  nextConfig?: RequestInit
-) => {
+export const put = (url, data = {}, headers, nextConfig) => {
   return request(url, {
     method: 'PUT',
     body: JSON.stringify(data),
@@ -84,12 +54,7 @@ export const put = (
   });
 };
 
-export const patch = (
-  url: string,
-  data: Record<string, any> = {},
-  headers?: Record<string, string>,
-  nextConfig?: RequestInit
-) => {
+export const patch = (url, data = {}, headers, nextConfig) => {
   return request(url, {
     method: 'PATCH',
     body: JSON.stringify(data),

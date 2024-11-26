@@ -3,7 +3,7 @@ import FromCreator from '@/components/form/FromCreator';
 import { forwardRef, useEffect, useImperativeHandle, useState } from 'react';
 
 const FeatureProductStep = forwardRef(
-  ({ handleLoading, productId, handleStep }: any, ref) => {
+  ({ handleLoading, productId, handleStep }, ref) => {
     const [error, setError] = useState('');
     const [info, setInfo] = useState({
       FormType: 2,

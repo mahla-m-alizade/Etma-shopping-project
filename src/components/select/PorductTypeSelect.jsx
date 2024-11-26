@@ -44,7 +44,7 @@ const ProductTypeSelect = ({
           }}
           value={value}
         >
-          {productTypeList?.map(({ title, id }: any) => (
+          {productTypeList?.map(({ title, id }) => (
             <option className="py-1" value={id} key={id}>
               {title}
             </option>

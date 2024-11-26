@@ -1,20 +1,7 @@
 import Image from 'next/image';
 import Link from 'next/link';
-import { FC } from 'react';
 
-interface ServiceCardProps {
-  backGround: string;
-  title: string;
-  imgSrc: string;
-  navigateTo: string;
-}
-
-const ServiceCard: FC<ServiceCardProps> = ({
-  title,
-  backGround,
-  imgSrc,
-  navigateTo
-}) => {
+const ServiceCard = ({ title, backGround, imgSrc, navigateTo }) => {
   return (
     <div
       className={`relative group gap-x-3 w-32 h-32 content-center md:h-36 md:w-36 flex flex-col rounded-xl bg-clip-border shadow-card ${backGround}  duration-300 group-hover:opacity-[0.9]md:py-2`}

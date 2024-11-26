@@ -51,19 +51,17 @@ const MegaManu = () => {
                 className="gap-y-10 pt-500"
                 aria-labelledby="mega-menu-dropdown-button"
               >
-                {categorySlice(categoryList, 1, 0).map(
-                  ({ title, id }: any, key: any) => (
-                    <CategoryItem
-                      key={key}
-                      title={title}
-                      id={id}
-                      isIconAfter={true}
-                      onMouseEnter={() => {
-                        setSelectedCategoryId(id);
-                      }}
-                    />
-                  )
-                )}
+                {categorySlice(categoryList, 1, 0).map(({ title, id }, key) => (
+                  <CategoryItem
+                    key={key}
+                    title={title}
+                    id={id}
+                    isIconAfter={true}
+                    onMouseEnter={() => {
+                      setSelectedCategoryId(id);
+                    }}
+                  />
+                ))}
               </ul>
             </div>
             <div
@@ -71,7 +69,7 @@ const MegaManu = () => {
               className="flex-1 grid grid-cols-4 md:grid-cols-6 bg-white rounded-l-md"
             >
               {categorySlice(categoryList, 2, selectedCategoryId).map(
-                ({ title, id }: any) => (
+                ({ title, id }) => (
                   <MegaMnuSection
                     id={id}
                     title={title}
