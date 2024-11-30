@@ -8,7 +8,7 @@ import { HiOutlineUserCircle } from 'react-icons/hi';
 
 const AuthButton = () => {
   const [openMenu, setOpenMenu] = useState(false);
-  const [isOpen, handleOpen] = useState(false);
+  const [isOpen, setIsOpen] = useState(false);
   const isAuthenticated = useAuth();
 
   const handleSignOut = () => {
@@ -27,26 +27,15 @@ const AuthButton = () => {
               <div>
                 <HiOutlineUserCircle
                   size={35}
-                  className="h-auto text-gray-100  hover:text-white mt-2"
+                  className="h-auto text-gray-100 hover:text-white mt-2"
                 />
               </div>
             </MenuHandler>
-            <MenuList
-              className=" min-h-24 min-w-[200px] shadow-xl !top-[97px]"
-              placeholder={undefined}
-              onPointerEnterCapture={(event) =>
-                console.log('Pointer enter capture:', event)
-              }
-              onPointerLeaveCapture={(event) =>
-                console.log('Pointer leave capture:', event)
-              }
-            >
+            <MenuList className="min-h-24 min-w-[200px] shadow-xl !top-[97px]">
               <div className="w-full px-4 focus-visible:outline-none">
                 <div className="flex w-full align-center justify-start gap-2 flex-col text-gray-600">
                   <Link href={`/dashboard`}>
-                    <p className="max-h-4 mt-2" onClick={() => {}}>
-                      حساب کاربری
-                    </p>
+                    <p className="max-h-4 mt-2">حساب کاربری</p>
                   </Link>
                   <Link href="#">
                     <p
@@ -68,18 +57,13 @@ const AuthButton = () => {
           <Button
             variant="text"
             className="border border-white w-16 h-10 text-white text-sm font-extralight p-0"
-            onClick={() => handleOpen(true)}
+            onClick={() => setIsOpen(true)}
           >
             ورود
           </Button>
         </div>
       )}
-      <LoginModal
-        isOpen={isOpen}
-        handleOpen={(value: boolean | ((prevState: boolean) => boolean)) =>
-          handleOpen(value)
-        }
-      />
+      <LoginModal isOpen={isOpen} handleOpen={setIsOpen} />
     </div>
   );
 };

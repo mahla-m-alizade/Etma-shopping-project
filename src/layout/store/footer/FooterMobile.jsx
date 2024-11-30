@@ -5,10 +5,10 @@ import { Drawer } from '@material-tailwind/react';
 import { useRouter } from 'next/navigation';
 import { useEffect, useState } from 'react';
 import {
-    HiOutlineHome,
-    HiOutlineLogin,
-    HiOutlineViewGrid,
-    HiOutlineViewList
+  HiOutlineHome,
+  HiOutlineLogin,
+  HiOutlineViewGrid,
+  HiOutlineViewList
 } from 'react-icons/hi';
 import FooterManuItem from './footerMobile/FooterManuItem';
 
@@ -44,7 +44,8 @@ const FooterMobile = () => {
 
   const openDrawer = () => setOpen(true);
   const closeDrawer = () => setOpen(false);
-  const [isOpen, handleOpen] = useState(false);
+  const [isOpen, setIsOpen] = useState(false);
+
   useEffect(() => {
     const handleResize = () => {
       if (window.innerWidth < 640) {
@@ -59,9 +60,10 @@ const FooterMobile = () => {
 
     return () => {
       window.removeEventListener('resize', handleResize);
-      document.body.style.paddingBottom = '0px'; // حذف padding در unmount
+      document.body.style.paddingBottom = '0px'; // Reset padding on unmount
     };
   }, []);
+
   useEffect(() => {
     if (open) {
       document.body.classList.add('overflow-hidden');
@@ -72,6 +74,7 @@ const FooterMobile = () => {
       document.body.classList.remove('overflow-hidden');
     };
   }, [open]);
+
   return (
     <div className="sm:hidden">
       <div className="h-20 bg-gray-900 flex items-center justify-center gap-1 px-4 fixed right-0 left-0 bottom-0">
@@ -84,7 +87,7 @@ const FooterMobile = () => {
               if (item.id === 3) {
                 openDrawer();
               } else if (item.id === 4) {
-                handleOpen(true);
+                setIsOpen(true);
               } else {
                 router.push(item.link);
               }
@@ -96,21 +99,14 @@ const FooterMobile = () => {
         placement="bottom"
         open={open}
         onClose={closeDrawer}
-        className={` bg-white fixed ${open && '!h-fit !max-h-fit block bottom-20 p-4 rounded-t-xl shadow-lg'} absolote`}
-        placeholder={undefined}
-        onPointerEnterCapture={undefined}
-        onPointerLeaveCapture={undefined}
-        children={<CategoryDrawer />}
+        className={`bg-white fixed ${open ? '!h-fit !max-h-fit block bottom-20 p-4 rounded-t-xl shadow-lg' : ''} absolute`}
         overlayProps={{
           className: 'custom-height'
         }}
-      />
-      <LoginModal
-        isOpen={isOpen}
-        handleOpen={(value: boolean | ((prevState: boolean) => boolean)) =>
-          handleOpen(value)
-        }
-      />
+      >
+        <CategoryDrawer />
+      </Drawer>
+      <LoginModal isOpen={isOpen} handleOpen={(value) => setIsOpen(value)} />
     </div>
   );
 };

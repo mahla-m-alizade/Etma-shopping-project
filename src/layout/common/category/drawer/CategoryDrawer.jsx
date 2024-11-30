@@ -2,28 +2,31 @@ import { getCategories } from '@/api/endpoint';
 import { categorySlice } from '@/utils/utils';
 import { HiOutlineChevronLeft, HiOutlineChevronRight } from 'react-icons/hi';
 
-import { useEffect, useState } from 'react';
 import Link from 'next/link';
+import { useEffect, useState } from 'react';
 
 const CategoryDrawer = () => {
   const [categoryList, setCategoryList] = useState([]);
-  const [parentIds, setParentIds] = useState<number[]>([]);
+  const [parentIds, setParentIds] = useState([]);
   const [filteredCategoryList, setFilteredCategoryList] = useState([]);
-  const [clickedTitle, setClickedTitle] = useState([]);
+  const [clickedTitle, setClickedTitle] = useState('');
   const [activeId, setActiveId] = useState(0);
+
   useEffect(() => {
-    (async () => {
+    const fetchCategories = async () => {
       const result = await getCategories();
       setCategoryList(result);
-    })();
+    };
+    fetchCategories();
   }, []);
 
   useEffect(() => {
-    (async () => {
+    const filterCategories = async () => {
       setFilteredCategoryList(
         categorySlice(categoryList, parentIds.length + 1, activeId)
       );
-    })();
+    };
+    filterCategories();
   }, [parentIds, activeId, categoryList]);
 
   return (
@@ -33,7 +36,7 @@ const CategoryDrawer = () => {
           className="w-full flex flex-row gap-2 cursor-pointer hover:text-cyan-800"
           onClick={() => {
             setParentIds((prevIds) => [...prevIds.slice(0, -1)]);
-            setActiveId(parentIds[parentIds.length - 1]);
+            setActiveId(parentIds[parentIds.length - 1] || 0);
           }}
           href={`/category/${activeId}`}
         >
@@ -47,11 +50,11 @@ const CategoryDrawer = () => {
       )}
       {filteredCategoryList.map(({ title, id, parentId }) => (
         <li
-          className=" cursor-pointer"
+          className="cursor-pointer"
           key={id}
           onClick={() => {
             if (parentIds.length > 1) {
-              // handleOpen();
+              // handleOpen(); // Uncomment if needed
             } else {
               setParentIds((prevIds) => [...prevIds, +parentId]);
               setActiveId(id);
@@ -60,7 +63,7 @@ const CategoryDrawer = () => {
           }}
         >
           <Link
-            href={`/category/${activeId}`}
+            href={`/category/${id}`}
             className="text-right flex align-middle items-start text-black hover:text-cyan-800 cursor-pointer justify-between"
           >
             <p className="text-sm hover:text-cyan-800">{title}</p>

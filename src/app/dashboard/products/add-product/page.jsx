@@ -13,8 +13,8 @@ export default function Page() {
   const { productId } = useParams();
   const [loading, setLoading] = useState(false);
   const [registeredProductId, setRegisteredProductId] = useState(productId);
-  const [registeredBusinessID, setRegisteredBusinessID] = useState(productId);
-  const [step, setStep] = useState(3);
+  const [registeredBusinessID, setRegisteredBusinessID] = useState(1);
+  const [step, setStep] = useState(2);
   const childRef = useRef(null);
   const stepperConfig = [
     {

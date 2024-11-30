@@ -1,5 +1,8 @@
+const AppToken = 'FC7501D5-23CC-4BC7-BB6B-93F3A00076D0';
+const AccountToken = 'B81273F4-026B-4AEC-A876-BE8FB8013718';
+
 export const getBusinessData = {
-  AppToken: 'FC7501D5-23CC-4BC7-BB6B-93F3A00076D0',
+  AppToken,
   actcode: '1',
   UserID: 0,
   LnID: 1,
@@ -7,7 +10,7 @@ export const getBusinessData = {
 };
 
 export const getCategoriesData = {
-  AppToken: 'FC7501D5-23CC-4BC7-BB6B-93F3A00076D0',
+  AppToken,
   actcode: '1',
   CategoryID: null,
   BusinessID: 1,
@@ -16,7 +19,7 @@ export const getCategoriesData = {
 };
 
 export const getProductsData = {
-  AppToken: 'FC7501D5-23CC-4BC7-BB6B-93F3A00076D0',
+  AppToken,
   actcode: '1',
   UserID: null,
   LnID: null,
@@ -26,12 +29,12 @@ export const getProductData = {
   LnID: 1,
   actcode: "1",
   BusinessID: 1,
-  AppToken: "FC7501D5-23CC-4BC7-BB6B-93F3A00076D0",
+  AppToken,
   UserID: 0
 };
 
 export const getFiltersData = {
-  AppToken: "FC7501D5-23CC-4BC7-BB6B-93F3A00076D0",
+  AppToken,
   actcode: "1",
   CategoryID: 18,
   ProductID: null,
@@ -40,14 +43,14 @@ export const getFiltersData = {
 };
 
 export const getGeoData = {
-  AppToken: "FC7501D5-23CC-4BC7-BB6B-93F3A00076D0",
+  AppToken,
   BusinessID: 1,
   UserID: 0,
   LnID: 1
 };
 
 export const getGroupsData = {
-  AppToken: "FC7501D5-23CC-4BC7-BB6B-93F3A00076D0",
+  AppToken,
   actcode: 1,
   BusinessID: 1,
   UserID: 0,
@@ -56,24 +59,25 @@ export const getGroupsData = {
 
 export const getProductParameterData = {
   actcode: 1,
-  AppToken: "FC7501D5-23CC-4BC7-BB6B-93F3A00076D0",
-  AccountToken: "BCDF8644-6970-47A8-AA59-B7083EFAF2F5",
+  AppToken,
+  AccountToken,
   UserID: 0,
-  LnID: 1
+  LnID: 1,
+  categoryID: 18
 };
 
 export const getProductPricingData = {
   Actcode: '1',
   IsDeleted: 0,
-  AppToken: 'BCDF8644-6970-47A8-AA59-B7083EFAF2F5',
-  AccountToken: 'BCDF8644-6970-47A8-AA59-B7083EFAF2F5',
+  AppToken,
+  AccountToken,
   LnID: 1,
 };
 
 /*************************************************************.POST.*********************************************************************/
 
 export const handleLoginData = {
-  AppToken: "FC7501D5-23CC-4BC7-BB6B-93F3A00076D0",
+  AppToken,
   UserID: 0,
   LnID: 1,
   TypeMessage: 1,
@@ -81,15 +85,15 @@ export const handleLoginData = {
 };
 
 export const handleInsertEditProductData = {
-  AppToken: "BCDF8644-6970-47A8-AA59-B7083EFAF2F5",
-  AccountToken: "BCDF8644-6970-47A8-AA59-B7083EFAF2F5",
+  AppToken,
+  AccountToken,
   actcode: "1",
   LnID: 1,
 };
 
 export const handleInsertEditFormData = {
-  AppToken: "BCDF8644-6970-47A8-AA59-B7083EFAF2F5",
-  AccountToken: "BCDF8644-6970-47A8-AA59-B7083EFAF2F5",
+  AppToken,
+  AccountToken,
   LnID: 1,
   actcode: "1",
   FormData: null,
@@ -104,14 +108,14 @@ export const handleDeliveringData = {
   FormDetailID: null,
   SelectedValues: null,
   FormData: null,
-  AppToken: "BCDF8644-6970-47A8-AA59-B7083EFAF2F5",
-  AccountToken: "BCDF8644-6970-47A8-AA59-B7083EFAF2F5",
+  AppToken,
+  AccountToken,
   LnID: 1
 };
 
 export const handleInsertEditProductPricingData = {
-  AppToken: "BCDF8644-6970-47A8-AA59-B7083EFAF2F5",
-  AccountToken: "BCDF8644-6970-47A8-AA59-B7083EFAF2F5",
+  AppToken,
+  AccountToken,
   Actcode: "1",
   IsDeleted: 0,
   LnID: 1,
