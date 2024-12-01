@@ -11,7 +11,7 @@ import * as Yup from 'yup';
 
 const DetailProductStep = forwardRef(
   (
-    { handleLoading, productId, handleProductId, handleBusinessID, handleStep },
+    { handleLoading, productId, handleProductId, handleBusinessId, handleStep },
     ref
   ) => {
     useEffect(() => {
@@ -48,6 +48,9 @@ const DetailProductStep = forwardRef(
             formik.setFieldError('general', res.error.message);
           } else {
             formik.resetForm();
+            console.log({
+              productId: res.productId
+            });
             handleProductId(res.productId);
             handleStep(2);
           }
@@ -81,7 +84,7 @@ const DetailProductStep = forwardRef(
               value={formik.values.businessID}
               handleChangeValue={(value) => {
                 formik.setFieldValue('businessID', value);
-                handleBusinessID(value);
+                handleBusinessId(value);
               }}
               error={formik.errors.businessID}
               required

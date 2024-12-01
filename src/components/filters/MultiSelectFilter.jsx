@@ -12,10 +12,10 @@ const MultiSelectFilter = ({
   const [isOpen, setOpen] = useState(false);
   const [search, setSearch] = useState('');
 
-  function fuzzySearch(itemsearchValue: string) {
-    return items.filter((item) => {
+  const fuzzySearch = (searchItems, searchValue) => {
+    const lowerCaseSearchValue = searchValue.toLowerCase();
+    return searchItems.filter((item) => {
       const lowerCaseItem = item.Name.toLowerCase();
-      const lowerCaseSearchValue = searchValue.toLowerCase();
       return (
         lowerCaseItem.includes(lowerCaseSearchValue) ||
         lowerCaseItem.startsWith(lowerCaseSearchValue) ||
@@ -23,9 +23,9 @@ const MultiSelectFilter = ({
         fuzzyMatch(lowerCaseItem, lowerCaseSearchValue)
       );
     });
-  }
+  };
 
-  function fuzzyMatch(str1: string, str2: string) {
+  const fuzzyMatch = (str1, str2) => {
     const str1Array = str1.split('');
     const str2Array = str2.split('');
     let matchCount = 0;
@@ -45,16 +45,16 @@ const MultiSelectFilter = ({
       matchCount / str2Array.length > 0.5 &&
       consecutiveMatchCount / str2Array.length > 0.3
     );
-  }
+  };
 
   return (
-    <div className={`border-t border-gray-200 ${isOpen && 'pb-4'}`}>
+    <div className={`border-t border-gray-200 ${isOpen ? 'pb-4' : ''}`}>
       <h3 className="flow-root mb-3">
         <button
           type="button"
-          className="flex w-full items-center justify-between bg-white pt-3  text-gray-700"
+          className="flex w-full items-center justify-between bg-white pt-3 text-gray-700"
           aria-controls="filter-section-mobile-0"
-          aria-expanded="false"
+          aria-expanded={isOpen}
           onClick={() => setOpen((prev) => !prev)}
         >
           <span className="text-sm font-extrabold">{mainTitle}</span>
@@ -68,7 +68,6 @@ const MultiSelectFilter = ({
           <div>
             <input
               type="text"
-              id="first_name"
               className="bg-gray-50 border border-gray-300 text-gray-900 text-sm block w-full p-2.5"
               placeholder={`جستجو بر اساس ${mainTitle}`}
               onChange={(e) => setSearch(e.target.value)}
@@ -76,10 +75,10 @@ const MultiSelectFilter = ({
           </div>
           <div
             className={`space-y-1 mt-4 max-h-28 ${
-              items.length > 3 && 'overflow-y-scroll'
+              items.length > 3 ? 'overflow-y-scroll' : ''
             }`}
           >
-            {fuzzySearch(items, search).map(({ Name, ID }(
+            {fuzzySearch(items, search).map(({ Name, ID }) => (
               <div
                 className="flex items-center"
                 onClick={() =>
@@ -91,15 +90,16 @@ const MultiSelectFilter = ({
                 key={ID}
               >
                 <input
-                  id="filter-mobile-color-0"
-                  name="color[]"
-                  value="white"
+                  id={`filter-item-${ID}`}
+                  name="filter-items"
+                  value={Name}
                   type="checkbox"
                   className="h-4 w-4 rounded border-gray-300 text-indigo-600 focus:ring-indigo-500"
                   checked={selectedItems?.includes(ID)}
+                  readOnly
                 />
                 <label
-                  htmlFor="filter-mobile-color-0"
+                  htmlFor={`filter-item-${ID}`}
                   className="mr-3 min-w-0 flex-1 text-gray-900 font-medium text-sm"
                 >
                   {Name}

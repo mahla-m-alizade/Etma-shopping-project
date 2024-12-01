@@ -1,5 +1,5 @@
 import { useMediaQueryWrapper } from '@/hooks/useBreakpoints';
-import { Key, useState } from 'react';
+import { useState } from 'react';
 import ToggleFilter from '../../filters/ToggleFilter';
 import SellersItem from './SellersItem';
 
@@ -8,8 +8,9 @@ const Sellers = ({ sellers, hasFilterSeller, handleFilterSeller }) => {
   const [showAll, setShowAll] = useState(!isMobile);
 
   const sellersItems = showAll ? sellers : sellers?.slice(0, 1);
+
   return (
-    sellers?.length && (
+    sellers?.length > 0 && (
       <div className="w-12/12 py-4 mt-2 min-h-4">
         <div className="flex row gap-4">
           <div className="w-auto inline align-middle h-min">
@@ -26,7 +27,7 @@ const Sellers = ({ sellers, hasFilterSeller, handleFilterSeller }) => {
           </div>
         </div>
         <div className="inline-block min-w-full shadow rounded-lg mt-4 content-center overflow-x-auto">
-          {sellersItems?.map((seller, index: Key | null | undefined) => (
+          {sellersItems?.map((seller, index) => (
             <SellersItem seller={seller} key={index} index={index} />
           ))}
         </div>

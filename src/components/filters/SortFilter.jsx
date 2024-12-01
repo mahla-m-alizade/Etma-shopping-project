@@ -40,7 +40,7 @@ const SortFilterProduct = ({
           role="list"
           className="font-medium text-sm text-gray-900 gap-1 flex flex-col"
         >
-          {sortItems.map(({ key, name, value }(
+          {sortItems.map(({ key, name, value }) => (
             <li
               className="cursor-pointer"
               onClick={() => handleProductListParam(key, !value)}

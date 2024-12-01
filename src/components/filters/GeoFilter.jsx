@@ -15,31 +15,28 @@ const GeoFilter = ({
   const [clickedId, setClickedId] = useState('');
 
   useEffect(() => {
-    (async () => {
-      const provincesData = await getGeo({
-        actcode: '2',
-        IdSelected: null
-      });
+    const fetchProvinces = async () => {
+      const provincesData = await getGeo({ actcode: '2', IdSelected: null });
       setProvinces(provincesData);
-    })();
+    };
+    fetchProvinces();
   }, []);
 
   useEffect(() => {
-    (async () => {
-      const citiesData = await getGeo({
-        actcode: '3',
-        IdSelected: 1
-      });
+    const fetchCities = async () => {
+      const citiesData = await getGeo({ actcode: '3', IdSelected: 1 });
       setCities(citiesData);
-    })();
+    };
+    fetchCities();
   }, []);
+
   useEffect(() => {
     setClickedId('');
   }, [search]);
 
-  function fuzzySearch(searchItemsearchValue: string) {
+  const fuzzySearch = (searchItems, searchValue) => {
     const lowerCaseSearchValue = searchValue.toLowerCase();
-    const exactMatch = searchItems.find(({ name }{
+    const exactMatch = searchItems.find(({ name }) => {
       const lowerCaseItem = name.toLowerCase();
       return lowerCaseItem === lowerCaseSearchValue;
     });
@@ -47,7 +44,7 @@ const GeoFilter = ({
     if (exactMatch) {
       return [exactMatch];
     } else {
-      return searchItems.filter(({ name }{
+      return searchItems.filter(({ name }) => {
         const lowerCaseItem = name.toLowerCase();
         return (
           lowerCaseItem.includes(lowerCaseSearchValue) ||
@@ -57,9 +54,9 @@ const GeoFilter = ({
         );
       });
     }
-  }
+  };
 
-  function fuzzyMatch(str1: string, str2: string) {
+  const fuzzyMatch = (str1, str2) => {
     const str1Array = str1.split('');
     const str2Array = str2.split('');
     let matchCount = 0;
@@ -79,7 +76,7 @@ const GeoFilter = ({
       matchCount / str2Array.length > 0.5 &&
       consecutiveMatchCount / str2Array.length > 0.3
     );
-  }
+  };
 
   return (
     <div className={`border-t border-gray-200 ${isOpen && 'pb-4'}`}>
@@ -114,30 +111,26 @@ const GeoFilter = ({
             }`}
           >
             <ul className="list-none text-gray-800 text-sm">
-              {fuzzySearch(provinces, search).map(({ name, id }{
-                return (
-                  <li
-                    onClick={() =>
-                      setClickedId((prev) => (prev === id ? '' : id))
-                    }
-                    key={id}
-                    className="cursor-pointer mt-1 font-medium"
-                  >
-                    {name}
-                    {clickedId === id && (
-                      <ul className="mr-4">
-                        {cities.map(({ name, id }{
-                          return (
-                            <li className="mt-1" key={id}>
-                              {name}
-                            </li>
-                          );
-                        })}
-                      </ul>
-                    )}
-                  </li>
-                );
-              })}
+              {fuzzySearch(provinces, search).map(({ name, id }) => (
+                <li
+                  onClick={() =>
+                    setClickedId((prev) => (prev === id ? '' : id))
+                  }
+                  key={id}
+                  className="cursor-pointer mt-1 font-medium"
+                >
+                  {name}
+                  {clickedId === id && (
+                    <ul className="mr-4">
+                      {cities.map(({ name, id }) => (
+                        <li className="mt-1" key={id}>
+                          {name}
+                        </li>
+                      ))}
+                    </ul>
+                  )}
+                </li>
+              ))}
             </ul>
           </div>
         </div>
@@ -147,6 +140,3 @@ const GeoFilter = ({
 };
 
 export default GeoFilter;
-function async() {
-  throw new Error('Function not implemented.');
-}

@@ -48,13 +48,13 @@ const FilterProductDialog = ({
             <ToggleFilter
               mainTitle="فقط محصولات موجود"
               value={productListParam.isExist}
-              handleProductListParam={(value{
-                handleProductListParam('isExist', !value);
-              }}
+              handleProductListParam={() =>
+                handleProductListParam('isExist', !productListParam.isExist)
+              }
             />
             {filters?.map(
-              ({ ID, title, setDetail, selectableValues, typeInput }{
-                const items = setDetail?.filter((detail: { ID>
+              ({ ID, title, setDetail, selectableValues, typeInput }) => {
+                const items = setDetail?.filter((detail) =>
                   selectableValues.includes(detail.ID)
                 );
 

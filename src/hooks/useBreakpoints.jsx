@@ -1,5 +1,5 @@
 import { useMediaQuery } from 'react-responsive';
 
-export const useMediaQueryWrapper = (): boolean => {
+export const useMediaQueryWrapper = () => {
   return useMediaQuery({ query: '(max-width: 768px)' });
 };

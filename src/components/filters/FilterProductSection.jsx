@@ -28,14 +28,14 @@ const FilterProductSection = memo(
         <ToggleFilter
           title="فقط محصولات موجود"
           value={productListParam.isExist}
-          handleCheck={(value{
-            handleProductListParam('isExist', !value);
-          }}
+          handleCheck={() =>
+            handleProductListParam('isExist', !productListParam.isExist)
+          }
           hasBorder
         />
         {filters?.map(
-          ({ ID, title, setDetail, selectableValues, typeInput }{
-            const items = setDetail?.filter((detail: { ID>
+          ({ ID, title, setDetail, selectableValues, typeInput }) => {
+            const items = setDetail?.filter((detail) =>
               selectableValues.includes(detail.ID)
             );
 

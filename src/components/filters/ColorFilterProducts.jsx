@@ -12,7 +12,7 @@ const ColorFilterProducts = ({
       <h3 className="flow-root mb-3">
         <button
           type="button"
-          className="flex w-full items-center justify-between bg-white pt-3  text-gray-700"
+          className="flex w-full items-center justify-between bg-white pt-3 text-gray-700"
           aria-controls="filter-section-mobile-0"
           aria-expanded="false"
         >
@@ -23,12 +23,12 @@ const ColorFilterProducts = ({
         <ColorFilter
           title=""
           items={items}
-          handleItems={({ id }
+          handleItems={({ id }) => {
             handleProductListParam(
               'selectedItems',
               toggleItem(productListParam.selectedItems, id)
-            )
-          }
+            );
+          }}
           selectedItems={productListParam.selectedItems}
         />
       </div>

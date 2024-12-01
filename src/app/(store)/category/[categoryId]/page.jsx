@@ -12,10 +12,11 @@ export default function Products() {
   const [filters, setFilters] = useState([]);
 
   useEffect(() => {
-    (async () => {
+    const fetchFilters = async () => {
       const result = await getFilters();
       setFilters(result);
-    })();
+    };
+    fetchFilters();
   }, []);
 
   const [productListParam, setProductListParam] = useState({
@@ -34,7 +35,12 @@ export default function Products() {
   });
 
   const handleScroll = useCallback(() => {
-    window.scrollY + window.innerHeight + 200 >= document.body.scrollHeight;
+    if (
+      window.scrollY + window.innerHeight + 200 >=
+      document.body.scrollHeight
+    ) {
+      // Logic for handling scroll to bottom
+    }
   }, []);
 
   useEffect(() => {
@@ -43,6 +49,7 @@ export default function Products() {
       window.removeEventListener('scroll', handleScroll);
     };
   }, [handleScroll]);
+
   useEffect(() => {
     const handleResize = () => {
       if (window.innerWidth < 640) {
@@ -54,6 +61,10 @@ export default function Products() {
 
     handleResize();
     window.addEventListener('resize', handleResize);
+
+    return () => {
+      window.removeEventListener('resize', handleResize);
+    };
   }, []);
 
   return (
@@ -61,7 +72,7 @@ export default function Products() {
       <div className="flex flex-col justify-center mx-4 md:mx-44">
         <div className="w-full">
           <div className="flex items-baseline justify-between border-b border-gray-300 md:pb-6 md:pt-12 pt-8 pb-2">
-            <h1 className="text-lg md:text-2xl font-bold tracking-tight text-cyan-800  mt-0">
+            <h1 className="text-lg md:text-2xl font-bold tracking-tight text-cyan-800 mt-0">
               پوشاک
             </h1>
             <div className="flex items-right">
@@ -70,7 +81,9 @@ export default function Products() {
                 className="p-2 text-sm text-cyan-800 inline-flex items-center md:border-2 md:border-cyan-700 gap-2"
                 onClick={() => setFilterProductDialogOpen((prev) => !prev)}
               >
-                <span className="hidden md:block">{` ${isFilterProductDialogOpen ? 'عدم' : ''} نمایش فیلتر`}</span>
+                <span className="hidden md:block">{` ${
+                  isFilterProductDialogOpen ? 'عدم' : ''
+                } نمایش فیلتر`}</span>
                 <FaFilter />
               </button>
             </div>
@@ -80,12 +93,12 @@ export default function Products() {
               {isFilterProductDialogOpen && (
                 <FilterProductSection
                   productListParam={productListParam}
-                  handleProductListParam={(key, value) => {
+                  handleProductListParam={(key, value) =>
                     setProductListParam((prev) => ({
                       ...prev,
                       [key]: value
-                    }));
-                  }}
+                    }))
+                  }
                   filters={filters}
                 />
               )}
@@ -106,12 +119,12 @@ export default function Products() {
       {isFilterProductDialogOpen && (
         <FilterProductDialog
           productListParam={productListParam}
-          handleProductListParam={(keyue) => 
+          handleProductListParam={(key, value) =>
             setProductListParam((prev) => ({
               ...prev,
               [key]: value
-            }));
-          }}
+            }))
+          }
           filters={filters}
           handleOpenDialog={() => setFilterProductDialogOpen(false)}
         />

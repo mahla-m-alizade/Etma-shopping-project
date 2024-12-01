@@ -14,7 +14,8 @@ export default function Page() {
   const [loading, setLoading] = useState(false);
   const [registeredProductId, setRegisteredProductId] = useState(productId);
   const [registeredBusinessID, setRegisteredBusinessID] = useState(1);
-  const [step, setStep] = useState(2);
+  console.log({ registeredProductId, registeredBusinessID });
+  const [step, setStep] = useState(1);
   const childRef = useRef(null);
   const stepperConfig = [
     {
@@ -42,7 +43,7 @@ export default function Page() {
   const handleLoading = (value) => setLoading(value);
   const handleStep = (step) => setStep(step);
   const handleProductId = (step) => setRegisteredProductId(step);
-  const handleBusinessID = (step) => setRegisteredBusinessID(step);
+  const handleBusinessId = (step) => setRegisteredBusinessID(step);
   const handleStepActions = (step) => {
     if (!childRef.current) {
       console.error('childRef is not available');
@@ -82,7 +83,7 @@ export default function Page() {
               handleStep={handleStep}
               productId={registeredProductId}
               handleProductId={handleProductId}
-              handleBusinessID={handleBusinessID}
+              handleBusinessId={handleBusinessId}
               handleLoading={handleLoading}
               ref={childRef}
             />
