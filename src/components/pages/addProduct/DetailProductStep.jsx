@@ -32,7 +32,7 @@ const DetailProductStep = forwardRef(
         uploadedFile: null
       },
       validationSchema: Yup.object({
-        businessID: Yup.string().required('بیزینس الزامی است'),
+        businessID: Yup.string().required('کسب و کار الزامی است'),
         categoryID: Yup.string().required('دسته بندی الزامی است'),
         productType: Yup.string().required('نوع الزامی است'),
         productName: Yup.string().required('عنوان الزامی است'),
@@ -48,10 +48,7 @@ const DetailProductStep = forwardRef(
             formik.setFieldError('general', res.error.message);
           } else {
             formik.resetForm();
-            console.log({
-              productId: res.productId
-            });
-            handleProductId(res.productId);
+            handleProductId(res.result[0].ProductID);
             handleStep(2);
           }
         } catch (error) {
@@ -80,7 +77,7 @@ const DetailProductStep = forwardRef(
               <p className="text-red-500 text-xs">{formik.errors.general}</p>
             )}
             <BusinessSelect
-              title="بیزینس"
+              title="کسب و کار"
               value={formik.values.businessID}
               handleChangeValue={(value) => {
                 formik.setFieldValue('businessID', value);
@@ -93,6 +90,7 @@ const DetailProductStep = forwardRef(
               title="دسته بندی"
               error={formik.errors.categoryID}
               id={formik.values.categoryID}
+              businessID={formik.values.businessID}
               handleChangeValue={(value) =>
                 formik.setFieldValue('categoryID', value)
               }

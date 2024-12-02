@@ -14,7 +14,7 @@ const BusinessSelect = ({
     getBusiness().then((result) => {
       setBusinessList(result);
       if (result.length && !value) {
-        handleChangeValue(result[0].id); // Set the first business as default
+        handleChangeValue(result[0].id);
       }
     });
   }, []);

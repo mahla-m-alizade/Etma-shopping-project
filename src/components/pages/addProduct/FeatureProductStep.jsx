@@ -3,11 +3,11 @@ import FromCreator from '@/components/form/FromCreator';
 import { forwardRef, useEffect, useImperativeHandle, useState } from 'react';
 
 const FeatureProductStep = forwardRef(
-  ({ handleLoading, productId, businessID, handleStep }, ref) => {
+  ({ handleLoading, productId, businessID: businessId, handleStep }, ref) => {
     const [error, setError] = useState('');
     const [info, setInfo] = useState({
       FormType: 2,
-      BusinessID: businessID,
+      BusinessID: businessId,
       RelationID: 895,
       FormDetailID: null,
       SelectedValues: '[]'

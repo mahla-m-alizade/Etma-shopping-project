@@ -5,14 +5,33 @@ import { useEffect, useState } from 'react';
 import { FaMinus, FaPlus } from 'react-icons/fa';
 import { IoIosArrowDown, IoIosArrowUp } from 'react-icons/io';
 
-const CategorySelect = ({ title, id, error, handleChangeValue, required }) => {
+const CategorySelect = ({
+  title,
+  id,
+  businessID,
+  error,
+  handleChangeValue,
+  required
+}) => {
   const [categoryList, setCategoryList] = useState([]);
   const [isOpen, setOpen] = useState(false);
   const [selectedValues, setSelectedValues] = useState([null, null, null]);
+  const [disabled, setDisabled] = useState('');
 
   useEffect(() => {
-    getCategories().then((result) => setCategoryList(result || []));
-  }, []);
+    setCategoryList([]);
+    getCategories({ businessID }).then((result) => {
+      setCategoryList(result || []);
+      console.log(result);
+      if (!result) {
+        setDisabled('امکان تعریف محصول برای این کسب و کار وجود ندارد');
+      } else {
+        setDisabled('');
+      }
+    });
+    setOpen(false);
+    setSelectedValues([null, null, null]);
+  }, [businessID]);
 
   const handleCategoryClick = (selectedId, level) => {
     setSelectedValues((prev) => {
@@ -33,7 +52,7 @@ const CategorySelect = ({ title, id, error, handleChangeValue, required }) => {
             <span>{title}</span>
             <span className="text-red-500">{required && '*'}</span>
           </label>
-          <p className="text-red-500 text-xs">{error}</p>
+          <p className="text-red-500 text-xs">{error || disabled}</p>
         </div>
         <div className="mt-2">
           <Input

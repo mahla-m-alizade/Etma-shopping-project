@@ -16,7 +16,7 @@ import * as Yup from 'yup';
 import FromCreator from '../form/FromCreator';
 import TextInput from '../input/TextInput';
 
-const PricingProductModal = ({ open, handleOpen, productId }) => {
+const PricingProductModal = ({ open, handleRefetch, productId }) => {
   const [filters, setFilters] = useState();
   const formik = useFormik({
     initialValues: {
@@ -142,7 +142,7 @@ const PricingProductModal = ({ open, handleOpen, productId }) => {
           <Button
             variant="text"
             className="border-2 border-cyan-700 text-cyan-700"
-            onClick={() => handleOpen(false)}
+            onClick={() => handleRefetch()}
           >
             بستن
           </Button>

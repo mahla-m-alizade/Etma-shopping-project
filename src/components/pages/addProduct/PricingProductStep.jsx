@@ -1,22 +1,24 @@
 import { getProductPricing } from '@/api/endpoint';
+import PricingCard from '@/components/card/PricingCard';
 import PricingProductModal from '@/components/modal/PricingProductModal';
 import { Button } from '@material-tailwind/react';
 import { forwardRef, useEffect, useImperativeHandle, useState } from 'react';
 
 const PricingProductStep = forwardRef(
-  ({ handleLoading, productId, businessID, handleStep }, ref) => {
+  ({ handleLoading, productId, businessId, handleStep }, ref) => {
     const [open, setOpen] = useState(false);
+    const [loading, setLoaing] = useState(false);
     const [productPricing, setProductPricing] = useState([]);
-    // const [selectedItem, setSelectedItem] = useState();
 
-    useEffect(() => {}, [productId, businessID]);
+    useEffect(() => {
+      handleProductPricing(productId, businessId);
+    }, [productId, businessId]);
 
-    const handleProductPricing = async (productId, businessID) => {
+    const handleProductPricing = async (productId, businessId) => {
       const result = await getProductPricing({
-        ProductId: productId || 1,
-        BusinessID: businessID || 1
+        ProductId: productId || 14,
+        businessId: businessId || 1
       });
-      console.log(result);
       setProductPricing(result);
     };
 
@@ -27,16 +29,22 @@ const PricingProductStep = forwardRef(
       }
     }));
 
-    console.log(productPricing);
-
-    const handleRegisterPricing = () => {
+    const handleRefetch = () => {
       setOpen(false);
-      handleProductPricing(productId, businessID);
+      handleProductPricing(productId, businessId);
     };
+
+    const handleOpen = () => {
+      setOpen(true);
+    };
+
+    console.log({ productPricing });
 
     return (
       <>
-        {productPricing.length > 1000 ? (
+        {loading ? (
+          <Spinner className="h-16 w-16 text-gray-900/50" />
+        ) : productPricing?.length > 0 ? (
           <div className="flex flex-1 justify-center align-middle h-full w-full">
             <div className="w-full h-full">
               <>
@@ -64,53 +72,21 @@ const PricingProductStep = forwardRef(
                         ArrayParametrID,
                         AccountProductCode,
                         Count,
-                        BusinessID
+                        businessId
                       },
                       index
                     ) => (
-                      <div
-                        className="w-3/12 h-fit max-w-sm p-6 bg-white border border-gray-200 rounded-lg shadow dark:bg-gray-800 dark:border-gray-700"
+                      <PricingCard
+                        OrginalPrice={OrginalPrice}
+                        Price={Price}
+                        ArrayParametrID={ArrayParametrID}
+                        AccountProductCode={AccountProductCode}
+                        Count={Count}
+                        businessId={businessId}
+                        productId={productId}
                         key={index}
-                      >
-                        <div className="flex row justify-between text-sm">
-                          <p>کد محصول</p>
-                          <p className="mb-3 font-normal text-gray-700 dark:text-gray-400">
-                            {AccountProductCode}
-                          </p>
-                        </div>
-                        <div className="flex row justify-between text-sm">
-                          <p>تعداد</p>
-                          <p className="mb-3 font-normal text-gray-700 dark:text-gray-400">
-                            {Count}
-                          </p>
-                        </div>
-                        <div className="flex row justify-between text-sm">
-                          <p>قیمت</p>
-                          <p className="mb-3 font-normal text-gray-700 dark:text-gray-400">
-                            {OrginalPrice} تومن
-                          </p>
-                        </div>
-                        <div className="flex row justify-between text-sm">
-                          <p>قیمت با تخفیف</p>
-                          <p className="mb-3 font-normal text-gray-700 dark:text-gray-400">
-                            {Price} تومن
-                          </p>
-                        </div>
-                        <div className="flex gap-2 justify-end">
-                          <Button
-                            className="inline-flex items-center px-3 py-2 text-xs font-medium text-center text-white bg-blue-700 rounded-lg hover:bg-blue-800 focus:ring-4 focus:outline-none focus:ring-blue-300 dark:bg-blue-600 dark:hover:bg-blue-700 dark:focus:ring-blue-800"
-                            onClick={() => {
-                              // setSelectedItem();
-                              setOpen(true);
-                            }}
-                          >
-                            ویرایش
-                          </Button>
-                          <Button className="inline-flex items-center px-3 py-2 text-sm font-medium text-center text-white bg-red-700 rounded-lg hover:bg-red-800 focus:ring-4 focus:outline-none focus:ring-red-300 dark:bg-red-600 dark:hover:bg-red-700 dark:focus:ring-red-800">
-                            حذف
-                          </Button>
-                        </div>
-                      </div>
+                        handleOpen={handleOpen}
+                      />
                     )
                   )}
                 </div>
@@ -136,7 +112,7 @@ const PricingProductStep = forwardRef(
         )}
         <PricingProductModal
           open={open}
-          handleOpen={() => setOpen((prev) => !prev)}
+          handleRefetch={handleRefetch}
           productId={productId}
         />
       </>

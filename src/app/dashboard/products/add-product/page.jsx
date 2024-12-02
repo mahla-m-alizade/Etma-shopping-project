@@ -13,9 +13,9 @@ export default function Page() {
   const { productId } = useParams();
   const [loading, setLoading] = useState(false);
   const [registeredProductId, setRegisteredProductId] = useState(productId);
-  const [registeredBusinessID, setRegisteredBusinessID] = useState(1);
+  const [registeredBusinessID, setRegisteredBusinessID] = useState(null);
   console.log({ registeredProductId, registeredBusinessID });
-  const [step, setStep] = useState(1);
+  const [step, setStep] = useState(3);
   const childRef = useRef(null);
   const stepperConfig = [
     {
@@ -92,7 +92,7 @@ export default function Page() {
             <FeatureProductStep
               handleStep={handleStep}
               productId={registeredProductId}
-              businessID={registeredBusinessID}
+              businessId={registeredBusinessID}
               handleLoading={handleLoading}
               ref={childRef}
             />
@@ -101,7 +101,7 @@ export default function Page() {
             <PricingProductStep
               handleStep={handleStep}
               productId={registeredProductId}
-              businessID={registeredBusinessID}
+              businessId={registeredBusinessID}
               handleLoading={handleLoading}
               ref={childRef}
             />
@@ -110,7 +110,7 @@ export default function Page() {
             <DeliveringProduct
               handleStep={handleStep}
               productId={registeredProductId}
-              businessID={registeredBusinessID}
+              businessId={registeredBusinessID}
               handleLoading={handleLoading}
               ref={childRef}
             />
