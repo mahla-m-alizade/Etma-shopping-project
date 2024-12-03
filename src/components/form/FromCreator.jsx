@@ -1,6 +1,7 @@
 import Select from '../select/Select';
 
 const FromCreator = ({ parameters, info, handleInfo }) => {
+  console.log('parameters', parameters);
   return (
     <div className="flex-1 flex flex-col gap-y-4 w-full">
       {parameters?.map((parameter) => {

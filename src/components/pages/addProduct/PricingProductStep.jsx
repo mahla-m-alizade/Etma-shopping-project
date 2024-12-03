@@ -1,26 +1,31 @@
 import { getProductPricing } from '@/api/endpoint';
 import PricingCard from '@/components/card/PricingCard';
 import PricingProductModal from '@/components/modal/PricingProductModal';
-import { Button } from '@material-tailwind/react';
+import { Button, Spinner } from '@material-tailwind/react';
 import { forwardRef, useEffect, useImperativeHandle, useState } from 'react';
 
 const PricingProductStep = forwardRef(
-  ({ handleLoading, productId, businessId, handleStep }, ref) => {
+  ({ handleLoading, productId, categoryID, businessId, handleStep }, ref) => {
     const [open, setOpen] = useState(false);
-    const [loading, setLoaing] = useState(false);
+    const [loading, setLoading] = useState(false);
     const [productPricing, setProductPricing] = useState([]);
+    const [priceId, setPriceId] = useState(null);
 
     useEffect(() => {
       handleProductPricing(productId, businessId);
     }, [productId, businessId]);
 
     const handleProductPricing = async (productId, businessId) => {
+      setLoading(true);
       const result = await getProductPricing({
         ProductId: productId || 14,
         businessId: businessId || 1
       });
       setProductPricing(result);
+      setLoading(false);
     };
+
+    const handleDeletePrice = () => {};
 
     useImperativeHandle(ref, () => ({
       async handleInfo() {
@@ -29,17 +34,14 @@ const PricingProductStep = forwardRef(
       }
     }));
 
+    const handleOpen = (value) => {
+      setOpen(value);
+    };
+
     const handleRefetch = () => {
-      setOpen(false);
+      handleOpen(false);
       handleProductPricing(productId, businessId);
     };
-
-    const handleOpen = () => {
-      setOpen(true);
-    };
-
-    console.log({ productPricing });
-
     return (
       <>
         {loading ? (
@@ -72,7 +74,8 @@ const PricingProductStep = forwardRef(
                         ArrayParametrID,
                         AccountProductCode,
                         Count,
-                        businessId
+                        businessId,
+                        ID
                       },
                       index
                     ) => (
@@ -85,7 +88,9 @@ const PricingProductStep = forwardRef(
                         businessId={businessId}
                         productId={productId}
                         key={index}
-                        handleOpen={handleOpen}
+                        handleOpen={() => handleOpen(true)}
+                        handlePriceId={(value) => setPriceId(value)}
+                        priceId={ID}
                       />
                     )
                   )}
@@ -114,6 +119,9 @@ const PricingProductStep = forwardRef(
           open={open}
           handleRefetch={handleRefetch}
           productId={productId}
+          categoryID={categoryID}
+          productPricing={productPricing.filter(({ ID }) => ID === priceId)[0]}
+          handleOpen={(value) => handleOpen(value)}
         />
       </>
     );
@@ -121,3 +129,18 @@ const PricingProductStep = forwardRef(
 );
 
 export default PricingProductStep;
+
+// {
+//   "ID": 408,
+//   "Datetime": "2024-09-19T23:08:20.557",
+//   "Count": 5,
+//   "OrginalPrice": 15288000,
+//   "Price": 14829360,
+//   "ProductId": 14,
+//   "ArrayParametrID": "[13,18]",
+//   "ArrayParametrName": "رنگ:مشکی, گارانتی:داریا همراه",
+//   "AccountToken": "B81273F4-026B-4AEC-A876-BE8FB8013718",
+//   "AccountProductCode": null,
+//   "AccountMemo": null,
+//   "IsDeleted": 0
+// }

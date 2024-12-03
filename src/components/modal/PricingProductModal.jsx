@@ -16,10 +16,19 @@ import * as Yup from 'yup';
 import FromCreator from '../form/FromCreator';
 import TextInput from '../input/TextInput';
 
-const PricingProductModal = ({ open, handleRefetch, productId }) => {
+const PricingProductModal = ({
+  open,
+  handleRefetch,
+  handleOpen,
+  productId,
+  productPricing
+}) => {
   const [filters, setFilters] = useState();
+  const [loading, setLoading] = useState(false);
+
   const formik = useFormik({
     initialValues: {
+      ID: null,
       ProductId: productId || 430,
       OrginalPrice: '',
       Price: '',
@@ -31,7 +40,6 @@ const PricingProductModal = ({ open, handleRefetch, productId }) => {
     validateOnChange: false,
     validateOnBlur: false,
     validationSchema: Yup.object({
-      AccountProductCode: Yup.string().required('کد محصول الزامی است'),
       Count: Yup.number()
         .required('موجودی الزامی است')
         .min(1, 'موجودی باید حداقل 1 باشد'),
@@ -43,18 +51,22 @@ const PricingProductModal = ({ open, handleRefetch, productId }) => {
         .min(0, 'قیمت بدون تخفیف باید مثبت باشد')
     }),
     onSubmit: async (values, { setSubmitting, setFieldError }) => {
+      setLoading(true);
       try {
-        const res = await handleInsertEditProductPricing(values);
+        const res = await handleInsertEditProductPricing({
+          ...values,
+          IsDeleted: 0
+        });
         if (res?.error) {
           setFieldError('general', res?.error.message);
         } else {
-          handleOpen(false);
+          handleRefetch();
         }
       } catch (error) {
-        console.error('Error updating product pricing:', error);
         setFieldError('general', 'An unexpected error occurred.');
       } finally {
         setSubmitting(false);
+        setLoading(true);
       }
     }
   });
@@ -62,13 +74,29 @@ const PricingProductModal = ({ open, handleRefetch, productId }) => {
   useEffect(() => {
     (async () => {
       const result = await getProductParameter({
-        ProductID: productId || 430
+        ProductID: productId || 430,
+        actcode: 1,
+        selectedID: productPricing?.ID || null
       });
       setFilters(
         result?.filter(({ effectiveInPrice }) => effectiveInPrice === true)
       );
     })();
-  }, [productId]);
+  }, []);
+
+  console.log(formik.values);
+
+  useEffect(() => {
+    if (productPricing?.ID) {
+      formik.setValues({
+        ...formik.values,
+        OrginalPrice: productPricing.OrginalPrice,
+        Price: productPricing.Price,
+        AccountProductCode: productPricing.AccountProductCode,
+        Count: productPricing.Count
+      });
+    }
+  }, [productPricing]);
 
   const updateInfo = (formId, paramID) => {
     formik.setFieldValue('ArrayParametrID', (prev) => {
@@ -104,13 +132,14 @@ const PricingProductModal = ({ open, handleRefetch, productId }) => {
             }
             className="w-full"
             error={formik.errors.AccountProductCode}
-            required
           />
-          <FromCreator
-            info={formik.values.ArrayParametrID}
-            parameters={filters}
-            handleInfo={updateInfo}
-          />
+          {!productPricing?.ID && (
+            <FromCreator
+              info={formik.values.ArrayParametrID}
+              parameters={filters}
+              handleInfo={updateInfo}
+            />
+          )}
           <TextInput
             title="موجودی"
             value={formik.values.Count}
@@ -142,7 +171,8 @@ const PricingProductModal = ({ open, handleRefetch, productId }) => {
           <Button
             variant="text"
             className="border-2 border-cyan-700 text-cyan-700"
-            onClick={() => handleRefetch()}
+            loading={loading}
+            onClick={() => handleOpen(false)}
           >
             بستن
           </Button>

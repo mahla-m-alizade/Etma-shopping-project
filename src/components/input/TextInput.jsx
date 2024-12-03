@@ -4,6 +4,7 @@ const TextInput = ({
   title,
   required,
   error,
+  value,
   handleChangeValue,
   className
 }) => {
@@ -21,6 +22,7 @@ const TextInput = ({
       </div>
       <Input
         className="my-2 text-black"
+        value={!isNaN(value) ? value?.toLocaleString('en-US') : value}
         onChange={(e) => handleChangeValue(e.target.value)}
       />
     </div>

@@ -58,12 +58,10 @@ export const getGroupsData = {
 };
 
 export const getProductParameterData = {
-  actcode: 1,
   AppToken,
   AccountToken,
   UserID: 0,
   LnID: 1,
-  categoryID: 18
 };
 
 export const getProductPricingData = {
@@ -117,7 +115,6 @@ export const handleInsertEditProductPricingData = {
   AppToken,
   AccountToken,
   Actcode: "1",
-  IsDeleted: 0,
   LnID: 1,
   FormData: null,
 };

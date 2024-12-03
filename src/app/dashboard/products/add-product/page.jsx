@@ -13,8 +13,7 @@ export default function Page() {
   const { productId } = useParams();
   const [loading, setLoading] = useState(false);
   const [registeredProductId, setRegisteredProductId] = useState(productId);
-  const [registeredBusinessID, setRegisteredBusinessID] = useState(null);
-  console.log({ registeredProductId, registeredBusinessID });
+  const [registeredBusinessId, setRegisteredBusinessId] = useState(null);
   const [step, setStep] = useState(3);
   const childRef = useRef(null);
   const stepperConfig = [
@@ -43,7 +42,7 @@ export default function Page() {
   const handleLoading = (value) => setLoading(value);
   const handleStep = (step) => setStep(step);
   const handleProductId = (step) => setRegisteredProductId(step);
-  const handleBusinessId = (step) => setRegisteredBusinessID(step);
+  const handleBusinessId = (step) => setRegisteredBusinessId(step);
   const handleStepActions = (step) => {
     if (!childRef.current) {
       console.error('childRef is not available');
@@ -92,7 +91,7 @@ export default function Page() {
             <FeatureProductStep
               handleStep={handleStep}
               productId={registeredProductId}
-              businessId={registeredBusinessID}
+              businessId={registeredBusinessId}
               handleLoading={handleLoading}
               ref={childRef}
             />
@@ -101,7 +100,7 @@ export default function Page() {
             <PricingProductStep
               handleStep={handleStep}
               productId={registeredProductId}
-              businessId={registeredBusinessID}
+              businessId={registeredBusinessId}
               handleLoading={handleLoading}
               ref={childRef}
             />
@@ -110,7 +109,7 @@ export default function Page() {
             <DeliveringProduct
               handleStep={handleStep}
               productId={registeredProductId}
-              businessId={registeredBusinessID}
+              businessId={registeredBusinessId}
               handleLoading={handleLoading}
               ref={childRef}
             />

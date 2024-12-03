@@ -1,9 +1,11 @@
 const PricingCard = ({
+  priceId,
   AccountProductCode,
   Count,
   OrginalPrice,
   Price,
-  handleOpen
+  handleOpen,
+  handlePriceId
 }) => {
   return (
     <div className="w-4/12 h-fit max-w-sm p-6 bg-white border border-gray-200 rounded-lg shadow dark:bg-gray-800 dark:border-gray-700">
@@ -33,6 +35,7 @@ const PricingCard = ({
         <button
           className="inline-flex items-center px-3 py-2 text-xs font-medium text-center text-white bg-blue-700 rounded-lg hover:bg-blue-800 focus:ring-4 focus:outline-none focus:ring-blue-300 dark:bg-blue-600 dark:hover:bg-blue-700 dark:focus:ring-blue-800"
           onClick={() => {
+            handlePriceId(priceId);
             handleOpen();
           }}
         >
