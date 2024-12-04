@@ -1,11 +1,9 @@
 import Select from '../select/Select';
 
 const FromCreator = ({ parameters, info, handleInfo }) => {
-  console.log('parameters', parameters);
   return (
     <div className="flex-1 flex flex-col gap-y-4 w-full">
       {parameters?.map((parameter) => {
-        console.log(parameter);
         return (
           <div
             className="flex flex-row gap-4 justify-center w-full"

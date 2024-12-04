@@ -1,17 +1,10 @@
 'use client';
 import { getBusiness } from '@/api/endpoint';
-import { useParams } from 'next/navigation';
 import { useEffect, useState } from 'react';
 import ServiceCard from './ServiceCard';
 
 const Services = () => {
-  const { businessID } = useParams();
   const [businessList, setBusinessList] = useState([]);
-  console.log(businessList);
-  const isMobile =
-    /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(
-      navigator.userAgent
-    );
 
   useEffect(() => {
     (async () => {
@@ -27,6 +20,7 @@ const Services = () => {
           backGround={backGround}
           imgSrc={imgSrc}
           title={title}
+        navigateTo={'/'}
         />
       ))}
     </div>

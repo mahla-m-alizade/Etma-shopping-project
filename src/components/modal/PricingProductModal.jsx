@@ -84,8 +84,6 @@ const PricingProductModal = ({
     })();
   }, []);
 
-  console.log(formik.values);
-
   useEffect(() => {
     if (productPricing?.ID) {
       formik.setValues({

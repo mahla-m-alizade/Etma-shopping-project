@@ -22,7 +22,6 @@ const CategorySelect = ({
     setCategoryList([]);
     getCategories({ businessID }).then((result) => {
       setCategoryList(result || []);
-      console.log(result);
       if (!result) {
         setDisabled('امکان تعریف محصول برای این کسب و کار وجود ندارد');
       } else {
