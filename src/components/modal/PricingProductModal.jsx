@@ -90,6 +90,7 @@ const PricingProductModal = ({
     if (productPricing?.ID) {
       formik.setValues({
         ...formik.values,
+        IdSelected: productPricing.ID,
         OrginalPrice: productPricing.OrginalPrice,
         Price: productPricing.Price,
         AccountProductCode: productPricing.AccountProductCode,

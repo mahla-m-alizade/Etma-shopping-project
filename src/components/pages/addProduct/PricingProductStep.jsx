@@ -120,7 +120,7 @@ const PricingProductStep = forwardRef(
           handleRefetch={handleRefetch}
           productId={productId}
           categoryID={categoryID}
-          productPricing={productPricing.filter(({ ID }) => ID === priceId)[0]}
+          productPricing={productPricing?.filter(({ ID }) => ID === priceId)[0]}
           handleOpen={(value) => handleOpen(value)}
         />
       </>
