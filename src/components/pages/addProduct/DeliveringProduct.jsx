@@ -1,4 +1,4 @@
-import { handleInsertEditProductPricing } from '@/api/endpoint';
+import { handleProductPricing } from '@/api/endpoint';
 import FromCreator from '@/components/form/FromCreator';
 import { forwardRef, useImperativeHandle, useState } from 'react';
 
@@ -29,7 +29,7 @@ const DeliveringProduct = forwardRef(
       async handleFinalizeDelivering() {
         try {
           handleLoading(true);
-          const res = await handleInsertEditProductPricing(info);
+          const res = await handleProductPricing(info);
           if (res?.error) {
             setError(res?.error.message);
           }

@@ -1,51 +1,36 @@
 import {
   getBusinessBff,
   getCategoriesBff,
-  getFiltersBff,
   getGeoBff,
-  getGroupsBff,
   getProductBff,
-  getProductParameterBff,
   getProductPricingBff,
   getProductsBff,
-  handleInsertEditFormBff,
-  handleInsertEditProductBff,
-  handleInsertEditProductPricingBff,
-  handleLoginBff
+  handleLoginBff,
+  handleProductBff,
+  handleProductPricingBff
 } from './bff';
 import {
   getBusinessData,
   getCategoriesData,
-  getFiltersData,
   getGeoData,
-  getGroupsData,
   getProductData,
-  getProductParameterData,
   getProductPricingData,
   getProductsData,
-  handleInsertEditFormData,
-  handleInsertEditProductData,
-  handleInsertEditProductPricingData,
-  handleLoginData
+  handleLoginData,
+  handleProductData,
+  handleProductPricingData
 } from './data';
 import { post } from './fetch';
 import {
   getBusinessUrl,
   getCategoriesUrl,
-  getFiltersUrl,
   getGeoUrl,
-  getGroupsUrl,
-  getProductParameterUrl,
   getProductPricingUrl,
   getProductsUrl,
   getProductUrl,
-  handleInsertEditFormUrl,
-  handleInsertEditProductPricingUrl,
-  handleInsertEditProductUrl,
+  handleProductUrl,
   handleSendAndCheckMessageUrl
 } from './urls';
-
-/*************************************************************.GET.*********************************************************************/
 
 export const getBusiness = async (data = {}) => {
   const { result } = await post(
@@ -57,6 +42,96 @@ export const getBusiness = async (data = {}) => {
     { Authorization: `${process.env.NEXT_PUBLIC_API_AUTH_TOKEN}` }
   );
   return getBusinessBff(result);
+};
+
+export const getCategories = async ({ businessID }) => {
+  const { result } = await post(
+    `${process.env.NEXT_PUBLIC_API_URL}${getCategoriesUrl}`,
+    {
+      ...getCategoriesData,
+      BusinessID: businessID
+    },
+    {
+      Authorization: `${process.env.NEXT_PUBLIC_API_AUTH_TOKEN}`
+    }
+  );
+
+  return getCategoriesBff(result);
+};
+
+export const getGroups = async (data = {}) => {
+  const { result } = await post(
+    `${process.env.NEXT_PUBLIC_API_URL}${getGroupsUrl}`,
+    {
+      ...getGroupsData,
+      ...data
+    },
+    {
+      Authorization: `${process.env.NEXT_PUBLIC_API_AUTH_TOKEN}`
+    }
+  );
+
+  return getGroupsBff(result);
+};
+
+export const getFilter = async (data = {}) => {
+  const { result } = await post(
+    `${process.env.NEXT_PUBLIC_API_URL}${getFiltersUrl}`,
+    {
+      ...getFilterData,
+      ...data
+    },
+    {
+      Authorization: `${process.env.NEXT_PUBLIC_API_AUTH_TOKEN}`
+    }
+  );
+
+  return await getFilterBff(result);
+};
+
+export const handleForm = async (data = {}) => {
+  const result = await post(
+    `${process.env.NEXT_PUBLIC_API_URL}${handleFormUrl}`,
+    {
+      ...handleFormData,
+      ...data
+    },
+    {
+      Authorization: `${process.env.NEXT_PUBLIC_API_AUTH_TOKEN}`
+    }
+  );
+
+  return handleFormBff(result);
+};
+
+export const getGeo = async (data = {}) => {
+  const { result } = await post(
+    `${process.env.NEXT_PUBLIC_API_URL}${getGeoUrl}`,
+    {
+      ...getGeoData,
+      ...data
+    },
+    {
+      Authorization: `${process.env.NEXT_PUBLIC_API_AUTH_TOKEN}`
+    }
+  );
+
+  return getGeoBff(result);
+};
+
+export const handleLogin = async (data = {}) => {
+  const result = await post(
+    `${process.env.NEXT_PUBLIC_API_URL}${handleSendAndCheckMessageUrl}`,
+    {
+      ...handleLoginData,
+      ...data
+    },
+    {
+      Authorization: `${process.env.NEXT_PUBLIC_API_AUTH_TOKEN}`
+    }
+  );
+
+  return handleLoginBff(result);
 };
 
 export const getProducts = async (data) => {
@@ -84,79 +159,18 @@ export const getProduct = async (data) => {
   return getProductBff(result);
 };
 
-export const getCategories = async ({ businessID }) => {
-  const { result } = await post(
-    `${process.env.NEXT_PUBLIC_API_URL}${getCategoriesUrl}`,
+export const handleProduct = async (data = {}) => {
+  const result = await post(
+    `${process.env.NEXT_PUBLIC_API_URL}${handleProductUrl}`,
     {
-      ...getCategoriesData,
-      BusinessID: businessID
-    },
-    {
-      Authorization: `${process.env.NEXT_PUBLIC_API_AUTH_TOKEN}`
-    }
-  );
-
-  return getCategoriesBff(result);
-};
-
-export const getFilters = async (data = {}) => {
-  const { result } = await post(
-    `${process.env.NEXT_PUBLIC_API_URL}${getFiltersUrl}`,
-    {
-      ...getFiltersData,
+      ...handleProductData,
       ...data
     },
     {
       Authorization: `${process.env.NEXT_PUBLIC_API_AUTH_TOKEN}`
     }
   );
-
-  return getFiltersBff(result);
-};
-
-export const getGeo = async (data = {}) => {
-  const { result } = await post(
-    `${process.env.NEXT_PUBLIC_API_URL}${getGeoUrl}`,
-    {
-      ...getGeoData,
-      ...data
-    },
-    {
-      Authorization: `${process.env.NEXT_PUBLIC_API_AUTH_TOKEN}`
-    }
-  );
-
-  return getGeoBff(result);
-};
-
-export const getGroups = async (data = {}) => {
-  const { result } = await post(
-    `${process.env.NEXT_PUBLIC_API_URL}${getGroupsUrl}`,
-    {
-      ...getGroupsData,
-      ...data
-    },
-    {
-      Authorization: `${process.env.NEXT_PUBLIC_API_AUTH_TOKEN}`
-    }
-  );
-
-  return getGroupsBff(result);
-};
-
-export const getProductParameter = async (data = {}) => {
-  const { result } = await post(
-    `${process.env.NEXT_PUBLIC_API_URL}${getProductParameterUrl}`,
-    {
-      ...getProductParameterData,
-      ...data
-    },
-    {
-      Authorization: `${process.env.NEXT_PUBLIC_API_AUTH_TOKEN}`
-    }
-  );
-
-  return await getProductParameterBff(result);
+  return handleProductBff(result);
 };
 
 export const getProductPricing = async (data = {}) => {
@@ -174,13 +188,11 @@ export const getProductPricing = async (data = {}) => {
   return await getProductPricingBff(result);
 };
 
-/*************************************************************.POST.*********************************************************************/
-
-export const handleLogin = async (data = {}) => {
+export const handleProductPricing = async (data = {}) => {
   const result = await post(
-    `${process.env.NEXT_PUBLIC_API_URL}${handleSendAndCheckMessageUrl}`,
+    `${process.env.NEXT_PUBLIC_API_URL}${handleProductPricingUrl}`,
     {
-      ...handleLoginData,
+      ...handleProductPricingData,
       ...data
     },
     {
@@ -188,49 +200,108 @@ export const handleLogin = async (data = {}) => {
     }
   );
 
-  return handleLoginBff(result);
+  return handleProductPricingBff(result);
 };
 
-export const handleInsertEditProduct = async (data = {}) => {
-  const result = await post(
-    `${process.env.NEXT_PUBLIC_API_URL}${handleInsertEditProductUrl}`,
+export const getProductSendingMethod = async (data = {}) => {
+  const { result } = await post(
+    `${process.env.NEXT_PUBLIC_API_URL}${getProductSendingMethodUrl}`,
     {
-      ...handleInsertEditProductData,
-      ...data
+      ...getProductSendingMethodData,
+      ...data,
     },
     {
-      Authorization: `${process.env.NEXT_PUBLIC_API_AUTH_TOKEN}`
+      headers: {
+        'Content-Type': 'application/json',
+        Authorization: `Basic ${process.env.NEXT_PUBLIC_API_AUTH_TOKEN}`,
+      },
     }
   );
-  return handleInsertEditProductBff(result);
+  return result;
 };
 
-export const handleInsertEditForm = async (data = {}) => {
-  const result = await post(
-    `${process.env.NEXT_PUBLIC_API_URL}${handleInsertEditFormUrl}`,
+export const handleProductSendingMethod = async (data = {}) => {
+  const { result } = await post(
+    `${process.env.NEXT_PUBLIC_API_URL}${handleProductSendingMethodUrl}`,
     {
-      ...handleInsertEditFormData,
-      ...data
+      ...handleProductSendingMethodData,
+      ...data,
     },
     {
-      Authorization: `${process.env.NEXT_PUBLIC_API_AUTH_TOKEN}`
+      headers: {
+        'Content-Type': 'application/json',
+        Authorization: `Basic ${process.env.NEXT_PUBLIC_API_AUTH_TOKEN}`,
+      },
     }
   );
-
-  return handleInsertEditFormBff(result);
+  return result;
 };
 
-export const handleInsertEditProductPricing = async (data = {}) => {
-  const result = await post(
-    `${process.env.NEXT_PUBLIC_API_URL}${handleInsertEditProductPricingUrl}`,
+export const getProductSupplyRange = async (data = {}) => {
+  const { result } = await post(
+    `${process.env.NEXT_PUBLIC_API_URL}${getProductSupplyRangeUrl}`,
     {
-      ...handleInsertEditProductPricingData,
-      ...data
+      ...getProductSupplyRangeData,
+      ...data,
     },
     {
-      Authorization: `${process.env.NEXT_PUBLIC_API_AUTH_TOKEN}`
+      headers: {
+        'Content-Type': 'application/json',
+        Authorization: `Basic ${process.env.NEXT_PUBLIC_API_AUTH_TOKEN}`,
+      },
     }
   );
-
-  return handleInsertEditProductPricingBff(result);
+  return result;
 };
+
+export const handleProductSupplyRange = async (data = {}) => {
+  const { result } = await post(
+    `${process.env.NEXT_PUBLIC_API_URL}${handleProductSupplyRangeUrl}`,
+    {
+      ...handleProductSupplyRangeData,
+      ...data,
+    },
+    {
+      headers: {
+        'Content-Type': 'application/json',
+        Authorization: `Basic ${process.env.NEXT_PUBLIC_API_AUTH_TOKEN}`,
+      },
+    }
+  );
+  return result;
+};
+
+export const getAddress = async (data = {}) => {
+  const { result } = await post(
+    `${process.env.NEXT_PUBLIC_API_URL}${getAddressUrl}`,
+    {
+      ...getAddressData,
+      ...data,
+    },
+    {
+      headers: {
+        'Content-Type': 'application/json',
+        Authorization: `Basic ${process.env.NEXT_PUBLIC_API_AUTH_TOKEN}`,
+      },
+    }
+  );
+  return result;
+};
+
+export const handleAddress = async (data = {}) => {
+  const { result } = await post(
+    `${process.env.NEXT_PUBLIC_API_URL}${handleAddressUrl}`,
+    {
+      ...handleAddressData,
+      ...data,
+    },
+    {
+      headers: {
+        'Content-Type': 'application/json',
+        Authorization: `Basic ${process.env.NEXT_PUBLIC_API_AUTH_TOKEN}`,
+      },
+    }
+  );
+  return result;
+};
+

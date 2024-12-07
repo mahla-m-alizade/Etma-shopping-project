@@ -1,4 +1,3 @@
-
 export const getBusinessBff = async (data) => {
   // { ID, Datetime, Name, IconLink, Type, Link, IsDeleted }
   return data?.map(
@@ -15,6 +14,137 @@ export const getBusinessBff = async (data) => {
       };
     },
   );
+};
+
+export const getCategoriesBff = async (data) => {
+  return data?.map(
+    ({ ID,
+      BusinessID,
+      Datetime,
+      IconLink,
+      IsDeleted,
+      Name,
+      OrderBy,
+      ParentID,
+      ProfileFormID,
+      Step }) => {
+      return {
+        id: ID,
+        businessId: BusinessID,
+        dateTime: Datetime,
+        iconLink: IconLink,
+        isDeleted: IsDeleted,
+        title: Name,
+        orderBy: OrderBy,
+        parentId: ParentID,
+        profileFormId: ProfileFormID,
+        step: Step
+      }
+    },
+  );
+};
+
+export const getGroupsBff = async (data) => {
+  return data.map(({ GroupDetail }) => {
+    return {
+      groupDetail: JSON.parse(GroupDetail) || []
+    }
+  })[0].groupDetail
+};
+
+export const getFiltersBff = async (data) => {
+  return data?.map(
+    ({ ID, Title, SetDetail, SelectableValues, TypeInput }) => {
+      return {
+        id: ID,
+        title: Title || 'عنوان پیدا نشد',
+        selectableValues: JSON.parse(SelectableValues) || [],
+        setDetail: JSON.parse(SetDetail) || [],
+        typeInput: TypeInput,
+      }
+    },
+  );
+};
+
+export const getFilterBff = async (data) => {
+  return data?.map(({
+    ID,
+    Title,
+    FormID,
+    TypeInput,
+    SelectableValues,
+    DefaultValue,
+    MaskValue,
+    EffectiveInPrice,
+    IsNecessary,
+    SetDetail,
+    SelectedValues,
+    IsDeleted,
+  }) => ({
+    ID: ID,
+    title: Title,
+    formID: FormID,
+    typeInput: TypeInput,
+    selectableValues: SelectableValues ? JSON.parse(SelectableValues) : [],
+    defaultValue: DefaultValue,
+    maskValue: MaskValue,
+    effectiveInPrice: EffectiveInPrice,
+    isNecessary: IsNecessary,
+    selectedValues: SelectedValues ? JSON.parse(SelectedValues) : [],
+    isDeleted: IsDeleted,
+    items: SetDetail ? JSON.parse(SetDetail)?.map(({
+      ID,
+      Datetime,
+      Name,
+      BusinessID,
+      MasterID,
+      IsDeleted
+    }) => ({
+      ID: ID,
+      datetime: Datetime,
+      title: Name,
+      businessID: BusinessID,
+      masterID: MasterID,
+      isDeleted: IsDeleted
+    })) : [{
+      ID: 0,
+      datetime: null,
+      title: 'آیتمی وجود ندارد',
+      businessID: null,
+      masterID: null,
+      isDeleted: false
+    }]
+  }));
+};
+
+export const handleFormBff = async (data) => {
+  return data
+};
+
+export const getGeoBff = async (data) => {
+  return data?.map(
+    ({
+      ID,
+      Datetime,
+      IsDeleted,
+      CountryID,
+      Name,
+      Tel_prefix
+    }) => {
+      return {
+        id: ID,
+        dateTime: Datetime,
+        isDeleted: IsDeleted,
+        name: Name,
+        countryID: CountryID,
+        telPrefix: Tel_prefix,
+      }
+    },
+  );
+};
+
+export const handleLoginBff = async (data) => {
+  return data
 };
 
 export const getProductsBff = async (data) => {
@@ -78,147 +208,11 @@ export const getProductBff = async (data) => {
   )[0];
 };
 
-export const getCategoriesBff = async (data) => {
-  return data?.map(
-    ({ ID,
-      BusinessID,
-      Datetime,
-      IconLink,
-      IsDeleted,
-      Name,
-      OrderBy,
-      ParentID,
-      ProfileFormID,
-      Step }) => {
-      return {
-        id: ID,
-        businessId: BusinessID,
-        dateTime: Datetime,
-        iconLink: IconLink,
-        isDeleted: IsDeleted,
-        title: Name,
-        orderBy: OrderBy,
-        parentId: ParentID,
-        profileFormId: ProfileFormID,
-        step: Step
-      }
-    },
-  );
-};
-
-export const getFiltersBff = async (data) => {
-  return data?.map(
-    ({ ID, Title, SetDetail, SelectableValues, TypeInput }) => {
-      return {
-        id: ID,
-        title: Title || 'عنوان پیدا نشد',
-        selectableValues: JSON.parse(SelectableValues) || [],
-        setDetail: JSON.parse(SetDetail) || [],
-        typeInput: TypeInput,
-      }
-    },
-  );
-};
-export const getGeoBff = async (data) => {
-  return data?.map(
-    ({
-      ID,
-      Datetime,
-      IsDeleted,
-      CountryID,
-      Name,
-      Tel_prefix
-    }) => {
-      return {
-        id: ID,
-        dateTime: Datetime,
-        isDeleted: IsDeleted,
-        name: Name,
-        countryID: CountryID,
-        telPrefix: Tel_prefix,
-      }
-    },
-  );
-};
-
-export const getGroupsBff = async (data) => {
-  return data.map(({ GroupDetail }) => {
-    return {
-      groupDetail: JSON.parse(GroupDetail) || []
-    }
-  })[0].groupDetail
-};
-
-export const getProductParameterBff = async (data) => {
-  return data?.map(({
-    ID,
-    Title,
-    FormID,
-    TypeInput,
-    SelectableValues,
-    DefaultValue,
-    MaskValue,
-    EffectiveInPrice,
-    IsNecessary,
-    SetDetail,
-    SelectedValues,
-    IsDeleted,
-  }) => ({
-    ID: ID,
-    title: Title,
-    formID: FormID,
-    typeInput: TypeInput,
-    selectableValues: SelectableValues ? JSON.parse(SelectableValues) : [],
-    defaultValue: DefaultValue,
-    maskValue: MaskValue,
-    effectiveInPrice: EffectiveInPrice,
-    isNecessary: IsNecessary,
-    selectedValues: SelectedValues ? JSON.parse(SelectedValues) : [],
-    isDeleted: IsDeleted,
-    items: SetDetail ? JSON.parse(SetDetail)?.map(({
-      ID,
-      Datetime,
-      Name,
-      BusinessID,
-      MasterID,
-      IsDeleted
-    }) => ({
-      ID: ID,
-      datetime: Datetime,
-      title: Name,
-      businessID: BusinessID,
-      masterID: MasterID,
-      isDeleted: IsDeleted
-    })) : [{
-      ID: 0,
-      datetime: null,
-      title: 'آیتمی وجود ندارد',
-      businessID: null,
-      masterID: null,
-      isDeleted: false
-    }]
-  }));
-
-};
-
-
-export const handleInsertEditProductBff = async (data) => {
+export const handleProductBff = async (data) => {
   return data
 };
 
-export const handleInsertEditFormBff = async (data) => {
-  return data
-};
-
-export const handleDeliveringBff = async (data) => {
-  return data
-};
-
-export const handleLoginBff = async (data) => {
-  return data
-};
-
-export const handleInsertEditProductPricingBff = async (data) => {
+export const handleProductPricingBff = async (data) => {
   return data
 };
 
@@ -226,6 +220,26 @@ export const getProductPricingBff = async (data) => {
   return data
 };
 
-export const getProductPricing = async (data) => {
-  return data
+export const getProductSendingMethodBff = async (data) => {
+  return data;
+};
+
+export const handleProductSendingMethodBff = async (data) => {
+  return data;
+};
+
+export const getProductSupplyRangeBff = async (data) => {
+  return data;
+};
+
+export const handleProductSupplyRangeBff = async (data) => {
+  return data;
+};
+
+export const getAddressBff = async (data) => {
+  return data;
+};
+
+export const handleAddressBff = async (data) => {
+  return data;
 };

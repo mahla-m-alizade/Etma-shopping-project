@@ -1,4 +1,4 @@
-import { getProductParameter, handleInsertEditForm } from '@/api/endpoint';
+import { getFilter, handleForm } from '@/api/endpoint';
 import FromCreator from '@/components/form/FromCreator';
 import { forwardRef, useEffect, useImperativeHandle, useState } from 'react';
 
@@ -16,7 +16,7 @@ const FeatureProductStep = forwardRef(
 
     useEffect(() => {
       (async () => {
-        const result = await getProductParameter({
+        const result = await getFilter({
           ProductID: productId
         });
         setFilters(
@@ -62,7 +62,7 @@ const FeatureProductStep = forwardRef(
       async handleFeature() {
         try {
           handleLoading(true);
-          const res = await handleInsertEditForm(info);
+          const res = await handleForm(info);
           if (res?.error) {
             setError(res?.error.message);
           } else {

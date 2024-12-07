@@ -1,7 +1,4 @@
-import {
-  getProductParameter,
-  handleInsertEditProductPricing
-} from '@/api/endpoint';
+import { getFilter, handleProductPricing } from '@/api/endpoint';
 import {
   Button,
   Dialog,
@@ -53,7 +50,7 @@ const PricingProductModal = ({
     onSubmit: async (values, { setSubmitting, setFieldError }) => {
       setLoading(true);
       try {
-        const res = await handleInsertEditProductPricing({
+        const res = await handleProductPricing({
           ...values,
           IsDeleted: 0
         });
@@ -73,7 +70,7 @@ const PricingProductModal = ({
 
   useEffect(() => {
     (async () => {
-      const result = await getProductParameter({
+      const result = await getFilter({
         ProductID: productId || 430,
         actcode: 1,
         selectedID: productPricing?.ID || null
