@@ -36,13 +36,6 @@ export const getFiltersData = {
   LnID,
 };
 
-export const getFilterData = {
-  AppToken,
-  AccountToken,
-  UserID: 0,
-  LnID,
-};
-
 export const handleLoginData = {
   AppToken,
   UserID: 0,
@@ -123,7 +116,7 @@ export const getProductSendingMethodData = {
   ZipCode: null,
   IsDeleted: null,
   IdSelected: null,
-  AccountToken: null,
+  AccountToken,
   AppToken: "FC7501D5-23CC-4BC7-BB6B-93F3A00076D0",
   LnID,
 };
@@ -139,7 +132,7 @@ export const handleProductSendingMethodData = {
   IsDeleted: null,
   FormData: null,
   BusinessID: null,
-  AccountToken: null,
+  AccountToken,
   AppToken: "FC7501D5-23CC-4BC7-BB6B-93F3A00076D0",
   LnID,
 };
@@ -152,7 +145,7 @@ export const getProductSupplyRangeData = {
   PlaceArray: null,
   IsDeleted: null,
   IdSelected: null,
-  AccountToken: null,
+  AccountToken,
   AppToken: "FC7501D5-23CC-4BC7-BB6B-93F3A00076D0",
   LnID,
 };
@@ -160,7 +153,7 @@ export const getProductSupplyRangeData = {
 export const handleProductSupplyRangeData = {
   actcode: 1,
   IdSelected: null,
-  AccountToken: null,
+  AccountToken,
   AppToken: "FC7501D5-23CC-4BC7-BB6B-93F3A00076D0",
   LnID,
 };
@@ -177,7 +170,7 @@ export const getGeoData = {
 export const getAddressData = {
   actcode: 1,
   IdSelected: null,
-  AccountToken: null,
+  AccountToken,
   AppToken: "FC7501D5-23CC-4BC7-BB6B-93F3A00076D0",
   LnID,
 };
@@ -186,7 +179,7 @@ export const handleAddressData = {
   actcode: 1,
   ProductID: null,
   IdSelected: null,
-  AccountToken: null,
+  AccountToken,
   AppToken: "FC7501D5-23CC-4BC7-BB6B-93F3A00076D0",
   LnID,
 };

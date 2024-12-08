@@ -15,8 +15,8 @@ export const handleProductPricingUrl = '/services/v0/General/SalesManagement/SpI
 export const getProductSendingMethodUrl = '/services/v0/General/SalesManagement/SpGetProductSendingMethod';
 export const handleProductSendingMethodUrl = '/services/v0/General/SalesManagement/SpInsertEditProductSendingMethod';
 
-export const getProductSupplyRangeUrl = '/services/v0/General/SalesManagement/SpInsertEditProductSupplyRange';
-export const handleProductSupplyRangeUrl = '/services/v0/General/SalesManagement/SpGetProductSupplyRange';
+export const getProductSupplyRangeUrl = '/services/v0/General/SalesManagement/SpGetProductSupplyRange';
+export const handleProductSupplyRangeUrl = '/services/v0/General/SalesManagement/SpInsertEditProductSupplyRange';
 
 export const getGeoUrl = '/services/v0/General/SalesManagement/SpGetLocationParam';
 export const getAddressUrl = '/services/v0/General/SalesManagement/SpGetAddress';

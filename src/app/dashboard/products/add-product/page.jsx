@@ -1,8 +1,9 @@
 'use client';
-import DeliveringProduct from '@/components/pages/addProduct/DeliveringProduct';
-import DetailProductStep from '@/components/pages/addProduct/DetailProductStep';
-import FeatureProductStep from '@/components/pages/addProduct/FeatureProductStep';
-import PricingProductStep from '@/components/pages/addProduct/PricingProductStep';
+
+import ProductDeliveringStep from '@/components/pages/addProduct/ProductDeliveringStep';
+import ProductDetailStep from '@/components/pages/addProduct/ProductDetailStep';
+import ProductFeatureStep from '@/components/pages/addProduct/ProductFeatureStep';
+import ProductPricingStep from '@/components/pages/addProduct/ProductPricingStep';
 import Stepper from '@/components/stepper/Stepper';
 import StepperButtonContainer from '@/components/stepper/StepperButtonContainer';
 import { useParams } from 'next/navigation';
@@ -14,7 +15,7 @@ export default function Page() {
   const [loading, setLoading] = useState(false);
   const [registeredProductId, setRegisteredProductId] = useState(productId);
   const [registeredBusinessId, setRegisteredBusinessId] = useState(null);
-  const [step, setStep] = useState(3);
+  const [step, setStep] = useState(4);
   const childRef = useRef(null);
   const stepperConfig = [
     {
@@ -78,7 +79,7 @@ export default function Page() {
             <Stepper stepperConfig={stepperConfig} step={step} />
           </div>
           {step === 1 && (
-            <DetailProductStep
+            <ProductDetailStep
               handleStep={handleStep}
               productId={registeredProductId}
               handleProductId={handleProductId}
@@ -88,7 +89,7 @@ export default function Page() {
             />
           )}
           {step === 2 && (
-            <FeatureProductStep
+            <ProductFeatureStep
               handleStep={handleStep}
               productId={registeredProductId}
               businessId={registeredBusinessId}
@@ -97,7 +98,7 @@ export default function Page() {
             />
           )}
           {step === 3 && (
-            <PricingProductStep
+            <ProductPricingStep
               handleStep={handleStep}
               productId={registeredProductId}
               businessId={registeredBusinessId}
@@ -106,7 +107,7 @@ export default function Page() {
             />
           )}
           {step === 4 && (
-            <DeliveringProduct
+            <ProductDeliveringStep
               handleStep={handleStep}
               productId={registeredProductId}
               businessId={registeredBusinessId}

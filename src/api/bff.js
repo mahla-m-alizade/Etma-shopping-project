@@ -66,57 +66,6 @@ export const getFiltersBff = async (data) => {
   );
 };
 
-export const getFilterBff = async (data) => {
-  return data?.map(({
-    ID,
-    Title,
-    FormID,
-    TypeInput,
-    SelectableValues,
-    DefaultValue,
-    MaskValue,
-    EffectiveInPrice,
-    IsNecessary,
-    SetDetail,
-    SelectedValues,
-    IsDeleted,
-  }) => ({
-    ID: ID,
-    title: Title,
-    formID: FormID,
-    typeInput: TypeInput,
-    selectableValues: SelectableValues ? JSON.parse(SelectableValues) : [],
-    defaultValue: DefaultValue,
-    maskValue: MaskValue,
-    effectiveInPrice: EffectiveInPrice,
-    isNecessary: IsNecessary,
-    selectedValues: SelectedValues ? JSON.parse(SelectedValues) : [],
-    isDeleted: IsDeleted,
-    items: SetDetail ? JSON.parse(SetDetail)?.map(({
-      ID,
-      Datetime,
-      Name,
-      BusinessID,
-      MasterID,
-      IsDeleted
-    }) => ({
-      ID: ID,
-      datetime: Datetime,
-      title: Name,
-      businessID: BusinessID,
-      masterID: MasterID,
-      isDeleted: IsDeleted
-    })) : [{
-      ID: 0,
-      datetime: null,
-      title: 'آیتمی وجود ندارد',
-      businessID: null,
-      masterID: null,
-      isDeleted: false
-    }]
-  }));
-};
-
 export const handleFormBff = async (data) => {
   return data
 };

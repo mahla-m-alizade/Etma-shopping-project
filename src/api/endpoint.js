@@ -1,6 +1,7 @@
 import {
   getBusinessBff,
   getCategoriesBff,
+  getFiltersBff,
   getProductBff,
   getProductPricingBff,
   getProductsBff,
@@ -11,9 +12,11 @@ import {
 import {
   getBusinessData,
   getCategoriesData,
+  getFiltersData,
   getProductData,
   getProductPricingData,
   getProductsData,
+  getProductSupplyRangeData,
   handleLoginData,
   handleProductData,
   handleProductPricingData
@@ -22,7 +25,9 @@ import { post } from './fetch';
 import {
   getBusinessUrl,
   getCategoriesUrl,
+  getFiltersUrl,
   getProductPricingUrl,
+  getProductSupplyRangeUrl,
   getProductsUrl,
   getProductUrl,
   handleProductUrl,
@@ -75,7 +80,7 @@ export const getFilter = async (data = {}) => {
   const { result } = await post(
     `${process.env.NEXT_PUBLIC_API_URL}${getFiltersUrl}`,
     {
-      ...getFilterData,
+      ...getFiltersData,
       ...data
     },
     {
@@ -83,7 +88,7 @@ export const getFilter = async (data = {}) => {
     }
   );
 
-  return await getFilterBff(result);
+  return await getFiltersBff(result);
 };
 
 export const handleForm = async (data = {}) => {
@@ -226,31 +231,12 @@ export const getProductSupplyRange = async (data = {}) => {
       ...getProductSupplyRangeData,
       ...data,
     },
-    {
-      headers: {
-        'Content-Type': 'application/json',
-        Authorization: `Basic ${process.env.NEXT_PUBLIC_API_AUTH_TOKEN}`,
-      },
-    }
+    { Authorization: `${process.env.NEXT_PUBLIC_API_AUTH_TOKEN}` }
   );
   return result;
 };
 
 export const handleProductSupplyRange = async (data = {}) => {
-  const { result } = await post(
-    `${process.env.NEXT_PUBLIC_API_URL}${handleProductSupplyRangeUrl}`,
-    {
-      ...handleProductSupplyRangeData,
-      ...data,
-    },
-    {
-      headers: {
-        'Content-Type': 'application/json',
-        Authorization: `Basic ${process.env.NEXT_PUBLIC_API_AUTH_TOKEN}`,
-      },
-    }
-  );
-  return result;
 };
 
 export const getGeo = async (data = {}) => {
