@@ -1,4 +1,7 @@
-import { getFilter, handleProductPricing } from '@/api/endpoint';
+import {
+  handleProductDelivering,
+  handleProductSupplyRange
+} from '@/api/endpoint';
 import {
   Button,
   Dialog,
@@ -10,7 +13,6 @@ import {
 import { useFormik } from 'formik';
 import { useEffect, useState } from 'react';
 import * as Yup from 'yup';
-import FromCreator from '../form/FromCreator';
 import TextInput from '../input/TextInput';
 
 const ProductDelivering = ({
@@ -18,21 +20,18 @@ const ProductDelivering = ({
   handleRefetch,
   handleOpen,
   productId,
-  productPricing
+  productDelivering
 }) => {
-  const [filters, setFilters] = useState();
   const [loading, setLoading] = useState(false);
 
   const formik = useFormik({
     initialValues: {
-      ID: null,
-      ProductId: productId || 430,
-      OrginalPrice: '',
-      Price: '',
-      ArrayParametrID: '[]',
-      AccountProductCode: '',
-      Count: '',
-      BusinessID: 1
+      name: '',
+      provincesArray: [],
+      cityArray: [],
+      placeArray: [],
+      isDeleted: null,
+      idSelected: null
     },
     validateOnChange: false,
     validateOnBlur: false,
@@ -50,7 +49,7 @@ const ProductDelivering = ({
     onSubmit: async (values, { setSubmitting, setFieldError }) => {
       setLoading(true);
       try {
-        const res = await handleProductPricing({
+        const res = await handleProductDelivering({
           ...values,
           IsDeleted: 0
         });
@@ -70,10 +69,10 @@ const ProductDelivering = ({
 
   useEffect(() => {
     (async () => {
-      const result = await getFilter({
+      const result = await handleProductSupplyRange({
         ProductID: productId || 430,
         actcode: 1,
-        selectedID: productPricing?.ID || null
+        selectedID: productDelivering?.ID || null
       });
       setFilters(
         result?.filter(({ effectiveInPrice }) => effectiveInPrice === true)
@@ -82,27 +81,18 @@ const ProductDelivering = ({
   }, []);
 
   useEffect(() => {
-    if (productPricing?.ID) {
+    if (productDelivering?.ID) {
       formik.setValues({
         ...formik.values,
-        IdSelected: productPricing.ID,
-        OrginalPrice: productPricing.OrginalPrice,
-        Price: productPricing.Price,
-        AccountProductCode: productPricing.AccountProductCode,
-        Count: productPricing.Count
+        name: productDelivering.Name,
+        provincesArray: productDelivering.provincesArray,
+        cityArray: productDelivering.cityArray,
+        placeArray: productDelivering.ProductDelivering,
+        isDeleted: productDelivering.isDeleted,
+        idSelected: productDelivering.idSelected
       });
     }
-  }, [productPricing]);
-
-  const updateInfo = (formId, paramID) => {
-    formik.setFieldValue('ArrayParametrID', (prev) => {
-      const parsedArray = JSON.parse(prev);
-      const updatedArray = parsedArray.includes(paramID)
-        ? parsedArray.filter((id) => id !== paramID)
-        : [...parsedArray, paramID];
-      return JSON.stringify(updatedArray);
-    });
-  };
+  }, [productDelivering]);
 
   return (
     <Dialog
@@ -121,45 +111,11 @@ const ProductDelivering = ({
             <p className="text-red-500 text-xs">{formik.errors.general}</p>
           )}
           <TextInput
-            title="کد محصول"
-            value={formik.values.AccountProductCode}
-            handleChangeValue={(value) =>
-              formik.setFieldValue('AccountProductCode', value)
-            }
+            title="نام محل عرضه"
+            value={formik.values.name}
+            handleChangeValue={(value) => formik.setFieldValue('name', value)}
             className="w-full"
-            error={formik.errors.AccountProductCode}
-          />
-          {!productPricing?.ID && (
-            <FromCreator
-              info={formik.values.ArrayParametrID}
-              parameters={filters}
-              handleInfo={updateInfo}
-            />
-          )}
-          <TextInput
-            title="موجودی"
-            value={formik.values.Count}
-            handleChangeValue={(value) => formik.setFieldValue('Count', value)}
-            className="w-full"
-            error={formik.errors.Count}
-            required
-          />
-          <TextInput
-            title="قیمت"
-            value={formik.values.OrginalPrice}
-            handleChangeValue={(value) =>
-              formik.setFieldValue('OrginalPrice', value)
-            }
-            className="w-full"
-            error={formik.errors.OrginalPrice}
-            required
-          />
-          <TextInput
-            title="قیمت بدون تخفیف"
-            value={formik.values.Price}
-            handleChangeValue={(value) => formik.setFieldValue('Price', value)}
-            className="w-full"
-            error={formik.errors.Price}
+            error={formik.errors.name}
             required
           />
         </DialogBody>

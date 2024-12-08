@@ -1,8 +1,8 @@
 import { getProductSupplyRange } from '@/api/endpoint';
-import DeliveryCard from '@/components/card/PricingCard';
+import DeliveryCard from '@/components/card/DeliveryCard';
 import ProductDeliveringModal from '@/components/modal/ProductDeliveringModal';
 import { Button, Spinner } from '@material-tailwind/react';
-import { forwardRef, useEffect, useState } from 'react';
+import { forwardRef, useEffect, useImperativeHandle, useState } from 'react';
 
 const ProductDeliveringStep = forwardRef(
   ({ handleLoading, productId, categoryID, businessId, handleStep }, ref) => {
@@ -39,6 +39,12 @@ const ProductDeliveringStep = forwardRef(
       handleOpen(false);
       handleProductDelivery();
     };
+
+    console.log(
+      'ProductDelivering',
+      ProductDelivering?.filter(({ ID }) => ID === deliveryId)[0]
+    );
+    console.log('deliveryId', deliveryId);
     return (
       <>
         {loading ? (
@@ -69,7 +75,7 @@ const ProductDeliveringStep = forwardRef(
                       Name={ID}
                       key={index}
                       handleOpen={() => handleOpen(true)}
-                      handleDeliveryId={(value) => setDeliveryId(value)}
+                      handleDeliveryId={() => setDeliveryId(ID)}
                     />
                   ))}
                 </div>
@@ -99,7 +105,7 @@ const ProductDeliveringStep = forwardRef(
           productId={productId}
           businessId={businessId}
           categoryID={categoryID}
-          ProductDelivering={
+          productDelivering={
             ProductDelivering?.filter(({ ID }) => ID === deliveryId)[0]
           }
           handleOpen={(value) => handleOpen(value)}
