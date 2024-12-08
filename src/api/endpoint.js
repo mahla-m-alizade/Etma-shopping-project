@@ -1,7 +1,6 @@
 import {
   getBusinessBff,
   getCategoriesBff,
-  getGeoBff,
   getProductBff,
   getProductPricingBff,
   getProductsBff,
@@ -12,7 +11,6 @@ import {
 import {
   getBusinessData,
   getCategoriesData,
-  getGeoData,
   getProductData,
   getProductPricingData,
   getProductsData,
@@ -24,7 +22,6 @@ import { post } from './fetch';
 import {
   getBusinessUrl,
   getCategoriesUrl,
-  getGeoUrl,
   getProductPricingUrl,
   getProductsUrl,
   getProductUrl,
@@ -104,21 +101,6 @@ export const handleForm = async (data = {}) => {
   return handleFormBff(result);
 };
 
-export const getGeo = async (data = {}) => {
-  const { result } = await post(
-    `${process.env.NEXT_PUBLIC_API_URL}${getGeoUrl}`,
-    {
-      ...getGeoData,
-      ...data
-    },
-    {
-      Authorization: `${process.env.NEXT_PUBLIC_API_AUTH_TOKEN}`
-    }
-  );
-
-  return getGeoBff(result);
-};
-
 export const handleLogin = async (data = {}) => {
   const result = await post(
     `${process.env.NEXT_PUBLIC_API_URL}${handleSendAndCheckMessageUrl}`,
@@ -146,7 +128,7 @@ export const getProducts = async (data) => {
   return getProductsBff(result);
 };
 
-export const getProduct = async (data) => {
+export const getProduct = async (data = {}) => {
   const { result } = await post(
     `${process.env.NEXT_PUBLIC_API_URL}${getProductUrl}`,
     {
@@ -269,6 +251,21 @@ export const handleProductSupplyRange = async (data = {}) => {
     }
   );
   return result;
+};
+
+export const getGeo = async (data = {}) => {
+  const { result } = await post(
+    `${process.env.NEXT_PUBLIC_API_URL}${getGeoUrl}`,
+    {
+      ...getGeoData,
+      ...data
+    },
+    {
+      Authorization: `${process.env.NEXT_PUBLIC_API_AUTH_TOKEN}`
+    }
+  );
+
+  return getGeoBff(result);
 };
 
 export const getAddress = async (data = {}) => {

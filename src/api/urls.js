@@ -3,7 +3,6 @@ export const getCategoriesUrl = '/services/v0/General/SalesManagement/SpGetCateg
 export const getGroupsUrl = '/services/v0/General/SalesManagement/SpGetMainPage';
 export const getFiltersUrl = '/services/v0/General/SalesManagement/SpGetProductParametr';
 export const handleFormUrl = '/services/v0/General/SalesManagement/SpInsertEditFormData';
-export const getGeoUrl = '/services/v0/General/SalesManagement/SpGetLocationParam';
 export const handleSendMessageUrl = '/services/v0/General/SalesManagement/SpSendAndCheckMessage';
 
 export const getProductsUrl = '/services/v0/General/SalesManagement/SpGetProductList';
@@ -19,5 +18,6 @@ export const handleProductSendingMethodUrl = '/services/v0/General/SalesManageme
 export const getProductSupplyRangeUrl = '/services/v0/General/SalesManagement/SpInsertEditProductSupplyRange';
 export const handleProductSupplyRangeUrl = '/services/v0/General/SalesManagement/SpGetProductSupplyRange';
 
+export const getGeoUrl = '/services/v0/General/SalesManagement/SpGetLocationParam';
 export const getAddressUrl = '/services/v0/General/SalesManagement/SpGetAddress';
 export const handleAddressUrl = '/services/v0/General/SalesManagement/SpInsertEditAddress';
