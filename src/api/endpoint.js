@@ -31,7 +31,7 @@ import {
   getProductsUrl,
   getProductUrl,
   handleProductUrl,
-  handleSendAndCheckMessageUrl
+  handleSendMessageUrl
 } from './urls';
 
 export const getBusiness = async (data = {}) => {
@@ -108,7 +108,7 @@ export const handleForm = async (data = {}) => {
 
 export const handleLogin = async (data = {}) => {
   const result = await post(
-    `${process.env.NEXT_PUBLIC_API_URL}${handleSendAndCheckMessageUrl}`,
+    `${process.env.NEXT_PUBLIC_API_URL}${handleSendMessageUrl}`,
     {
       ...handleLoginData,
       ...data
