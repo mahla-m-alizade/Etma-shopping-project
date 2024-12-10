@@ -10,9 +10,10 @@ const MegaManu = () => {
   const [categoryList, setCategoryList] = useState([]);
   const [selectedCategoryId, setSelectedCategoryId] = useState();
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+
   useEffect(() => {
     (async () => {
-      const result = await getCategories();
+      const result = await getCategories({ businessId });
       setCategoryList(result);
     })();
   }, []);
@@ -51,24 +52,26 @@ const MegaManu = () => {
                 className="gap-y-10 pt-500"
                 aria-labelledby="mega-menu-dropdown-button"
               >
-                {categorySlice(categoryList, 1, 0).map(({ title, id }, key) => (
-                  <CategoryItem
-                    key={key}
-                    title={title}
-                    id={id}
-                    isIconAfter={true}
-                    onMouseEnter={() => {
-                      setSelectedCategoryId(id);
-                    }}
-                  />
-                ))}
+                {categorySlice(categoryList, 1, 0)?.map(
+                  ({ title, id }, key) => (
+                    <CategoryItem
+                      key={key}
+                      title={title}
+                      id={id}
+                      isIconAfter={true}
+                      onMouseEnter={() => {
+                        setSelectedCategoryId(id);
+                      }}
+                    />
+                  )
+                )}
               </ul>
             </div>
             <div
               id=""
               className="flex-1 grid grid-cols-4 md:grid-cols-6 bg-white rounded-l-md"
             >
-              {categorySlice(categoryList, 2, selectedCategoryId).map(
+              {categorySlice(categoryList, 2, selectedCategoryId)?.map(
                 ({ title, id }) => (
                   <MegaMnuSection
                     id={id}

@@ -1,7 +1,4 @@
-import {
-  handleProductDelivering,
-  handleProductSupplyRange
-} from '@/api/endpoint';
+import { handleProductSupplyRange } from '@/api/endpoint';
 import {
   Button,
   Dialog,
@@ -49,7 +46,7 @@ const ProductDelivering = ({
     onSubmit: async (values, { setSubmitting, setFieldError }) => {
       setLoading(true);
       try {
-        const res = await handleProductDelivering({
+        const res = await getProductSupplyRange({
           ...values,
           IsDeleted: 0
         });

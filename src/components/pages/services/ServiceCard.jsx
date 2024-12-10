@@ -1,22 +1,44 @@
 import Image from 'next/image';
-import Link from 'next/link';
+import { useRouter } from 'next/navigation';
 
-const ServiceCard = ({ title, backGround, imgSrc, navigateTo }) => {
+const ServiceCard = ({ title, backGround, imgSrc, id }) => {
+  const router = useRouter();
+
+  const handleSelectedBusiness = () => {
+    const userAgent =
+      typeof navigator !== 'undefined' ? navigator.userAgent : '';
+    const isMobile =
+      /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(
+        userAgent
+      );
+    handleBusinessId(id);
+    router.push(isMobile ? 'category/product' : '/category');
+  };
+
   return (
     <div
-      className={`relative group gap-x-3 w-32 h-32 content-center md:h-36 md:w-36 flex flex-col rounded-xl bg-clip-border shadow-card ${backGround}  duration-300 group-hover:opacity-[0.9]md:py-2`}
+      className={`relative group gap-x-3 w-32 h-32 content-center md:h-36 md:w-36 flex flex-col rounded-xl bg-clip-border shadow-card ${backGround}  duration-300 group-hover:opacity-[0.9]md:py-2 cursor-pointer`}
     >
-      <Link href={navigateTo} className="h-full flex flex-col justify-center">
+      <div
+        className="h-full flex flex-col justify-center"
+        onClick={handleSelectedBusiness}
+      >
         <div className="md:relative md:h-16">
           <div
             className={`flex justify-center align-center h-14 md:h-14 w-full text-white rounded-xl justify-items-center align-middle`}
           >
             <Image
               src={imgSrc}
+              alt={title}
               width={50}
               height={50}
-              alt=""
-              className="rounded-lg"
+              className="rounded-lg object-contain"
+              style={{
+                height: 'auto',
+                width: 'auto',
+                maxWidth: '100%',
+                maxHeight: '100%'
+              }}
             />
           </div>
         </div>
@@ -25,7 +47,7 @@ const ServiceCard = ({ title, backGround, imgSrc, navigateTo }) => {
             {title}
           </p>
         </div>
-      </Link>
+      </div>
     </div>
   );
 };

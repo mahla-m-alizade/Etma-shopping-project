@@ -5,14 +5,7 @@ import { useEffect, useState } from 'react';
 import { FaMinus, FaPlus } from 'react-icons/fa';
 import { IoIosArrowDown, IoIosArrowUp } from 'react-icons/io';
 
-const CategorySelect = ({
-  title,
-  id,
-  businessID,
-  error,
-  handleChangeValue,
-  required
-}) => {
+const CategorySelect = ({ title, id, error, handleChangeValue, required }) => {
   const [categoryList, setCategoryList] = useState([]);
   const [isOpen, setOpen] = useState(false);
   const [selectedValues, setSelectedValues] = useState([null, null, null]);
@@ -20,7 +13,7 @@ const CategorySelect = ({
 
   useEffect(() => {
     setCategoryList([]);
-    getCategories({ businessID }).then((result) => {
+    getCategories({ businessId }).then((result) => {
       setCategoryList(result || []);
       if (!result) {
         setDisabled('امکان تعریف محصول برای این کسب و کار وجود ندارد');
@@ -30,7 +23,7 @@ const CategorySelect = ({
     });
     setOpen(false);
     setSelectedValues([null, null, null]);
-  }, [businessID]);
+  }, [businessId]);
 
   const handleCategoryClick = (selectedId, level) => {
     setSelectedValues((prev) => {

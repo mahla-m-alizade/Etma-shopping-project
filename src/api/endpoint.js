@@ -46,12 +46,12 @@ export const getBusiness = async (data = {}) => {
   return getBusinessBff(result);
 };
 
-export const getCategories = async ({ businessID }) => {
+export const getCategories = async ({ businessId }) => {
   const { result } = await post(
     `${process.env.NEXT_PUBLIC_API_URL}${getCategoriesUrl}`,
     {
       ...getCategoriesData,
-      BusinessID: businessID
+      BusinessID: businessId
     },
     {
       Authorization: `${process.env.NEXT_PUBLIC_API_AUTH_TOKEN}`

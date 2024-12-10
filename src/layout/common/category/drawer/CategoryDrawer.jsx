@@ -14,7 +14,7 @@ const CategoryDrawer = () => {
 
   useEffect(() => {
     const fetchCategories = async () => {
-      const result = await getCategories();
+      const result = await getCategories({ businessId });
       setCategoryList(result);
     };
     fetchCategories();
