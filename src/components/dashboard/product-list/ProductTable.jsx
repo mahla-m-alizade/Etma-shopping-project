@@ -1,22 +1,24 @@
 'use client';
-import Link from 'next/link';
-import { useMemo, useState } from 'react';
-import { MdDelete, MdEditSquare } from 'react-icons/md';
-import TableFooter from './table-footer';
-import useTable from './use-table';
 import {
   Button,
   Dialog,
   DialogBody,
   DialogFooter
 } from '@material-tailwind/react';
+import Link from 'next/link';
+import { useMemo, useState } from 'react';
+import { MdDelete, MdEditSquare } from 'react-icons/md';
+import TableFooter from './table-footer';
+import useTable from './use-table';
+
 export default function ProductTable() {
   const [open, setOpen] = useState(false);
-  const [id, setId] = useState();
-  const handleOpen = (id:any) => {
+  const [id, setId] = useState(null);
+  const handleOpen = (id) => {
     setOpen(!open);
-    setId(id)
+    setId(id);
   };
+
   const [page, setPage] = useState(1);
   const tableHeader = [
     { id: 1, name: 'تصویر' },
@@ -28,83 +30,89 @@ export default function ProductTable() {
     { id: 7, name: 'تاریخ انتشار' },
     { id: 8, name: 'عملیات' }
   ];
-  let tableBodyTest = useMemo(() => {
-    return [
-      {
-        id: 1,
-        title: 'محصول یک',
-        code: 1,
-        image: '/images/product/product-01.png',
-        supply: 5,
-        price: 530000,
-        category: 4,
-        publicationDate: '1403/07/01'
-      },
-      {
-        id: 2,
-        title: 'محصول دو',
-        code: 2,
-        image: '/images/product/product-02.png',
-        supply: 6,
-        price: 650000,
-        category: 3,
-        publicationDate: '1403/06/01'
-      },
-      {
-        id: 3,
-        title: 'محصول سه',
-        code: 3,
-        image: '/images/product/product-03.png',
-        supply: 5,
-        price: 530000,
-        category: 4,
-        publicationDate: '1403/07/01'
-      },
-      {
-        id: 4,
-        title: 'محصول چهار',
-        code: 4,
-        image: '/images/product/product-04.png',
-        supply: 6,
-        price: 650000,
-        category: 3,
-        publicationDate: '1403/06/01'
-      },
-      {
-        id: 5,
-        title: 'محصول پنج',
-        code: 5,
-        image: '/images/product/product-01.png',
-        supply: 5,
-        price: 530000,
-        category: 4,
-        publicationDate: '1403/07/01'
-      },
-      {
-        id: 6,
-        title: 'محصول شش',
-        code: 6,
-        image: '/images/product/product-02.png',
-        supply: 6,
-        price: 650000,
-        category: 3,
-        publicationDate: '1403/06/01'
-      }
-    ];
-  }, []);
-  const { slice, range, setSlice } = useTable(tableBodyTest, page, 4);
 
-  const handleDelete = (id: number) => {
-    setSlice(slice.filter((item) => item.id !== id));
-    setOpen(!open)
+  const [tableBodyTest, setTableBodyTest] = useState(
+    useMemo(
+      () => [
+        {
+          id: 1,
+          title: 'محصول یک',
+          code: 1,
+          image: '/images/product/product-01.png',
+          supply: 5,
+          price: 530000,
+          category: 4,
+          publicationDate: '1403/07/01'
+        },
+        {
+          id: 2,
+          title: 'محصول دو',
+          code: 2,
+          image: '/images/product/product-02.png',
+          supply: 6,
+          price: 650000,
+          category: 3,
+          publicationDate: '1403/06/01'
+        },
+        {
+          id: 3,
+          title: 'محصول سه',
+          code: 3,
+          image: '/images/product/product-03.png',
+          supply: 5,
+          price: 530000,
+          category: 4,
+          publicationDate: '1403/07/01'
+        },
+        {
+          id: 4,
+          title: 'محصول چهار',
+          code: 4,
+          image: '/images/product/product-04.png',
+          supply: 6,
+          price: 650000,
+          category: 3,
+          publicationDate: '1403/06/01'
+        },
+        {
+          id: 5,
+          title: 'محصول پنج',
+          code: 5,
+          image: '/images/product/product-01.png',
+          supply: 5,
+          price: 530000,
+          category: 4,
+          publicationDate: '1403/07/01'
+        },
+        {
+          id: 6,
+          title: 'محصول شش',
+          code: 6,
+          image: '/images/product/product-02.png',
+          supply: 6,
+          price: 650000,
+          category: 3,
+          publicationDate: '1403/06/01'
+        }
+      ],
+      []
+    )
+  );
+
+  const { slice, range } = useTable(tableBodyTest, page, 4);
+
+  const handleDelete = (id) => {
+    setTableBodyTest(tableBodyTest.filter((item) => item.id !== id));
+    setOpen(!open);
   };
+
   return (
-    <div className=" max-xl:overflow-x-scroll flex flex-col justify-between h-[calc(100vh-170px)]">
+    <div className="max-xl:overflow-x-scroll flex flex-col justify-between h-[calc(100vh-170px)]">
       <table className="w-full mt-4 min-w-[1280px]">
         <thead className="w-full">
           <tr>
             <th className="text-right bg-gray-100 p-2">
-              <input type="checkbox" />
+              <input type="checkbox" value={false} />
             </th>
             {tableHeader.map(({ name, id }) => (
               <th key={id} className="text-right bg-gray-100 p-2">
@@ -123,26 +131,26 @@ export default function ProductTable() {
               supply,
               price,
               category,
-              publicationData
-            }(
-              <tr key={id} className="">
+              publicationDate
+            }) => (
+              <tr key={id}>
                 <td>
-                  <input type="checkbox" />
+                  <input type="checkbox" value={false} />
                 </td>
                 <td className="p-4">
-                  <img src={image} className="w-16 h-16" />
+                  <img src={image} className="w-16 h-16" alt={title} />
                 </td>
                 <td>{code}</td>
                 <td>{title}</td>
                 <td>{supply}</td>
                 <td>{price}</td>
                 <td>{category}</td>
-                <td>{publicationData}</td>
+                <td>{publicationDate}</td>
                 <td className="">
                   <MdDelete
                     size={30}
                     className="inline-block text-red-600 cursor-pointer"
-                    onClick={()=>handleOpen(id)}
+                    onClick={() => handleOpen(id)}
                   />
                   <Link href={`products/editproduct?id=${id}`}>
                     <MdEditSquare
@@ -164,7 +172,11 @@ export default function ProductTable() {
           page={page}
         />
       )}
-      <Dialog open={open} handler={handleOpen} className=' w-96 max-[500px]:w-10/12 text-black p-5 max-[500px]:p-1'>
+      <Dialog
+        open={open}
+        handler={handleOpen}
+        className="w-96 max-[500px]:w-10/12 text-black p-5 max-[500px]:p-1"
+      >
         <DialogBody>آیا از حذف محصول اطمینان دارید؟</DialogBody>
         <DialogFooter>
           <Button
@@ -180,7 +192,7 @@ export default function ProductTable() {
             color="green"
             onClick={() => handleDelete(id)}
           >
-            <span className='text-green-700'>مطمئنم</span>
+            <span className="text-green-700">مطمئنم</span>
           </Button>
         </DialogFooter>
       </Dialog>

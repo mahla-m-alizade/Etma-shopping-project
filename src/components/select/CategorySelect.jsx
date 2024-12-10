@@ -1,6 +1,7 @@
 import { getCategories } from '@/api/endpoint';
 import { categorySlice } from '@/utils/utils';
 import { Input } from '@material-tailwind/react';
+import { useRouter } from 'next/navigation';
 import { useEffect, useState } from 'react';
 import { FaMinus, FaPlus } from 'react-icons/fa';
 import { IoIosArrowDown, IoIosArrowUp } from 'react-icons/io';
@@ -10,6 +11,8 @@ const CategorySelect = ({ title, id, error, handleChangeValue, required }) => {
   const [isOpen, setOpen] = useState(false);
   const [selectedValues, setSelectedValues] = useState([null, null, null]);
   const [disabled, setDisabled] = useState('');
+  const router = useRouter();
+  const businessId = router.query?.businessId;
 
   useEffect(() => {
     setCategoryList([]);

@@ -22,7 +22,6 @@ export const getCategoriesData = {
 export const getGroupsData = {
   AppToken,
   actcode: 1,
-  BusinessID: 1,
   UserID: 0,
   LnID,
 };

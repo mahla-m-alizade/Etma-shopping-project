@@ -29,9 +29,6 @@ const DefaultLayout = ({ children }) => {
           overlayProps={{
             className: 'md:hidden z-[9999]'
           }}
-          placeholder={undefined}
-          onPointerEnterCapture={undefined}
-          onPointerLeaveCapture={undefined}
         >
           <Sidebar
             sidebarOpen={isDrawerOpen}

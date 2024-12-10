@@ -12,6 +12,7 @@ const DarkModeSwitcher = () => {
       >
         <input
           type="checkbox"
+          value={false}
           onChange={() => {
             if (typeof setColorMode === 'function') {
               setColorMode(colorMode === 'light' ? 'dark' : 'light');

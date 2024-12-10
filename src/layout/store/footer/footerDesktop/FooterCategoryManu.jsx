@@ -1,6 +1,7 @@
 'use client';
 import { getCategories } from '@/api/endpoint';
 import { categorySlice } from '@/utils/utils';
+import { useRouter } from 'next/navigation';
 import { HiOutlineChevronLeft } from 'react-icons/hi';
 
 import Link from 'next/link';
@@ -8,6 +9,8 @@ import { useEffect, useState } from 'react';
 
 const FooterCategoryManu = () => {
   const [categoryList, setCategoryList] = useState([]);
+  const router = useRouter();
+  const businessId = router.query?.businessId;
 
   useEffect(() => {
     (async () => {

@@ -2,6 +2,7 @@ import { getCategories } from '@/api/endpoint';
 import CategoryItem from '@/layout/common/category/CategoryListItem';
 import { categorySlice } from '@/utils/utils';
 import { Menu, MenuHandler, MenuList } from '@material-tailwind/react';
+import { useRouter } from 'next/navigation';
 import { useEffect, useState } from 'react';
 import { HiOutlineChevronDown } from 'react-icons/hi';
 import MegaMnuSection from './MegaMnuSection';
@@ -10,6 +11,8 @@ const MegaManu = () => {
   const [categoryList, setCategoryList] = useState([]);
   const [selectedCategoryId, setSelectedCategoryId] = useState();
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const router = useRouter();
+  const businessId = router.query?.businessId;
 
   useEffect(() => {
     (async () => {
@@ -40,12 +43,7 @@ const MegaManu = () => {
             />
           </div>
         </MenuHandler>
-        <MenuList
-          className="!top-[97px] w-8/12 max-xl:w-9/12 max-lg:w-full max-sm:hidden p-0 focus:border-none shadow-xl rounded-md"
-          placeholder={undefined}
-          onPointerEnterCapture={undefined}
-          onPointerLeaveCapture={undefined}
-        >
+        <MenuList className="!top-[97px] w-8/12 max-xl:w-9/12 max-lg:w-full max-sm:hidden p-0 focus:border-none shadow-xl rounded-md">
           <div className="flex flex-row w-full min-h-96" tabIndex={1}>
             <div className="w-1/5 max-lg:w-2/6 bg-cyan-800 p-5 rounded-r-md">
               <ul

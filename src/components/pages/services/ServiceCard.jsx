@@ -11,8 +11,9 @@ const ServiceCard = ({ title, backGround, imgSrc, id }) => {
       /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(
         userAgent
       );
-    handleBusinessId(id);
-    router.push(isMobile ? 'category/product' : '/category');
+    const path = isMobile ? '/category/product' : '/category';
+    const pushUrl = `${path}?businessId=${id}`;
+    router.push(pushUrl);
   };
 
   return (

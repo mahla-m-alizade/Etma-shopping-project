@@ -1,5 +1,6 @@
 import { getCategories } from '@/api/endpoint';
 import { categorySlice } from '@/utils/utils';
+import { useRouter } from 'next/navigation';
 import { HiOutlineChevronLeft, HiOutlineChevronRight } from 'react-icons/hi';
 
 import Link from 'next/link';
@@ -11,6 +12,8 @@ const CategoryDrawer = () => {
   const [filteredCategoryList, setFilteredCategoryList] = useState([]);
   const [clickedTitle, setClickedTitle] = useState('');
   const [activeId, setActiveId] = useState(0);
+  const router = useRouter();
+  const businessId = router.query?.businessId;
 
   useEffect(() => {
     const fetchCategories = async () => {

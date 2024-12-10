@@ -1,6 +1,6 @@
 const ToggleFilter = ({
   title = 'فقط محصولات موجود',
-  value,
+  value = false,
   handleCheck,
   hasBorder = false
 }) => {

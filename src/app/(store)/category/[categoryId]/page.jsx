@@ -22,7 +22,7 @@ export default function Products() {
   const [productListParam, setProductListParam] = useState({
     selectedItems: [],
     minPrice: 0,
-    maxPrice: null,
+    maxPrice: 0,
     pageIndex: null,
     pageCount: 12,
     isExist: true,

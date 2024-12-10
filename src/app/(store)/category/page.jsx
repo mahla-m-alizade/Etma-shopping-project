@@ -2,14 +2,17 @@
 
 import { getGroups } from '@/api/endpoint';
 import ProductSlider from '@/components/pages/product/ProductSlider';
+import { useRouter } from 'next/navigation';
 import { useEffect, useState } from 'react';
 
 export default function Store() {
   const [groups, setGroups] = useState([]);
+  const router = useRouter();
+  const businessId = router.query?.businessId;
 
   useEffect(() => {
     (async () => {
-      const result = await getGroups();
+      const result = await getGroups({ businessId });
       setGroups(result);
     })();
   }, []);
