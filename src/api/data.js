@@ -68,7 +68,7 @@ export const handleSendAndCheckMessage = {
 export const getProductsData = {
   AppToken,
   actcode: 1,
-  UserID: null,
+  UserID: 0,
   LnID,
 };
 
