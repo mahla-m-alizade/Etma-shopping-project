@@ -2,24 +2,20 @@ import { getProductSupplyRange } from '@/api/endpoint';
 import DeliveryCard from '@/components/card/DeliveryCard';
 import ProductDeliveringModal from '@/components/modal/ProductDeliveringModal';
 import { Button, Spinner } from '@material-tailwind/react';
-import { forwardRef, useEffect, useImperativeHandle, useState } from 'react';
+import { forwardRef, useImperativeHandle, useState } from 'react';
 
 const ProductDeliveringStep = forwardRef(
   ({ handleLoading, productId, categoryID, businessId, handleStep }, ref) => {
     const [open, setOpen] = useState(false);
-    const [loading, setLoading] = useState(false);
-    const [ProductDelivering, setProductDelivering] = useState([]);
     const [deliveryId, setDeliveryId] = useState(null);
-
-    useEffect(() => {
-      handleProductDelivery();
-    }, []);
+    const {
+      data: ProductDelivering,
+      loading,
+      refetch
+    } = useFetchOnce(getProductSupplyRange);
 
     const handleProductDelivery = async () => {
-      setLoading(true);
-      const result = await getProductSupplyRange();
-      setProductDelivering(result);
-      setLoading(false);
+      refetch();
     };
 
     useImperativeHandle(ref, () => ({
@@ -38,11 +34,6 @@ const ProductDeliveringStep = forwardRef(
       handleProductDelivery();
     };
 
-    console.log(
-      'ProductDelivering',
-      ProductDelivering?.filter(({ ID }) => ID === deliveryId)[0]
-    );
-    console.log('deliveryId', deliveryId);
     return (
       <>
         {loading ? (

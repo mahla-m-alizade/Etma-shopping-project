@@ -1,31 +1,26 @@
 import { getProductPricing } from '@/api/endpoint';
 import DeliveryCard from '@/components/card/PricingCard';
 import PricingProductModal from '@/components/modal/PricingProductModal';
+import useFetchOnce from '@/hooks/useFetch';
 import { Button, Spinner } from '@material-tailwind/react';
 import { forwardRef, useEffect, useImperativeHandle, useState } from 'react';
 
 const PricingProductStep = forwardRef(
   ({ handleLoading, productId, categoryID, businessId, handleStep }, ref) => {
     const [open, setOpen] = useState(false);
-    const [loading, setLoading] = useState(false);
-    const [productPricing, setProductPricing] = useState([]);
     const [priceId, setPriceId] = useState(null);
+    const {
+      data: productPricing,
+      loading,
+      refetch
+    } = useFetchOnce(getProductPricing, {
+      ProductId: productId,
+      businessId: businessId
+    });
 
     useEffect(() => {
-      handleProductPricing(productId, businessId);
+      refetch();
     }, [productId, businessId]);
-
-    const handleProductPricing = async (productId, businessId) => {
-      setLoading(true);
-      const result = await getProductPricing({
-        ProductId: productId || 14,
-        businessId: businessId || 1
-      });
-      setProductPricing(result);
-      setLoading(false);
-    };
-
-    const handleDeletePrice = () => {};
 
     useImperativeHandle(ref, () => ({
       async handlePricing() {
@@ -40,7 +35,7 @@ const PricingProductStep = forwardRef(
 
     const handleRefetch = () => {
       handleOpen(false);
-      handleProductPricing(productId, businessId);
+      refetch();
     };
     return (
       <>

@@ -1,4 +1,5 @@
 import { getCategories } from '@/api/endpoint';
+import useFetchOnce from '@/hooks/useFetch';
 import { categorySlice } from '@/utils/utils';
 import { Input } from '@material-tailwind/react';
 import { useEffect, useState } from 'react';
@@ -10,7 +11,7 @@ const CategorySelect = ({ title, id, error, handleChangeValue, required }) => {
   const [selectedValues, setSelectedValues] = useState([null, null, null]);
   const [disabled, setDisabled] = useState('');
   const { businessId } = useSharedValues();
-  const { data: categoryList } = useFetch(getCategories, { businessId });
+  const { data: categoryList } = useFetchOnce(getCategories, { businessId });
 
   useEffect(() => {
     if (!categoryList) {

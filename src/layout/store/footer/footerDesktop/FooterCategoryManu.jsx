@@ -2,13 +2,12 @@
 import { getCategories } from '@/api/endpoint';
 import { HiOutlineChevronLeft } from 'react-icons/hi';
 
-import Link from 'next/link';
+import useFetchOnce from '@/hooks/useFetch';
 import { useSharedValues } from '@/hooks/useSharedValues';
-import useFetch from '@/hooks/useFetch';
 
 const FooterCategoryManu = () => {
   const { businessId } = useSharedValues();
-  const { data: categoryList } = useFetch(getCategories, { businessId });
+  const { data: categoryList } = useFetchOnce(getCategories, { businessId });
 
   return (
     <div className="w-5/12">

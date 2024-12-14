@@ -20,9 +20,12 @@ const PricingProductModal = ({
   productId,
   productPricing
 }) => {
-  const [filters, setFilters] = useState();
   const [loading, setLoading] = useState(false);
-  
+  const { data: filters } = useFetchOnce(getFilter, {
+    ProductID: productId || 430,
+    actcode: 1,
+    selectedID: productPricing?.ID || null
+  });
 
   const formik = useFormik({
     initialValues: {
@@ -68,19 +71,6 @@ const PricingProductModal = ({
       }
     }
   });
-
-  useEffect(() => {
-    (async () => {
-      const result = await getFilter({
-        ProductID: productId || 430,
-        actcode: 1,
-        selectedID: productPricing?.ID || null
-      });
-      setFilters(
-        result?.filter(({ effectiveInPrice }) => effectiveInPrice === true)
-      );
-    })();
-  }, []);
 
   useEffect(() => {
     if (productPricing?.ID) {
@@ -133,7 +123,9 @@ const PricingProductModal = ({
           {!productPricing?.ID && (
             <FromCreator
               info={formik.values.ArrayParametrID}
-              parameters={filters}
+              parameters={filters?.filter(
+                ({ effectiveInPrice }) => effectiveInPrice === true
+              )}
               handleInfo={updateInfo}
             />
           )}

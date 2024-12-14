@@ -1,5 +1,5 @@
 import { getCategories } from '@/api/endpoint';
-import useFetch from '@/hooks/useFetch';
+import useFetchOnce from '@/hooks/useFetch';
 import { useSharedValues } from '@/hooks/useSharedValues';
 import { categorySlice } from '@/utils/utils';
 import Link from 'next/link';
@@ -11,7 +11,7 @@ const CategoryDrawer = () => {
   const [clickedTitle, setClickedTitle] = useState('');
   const [activeId, setActiveId] = useState(0);
   const { businessId } = useSharedValues();
-  const { data: categoryList } = useFetch(getCategories, { businessId });
+  const { data: categoryList } = useFetchOnce(getCategories, { businessId });
   const filteredCategoryList = categorySlice(
     categoryList,
     parentIds.length + 1,
