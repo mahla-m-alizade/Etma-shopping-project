@@ -1,7 +1,9 @@
+import { useSharedValues } from '@/hooks/useSharedValues';
 import Image from 'next/image';
 import { useRouter } from 'next/navigation';
 
 const ServiceCard = ({ title, backGround, imgSrc, id }) => {
+  const { changeBusinessId } = useSharedValues();
   const router = useRouter();
 
   const handleSelectedBusiness = () => {
@@ -11,9 +13,9 @@ const ServiceCard = ({ title, backGround, imgSrc, id }) => {
       /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(
         userAgent
       );
+    changeBusinessId(id);
     const path = isMobile ? '/category/product' : '/category';
-    const pushUrl = `${path}?businessId=${id}`;
-    router.push(pushUrl);
+    router.push(path);
   };
 
   return (

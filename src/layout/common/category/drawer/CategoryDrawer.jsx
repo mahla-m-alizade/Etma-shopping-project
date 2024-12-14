@@ -1,36 +1,29 @@
 import { getCategories } from '@/api/endpoint';
+import useFetch from '@/hooks/useFetch';
+import { useSharedValues } from '@/hooks/useSharedValues';
 import { categorySlice } from '@/utils/utils';
-import { useRouter } from 'next/navigation';
+import Link from 'next/link';
+import { useState } from 'react';
 import { HiOutlineChevronLeft, HiOutlineChevronRight } from 'react-icons/hi';
 
-import Link from 'next/link';
-import { useEffect, useState } from 'react';
-
 const CategoryDrawer = () => {
-  const [categoryList, setCategoryList] = useState([]);
   const [parentIds, setParentIds] = useState([]);
-  const [filteredCategoryList, setFilteredCategoryList] = useState([]);
   const [clickedTitle, setClickedTitle] = useState('');
   const [activeId, setActiveId] = useState(0);
-  const router = useRouter();
-  const businessId = router.query?.businessId;
+  const { businessId } = useSharedValues();
+  const { data: categoryList } = useFetch(getCategories, { businessId });
+  const filteredCategoryList = categorySlice(
+    categoryList,
+    parentIds.length + 1,
+    activeId
+  );
 
-  useEffect(() => {
-    const fetchCategories = async () => {
-      const result = await getCategories({ businessId });
-      setCategoryList(result);
-    };
-    fetchCategories();
-  }, []);
-
-  useEffect(() => {
-    const filterCategories = async () => {
-      setFilteredCategoryList(
-        categorySlice(categoryList, parentIds.length + 1, activeId)
-      );
-    };
-    filterCategories();
-  }, [parentIds, activeId, categoryList]);
+  // useEffect(() => {
+  //   const filterCategories = async () => {
+  //     setFilteredCategoryList();
+  //   };
+  //   filterCategories();
+  // }, [parentIds, activeId, categoryList]);
 
   return (
     <ul className="text-center flex flex-col gap-1 -z-10">
@@ -51,13 +44,12 @@ const CategoryDrawer = () => {
           </Link>
         </Link>
       )}
-      {filteredCategoryList.map(({ title, id, parentId }) => (
+      {filteredCategoryList?.map(({ title, id, parentId }) => (
         <li
           className="cursor-pointer"
           key={id}
           onClick={() => {
             if (parentIds.length > 1) {
-              // handleOpen(); // Uncomment if needed
             } else {
               setParentIds((prevIds) => [...prevIds, +parentId]);
               setActiveId(id);

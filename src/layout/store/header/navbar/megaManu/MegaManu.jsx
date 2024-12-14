@@ -1,25 +1,18 @@
 import { getCategories } from '@/api/endpoint';
+import useFetch from '@/hooks/useFetch';
+import { useSharedValues } from '@/hooks/useSharedValues';
 import CategoryItem from '@/layout/common/category/CategoryListItem';
 import { categorySlice } from '@/utils/utils';
 import { Menu, MenuHandler, MenuList } from '@material-tailwind/react';
-import { useRouter } from 'next/navigation';
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import { HiOutlineChevronDown } from 'react-icons/hi';
 import MegaMnuSection from './MegaMnuSection';
 
 const MegaManu = () => {
-  const [categoryList, setCategoryList] = useState([]);
   const [selectedCategoryId, setSelectedCategoryId] = useState();
   const [isMenuOpen, setIsMenuOpen] = useState(false);
-  const router = useRouter();
-  const businessId = router.query?.businessId;
-
-  useEffect(() => {
-    (async () => {
-      const result = await getCategories({ businessId });
-      setCategoryList(result);
-    })();
-  }, []);
+  const { businessId } = useSharedValues();
+  const { data: categoryList } = useFetch(getCategories, { businessId });
 
   return (
     <div

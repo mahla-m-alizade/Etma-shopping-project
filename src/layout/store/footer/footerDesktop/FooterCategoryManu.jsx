@@ -1,23 +1,14 @@
 'use client';
 import { getCategories } from '@/api/endpoint';
-import { categorySlice } from '@/utils/utils';
-import { useRouter } from 'next/navigation';
 import { HiOutlineChevronLeft } from 'react-icons/hi';
 
 import Link from 'next/link';
-import { useEffect, useState } from 'react';
+import { useSharedValues } from '@/hooks/useSharedValues';
+import useFetch from '@/hooks/useFetch';
 
 const FooterCategoryManu = () => {
-  const [categoryList, setCategoryList] = useState([]);
-  const router = useRouter();
-  const businessId = router.query?.businessId;
-
-  useEffect(() => {
-    (async () => {
-      const result = await getCategories({ businessId });
-      setCategoryList(categorySlice(result, 1, 0));
-    })();
-  }, []);
+  const { businessId } = useSharedValues();
+  const { data: categoryList } = useFetch(getCategories, { businessId });
 
   return (
     <div className="w-5/12">

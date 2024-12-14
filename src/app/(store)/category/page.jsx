@@ -2,20 +2,12 @@
 
 import { getGroups } from '@/api/endpoint';
 import ProductSlider from '@/components/pages/product/ProductSlider';
-import { useRouter } from 'next/navigation';
-import { useEffect, useState } from 'react';
+import useFetchOnce from '@/hooks/useFetch';
+import { useSharedValues } from '@/hooks/useSharedValues';
 
 export default function Store() {
-  const [groups, setGroups] = useState([]);
-  const router = useRouter();
-  const businessId = router.query?.businessId;
-
-  useEffect(() => {
-    (async () => {
-      const result = await getGroups({ businessId });
-      setGroups(result);
-    })();
-  }, []);
+  const { businessId } = useSharedValues();
+  const { data: groups } = useFetchOnce(getGroups, { businessId });
 
   return (
     <div className="flex flex-col justify-center mx-4 md:mx-44">
@@ -26,8 +18,12 @@ export default function Store() {
           </h1>
         </div>
         <div className="mt-4">
-          {groups.map(({ Name, ProductGroup }) => (
-            <ProductSlider title={Name} productGroup={ProductGroup} />
+          {groups?.map(({ Name, ProductGroup }) => (
+            <ProductSlider
+              title={Name}
+              productGroup={ProductGroup}
+              key={Name}
+            />
           ))}
         </div>
       </div>

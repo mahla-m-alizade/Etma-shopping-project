@@ -27,16 +27,12 @@
   "include": [
     "next-env.d.ts",
     "**/*.ts",
+    "**/*.jsx",
     "**/*.tsx",
+    "**/*.js",
     ".next/types/**/*.ts",
-    "src/api/api.ts",
-    "src/api/controller.js",
-    "src/api/endpoint.ts",
-    "src/api/data.js",
-    "src/utils/urls.js",
-    "src/utils/utils.js",
-    "src/app/(store)/category/[categoryId]/[productId]/page.js",
-    "src/components/modal/LoginModal.jsx"
-, "src/components/pages/addProduct/PricingProductModal.تس"  ],
+    "src/*",
+    "node_modules/*"
+  ],
   "exclude": ["node_modules"]
 }
