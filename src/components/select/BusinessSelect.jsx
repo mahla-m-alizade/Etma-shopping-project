@@ -1,5 +1,5 @@
 import { getBusiness } from '@/api/endpoint';
-import { useEffect, useState } from 'react';
+import { useEffect } from 'react';
 
 const BusinessSelect = ({
   title,
@@ -8,16 +8,13 @@ const BusinessSelect = ({
   handleChangeValue,
   required
 }) => {
-  const [businessList, setBusinessList] = useState([]);
+  const { data: businessList } = useFetch(getBusiness);
 
   useEffect(() => {
-    getBusiness().then((result) => {
-      setBusinessList(result);
-      if (result.length && !value) {
-        handleChangeValue(result[0].id);
-      }
-    });
-  }, []);
+    if (businessList.length && !value) {
+      handleChangeValue(result[0].id);
+    }
+  }, [businessList]);
 
   return (
     <div className="text-right">

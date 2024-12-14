@@ -1,6 +1,7 @@
 import { getGeo } from '@/api/endpoint';
 import CloseIcon from '@/assets/icons/CloseIcon';
 import OpenIcon from '@/assets/icons/OpenIcon';
+import useFetchOnce from '@/hooks/useFetch';
 import { useEffect, useState } from 'react';
 
 const GeoFilter = ({
@@ -11,16 +12,11 @@ const GeoFilter = ({
   const [isOpen, setOpen] = useState(false);
   const [search, setSearch] = useState('');
   const [cities, setCities] = useState([]);
-  const [provinces, setProvinces] = useState([]);
   const [clickedId, setClickedId] = useState('');
-
-  useEffect(() => {
-    const fetchProvinces = async () => {
-      const provincesData = await getGeo({ actcode: '2', IdSelected: null });
-      setProvinces(provincesData);
-    };
-    fetchProvinces();
-  }, []);
+  const { data: provinces } = useFetchOnce(getGeo, {
+    actcode: '2',
+    IdSelected: null
+  });
 
   useEffect(() => {
     const fetchCities = async () => {

@@ -16,20 +16,11 @@ import { useEffect, useState } from 'react';
 
 export default function Store() {
   const { productId } = useParams();
-  const [product, setProduct] = useState();
-
+  const { data: product } = useFetchOnce(getProduct, { productId });
   const [productListParam, setProductListParam] = useState([]);
   const [sellers, setSellers] = useState([]);
   const [bestSeller, setBestSellers] = useState();
   const [hasFilterSeller, setHasFilterSeller] = useState(true);
-  useEffect(() => {
-    (async () => {
-      const productData = await getProduct({
-        ProductID: productId
-      });
-      setProduct(productData);
-    })();
-  }, [productId]);
 
   useEffect(() => {
     const selectedIds = productListParam.filter(({ id }) => id !== 0).map(({ id }) => id);

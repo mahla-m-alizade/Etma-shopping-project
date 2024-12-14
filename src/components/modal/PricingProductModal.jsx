@@ -22,6 +22,7 @@ const PricingProductModal = ({
 }) => {
   const [filters, setFilters] = useState();
   const [loading, setLoading] = useState(false);
+  
 
   const formik = useFormik({
     initialValues: {

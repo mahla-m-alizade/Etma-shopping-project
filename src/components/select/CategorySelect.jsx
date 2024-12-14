@@ -1,32 +1,26 @@
 import { getCategories } from '@/api/endpoint';
 import { categorySlice } from '@/utils/utils';
 import { Input } from '@material-tailwind/react';
-import { useRouter } from 'next/navigation';
 import { useEffect, useState } from 'react';
 import { FaMinus, FaPlus } from 'react-icons/fa';
 import { IoIosArrowDown, IoIosArrowUp } from 'react-icons/io';
 
 const CategorySelect = ({ title, id, error, handleChangeValue, required }) => {
-  const [categoryList, setCategoryList] = useState([]);
   const [isOpen, setOpen] = useState(false);
   const [selectedValues, setSelectedValues] = useState([null, null, null]);
   const [disabled, setDisabled] = useState('');
-  const router = useRouter();
-  const businessId = router.query?.businessId;
+  const { businessId } = useSharedValues();
+  const { data: categoryList } = useFetch(getCategories, { businessId });
 
   useEffect(() => {
-    setCategoryList([]);
-    getCategories({ businessId }).then((result) => {
-      setCategoryList(result || []);
-      if (!result) {
-        setDisabled('امکان تعریف محصول برای این کسب و کار وجود ندارد');
-      } else {
-        setDisabled('');
-      }
-    });
+    if (!categoryList) {
+      setDisabled('امکان تعریف محصول برای این کسب و کار وجود ندارد');
+    } else {
+      setDisabled('');
+    }
     setOpen(false);
     setSelectedValues([null, null, null]);
-  }, [businessId]);
+  }, [categoryList]);
 
   const handleCategoryClick = (selectedId, level) => {
     setSelectedValues((prev) => {

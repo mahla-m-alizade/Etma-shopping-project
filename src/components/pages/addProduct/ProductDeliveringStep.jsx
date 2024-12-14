@@ -22,8 +22,6 @@ const ProductDeliveringStep = forwardRef(
       setLoading(false);
     };
 
-    const handleDeleteDeliver = () => {};
-
     useImperativeHandle(ref, () => ({
       async handleDelivering() {
         handleStep(4);

@@ -1,10 +1,15 @@
 import { getFilter, handleForm } from '@/api/endpoint';
 import FromCreator from '@/components/form/FromCreator';
-import { forwardRef, useEffect, useImperativeHandle, useState } from 'react';
+import useFetchOnce from '@/hooks/useFetch';
+import { forwardRef, useImperativeHandle, useState } from 'react';
 
 const FeatureProductStep = forwardRef(
   ({ handleLoading, productId, businessID: businessId, handleStep }, ref) => {
     const [error, setError] = useState('');
+    const { data: filters } = useFetchOnce(getFilter, {
+      ProductID: productId
+    });
+
     const [info, setInfo] = useState({
       FormType: 2,
       BusinessID: businessId,
@@ -12,18 +17,6 @@ const FeatureProductStep = forwardRef(
       FormDetailID: null,
       SelectedValues: '[]'
     });
-    const [filters, setFilters] = useState();
-
-    useEffect(() => {
-      (async () => {
-        const result = await getFilter({
-          ProductID: productId
-        });
-        setFilters(
-          result?.filter(({ effectiveInPrice }) => effectiveInPrice === false)
-        );
-      })();
-    }, [productId]);
 
     const handleInfo = (clickedItem) => {
       const { ID, typeInput } = clickedItem;
@@ -82,7 +75,9 @@ const FeatureProductStep = forwardRef(
           <div className="w-full mx-28">
             <p className="text-red-500 my-4">{error}</p>
             <FromCreator
-              parameters={filters}
+              parameters={filters?.filter(
+                ({ effectiveInPrice }) => effectiveInPrice === false
+              )}
               info={info}
               handleInfo={handleInfo}
             />

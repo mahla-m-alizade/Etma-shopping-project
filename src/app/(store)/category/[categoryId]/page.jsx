@@ -3,22 +3,14 @@ import { getFilters } from '@/api/endpoint';
 import FilterProductDialog from '@/components/filters/FilterProductDialog';
 import FilterProductSection from '@/components/filters/FilterProductSection';
 import ProductList from '@/components/pages/products/ProductList';
+import useFetchOnce from '@/hooks/useFetch';
 import { useCallback, useEffect, useState } from 'react';
 import { FaFilter } from 'react-icons/fa';
 
 export default function Products() {
   const [isFilterProductDialogOpen, setFilterProductDialogOpen] =
     useState(true);
-  const [filters, setFilters] = useState([]);
-
-  useEffect(() => {
-    const fetchFilters = async () => {
-      const result = await getFilters();
-      setFilters(result);
-    };
-    fetchFilters();
-  }, []);
-
+  const { data: filters } = useFetchOnce(getFilters);
   const [productListParam, setProductListParam] = useState({
     selectedItems: [],
     minPrice: null,

@@ -12,6 +12,7 @@ const Services = () => {
       setBusinessList(result);
     })();
   }, []);
+
   return (
     <div className="md:w-4/12 grid grid-cols-2 xl:grid-cols-3 justify-center items-center content-center gap-x-5 gap-y-5 md:gap-x-5 md:gap-y-10 md:grid-cols-3">
       {businessList?.map(({ id, backGround, imgSrc, title }) => (
