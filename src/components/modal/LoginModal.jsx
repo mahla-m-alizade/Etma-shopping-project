@@ -1,4 +1,5 @@
 import { handleLogin } from '@/api/endpoint';
+import appConfig from '@/config/appConfig';
 import {
   Button,
   Dialog,
@@ -24,15 +25,15 @@ const LoginModal = ({ isOpen, handleOpen }) => {
     setLoading(true);
     const res = await handleLogin({
       actcode: 2,
-      Message: "تست پیامک******",
-      Mobile: phone,
-    })
+      Message: 'تست پیامک******',
+      Mobile: phone
+    });
     setOtpInfo(res);
     if (res?.ID) {
       setOtpStep(true);
     }
     setLoading(false);
-  }
+  };
 
   const handleAuth = async () => {
     setLoading(true);
@@ -41,7 +42,7 @@ const LoginModal = ({ isOpen, handleOpen }) => {
       Mobile: phone,
       Param: otp,
       IdSelected: otpInfo.ID
-    })
+    });
     setAuthInfo(res);
     if (res.status) {
       handleOpen(false);
@@ -52,76 +53,101 @@ const LoginModal = ({ isOpen, handleOpen }) => {
       document.cookie = `tokens=${tokenString}; path=/; expires=Fri, 31 Dec 9999 23:59:59 GMT`;
     }
     setLoading(false);
-  }
+  };
 
   return (
-    <Dialog open={isOpen} handler={() => handleOpen(false)} className='sm:w-[26rem] max-sm:w-11/12'>
+    <Dialog
+      open={isOpen}
+      handler={() => handleOpen(false)}
+      className="sm:w-[26rem] max-sm:w-11/12"
+    >
       <DialogHeader>
-        <Typography variant="h5" className='text-gray-700 text-base'>
+        <Typography variant="h5" className="text-gray-700 text-base">
           ورود / ثبت نام
         </Typography>
       </DialogHeader>
       <DialogBody divider className="grid place-items-center gap-4 h-auto">
-        {
-          !isOtpStep && (
-            <div className="w-10/12" dir='ltr'>
-              <p className='text-right text-gray-700'>شماره تلفن</p>
-              <Input icon={<FaPhoneAlt size={20} className='h-full mt-5 ml-2 text-cyan-700 ' />} color="cyan" className='flex justify-center items-center text-gray-800 pl-8 text-2xl font-normal h-18 border border-cyan-800 hover:border-2 hover:border-cyan-800 rounded-md' onChange={(e) => setPhone(e.target.value)} />
-            </div>
-          )
-        }
-        {
-          isOtpStep && (
-            <div className="flex flex-col items-center space-y-4">
-              <p className="text-sm text-slate-600">6 رقم کد ارسالی به شماره <span className="font-bold py-2">{phone}</span>وارد کنید.</p>
-              {
-                authInfo?.Msg && (
-                  <p className="text-sm text-right text-red-500">{authInfo?.Msg}</p>
-                )
-              }
-              <div className="flex items-center space-x-2" dir='ltr'>
-                <ReactOtpInput
-                  value={otp}
-                  onChange={setOtp}
-                  numInputs={6}
-                  renderSeparator={<span>-</span>}
-                  inputStyle={{
-                    border: '1px #155e75 solid',
-                    width: '30px',
-                    height: '35px',
-                    color: 'black',
-                    borderRadius: '50'
-                  }}
-                  renderInput={(props) => <input {...props} />}
+        {!isOtpStep && (
+          <div className="w-10/12" dir="ltr">
+            <p className="text-right text-gray-700">شماره تلفن</p>
+            <Input
+              icon={
+                <FaPhoneAlt
+                  size={20}
+                  className="h-full mt-5 ml-2 text-cyan-700 "
                 />
-              </div>
-              <p className="text-xs text-gray-500 mt-4 mb-4">
-                کد را دریافت نکردید? <span className="font-bold cursor-pointer" onClick={() => setOtpStep(false)}>ارسال دوباره</span>
-              </p>
+              }
+              color="cyan"
+              className="flex justify-center items-center text-gray-800 pl-8 text-2xl font-normal h-18 border border-cyan-800 hover:border-2 hover:border-cyan-800 rounded-md"
+              onChange={(e) => setPhone(e.target.value)}
+            />
+          </div>
+        )}
+        {isOtpStep && (
+          <div className="flex flex-col items-center space-y-4">
+            <p className="text-sm text-slate-600">
+              6 رقم کد ارسالی به شماره{' '}
+              <span className="font-bold py-2">{phone}</span>وارد کنید.
+            </p>
+            {authInfo?.Msg && (
+              <p className="text-sm text-right text-red-500">{authInfo?.Msg}</p>
+            )}
+            <div className="flex items-center space-x-2" dir="ltr">
+              <ReactOtpInput
+                value={otp}
+                onChange={setOtp}
+                numInputs={6}
+                renderSeparator={<span>-</span>}
+                inputStyle={{
+                  border: '1px #155e75 solid',
+                  width: '30px',
+                  height: '35px',
+                  color: 'black',
+                  borderRadius: '50'
+                }}
+                renderInput={(props) => <input {...props} />}
+              />
             </div>
-          )
-        }
+            <p className="text-xs text-gray-500 mt-4 mb-4">
+              کد را دریافت نکردید?{' '}
+              <span
+                className="font-bold cursor-pointer"
+                onClick={() => setOtpStep(false)}
+              >
+                ارسال دوباره
+              </span>
+            </p>
+          </div>
+        )}
       </DialogBody>
       <DialogFooter className="space-x-2 gap-4">
-        <Button variant="text" className='border-2 border-cyan-700 text-cyan-700' onClick={() => handleOpen(false)}>
+        <Button
+          variant="text"
+          className="border-2 border-cyan-700 text-cyan-700"
+          onClick={() => handleOpen(false)}
+        >
           بستن
         </Button>
         {!isOtpStep && (
-          <Button className="bg-cyan-700 disabled:bg-gray-600" onClick={() => handleSendCode(true)} disabled={phone.length < 11} loading={loading}>
+          <Button
+            className={`${appConfig.colors.background} disabled:bg-gray-600`}
+            onClick={() => handleSendCode(true)}
+            disabled={phone.length < 11}
+            loading={loading}
+          >
             تایید و ادامه
           </Button>
-        )
-
-        }
-        {
-          isOtpStep && (
-            <Button className="bg-cyan-700" onClick={handleAuth}>
-              ورود
-            </Button>
-          )
-        }
+        )}
+        {isOtpStep && (
+          <Button
+            className={`${appConfig.colors.background} disabled:bg-gray-600`}
+            onClick={handleAuth}
+          >
+            ورود
+          </Button>
+        )}
       </DialogFooter>
-    </Dialog >
+    </Dialog>
   );
 };
 

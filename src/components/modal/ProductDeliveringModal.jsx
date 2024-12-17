@@ -11,6 +11,7 @@ import { useFormik } from 'formik';
 import { useEffect, useState } from 'react';
 import * as Yup from 'yup';
 import TextInput from '../input/TextInput';
+import appConfig from '@/config/appConfig';
 
 const ProductDelivering = ({
   open,
@@ -127,7 +128,7 @@ const ProductDelivering = ({
           </Button>
           <Button
             type="submit"
-            className="bg-cyan-700 disabled:bg-gray-600"
+            className={`${appConfig.colors.background} disabled:bg-gray-600`}
             disabled={formik.isSubmitting}
           >
             {formik.isSubmitting ? 'در حال ثبت...' : 'ثبت'}

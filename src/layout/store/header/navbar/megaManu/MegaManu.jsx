@@ -1,4 +1,5 @@
 import { getCategories } from '@/api/endpoint';
+import appConfig from '@/config/appConfig';
 import useFetch from '@/hooks/useFetch';
 import { useSharedValues } from '@/hooks/useSharedValues';
 import CategoryItem from '@/layout/common/category/CategoryListItem';
@@ -38,7 +39,9 @@ const MegaManu = () => {
         </MenuHandler>
         <MenuList className="!top-[97px] w-8/12 max-xl:w-9/12 max-lg:w-full max-sm:hidden p-0 focus:border-none shadow-xl rounded-md">
           <div className="flex flex-row w-full min-h-96" tabIndex={1}>
-            <div className="w-1/5 max-lg:w-2/6 bg-cyan-800 p-5 rounded-r-md">
+            <div
+              className={`w-1/5 max-lg:w-2/6 ${appConfig.colors.background} p-5 rounded-r-md`}
+            >
               <ul
                 className="gap-y-10 pt-500"
                 aria-labelledby="mega-menu-dropdown-button"

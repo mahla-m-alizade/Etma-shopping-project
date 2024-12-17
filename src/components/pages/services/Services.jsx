@@ -1,12 +1,15 @@
 'use client';
 import { getBusiness } from '@/api/endpoint';
+import useFetchOnce from '@/hooks/useFetch';
 import ServiceCard from './ServiceCard';
 
 const Services = () => {
-  const { data: businessList } = useFetchOnce(getBusiness);
+  const { data: businessList } = useFetchOnce(getBusiness, {
+    businessId: null
+  });
 
   return (
-    <div className="md:w-4/12 grid grid-cols-2 xl:grid-cols-3 justify-center items-center content-center gap-x-5 gap-y-5 md:gap-x-5 md:gap-y-10 md:grid-cols-3">
+    <div className="grid grid-cols-2 xl:grid-cols-4 justify-center items-center content-center gap-x-5 gap-y-5 md:gap-x-5 md:gap-y-10 md:grid-cols-3">
       {businessList?.map(({ id, backGround, imgSrc, title }) => (
         <ServiceCard
           key={title}

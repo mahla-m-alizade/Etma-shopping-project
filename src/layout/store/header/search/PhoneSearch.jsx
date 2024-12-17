@@ -1,3 +1,4 @@
+import appConfig from '@/config/appConfig';
 import { Drawer } from '@material-tailwind/react';
 import { useEffect, useState } from 'react';
 import { IoIosSearch } from 'react-icons/io';
@@ -31,7 +32,7 @@ export default function PhoneSearch() {
           title="لطفا عبارت موردنظر خود را تایپ کنید"
         />
         <button
-          className="text-white absolute right-0.5 bottom-0.5 bg-cyan-800 focus:ring-4 focus:outline-nonefont-medium px-1.5 py-2.5 text-xs md:text-base"
+          className={`text-white absolute right-0.5 bottom-0.5 ${appConfig.colors.background} focus:ring-4 focus:outline-nonefont-medium px-1.5 py-2.5 text-xs md:text-base`}
           onClick={openDrawer}
         >
           جستجو

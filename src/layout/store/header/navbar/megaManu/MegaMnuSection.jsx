@@ -7,7 +7,7 @@ const MegaMnuSection = ({ title, id, categoryList }) => {
     <div className="p-4 pb-0 text-gray-900 md:pb-4 dark:text-white translate-x-0.5">
       <Link href={`/category/${id}`} className="cursor-pointer">
         <div className="border-r-4 border-cyan-700 pr-2">
-          <p className="text-base mb-2">{title}</p>
+          <p className="text-base mb-2 text-black">{title}</p>
         </div>
       </Link>
       {categorySlice(categoryList, 3, id).map(({ title, id }) => (

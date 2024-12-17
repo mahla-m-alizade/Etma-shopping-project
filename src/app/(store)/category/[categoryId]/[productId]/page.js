@@ -10,6 +10,7 @@ import ProductRelated from '@/components/pages/product/ProductRelated';
 import ProductStatus from '@/components/pages/product/ProductStatus';
 import ProductTabs from '@/components/pages/product/ProductTabs';
 import Sellers from '@/components/pages/product/Sellers';
+import useFetchOnce from '@/hooks/useFetch';
 import { isEffectiveInPriceProductParameter } from '@/utils/utils';
 import { useParams } from 'next/navigation';
 import { useEffect, useState } from 'react';

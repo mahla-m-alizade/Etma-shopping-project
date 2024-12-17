@@ -1,5 +1,6 @@
 'use client';
 import ProductTable from '@/components/pages/product-list/ProductTable';
+import appConfig from '@/config/appConfig';
 import { Button } from '@material-tailwind/react';
 import { useRouter } from 'next/navigation';
 
@@ -11,7 +12,7 @@ export default function Page() {
       <div className="flex items-center justify-between">
         <h1 className="font-bold text-xl">لیست محصولات</h1>
         <Button
-          className="bg-cyan-700"
+          className={`${appConfig.colors.background}`}
           onClick={() => router.push('/dashboard/products/add-product')}
         >
           محصول جدید

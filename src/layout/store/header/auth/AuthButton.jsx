@@ -56,7 +56,7 @@ const AuthButton = () => {
         <div className="h-full flex items-center">
           <Button
             variant="text"
-            className="border border-white w-16 h-10 text-white text-sm font-extralight p-0"
+            className="border-2 border-white w-16 font-bold h-10 text-white p-0"
             onClick={() => setIsOpen(true)}
           >
             ورود

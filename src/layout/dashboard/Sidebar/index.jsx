@@ -31,6 +31,10 @@ const Sidebar = ({ sidebarOpen, setSidebarOpen }) => {
           target: 'dashboard/address'
         },
         {
+          title: 'محدود های عرضه',
+          target: 'dashboard/setting'
+        },
+        {
           title: 'تنظیمات',
           target: 'dashboard/setting'
         }

@@ -7,12 +7,10 @@ const ProductSlider = ({ title, productGroup }) => {
   const [swiperRef, setSwiperRef] = useState(null);
 
   return (
-    <div className="my-8 p-4 text-xs text-gray-700 bg-gray-50 border border-1 border-gray-300 rounded-lg shadow">
+    <div className="my-8 px-8 py-8 ext-xs text-gray-700 bg-gray-50 border border-1 border-gray-300 rounded-lg shadow">
       <div className="w-full">
-        <div className="flex w-full justify-between">
-          <div>
-            <h2 className="text-black text-base font-semibold">{title}</h2>
-          </div>
+        <div className="flex w-full justify-between mb-4">
+          <h2 className="text-black">{title}</h2>
         </div>
         <Swiper
           onSwiper={setSwiperRef}

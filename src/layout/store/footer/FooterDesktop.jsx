@@ -4,14 +4,14 @@ import FooterCategoryManu from './footerDesktop/FooterCategoryManu';
 const FooterDesktop = () => {
   return (
     <div className="bg-gray-900 md:flex flex-col items-center justify-center hidden pt-12 pb-12 mt-8">
-      <div className="flex mx-auto text-white md:w-10/12">
+      <div className="flex mx-auto text-white md:w-10/12 h-44">
         <div className="flex-1 text-center flex justify-center">
           <FooterCategoryManu />
         </div>
         <div className="flex-1">
           <div className="text-center">
-            <h3 className="text-1xl mb-3 font-bold">شعار اصلی کسب و کار</h3>
-            <p className="text-sm text-justify  text-gray-400">
+            <h3 className="mb-3">شعار اصلی کسب و کار</h3>
+            <p className="text-sm text-justify">
               لورم ایپسوم متن ساختگی با تولید سادگی نامفهوم از صنعت چاپ و با
               استفاده از طراحان گرافیک است چاپگرها و متون بلکه روزنامه و مجله در
               ستون و سطرآنچنان که لازم است و برای شرایط فعلی تکنولوژی مورد نیاز
@@ -20,10 +20,7 @@ const FooterDesktop = () => {
           </div>
           <ul className="flex justify-center mt-5 gap-4">
             <li>
-              <Link
-                href="#"
-                className="text-gray-400 hover:text-white dark:hover:text-white dark:text-gray-400"
-              >
+              <Link href="#" className="text-white hover:text-gray-400">
                 <svg
                   className="w-8 h-8"
                   fill="currentColor"
@@ -39,10 +36,7 @@ const FooterDesktop = () => {
               </Link>
             </li>
             <li>
-              <Link
-                href="#"
-                className="text-gray-400 hover:text-white dark:hover:text-white dark:text-gray-400"
-              >
+              <Link href="#" className="text-white hover:text-gray-400">
                 <svg
                   className="w-8 h-8"
                   fill="currentColor"
@@ -58,10 +52,7 @@ const FooterDesktop = () => {
               </Link>
             </li>
             <li>
-              <Link
-                href="#"
-                className="text-gray-400 hover:text-white dark:hover:text-white dark:text-gray-400"
-              >
+              <Link href="#" className="text-white hover:text-gray-400">
                 <svg
                   className="w-8 h-8"
                   fill="currentColor"
@@ -73,10 +64,7 @@ const FooterDesktop = () => {
               </Link>
             </li>
             <li>
-              <Link
-                href="#"
-                className="text-gray-400 hover:text-white dark:hover:text-white dark:text-gray-400"
-              >
+              <Link href="#" className="text-white hover:text-gray-400">
                 <svg
                   className="w-8 h-8"
                   fill="currentColor"
@@ -92,10 +80,7 @@ const FooterDesktop = () => {
               </Link>
             </li>
             <li>
-              <Link
-                href="#"
-                className="text-gray-400 hover:text-white dark:hover:text-white dark:text-gray-400"
-              >
+              <Link href="#" className="text-white hover:text-gray-400">
                 <svg
                   className="w-8 h-8"
                   fill="currentColor"
@@ -117,8 +102,8 @@ const FooterDesktop = () => {
           <div className="h-32 w-32 bg-gray-600" />
         </div>
       </div>
-      <div className="mt-10 flex flex-col md:flex-row md:justify-center items-center text-sm text-gray-400">
-        <p className="order-2 md:order-1 mt-8 md:mt-0">
+      <div className="mt-10 flex flex-col md:flex-row md:justify-center items-center text-sm text-gray-400 border-t-4 border-white">
+        <p className="order-2 md:order-1 md:mt-0 px-14 w-96 pt-6 text-white mb-n">
           &copy; تمام حقوق متعلق به سایت ما می باشد
         </p>
       </div>

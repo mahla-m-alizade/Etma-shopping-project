@@ -1,9 +1,10 @@
 'use client';
 import { getCategories } from '@/api/endpoint';
-import { HiOutlineChevronLeft } from 'react-icons/hi';
+import { LuCircle } from 'react-icons/lu';
 
 import useFetchOnce from '@/hooks/useFetch';
 import { useSharedValues } from '@/hooks/useSharedValues';
+import Link from 'next/link';
 
 const FooterCategoryManu = () => {
   const { businessId } = useSharedValues();
@@ -13,13 +14,15 @@ const FooterCategoryManu = () => {
     <div className="w-5/12">
       <p className="text-right mb-3">دسته بندی اصلی فروشگاه</p>
       <ul className="text-center flex flex-col gap-1">
-        {categoryList?.map(({ title, id }) => (
+        {categoryList?.slice(0, 6).map(({ title, id }) => (
           <Link href={`/category/${id}`} key={id}>
             <li className="text-right flex align-middle items-start">
-              <div className="w-3 mt-2 ml-2">
-                <HiOutlineChevronLeft size={12} />
+              <div className="w-3 mt-2 ml-2  text-white">
+                <LuCircle size={12} />
               </div>
-              <p className="text-sm text-gray-400  hover:text-white">{title}</p>
+              <p className="text-sm text-white hover:text-white mb-1">
+                {title}
+              </p>
             </li>
           </Link>
         ))}

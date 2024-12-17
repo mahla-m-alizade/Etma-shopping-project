@@ -6,7 +6,7 @@ export default function Page() {
   const router = useParams();
   const action = router.product;
   const id = useSearchParams();
-  if (!['editproduct', 'addproduct'].includes(action as any)) {
+  if (!['editproduct', 'addproduct'].includes(action)) {
     return <div className="text-black">Invalid action</div>;
   }
 
