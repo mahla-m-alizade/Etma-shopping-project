@@ -9,7 +9,7 @@ const Services = () => {
   });
 
   return (
-    <div className="grid grid-cols-2 xl:grid-cols-4 justify-center items-center content-center gap-x-5 gap-y-5 md:gap-x-5 md:gap-y-10 md:grid-cols-3">
+    <div className="grid grid-cols-2 xl:grid-cols-4 justify-center items-center content-center gap-x-5 gap-y-5 md:gap-x-5 md:gap-y-5 md:grid-cols-3">
       {businessList?.map(({ id, backGround, imgSrc, title }) => (
         <ServiceCard
           key={title}

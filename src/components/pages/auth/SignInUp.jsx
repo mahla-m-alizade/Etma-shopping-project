@@ -1,5 +1,4 @@
 'use client';
-import appConfig from '@/config/appConfig';
 import { useState } from 'react';
 
 export default function SignInUp() {
@@ -50,9 +49,7 @@ export default function SignInUp() {
               placeholder="معرف"
               className="bg-[#eee] border-none py-2 px-4 my-2 mx-0 w-full text-sm"
             />
-            <button
-              className={`mt-4 rounded-[20px] border-[1px] border-cyan-800 ${appConfig.colors.background} text-[#ffffff] text-xs font-bold py-3 px-11 tracking-[1px] transform ease-in delay-[80ms] active:scale-[.95] focus:outline-none`}
-            >
+            <button className="mt-4 rounded-[20px] border-[1px] border-cyan-800 bg-primary text-[#ffffff] text-xs font-bold py-3 px-11 tracking-[1px] transform ease-in delay-[80ms] active:scale-[.95] focus:outline-none">
               ثبت نام
             </button>
             <div className="flex flex-col md:hidden">
@@ -92,9 +89,7 @@ export default function SignInUp() {
             <a href="#" className="text-[#333] text-sm no-underline my-4 mx-0">
               رمزت رو فراموش کردی؟
             </a>
-            <button
-              className={`rounded-[20px] border-[1px] border-cyan-800 ${appConfig.colors.background} text-[#ffffff] text-xs font-bold py-3 px-11 tracking-[1px] transform ease-in delay-[80ms] active:scale-[.95] focus:outline-none`}
-            >
+            <button className="rounded-[20px] border-[1px] border-cyan-800 bg-primary text-[#ffffff] text-xs font-bold py-3 px-11 tracking-[1px] transform ease-in delay-[80ms] active:scale-[.95] focus:outline-none">
               ورود
             </button>
             <div className="flex flex-col md:hidden">
@@ -125,8 +120,8 @@ export default function SignInUp() {
                 برای استفاده از سایت لازمه اول ثبت نام کنی
               </p>
               <button
-                className={`ghost bg-transparent border-[#ffffff] rounded-[20px] border-[1px] ${appConfig.colors.background} text-[#ffffff] text-xs font-bold py-3 px-11 tracking-[1px] transform ease-in delay-[80ms] active:scale-[.95] focus:outline-none"
-                id="signIn`}
+                className="ghost bg-transparent border-[#ffffff] rounded-[20px] border-[1px] bg-primary text-[#ffffff] text-xs font-bold py-3 px-11 tracking-[1px] transform ease-in delay-[80ms] active:scale-[.95] focus:outline-none"
+                id="signIn"
                 onClick={() => setSignIn(true)}
               >
                 ثبت نام
@@ -135,7 +130,7 @@ export default function SignInUp() {
             <div
               className={`overlay-panel absolute flex items-center justify-center flex-col py-0 px-10 text-center top-0 h-full w-1/2 transform duration-[.6s] ease-in-out overlay-right right-full translate-x-0 ${signIn && ' translate-x-full'}`}
             >
-              <h1 className=" font-bold m-0">خوشحالیم که برگشتی</h1>
+              <h1 className="font-bold m-0">خوشحالیم که برگشتی</h1>
               <p className=" text-sm font-thin leading-5 tracking-[.5px] mt-5 mr-0 mb-[30px]">
                 برای استفاده از تمام امکانات سایت لطفا وارد شوید
               </p>

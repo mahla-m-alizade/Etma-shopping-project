@@ -1,11 +1,10 @@
-import appConfig from "@/config/appConfig";
 
 export const getBusinessBff = async (data) => {
   // { ID, Datetime, Name, IconLink, Type, Link, IsDeleted }
   return data?.map(
     ({ Name, IconLink, Link, Type, Datetime, ID }) => {
       return {
-        backGround: appConfig.colors.background,
+        backGround: 'bg-primary',
         imgSrc: IconLink || '/images/businessCard/phone.png',
         title: Name || 'Unknown',
         navigateTo: Link,

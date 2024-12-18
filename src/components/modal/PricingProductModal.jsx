@@ -12,7 +12,6 @@ import { useEffect, useState } from 'react';
 import * as Yup from 'yup';
 import FromCreator from '../form/FromCreator';
 import TextInput from '../input/TextInput';
-import appConfig from '@/config/appConfig';
 
 const PricingProductModal = ({
   open,
@@ -168,7 +167,7 @@ const PricingProductModal = ({
           </Button>
           <Button
             type="submit"
-            className={`${appConfig.colors.background} disabled:bg-gray-600`}
+            className="bg-primary disabled:bg-gray-600"
             disabled={formik.isSubmitting}
           >
             {formik.isSubmitting ? 'در حال ثبت...' : 'ثبت'}

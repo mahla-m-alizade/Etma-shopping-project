@@ -10,9 +10,7 @@ const config: Config = {
           'conic-gradient(from 180deg at 50% 50%, var(--tw-gradient-stops))'
       },
       colors: {
-        primary: '#801111',
-        gray01: '#b6ccd8',
-        blue1: '#00668c'
+        primary: '#27396B',
       },
       boxShadow: {
         card: 'rgba(0, 0, 0, 0.24) 0px 3px 8px;'

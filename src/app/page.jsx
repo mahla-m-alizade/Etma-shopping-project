@@ -6,15 +6,23 @@ export default function Home() {
       style={{
         minHeight: '100vh'
       }}
-      className="flex justify-center align-middle items-center"
+      className="flex flex-col justify-center align-middle items-center min-h-screen"
     >
-      <div className="text-center w-7/12 py-16 px-24  bg-gray-50 border border-1 border-gray-300">
-        <div className="items-center align-center justify-center flex-col">
-          <h1 className="text-black text-center text-blue-1 md:text-3xl pt-10 md:pt-4 font-bold text-xl">
-            محصولات ما
+      <img
+        src="/images/logo/logo.png"
+        alt="Logo"
+        className="w-[150px] h-auto"
+      />
+      <h1 className="text-primary text-center text-blue1 md:text-4xl pt-10 md:pt-4 font-bold text-xl md:mb-10 mb-10">
+        سامانه جامع فروشگاهی اتما
+      </h1>
+      <div className="text-center w-full md:w-7/12 py-8 md:px-24  bg-gray-50 border border-1 border-gray-300">
+        <div className="items-center align-center justify-center flex-col mb-4">
+          <h1 className="text-black text-center text-blue-1 md:text-3xl pt-2 md:pt-4 font-bold text-xl">
+            محصولات و خدمات
           </h1>
         </div>
-        <div className="text-center flex justify-center items-center content-center w-full min-h-80">
+        <div className="text-center flex justify-center items-center content-center w-full min-h-44">
           <Services />
         </div>
       </div>

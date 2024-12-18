@@ -31,10 +31,6 @@ const Sidebar = ({ sidebarOpen, setSidebarOpen }) => {
           target: 'dashboard/address'
         },
         {
-          title: 'محدود های عرضه',
-          target: 'dashboard/setting'
-        },
-        {
           title: 'تنظیمات',
           target: 'dashboard/setting'
         }
@@ -50,6 +46,10 @@ const Sidebar = ({ sidebarOpen, setSidebarOpen }) => {
         {
           title: 'تنظیمات سامانه',
           target: 'dashboard/setting-panel'
+        },
+        {
+          title: 'محدود های عرضه',
+          target: 'dashboard/setting'
         }
       ]
     }
@@ -108,6 +108,16 @@ const Sidebar = ({ sidebarOpen, setSidebarOpen }) => {
       </button>
       <div className="no-scrollbar flex flex-col overflow-y-auto duration-300 ease-linear">
         <nav className="mt-5 py-1 px-2">
+          <div className=''>
+            <img
+              src="/images/logo/logo.png"
+              alt="Logo"
+              className="w-[150px] h-auto"
+            />
+            <h1 className="text-black text-center text-blue-1 md:text-4xl pt-10 md:pt-4 font-bold text-xl md:mb-10 mb-10">
+              پنل کاربری اتما
+            </h1>
+          </div>
           <div className="flex flex-col gap-4">
             {manuItems.map(({ title, items }) => (
               <div key={title}>
@@ -126,7 +136,7 @@ const Sidebar = ({ sidebarOpen, setSidebarOpen }) => {
                           <React.Fragment>
                             <Link
                               href={target}
-                              className={`group relative flex items-center gap-2.5 rounded-sm px-4 py-2 font-medium text-sm duration-300 ease-in-out hover:bg-gray dark:hover:bg-meta-4 ${
+                              className={`group relative flex items-center gap-2.5 rounded-sm px-4 py-2 font-medium text-sm duration-300 ease-in-out hover:bg-gray text-white ${
                                 (pathname === '/ui' ||
                                   pathname.includes('ui')) &&
                                 'bg-graydark dark:bg-meta-4'

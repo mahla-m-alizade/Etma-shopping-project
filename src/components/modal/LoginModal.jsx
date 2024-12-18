@@ -1,5 +1,4 @@
 import { handleLogin } from '@/api/endpoint';
-import appConfig from '@/config/appConfig';
 import {
   Button,
   Dialog,
@@ -130,7 +129,7 @@ const LoginModal = ({ isOpen, handleOpen }) => {
         </Button>
         {!isOtpStep && (
           <Button
-            className={`${appConfig.colors.background} disabled:bg-gray-600`}
+            className="bg-primary disabled:bg-gray-600"
             onClick={() => handleSendCode(true)}
             disabled={phone.length < 11}
             loading={loading}
@@ -140,7 +139,7 @@ const LoginModal = ({ isOpen, handleOpen }) => {
         )}
         {isOtpStep && (
           <Button
-            className={`${appConfig.colors.background} disabled:bg-gray-600`}
+            className="bg-primary disabled:bg-gray-600"
             onClick={handleAuth}
           >
             ورود

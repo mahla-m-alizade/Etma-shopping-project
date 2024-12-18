@@ -1,7 +1,14 @@
-/*eslint-disabled */
+import LogoLoading from '@/components/loading/LogoLoading';
+import { LoadingProvider } from '@/context/LoadingContext';
+import '../styles/globals.css';
 
 function MyApp({ Component, pageProps }) {
-  return <Component {...pageProps} />;
+  return (
+    <LoadingProvider>
+      <LogoLoading />
+      <Component {...pageProps} />
+    </LoadingProvider>
+  );
 }
 
 export default MyApp;

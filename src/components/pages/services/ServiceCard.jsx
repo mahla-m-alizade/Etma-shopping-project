@@ -46,7 +46,7 @@ const ServiceCard = ({ title, backGround, imgSrc, id }) => {
           </div>
         </div>
         <div className="w-full mt-2 md:mb-2">
-          <p className="inline-block text-center w-full text-sm md:text-base font-light">
+          <p className="inline-block text-center w-full text-sm md:text-lg font-normal">
             {title}
           </p>
         </div>

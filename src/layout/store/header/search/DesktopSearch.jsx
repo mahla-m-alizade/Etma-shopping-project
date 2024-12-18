@@ -25,9 +25,7 @@ export default function DesktopSearch() {
               required
               title="لطفا عبارت موردنظر خود را تایپ کنید"
             />
-            <button
-              className={`text-white absolute right-0.5 bottom-0.5 ${appConfig.colors.background} focus:ring-4 focus:outline-nonefont-medium px-1.5 py-2.5 text-xs lg:text-base`}
-            >
+            <button className="text-white absolute right-0.5 bottom-0.5 bg-primary focus:ring-4 focus:outline-nonefont-medium px-1.5 py-2.5 text-xs lg:text-base">
               جستجو
             </button>
           </div>
