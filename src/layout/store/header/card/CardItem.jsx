@@ -21,12 +21,18 @@ const NavbarCardItem = () => {
       </div>
       <div className="flex justify-between my-4 items-center">
         <div className="flex justify-between text-black text-lg rounded-lg border border-gray-400 items-center w-1/3 !min-w-11">
-          <span className="mx-2 w-1/4 cursor-pointer" onClick={() => setCount(count + 1)}>
+          <span
+            className="mx-2 w-1/4 cursor-pointer"
+            onClick={() => setCount(count + 1)}
+          >
             +
           </span>
           <span className="mx-2 w-2/4">{count}</span>
-          <span className="mx-2 cursor-pointer w-1/4" onClick={() => setCount(count - 1)}>
-            {count > 1 ? '-' : <HiOutlineTrash className="text-red-600" />}
+          <span
+            className="mx-2 cursor-pointer w-1/4"
+            onClick={() => setCount(count - 1)}
+          >
+            {count > 1 ? '-' : <HiOutlineTrash className="text-primary" />}
           </span>
         </div>
         <p className="max-h-4 text-gray-800">قیمت :12000</p>

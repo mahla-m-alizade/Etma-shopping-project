@@ -105,7 +105,7 @@ const ProductDelivering = ({
         </DialogHeader>
         <DialogBody divider className="grid place-items-center gap-4 h-auto">
           {formik.errors.general && (
-            <p className="text-red-500 text-xs">{formik.errors.general}</p>
+            <p className="text-primary text-xs">{formik.errors.general}</p>
           )}
           <TextInput
             title="نام محل عرضه"
@@ -119,7 +119,7 @@ const ProductDelivering = ({
         <DialogFooter className="space-x-2 gap-4">
           <Button
             variant="text"
-            className="border-2 border-cyan-700 text-cyan-700"
+            className="border-2 border-primary text-primary"
             loading={loading}
             onClick={() => handleOpen(false)}
           >

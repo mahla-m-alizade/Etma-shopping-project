@@ -6,13 +6,13 @@ const Drawer = ({ title, isOpen, handleOpen, children }) => {
       <Modal handleOpen={handleOpen}>
         <div
           id="drawer-bottom-example"
-          className="fixed bottom-0 left-0 right-0  w-full p-4 overflow-y-auto transition-transform dark:bg-gray-800 transform-none shadow-lg md:hidden pb-5 bg-primary rounded-t-lg z-50"
+          className="fixed bottom-0 left-0 right-0  w-full p-4 overflow-y-auto transition-transform :hidden pb-5 bg-primary rounded-t-lg z-50"
           tabIndex={-1}
           aria-labelledby="drawer-bottom-label"
         >
           <h5
             id="drawer-bottom-label"
-            className="inline-flex items-center mb-2 text-base font-semibold text-white dark:text-gray-400"
+            className="inline-flex items-center mb-2 text-base font-semibold text-white "
           >
             <svg
               className="w-4 h-4 me-2.5"
@@ -31,7 +31,7 @@ const Drawer = ({ title, isOpen, handleOpen, children }) => {
             onClick={handleOpen}
             data-drawer-hide="drawer-bottom-example"
             aria-controls="drawer-bottom-example"
-            className="text-gray-400 bg-transparent hover:bg-gray-200 hover:text-gray-900 rounded-lg text-sm w-8 h-8 absolute top-2.5 end-2.5 inline-flex items-center justify-center dark:hover:bg-gray-600 dark:hover:text-white"
+            className="text-gray-400 bg-transparent hover:bg-gray-200 hover:text-gray-900 rounded-lg text-sm w-8 h-8 absolute top-2.5 end-2.5 inline-flex items-center justify-center dark:hover:bg-gray-600 "
           >
             <svg
               className="w-3 h-3"

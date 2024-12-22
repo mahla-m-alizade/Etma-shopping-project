@@ -28,7 +28,7 @@ const useFetchOnce = (fetchFunction, params) => {
     return () => {
       isMounted = false;
     };
-  }, [fetchFunction, params, setLoading]);
+  }, [fetchFunction, setLoading]);
 
   return { data: data || [], loading, error };
 };

@@ -16,9 +16,9 @@ const TextInput = ({
           className="text-sm font-semibold text-gray-900 flex flex-row gap-1"
         >
           <span>{title}</span>
-          <span className="text-red-500">{required && '*'}</span>
+          <span className="text-primary">{required && '*'}</span>
         </label>
-        <p className="text-red-500 text-xs">{error}</p>
+        <p className="text-primary text-xs">{error}</p>
       </div>
       <Input
         className="my-2 text-black"

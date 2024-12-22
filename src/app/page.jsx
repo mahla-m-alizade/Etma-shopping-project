@@ -16,7 +16,7 @@ export default function Home() {
       <h1 className="text-primary text-center text-blue1 md:text-4xl pt-10 md:pt-4 font-bold text-xl md:mb-10 mb-10">
         سامانه جامع فروشگاهی اتما
       </h1>
-      <div className="text-center w-full md:w-7/12 py-8 md:px-24  bg-gray-50 border border-1 border-gray-300">
+      <div className="text-center w-full md:w-7/12 py-8 md:px-24  bg-gray-50 border border-1 border-gray-300 shadow-md">
         <div className="items-center align-center justify-center flex-col mb-4">
           <h1 className="text-black text-center text-blue-1 md:text-3xl pt-2 md:pt-4 font-bold text-xl">
             محصولات و خدمات

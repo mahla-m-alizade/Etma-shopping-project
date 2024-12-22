@@ -4,7 +4,7 @@ const SelectFilter = ({ title, items, handleItems, className }) => {
       <span className="text-gray-600 font-medium text-sm">{title}</span>
       <div className={`relative w-full ${className}`}>
         <select
-          className={`rounded border appearance-none border-gray-200 py-1 focus:outline-none focus:border-red-500 pl-2 pr-8 font-medium text-sm text-gray-600 w-full ${className}`}
+          className={`rounded border appearance-none border-gray-200 py-1 focus:outline-none focus:border-primary pl-2 pr-8 font-medium text-sm text-gray-600 w-full ${className}`}
           onChange={(e) => {
             const clickedItemIndex = e.target.value; // Removed TypeScript-specific casting
             handleItems({ title, id: +clickedItemIndex });

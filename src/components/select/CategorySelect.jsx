@@ -10,7 +10,7 @@ const CategorySelect = ({ title, id, error, handleChangeValue, required }) => {
   const [isOpen, setOpen] = useState(false);
   const [selectedValues, setSelectedValues] = useState([null, null, null]);
   const [disabled, setDisabled] = useState('');
-  const { businessId } = useSharedValues();
+  const { businessId } = useBusinessId();
   const { data: categoryList } = useFetchOnce(getCategories, { businessId });
 
   useEffect(() => {
@@ -40,13 +40,13 @@ const CategorySelect = ({ title, id, error, handleChangeValue, required }) => {
             className="text-sm font-semibold text-gray-900 flex flex-row gap-1"
           >
             <span>{title}</span>
-            <span className="text-red-500">{required && '*'}</span>
+            <span className="text-primary">{required && '*'}</span>
           </label>
-          <p className="text-red-500 text-xs">{error || disabled}</p>
+          <p className="text-primary text-xs">{error || disabled}</p>
         </div>
         <div className="mt-2">
           <Input
-            className="rounded border appearance-none border-gray-200 focus:outline-none focus:border-red-500 text-gray-600 w-full read-only px-9"
+            className="rounded border appearance-none border-gray-200 focus:outline-none focus:border-primary text-gray-600 w-full read-only px-9"
             value={
               categoryList.filter((category) => category.id === id)[0]?.title ||
               ''

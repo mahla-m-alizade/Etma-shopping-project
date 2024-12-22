@@ -8,17 +8,6 @@
   --background-end-rgb: 255, 255, 255;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --foreground-rgb: 255, 255, 255;
-    --background-start-rgb: 0, 0, 0;
-    --background-end-rgb: 0, 0, 0;
-  }
-}
-
-/* styles/globals.css */
-
-/* IRANSansX - Black */
 @font-face {
   font-family: 'IRANSansX';
   src:
@@ -28,7 +17,6 @@
   font-style: normal;
 }
 
-/* IRANSansX - Bold */
 @font-face {
   font-family: 'IRANSansX';
   src:
@@ -38,7 +26,6 @@
   font-style: normal;
 }
 
-/* IRANSansX - Regular */
 @font-face {
   font-family: 'IRANSansX';
   src:
@@ -48,7 +35,6 @@
   font-style: normal;
 }
 
-/* IRANSansX - Thin */
 @font-face {
   font-family: 'IRANSansX';
   src:
@@ -58,7 +44,6 @@
   font-style: normal;
 }
 
-/* IRANSansX - Medium */
 @font-face {
   font-family: 'IRANSansX';
   src:
@@ -68,7 +53,6 @@
   font-style: normal;
 }
 
-/* IRANSansX - Light */
 @font-face {
   font-family: 'IRANSansX';
   src:
@@ -78,17 +62,12 @@
   font-style: normal;
 }
 
-/* Add other weights if necessary */
-
 * {
   font-family: 'IRANSansX';
   box-sizing: border-box;
   direction: rtl;
 }
 
-/* Global Typography and Font Styling */
-
-/* General Reset */
 html,
 body {
   margin: 0;
@@ -98,55 +77,49 @@ body {
   color: #333;
 }
 
-/* Heading Tags */
 h1 {
   font-size: 1.5rem;
-  font-weight: 900; /* Black */
+  font-weight: 900;
   line-height: 1.2;
 }
 
 h2 {
   font-size: 1.25rem;
-  font-weight: 700; /* Bold */
+  font-weight: 700;
   line-height: 1.3;
 }
 
 h3 {
-  font-size: 1rem; /* 28px */
-  font-weight: 600; /* Semi-Bold */
+  font-size: 1rem;
+  font-weight: 600;
   line-height: 1.4;
 }
 
 h4 {
-  font-size: 0.75rem; /* 24px */
-  font-weight: 500; /* Medium */
+  font-size: 0.75rem;
+  font-weight: 500;
   line-height: 1.5;
 }
 
 h5 {
-  font-size: 0.5rem; /* 20px */
-  font-weight: 400; /* Regular */
+  font-size: 0.5rem;
+  font-weight: 400;
   line-height: 1.6;
 }
 
 h6 {
-  font-size: 0.25rem; /* 16px */
-  font-weight: 300; /* Light */
+  font-size: 0.25rem;
+  font-weight: 300;
   line-height: 1.6;
 }
 
-/* Paragraphs */
 p {
-  font-size: 1rem; /* 16px */
-  font-weight: 400; /* Regular */
-  line-height: 1.8;
-  margin-bottom: 1rem;
+  font-size: 1rem;
+  font-weight: 400;
 }
-
-/* Buttons */
-button {
-  font-size: 1rem; /* 16px */
-  font-weight: 600; /* Semi-Bold */
+*/ button {
+  font-size: 1rem;
+  font-weight: 600;
   line-height: 1.4;
   padding: 0.75rem 1.5rem;
   border-radius: 4px;
@@ -160,27 +133,24 @@ button:disabled {
   cursor: not-allowed;
 }
 
-/* Links */
 a {
-  font-size: 1rem; /* 16px */
-  font-weight: 400; /* Regular */
-  line-height: 1;
+  font-size: 1rem;
+  font-weight: 400;
+
   color: #0070f3;
   text-decoration: none;
 }
 
-/* Small Text */
 small {
-  font-size: 0.875rem; /* 14px */
-  font-weight: 300; /* Light */
+  font-size: 0.875rem;
+  font-weight: 300;
   line-height: 1.4;
 }
 
-/* Inputs and Textareas */
 input,
 textarea {
-  font-size: 1rem; /* 16px */
-  font-weight: 400; /* Regular */
+  font-size: 1rem;
+  font-weight: 400;
   line-height: 1.6;
   padding: 0.5rem;
   border: 1px solid #ddd;
@@ -194,25 +164,9 @@ textarea:focus {
   box-shadow: 0 0 4px rgba(0, 112, 243, 0.3);
 }
 
-body {
-  color: #f0f0f1;
-}
-
 @layer utilities {
   .text-balance {
     text-wrap: balance;
-  }
-}
-
-@keyframes gradient {
-  0% {
-    background-position: 0% 50%;
-  }
-  50% {
-    background-position: 100% 50%;
-  }
-  100% {
-    background-position: 0% 50%;
   }
 }
 
@@ -222,8 +176,8 @@ body {
   left: 0;
   width: 100vw;
   height: 100vh;
-  background-color: rgba(0, 0, 0, 0.212); /* Semi-transparent black */
-  z-index: 49; /* Ensure it's above other content */
+  background-color: rgba(0, 0, 0, 0.212);
+  z-index: 49;
   animation: scaleUp 5s infinite alternate;
 }
 
@@ -240,21 +194,6 @@ body {
     0 14px 28px rgba(0, 0, 0, 0.25),
     0 10px 10px rgba(0, 0, 0, 0.22);
 }
-
-@keyframes show {
-  0%,
-  49.99% {
-    opacity: 0;
-    z-index: 1;
-  }
-
-  50%,
-  100% {
-    opacity: 1;
-    z-index: 5;
-  }
-}
-
 .sign-in-up-aninmation-show {
   animation: show 0.6s;
 }
@@ -286,41 +225,14 @@ body {
   z-index: 0;
 }
 
-/* Customize Scroll */
-
-::-webkit-scrollbar {
-  width: 2px;
-}
-
-/* Track */
-::-webkit-scrollbar-track {
-  background: #f1f1f1;
-}
-
-/* Handle */
-::-webkit-scrollbar-thumb {
-  background: black;
-}
-
-/* Handle on hover */
-::-webkit-scrollbar-thumb:hover {
-  background: var(--tg-heading-font-color);
-}
-.scrollbar {
-  width: 4px;
-}
-
-/* Track */
 .scrollbar-track {
   background: #f1f1f1;
 }
 
-/* Handle */
 .scrollbar-thumb {
   background: var(--tg-primary-color);
 }
 
-/* Handle on hover */
 .scrollbar-thumb:hover {
   background: var(--tg-heading-font-color);
 }
@@ -332,4 +244,57 @@ body {
 
 .custom-height {
   height: calc(100% - 80px);
+}
+
+::-webkit-scrollbar {
+  width: 2px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f1f1f1;
+}
+
+::-webkit-scrollbar-thumb {
+  background: black;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--tg-heading-font-color);
+}
+.scrollbar {
+  width: 4px;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --foreground-rgb: 255, 255, 255;
+    --background-start-rgb: 0, 0, 0;
+    --background-end-rgb: 0, 0, 0;
+  }
+}
+
+@keyframes gradient {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+@keyframes show {
+  0%,
+  49.99% {
+    opacity: 0;
+    z-index: 1;
+  }
+
+  50%,
+  100% {
+    opacity: 1;
+    z-index: 5;
+  }
 }

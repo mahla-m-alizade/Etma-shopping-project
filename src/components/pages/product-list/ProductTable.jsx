@@ -141,7 +141,7 @@ export default function ProductTable() {
                   </Link>
                   <MdDelete
                     size={30}
-                    className="inline-block text-red-500 cursor-pointer"
+                    className="inline-block text-primary cursor-pointer"
                     onClick={() => handleDelete(id)}
                   />
                 </td>

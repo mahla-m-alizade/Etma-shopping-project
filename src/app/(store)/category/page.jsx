@@ -2,20 +2,18 @@
 
 import { getGroups } from '@/api/endpoint';
 import ProductSlider from '@/components/pages/product/ProductSlider';
+import { useBusinessId } from '@/hooks/useBusinessId';
 import useFetchOnce from '@/hooks/useFetch';
-import { useSharedValues } from '@/hooks/useSharedValues';
 
 export default function Store() {
-  const { businessId } = useSharedValues();
+  const { businessId } = useBusinessId();
   const { data: groups } = useFetchOnce(getGroups, { businessId });
 
   return (
     <div className="flex flex-col justify-center mx-4 md:mx-44">
       <div className="w-full">
         <div className="flex items-baseline justify-between border-b border-gray-200 md:pb-6 md:pt-12 pt-8">
-          <h1 className="tracking-tight text-cyan-800 mt-0">
-            گروه
-          </h1>
+          <h1 className="tracking-tight text-primary mt-0 text-3xl">گروه</h1>
         </div>
         <div className="mt-4">
           {groups?.map(({ Name, ProductGroup }) => (

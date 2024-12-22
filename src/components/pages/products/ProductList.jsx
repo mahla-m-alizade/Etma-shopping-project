@@ -1,7 +1,7 @@
 'use client';
 import { getProducts } from '@/api/endpoint';
+import { useBusinessId } from '@/hooks/useBusinessId';
 import useFetchOnce from '@/hooks/useFetch';
-import { useSharedValues } from '@/hooks/useSharedValues';
 import { useParams } from 'next/navigation';
 import ProductItem from './ProductItem';
 
@@ -21,7 +21,7 @@ const ProductList = ({
   filters
 }) => {
   const { categoryId } = useParams();
-  const { businessId } = useSharedValues();
+  const { businessId } = useBusinessId();
   const { data: productList } = useFetchOnce(getProducts, {
     CategoryID: +categoryId,
     SearchArray: selectedItems,

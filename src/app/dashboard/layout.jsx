@@ -10,7 +10,7 @@ const DefaultLayout = ({ children }) => {
   const openDrawer = () => setIsDrawerOpen(true);
   const closeDrawer = () => setIsDrawerOpen(false);
   return (
-    <div className="dark:bg-box-2 dark:text-body flex flex-col">
+    <div className="flex flex-col">
       <Header />
       <HiOutlineMenu
         size={30}

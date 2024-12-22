@@ -10,6 +10,7 @@ import ProductRelated from '@/components/pages/product/ProductRelated';
 import ProductStatus from '@/components/pages/product/ProductStatus';
 import ProductTabs from '@/components/pages/product/ProductTabs';
 import Sellers from '@/components/pages/product/Sellers';
+import { useBusinessId } from '@/hooks/useBusinessId';
 import useFetchOnce from '@/hooks/useFetch';
 import { isEffectiveInPriceProductParameter } from '@/utils/utils';
 import { useParams } from 'next/navigation';
@@ -17,7 +18,9 @@ import { useEffect, useState } from 'react';
 
 export default function Store() {
   const { productId } = useParams();
-  const { data: product } = useFetchOnce(getProduct, { productId });
+  const { businessId } = useBusinessId();
+
+  const { data: product } = useFetchOnce(getProduct, { productId, businessId });
   const [productListParam, setProductListParam] = useState([]);
   const [sellers, setSellers] = useState([]);
   const [bestSeller, setBestSellers] = useState();

@@ -38,7 +38,7 @@ const SingleCardSeller = ({ seller, title }) => {
             <p className="text-xs mt-1">{seller?.ArrayParametrName}</p>
           </div>
         </div>
-        <div className="flex gap-2 border-b-2 border-gray-200 pb-2 mt-2 text-blue-400">
+        <div className="flex gap-2 border-b-2 border-gray-200 pb-2 mt-2 text-primary">
           <div className="aspect-square w-5 md:h-5 rounded-lg">
             <HiOutlineShieldCheck size={20} />
           </div>
@@ -53,7 +53,7 @@ const SingleCardSeller = ({ seller, title }) => {
             <p className="text-xs rounded-lg text-gray-400 px-1 py-1 line-through">
               8,030,000 تومان
             </p>
-            <p className="text-xs bg-red-500 text-white rounded-lg px-1 py-1">
+            <p className="text-xs bg-primary text-white rounded-lg px-1 py-1">
               17%
             </p>
           </div> */}
@@ -62,7 +62,7 @@ const SingleCardSeller = ({ seller, title }) => {
           </div>
         </div>
         <div className="w-full">
-          <button className="bg-red-500 text-white py-2 px-4 w-full text-base font-bold rounded-lg">
+          <button className="bg-primary text-white py-2 px-4 w-full text-base font-bold rounded-lg">
             افزودن به سبد
           </button>
         </div>

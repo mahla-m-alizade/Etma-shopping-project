@@ -1,6 +1,6 @@
 import { getCategories } from '@/api/endpoint';
+import { useBusinessId } from '@/hooks/useBusinessId';
 import useFetchOnce from '@/hooks/useFetch';
-import { useSharedValues } from '@/hooks/useSharedValues';
 import { categorySlice } from '@/utils/utils';
 import Link from 'next/link';
 import { useState } from 'react';
@@ -10,7 +10,7 @@ const CategoryDrawer = () => {
   const [parentIds, setParentIds] = useState([]);
   const [clickedTitle, setClickedTitle] = useState('');
   const [activeId, setActiveId] = useState(0);
-  const { businessId } = useSharedValues();
+  const { businessId } = useBusinessId();
   const { data: categoryList } = useFetchOnce(getCategories, { businessId });
   const filteredCategoryList = categorySlice(
     categoryList,
@@ -29,7 +29,7 @@ const CategoryDrawer = () => {
     <ul className="text-center flex flex-col gap-1 -z-10">
       {parentIds.length > 0 && (
         <Link
-          className="w-full flex flex-row gap-2 cursor-pointer hover:text-cyan-800"
+          className="w-full flex flex-row gap-2 cursor-pointer hover:text-primary"
           onClick={() => {
             setParentIds((prevIds) => [...prevIds.slice(0, -1)]);
             setActiveId(parentIds[parentIds.length - 1] || 0);
@@ -59,9 +59,9 @@ const CategoryDrawer = () => {
         >
           <Link
             href={`/category/${id}`}
-            className="text-right flex align-middle items-start text-black hover:text-cyan-800 cursor-pointer justify-between"
+            className="text-right flex align-middle items-start text-black hover:text-primary cursor-pointer justify-between"
           >
-            <p className="text-sm hover:text-cyan-800">{title}</p>
+            <p className="text-sm hover:text-primary">{title}</p>
             <div className="w-3 mt-2 ml-2">
               <HiOutlineChevronLeft />
             </div>

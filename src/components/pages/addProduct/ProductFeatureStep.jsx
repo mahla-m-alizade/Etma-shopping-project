@@ -73,7 +73,7 @@ const FeatureProductStep = forwardRef(
       <div className="flex-1">
         <div className="flex flex-1 justify-center align-middle h-full w-full">
           <div className="w-full mx-28">
-            <p className="text-red-500 my-4">{error}</p>
+            <p className="text-primary my-4">{error}</p>
             <FromCreator
               parameters={filters?.filter(
                 ({ effectiveInPrice }) => effectiveInPrice === false

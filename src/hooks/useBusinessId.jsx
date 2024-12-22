@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from 'react';
 
-export function useSharedValues() {
+export function useBusinessId() {
   const [businessId, setBusinessId] = useState(() => {
     return typeof window !== 'undefined'
       ? localStorage.getItem('businessId')

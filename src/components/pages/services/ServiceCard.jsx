@@ -1,9 +1,9 @@
-import { useSharedValues } from '@/hooks/useSharedValues';
+import { useBusinessId } from '@/hooks/useBusinessId';
 import Image from 'next/image';
 import { useRouter } from 'next/navigation';
 
 const ServiceCard = ({ title, backGround, imgSrc, id }) => {
-  const { changeBusinessId } = useSharedValues();
+  const { changeBusinessId } = useBusinessId();
   const router = useRouter();
 
   const handleSelectedBusiness = () => {
@@ -20,7 +20,7 @@ const ServiceCard = ({ title, backGround, imgSrc, id }) => {
 
   return (
     <div
-      className={`relative group gap-x-3 w-32 h-32 content-center md:h-36 md:w-36 flex flex-col rounded-xl bg-clip-border shadow-card ${backGround}  duration-300 group-hover:opacity-[0.9]md:py-2 cursor-pointer hover:scale-125`}
+      className={`relative group gap-x-3 w-32 h-32 content-center md:h-36 md:w-36 flex flex-col rounded-xl bg-clip-border shadow-card ${backGround}  duration-300 group-hover:opacity-[0.9]md:py-2 cursor-pointer hover:scale-125 shadow-md`}
     >
       <div
         className="h-full flex flex-col justify-center"
@@ -46,7 +46,7 @@ const ServiceCard = ({ title, backGround, imgSrc, id }) => {
           </div>
         </div>
         <div className="w-full mt-2 md:mb-2">
-          <p className="inline-block text-center w-full text-sm md:text-lg font-normal">
+          <p className="inline-block text-center w-full text-sm md:text-lg text-white font-normal">
             {title}
           </p>
         </div>

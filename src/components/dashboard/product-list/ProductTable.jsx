@@ -149,7 +149,7 @@ export default function ProductTable() {
                 <td className="">
                   <MdDelete
                     size={30}
-                    className="inline-block text-red-600 cursor-pointer"
+                    className="inline-block text-primary cursor-pointer"
                     onClick={() => handleOpen(id)}
                   />
                   <Link href={`products/editproduct?id=${id}`}>

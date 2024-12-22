@@ -73,11 +73,11 @@ const LoginModal = ({ isOpen, handleOpen }) => {
               icon={
                 <FaPhoneAlt
                   size={20}
-                  className="h-full mt-5 ml-2 text-cyan-700 "
+                  className="h-full mt-5 ml-2 text-primary "
                 />
               }
               color="cyan"
-              className="flex justify-center items-center text-gray-800 pl-8 text-2xl font-normal h-18 border border-cyan-800 hover:border-2 hover:border-cyan-800 rounded-md"
+              className="flex justify-center items-center text-gray-800 pl-8 text-2xl font-normal h-18 border border-primary hover:border-2 hover:border-primary rounded-md"
               onChange={(e) => setPhone(e.target.value)}
             />
           </div>
@@ -89,7 +89,7 @@ const LoginModal = ({ isOpen, handleOpen }) => {
               <span className="font-bold py-2">{phone}</span>وارد کنید.
             </p>
             {authInfo?.Msg && (
-              <p className="text-sm text-right text-red-500">{authInfo?.Msg}</p>
+              <p className="text-sm text-right text-primary">{authInfo?.Msg}</p>
             )}
             <div className="flex items-center space-x-2" dir="ltr">
               <ReactOtpInput
@@ -122,7 +122,7 @@ const LoginModal = ({ isOpen, handleOpen }) => {
       <DialogFooter className="space-x-2 gap-4">
         <Button
           variant="text"
-          className="border-2 border-cyan-700 text-cyan-700"
+          className="border-2 border-primary text-primary"
           onClick={() => handleOpen(false)}
         >
           بستن

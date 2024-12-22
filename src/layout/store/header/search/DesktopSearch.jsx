@@ -11,11 +11,16 @@ export default function DesktopSearch() {
   const [openMenu, setOpenMenu] = useState(false);
   return (
     <div className="max-sm:hidden">
-      <Menu open={openMenu} handler={setOpenMenu} placement="bottom-start">
+      <Menu
+        open={openMenu}
+        handler={setOpenMenu}
+        placement="bottom-start"
+        lockScroll={true}
+      >
         <MenuHandler>
           <div className="relative">
             <div className="flex absolute inset-y-0 left-0 items-center pl-3 pointer-events-none">
-              <IoIosSearch className=" text-gray-500" size={24} />
+              <IoIosSearch className="text-primary" size={24} />
             </div>
             <input
               type="search"

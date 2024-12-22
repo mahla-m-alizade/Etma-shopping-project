@@ -140,12 +140,13 @@ export const getProducts = async (data) => {
   return getProductsBff(result);
 };
 
-export const getProduct = async ({ businessId }) => {
+export const getProduct = async ({ businessId, productId }) => {
   const { result } = await post(
     `${process.env.NEXT_PUBLIC_API_URL}${getProductUrl}`,
     {
       ...commonKeys,
-      BusinessID: businessId
+      BusinessID: businessId,
+      ProductId: productId
     },
     { Authorization: `${process.env.NEXT_PUBLIC_API_AUTH_TOKEN}` }
   );

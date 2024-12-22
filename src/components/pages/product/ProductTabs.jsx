@@ -17,7 +17,7 @@ const ProductTabs = ({ noneEffectiveParameter, memo }) => {
           <li
             className={`inline-block p-2 md:p-4 rounded-t-lg border-b-2 font-semibold md:font-bold md:text-base ${
               activeTab === item
-                ? 'text-red-600 border-red-600'
+                ? 'text-primary border-primary'
                 : ' text-gray-600'
             }`}
             onClick={() => setActiveTab(item)}

@@ -2,12 +2,12 @@
 import { getCategories } from '@/api/endpoint';
 import { LuCircle } from 'react-icons/lu';
 
+import { useBusinessId } from '@/hooks/useBusinessId';
 import useFetchOnce from '@/hooks/useFetch';
-import { useSharedValues } from '@/hooks/useSharedValues';
 import Link from 'next/link';
 
 const FooterCategoryManu = () => {
-  const { businessId } = useSharedValues();
+  const { businessId } = useBusinessId();
   const { data: categoryList } = useFetchOnce(getCategories, { businessId });
 
   return (

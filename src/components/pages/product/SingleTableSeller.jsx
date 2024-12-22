@@ -18,12 +18,12 @@ const SingleTableSeller = ({ seller }) => {
         </div>
         <p className="text-sm text-gray-800">اتما شاپ</p>
       </div>
-      <div className="w-auto flex justify-center items-center gap-2 text-blue-600">
+      <div className="w-auto flex justify-center items-center gap-2 text-primary">
         <div className="aspect-square w-7 md:h-7 rounded-lg">
           <HiOutlineTruck size={28} />
         </div>
         <div>
-          <p className="text-sm mt-1">{`${seller?.PeriodSending} روز از تکمیل مدارک`}</p>
+          <p className="text-sm mt-1 text-primary">{`${seller?.PeriodSending} روز از تکمیل مدارک`}</p>
         </div>
       </div>
       <div className="w-5/12 flex justify-start items-center gap-2 text-green-600">
@@ -39,7 +39,7 @@ const SingleTableSeller = ({ seller }) => {
           <p className="text-xs rounded-lg text-gray-400 px-1 py-1 line-through">
             8,030,000 تومان
           </p>
-          <p className="text-xs bg-red-500 text-white rounded-lg px-1 py-1">
+          <p className="text-xs bg-primary text-white rounded-lg px-1 py-1">
             17%
           </p>
         </div> */}
@@ -48,7 +48,7 @@ const SingleTableSeller = ({ seller }) => {
         </div>
       </div>
       <div className="w-auto flex justify-center items-center text-center">
-        <button className="bg-red-500 text-white py-2 px-2 w-full rounded-lg text-center">
+        <button className="bg-primary text-white py-2 px-2 w-full rounded-lg text-center">
           <BiCartAdd className="text-2xl font-extrabold" />
         </button>
       </div>

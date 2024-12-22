@@ -4,7 +4,7 @@ import { IoIosWarning } from 'react-icons/io';
 const StepperButton = ({ label, onClick, disabled, loading, helperText }) => (
   <div className="flex flex-col justify-center text-center">
     {helperText && (
-      <div className="flex flex-row gap-2 text-red-500 text-xs mb-2">
+      <div className="flex flex-row gap-2 text-primary text-xs mb-2">
         <IoIosWarning className="font-bold text-lg" />
         <p>{helperText}</p>
       </div>
