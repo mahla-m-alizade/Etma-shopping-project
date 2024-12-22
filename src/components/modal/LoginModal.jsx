@@ -12,7 +12,7 @@ import { useState } from 'react';
 import { FaPhoneAlt } from 'react-icons/fa';
 import ReactOtpInput from 'react-otp-input';
 
-const LoginModal = ({ isOpen, handleOpen }) => {
+const LoginModal = ({ isOpen, handleClose }) => {
   const [isOtpStep, setOtpStep] = useState(false);
   const [phone, setPhone] = useState('');
   const [otp, setOtp] = useState('');
@@ -44,7 +44,7 @@ const LoginModal = ({ isOpen, handleOpen }) => {
     });
     setAuthInfo(res);
     if (res.status) {
-      handleOpen(false);
+      handleClose();
       const tokenString = JSON.stringify({
         AccountToken: res.requestBody.AccountToken,
         AppToken: res.requestBody.AppToken

@@ -1,7 +1,5 @@
 'use client';
 import LoginModal from '@/components/modal/LoginModal';
-import CategoryDrawer from '@/layout/common/category/drawer/CategoryDrawer';
-import { Drawer } from '@material-tailwind/react';
 import { useRouter } from 'next/navigation';
 import { useEffect, useState } from 'react';
 import {
@@ -14,6 +12,7 @@ import FooterManuItem from './footerMobile/FooterManuItem';
 
 const FooterMobile = () => {
   const router = useRouter();
+  const [isOpen, setIsOpen] = useState(false);
   const menuItems = [
     {
       id: 1,
@@ -31,20 +30,15 @@ const FooterMobile = () => {
       id: 3,
       title: 'دسته بندی',
       icon: <HiOutlineViewList size={24} />,
-      link: ''
+      link: 'category'
     },
     {
       id: 4,
       title: 'ورود',
       icon: <HiOutlineLogin size={24} />,
-      link: ''
+      link: 'login'
     }
   ];
-  const [open, setOpen] = useState(false);
-
-  const openDrawer = () => setOpen(true);
-  const closeDrawer = () => setOpen(false);
-  const [isOpen, setIsOpen] = useState(false);
 
   useEffect(() => {
     const handleResize = () => {
@@ -84,10 +78,10 @@ const FooterMobile = () => {
             title={item.title}
             icon={item.icon}
             onClick={() => {
-              if (item.id === 3) {
-                openDrawer();
-              } else if (item.id === 4) {
-                setIsOpen(true);
+              if (item.id === 1) {
+                setOpen();
+              } else if (item.id === 2) {
+                setOpen(true);
               } else {
                 router.push(item.link);
               }
@@ -95,18 +89,11 @@ const FooterMobile = () => {
           />
         ))}
       </div>
-      <Drawer
-        placement="bottom"
-        open={open}
-        onClose={closeDrawer}
-        className={`bg-white fixed ${open ? '!h-fit !max-h-fit block bottom-20 p-4 rounded-t-xl shadow-lg' : ''} absolute`}
-        overlayProps={{
-          className: 'custom-height'
-        }}
-      >
-        <CategoryDrawer />
-      </Drawer>
-      <LoginModal isOpen={isOpen} handleOpen={(value) => setIsOpen(value)} />
+      <categoryDrawer />
+      <LoginModal
+        isOpen={isOpen === 'login'}
+        handleClose={() => setIsOpen('')}
+      />
     </div>
   );
 };

@@ -1,36 +1,37 @@
 import { useLoading } from '@/context/LoadingContext';
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 
 const useFetchOnce = (fetchFunction, params) => {
-  const [data, setData] = useState(null);
+  const [data, setData] = useState([]);
   const [error, setError] = useState(null);
   const { loading, setLoading } = useLoading();
+  const isMounted = useRef(false);
 
   useEffect(() => {
-    let isMounted = true;
-
     const fetchData = async () => {
-      setLoading(true); // Set global loading to true
+      setLoading(true);
+
       try {
         const result = await fetchFunction(params);
-        if (isMounted) setData(result);
+        if (isMounted.current) setData(result);
       } catch (err) {
-        if (isMounted) setError(err);
+        if (isMounted.current) setError(err);
       } finally {
-        if (isMounted) {
-          setLoading(false); // Set global loading to false
+        if (isMounted.current) {
+          setLoading(false);
         }
       }
+      isMounted.current = true;
     };
 
     fetchData();
 
     return () => {
-      isMounted = false;
+      isMounted.current = false;
     };
-  }, [fetchFunction, setLoading]);
+  }, [params]);
 
-  return { data: data || [], loading, error };
+  return { data, loading, error };
 };
 
 export default useFetchOnce;

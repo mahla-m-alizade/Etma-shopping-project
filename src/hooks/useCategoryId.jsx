@@ -1,12 +1,25 @@
-import { useEffect } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 
-const useCategory = () => {
-  const [category, setCategory] = useState();
-  const isMounted = useRef();
+export function useCategoryId() {
+  const [] = getCategories();
+  const [categoryId, setCategoryId] = useState(() => {
+    return typeof window !== 'undefined'
+      ? localStorage.getItem('categoryId')
+      : initialCategoryId;
+  });
 
-  useEffect(() => {}, []);
+  useEffect(() => {
+    if (typeof window !== 'undefined') {
+      localStorage.setItem('categoryId', +categoryId);
+    }
+  }, [categoryId]);
 
-  return <div>useCategory</div>;
-};
+  const changeCategoryId = useCallback((newCategoryId) => {
+    setCategoryId(+newCategoryId);
+  }, []);
 
-export default useCategory;
+  return {
+    categoryId: +categoryId,
+    changeCategoryId
+  };
+}
