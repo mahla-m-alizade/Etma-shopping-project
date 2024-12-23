@@ -1,0 +1,61 @@
+{
+  "env": {
+    "browser": true,
+    "es2021": true
+  },
+  "extends": ["plugin:react/recommended", "airbnb"],
+  "parser": "@babel/eslint-parser",
+  "parserOptions": {
+    "ecmaVersion": 6,
+    "babelOptions": {
+      "presets": ["@babel/preset-react"]
+    },
+    "requireConfigFile": false,
+    "ecmaFeatures": {
+      "jsx": true
+    },
+    "allowImportExportEverywhere": true,
+    "settings": {
+      "import/parsers": {
+        "espree": [".js", ".jsx"]
+      }
+    }
+  },
+  "plugins": ["react"],
+  "rules": {
+    "linebreak-style": "off",
+    "react/jsx-filename-extension": "off",
+    "comma-dangle": ["error", "never"],
+    "react/function-component-definition": "off",
+    "react/prop-types": "off",
+    "react/jsx-props-no-spreading": "off",
+    "no-plusplus": "off",
+    "max-len": "off",
+    "react/no-unstable-nested-components": "off", 
+    "no-use-before-define": "off", 
+    "react/jsx-no-duplicate-props": "off", 
+    "no-restricted-syntax": "off", 
+    "no-param-reassign": "off", 
+    "indent": "off", 
+    "react/jsx-indent": "off", 
+    "react/no-array-index-key": "off", 
+    "react/jsx-no-bind": "off", 
+    "no-underscore-dangle": "off", 
+    "radix": "off", 
+    "no-console": "off", 
+    "no-alert": "off", 
+    "no-nested-ternary": "off",
+    "no-unsafe-optional-chaining": "off",
+    "no-nonoctal-decimal-escape": "off",
+    "object-curly-newline": "off",
+    "operator-linebreak": "off",
+    "react/jsx-curly-newline": "off",
+    "implicit-arrow-linebreak": "off",
+    "function-paren-newline": "off",
+    "react/jsx-wrap-multilines": "off",
+    "react/jsx-one-expression-per-line": "off",
+    "no-confusing-arrow": "off",
+    
+    "import/no-unresolved": "off"
+  }
+}

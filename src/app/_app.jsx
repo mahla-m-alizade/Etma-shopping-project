@@ -1,4 +1,4 @@
-import LogoLoading from '@/components/loading/LogoLoading';
+import LogoLoading from '@/components/common/loading/LogoLoading';
 import { LoadingProvider } from '@/context/LoadingContext';
 import '../styles/globals.css';
 

@@ -1,5 +1,5 @@
 'use client';
-import ProductTable from '@/components/pages/product-list/ProductTable';
+import ProductTable from '@/components/base/pages/store/product-list/ProductTable';
 import { Button } from '@material-tailwind/react';
 import { useRouter } from 'next/navigation';
 

@@ -1,4 +1,4 @@
-import Services from '@/components/pages/services/Services';
+import Services from '@/components/base/pages/store/services/Services';
 
 export default function Home() {
   return (

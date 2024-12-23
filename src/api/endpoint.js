@@ -277,6 +277,10 @@ export const getProductSupplyRange = async ({
   return result;
 };
 
+export const handleProductSupplyRange = async () => {
+
+};
+
 export const getGeo = async ({ businessId }) => {
   const { result } = await post(
     `${process.env.NEXT_PUBLIC_API_URL}${getGeoUrl}`,

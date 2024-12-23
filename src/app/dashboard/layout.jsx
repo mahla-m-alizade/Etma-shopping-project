@@ -1,7 +1,6 @@
 'use client';
-import Header from '@/layout/dashboard/Header';
-import Sidebar from '@/layout/dashboard/Sidebar/index';
-import { Drawer } from '@material-tailwind/react';
+import Header from '@/components/base/layout/dashboard/Header';
+import Sidebar from '@/components/base/layout/dashboard/Sidebar/index';
 import { useState } from 'react';
 import { HiOutlineMenu } from 'react-icons/hi';
 const DefaultLayout = ({ children }) => {
@@ -21,20 +20,7 @@ const DefaultLayout = ({ children }) => {
         <div className="max-md:hidden">
           <Sidebar sidebarOpen={sidebarOpen} setSidebarOpen={setSidebarOpen} />
         </div>
-        <Drawer
-          open={isDrawerOpen}
-          onClose={closeDrawer}
-          placement="right"
-          className="bg-transparent md:hidden"
-          overlayProps={{
-            className: 'md:hidden z-[9999]'
-          }}
-        >
-          <Sidebar
-            sidebarOpen={isDrawerOpen}
-            setSidebarOpen={setIsDrawerOpen}
-          />
-        </Drawer>
+        <sidebarDrawer />
         <div className="relative flex flex-1 flex-col overflow-y-auto overflow-x-hidden bg-gray-100">
           <main>
             <div className="mx-auto max-w-screen-2xl p-4 md:p-6 2xl:p-10">

@@ -1,8 +1,8 @@
 'use client';
 import { getFilters } from '@/api/endpoint';
-import FilterProductDialog from '@/components/filters/FilterProductDialog';
-import FilterProductSection from '@/components/filters/FilterProductSection';
-import ProductList from '@/components/pages/products/ProductList';
+import ProductList from '@/components/base/pages/store/products/ProductList';
+import FilterProductDialog from '@/components/common/filters/FilterProductDialog';
+import FilterProductSection from '@/components/common/filters/FilterProductSection';
 import useFetchOnce from '@/hooks/useFetch';
 import { useCallback, useEffect, useState } from 'react';
 import { FaFilter } from 'react-icons/fa';
