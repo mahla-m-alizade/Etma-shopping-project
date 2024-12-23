@@ -1,4 +1,4 @@
-const categoryDrawer = ({ open, onClose }) => {
+const CategoryDrawer = ({ open, onClose }) => {
   return (
     <Drawer
       placement="bottom"
@@ -14,4 +14,4 @@ const categoryDrawer = ({ open, onClose }) => {
   );
 };
 
-export default categoryDrawer;
+export default CategoryDrawer;

@@ -4,9 +4,9 @@ import useFetchOnce from '@/hooks/useFetch';
 import ServiceCard from './ServiceCard';
 
 const Services = () => {
-  const { data: businessList } = useFetchOnce(getBusiness, {
-    businessId: null
-  });
+  const { data: businessList } = useFetchOnce(getBusiness, {});
+
+  console.log({ businessList });
 
   return (
     <div className="grid grid-cols-2 xl:grid-cols-4 justify-center items-center content-center gap-x-5 gap-y-5 md:gap-x-5 md:gap-y-5 md:grid-cols-3">
