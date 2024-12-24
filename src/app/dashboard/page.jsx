@@ -1,3 +1,4 @@
+'use client';
 import Link from 'next/link';
 import { FaCircleUser } from 'react-icons/fa6';
 import { IoCloseCircleSharp, IoSettingsOutline } from 'react-icons/io5';
@@ -60,7 +61,11 @@ const Dashboard = () => {
           <li key={item.id}>
             <Link
               href={item.link}
-              className={`inline-flex items-center px-4 py-3 rounded-lg ${!item.disabled && 'hover:text-gray-900 hover:bg-gray-100'}  bg-gray-50  w-full dark:bg-gray-800 dark:hover:bg-gray-700 dark:hover:text-white ${item.disabled && 'text-gray-400 cursor-not-allowed'}`}
+              className={`inline-flex items-center px-4 py-3 rounded-lg ${
+                !item.disabled && 'hover:text-gray-900 hover:bg-gray-100'
+              }  bg-gray-50  w-full dark:bg-gray-800 dark:hover:bg-gray-700 dark:hover:text-white ${
+                item.disabled && 'text-gray-400 cursor-not-allowed'
+              }`}
               aria-current="page"
             >
               {item.icon}

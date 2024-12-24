@@ -10,6 +10,7 @@ import { useMemo, useState } from 'react';
 import { MdDelete, MdEditSquare } from 'react-icons/md';
 import TableFooter from './table-footer';
 import useTable from './use-table';
+import Image from 'next/image';
 
 export default function ProductTable() {
   const [open, setOpen] = useState(false);
@@ -138,7 +139,7 @@ export default function ProductTable() {
                   <input type="checkbox" value={false} />
                 </td>
                 <td className="p-4">
-                  <img src={image} className="w-16 h-16" alt={title} />
+                  <Image src={image} className="w-16 h-16" alt={title} />
                 </td>
                 <td>{code}</td>
                 <td>{title}</td>

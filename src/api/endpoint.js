@@ -7,12 +7,14 @@ import {
   getProductBff,
   getProductPricingBff,
   getProductsBff,
+  handleFormBff,
   handleLoginBff,
   handleProductBff,
   handleProductPricingBff
 } from './bff';
 import { post } from './fetch';
 import {
+  getAddressUrl,
   getBusinessUrl,
   getCategoriesUrl,
   getFiltersUrl,
@@ -22,6 +24,10 @@ import {
   getProductSupplyRangeUrl,
   getProductsUrl,
   getProductUrl,
+  handleAddressUrl,
+  handleFormUrl,
+  handleProductPricingUrl,
+  handleProductSendingMethodUrl,
   handleProductUrl,
   handleSendMessageUrl
 } from './urls';
@@ -32,7 +38,7 @@ const LnID = 1;
 const commonKeys = {
   AppToken,
   actcode: 1,
-  LnID,
+  LnID
 };
 
 export const getBusiness = async ({ businessId }) => {
@@ -84,7 +90,7 @@ export const getFilters = async ({ categoryId, productId }) => {
     {
       ...commonKeys,
       CategoryID: categoryId,
-      ProductID: productId,
+      ProductID: productId
     },
     {
       Authorization: `${process.env.NEXT_PUBLIC_API_AUTH_TOKEN}`
@@ -101,7 +107,7 @@ export const handleForm = async ({ businessId }) => {
       ...commonKeys,
       AccountToken,
       BusinessID: businessId,
-      FormData: null,
+      FormData: null
     },
     {
       Authorization: `${process.env.NEXT_PUBLIC_API_AUTH_TOKEN}`
@@ -118,7 +124,7 @@ export const handleLogin = async ({ userId, typeMessage, deviceType }) => {
       ...commonKeys,
       UserID: userId || 0,
       TypeMessage: typeMessage || 1,
-      DeviceType: deviceType || 1,
+      DeviceType: deviceType || 1
     },
     {
       Authorization: `${process.env.NEXT_PUBLIC_API_AUTH_TOKEN}`
@@ -169,14 +175,14 @@ export const handleProduct = async (data = {}) => {
   return handleProductBff(result);
 };
 
-export const getProductPricing = async (data = {}) => {
+export const getProductPricing = async () => {
   const { result } = await post(
     `${process.env.NEXT_PUBLIC_API_URL}${getProductPricingUrl}`,
     {
       ...commonKeys,
       AccountToken,
       IsDeleted: 0,
-      Actcode: 1,
+      Actcode: 1
     },
     {
       Authorization: `${process.env.NEXT_PUBLIC_API_AUTH_TOKEN}`
@@ -186,14 +192,14 @@ export const getProductPricing = async (data = {}) => {
   return await getProductPricingBff(result);
 };
 
-export const handleProductPricing = async (data = {}) => {
+export const handleProductPricing = async () => {
   const result = await post(
     `${process.env.NEXT_PUBLIC_API_URL}${handleProductPricingUrl}`,
     {
       ...commonKeys,
       AccountToken,
       Actcode: 1,
-      FormData: null,
+      FormData: null
     },
     {
       Authorization: `${process.env.NEXT_PUBLIC_API_AUTH_TOKEN}`
@@ -203,36 +209,18 @@ export const handleProductPricing = async (data = {}) => {
   return handleProductPricingBff(result);
 };
 
-export const getProductSendingMethod = async ({ name, countryID, provinceID, cityID, placeID,
-  address, additionalAddress, zipCode, isDeleted,
-  idSelected }) => {
-  const { result } = await post(
-    `${process.env.NEXT_PUBLIC_API_URL}${getProductSendingMethodUrl}`,
-    {
-      ...commonKeys,
-      AccountToken,
-      Name: name,
-      CountryID: countryID,
-      ProvinceID: provinceID,
-      CityID: cityID,
-      PlaceID: placeID,
-      Address: address,
-      AdditionalAddress: additionalAddress,
-      ZipCode: zipCode,
-      IsDeleted: isDeleted,
-      IdSelected: idSelected,
-    },
-    {
-      headers: {
-        'Content-Type': 'application/json',
-        Authorization: `Basic ${process.env.NEXT_PUBLIC_API_AUTH_TOKEN}`,
-      },
-    }
-  );
-  return result;
-};
 
-export const handleProductSendingMethod = async ({ businessId, productId, sourceAddressID, sendingMethodID, periodSending, cost, supplyRangeID, isDeleted, formData }) => {
+export const handleProductSendingMethod = async ({
+  businessId,
+  productId,
+  sourceAddressID,
+  sendingMethodID,
+  periodSending,
+  cost,
+  supplyRangeID,
+  isDeleted,
+  formData
+}) => {
   const { result } = await post(
     `${process.env.NEXT_PUBLIC_API_URL}${handleProductSendingMethodUrl}`,
     {
@@ -246,20 +234,26 @@ export const handleProductSendingMethod = async ({ businessId, productId, source
       Cost: cost,
       SupplyRangeID: supplyRangeID,
       IsDeleted: isDeleted,
-      FormData: formData,
+      FormData: formData
     },
     {
       headers: {
         'Content-Type': 'application/json',
-        Authorization: `Basic ${process.env.NEXT_PUBLIC_API_AUTH_TOKEN}`,
-      },
+        Authorization: `Basic ${process.env.NEXT_PUBLIC_API_AUTH_TOKEN}`
+      }
     }
   );
   return result;
 };
 
 export const getProductSupplyRange = async ({
-  name, provinesArray, cityArray, paceArray, isDeleted, idSelected, }) => {
+  name,
+  provinesArray,
+  cityArray,
+  paceArray,
+  isDeleted,
+  idSelected
+}) => {
   const { result } = await post(
     `${process.env.NEXT_PUBLIC_API_URL}${getProductSupplyRangeUrl}`,
     {
@@ -270,16 +264,14 @@ export const getProductSupplyRange = async ({
       CityArray: cityArray,
       PlaceArray: paceArray,
       IsDeleted: isDeleted,
-      IdSelected: idSelected,
+      IdSelected: idSelected
     },
     { Authorization: `${process.env.NEXT_PUBLIC_API_AUTH_TOKEN}` }
   );
   return result;
 };
 
-export const handleProductSupplyRange = async () => {
-
-};
+export const handleProductSupplyRange = async () => { };
 
 export const getGeo = async ({ businessId }) => {
   const { result } = await post(
@@ -302,13 +294,13 @@ export const getAddress = async ({ idSelected, accountToken }) => {
     {
       ...commonKeys,
       IdSelected: idSelected,
-      AccountToken: accountToken,
+      AccountToken: accountToken
     },
     {
       headers: {
         'Content-Type': 'application/json',
-        Authorization: `Basic ${process.env.NEXT_PUBLIC_API_AUTH_TOKEN}`,
-      },
+        Authorization: `Basic ${process.env.NEXT_PUBLIC_API_AUTH_TOKEN}`
+      }
     }
   );
   return result;
@@ -321,15 +313,14 @@ export const handleAddress = async ({ }) => {
       ...commonKeys,
       AccountToken,
       ProductID: null,
-      IdSelected: null,
+      IdSelected: null
     },
     {
       headers: {
         'Content-Type': 'application/json',
-        Authorization: `Basic ${process.env.NEXT_PUBLIC_API_AUTH_TOKEN}`,
-      },
+        Authorization: `Basic ${process.env.NEXT_PUBLIC_API_AUTH_TOKEN}`
+      }
     }
   );
   return result;
 };
-

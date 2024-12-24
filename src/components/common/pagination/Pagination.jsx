@@ -3,7 +3,6 @@ import Link from 'next/link';
 const Pagination = ({
   pageIndex,
   pageCount,
-  handlePageIndex,
   handlePageIndex
 }) => {
   return (

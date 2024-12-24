@@ -1,4 +1,5 @@
 import Services from '@/components/base/pages/store/services/Services';
+import Image from 'next/image';
 
 export default function Home() {
   return (
@@ -8,7 +9,7 @@ export default function Home() {
       }}
       className="flex flex-col justify-center align-middle items-center min-h-screen"
     >
-      <img
+      <Image
         src="/images/logo/logo.png"
         alt="Logo"
         className="w-[150px] h-auto"

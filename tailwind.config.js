@@ -1,6 +1,4 @@
-import type { Config } from 'tailwindcss';
-
-const config: Config = {
+const config = {
   content: ['./src/**/**/*.{js,ts,jsx,tsx,mdx}'],
   theme: {
     extend: {
@@ -10,7 +8,7 @@ const config: Config = {
           'conic-gradient(from 180deg at 50% 50%, var(--tw-gradient-stops))'
       },
       colors: {
-        primary: '#27396B',
+        primary: '#27396B'
       },
       boxShadow: {
         card: 'rgba(0, 0, 0, 0.24) 0px 3px 8px;'

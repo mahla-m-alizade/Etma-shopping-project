@@ -123,14 +123,14 @@ const LoginModal = ({ isOpen, handleClose }) => {
         <Button
           variant="text"
           className="border-2 border-primary text-primary"
-          onClick={() => handleOpen(false)}
+          onClick={() => setOtpStep(false)}
         >
           بستن
         </Button>
         {!isOtpStep && (
           <Button
             className="bg-primary disabled:bg-gray-600"
-            onClick={() => handleSendCode(true)}
+            onClick={() => setOtpStep(true)}
             disabled={phone.length < 11}
             loading={loading}
           >

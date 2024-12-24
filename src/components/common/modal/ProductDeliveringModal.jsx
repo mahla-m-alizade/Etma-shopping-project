@@ -10,7 +10,10 @@ import { useFormik } from 'formik';
 import { useEffect, useState } from 'react';
 import * as Yup from 'yup';
 import TextInput from '../input/TextInput';
-import { getProductSupplyRange, handleProductSupplyRange } from '@/api/endpoint';
+import {
+  getProductSupplyRange,
+  handleProductSupplyRange
+} from '@/api/endpoint';
 
 const ProductDelivering = ({
   open,

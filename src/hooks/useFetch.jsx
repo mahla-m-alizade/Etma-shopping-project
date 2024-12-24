@@ -18,7 +18,6 @@ const useFetchOnce = (fetchFunction, params) => {
       } finally {
         setLoading(false);
       }
-      isMounted.current = true;
     };
 
     fetchData();

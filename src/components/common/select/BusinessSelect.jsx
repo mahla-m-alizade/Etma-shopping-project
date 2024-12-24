@@ -1,4 +1,5 @@
 import { getBusiness } from '@/api/endpoint';
+import useFetchOnce from '@/hooks/useFetch';
 import { useEffect } from 'react';
 
 const BusinessSelect = ({
@@ -8,7 +9,7 @@ const BusinessSelect = ({
   handleChangeValue,
   required
 }) => {
-  const { data: businessList } = useFetch(getBusiness);
+  const { data: businessList } = useFetchOnce(getBusiness);
 
   useEffect(() => {
     if (businessList.length && !value) {
@@ -36,7 +37,7 @@ const BusinessSelect = ({
             handleChangeValue(e.target.value);
           }}
         >
-          {businessList?.map(({ title, id }, index) => (
+          {businessList?.map(({ title, id }) => (
             <option value={id} key={id}>
               {title}
             </option>

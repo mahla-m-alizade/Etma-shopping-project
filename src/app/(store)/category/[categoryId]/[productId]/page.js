@@ -27,33 +27,55 @@ export default function Store() {
   const [hasFilterSeller, setHasFilterSeller] = useState(true);
 
   useEffect(() => {
-    const selectedIds = productListParam.filter(({ id }) => id !== 0).map(({ id }) => id);
-    const filteredSeller = product?.sellerDetail?.filter(({ ArrayParametrID: ArrayParameterID }) => {
-      const parsedArray = JSON.parse(ArrayParameterID);
-      if (!hasFilterSeller) return true;
-      if (selectedIds.length === 1) return parsedArray.includes(selectedIds[0]);
-      return parsedArray.every(val => selectedIds.includes(val));
-    });
+    const selectedIds = productListParam
+      .filter(({ id }) => id !== 0)
+      .map(({ id }) => id);
+    const filteredSeller = product?.sellerDetail?.filter(
+      ({ ArrayParametrID: ArrayParameterID }) => {
+        const parsedArray = JSON.parse(ArrayParameterID);
+        if (!hasFilterSeller) return true;
+        if (selectedIds.length === 1)
+          return parsedArray.includes(selectedIds[0]);
+        return parsedArray.every((val) => selectedIds.includes(val));
+      }
+    );
     setSellers(filteredSeller);
     setBestSellers(filteredSeller?.[0]);
-  }, [productListParam, product, hasFilterSeller])
+  }, [productListParam, product, hasFilterSeller]);
 
   return (
     <div className="w-11/12 md:w-9/12 mx-auto flex flex-col justify-center mt-4 md:mt-4 min-h-96">
       <div className="flex flex-col md:flex-row gap-4 mt-4">
         <div className="w-12/12 md:w-9/12">
-          <div className='w-12/12 flex flex-col md:flex-row gap-4'>
+          <div className="w-12/12 flex flex-col md:flex-row gap-4">
             <ProductGalleries main={product?.productMaster?.MainPhotoLink} />
             <div className="w-full md:w-8/12 flex flex-col gap-y-4">
               <Breadcrumb />
-              <ProductInfo name={product?.productMaster?.Name} id={product?.productMaster?.ID} />
+              <ProductInfo
+                name={product?.productMaster?.Name}
+                id={product?.productMaster?.ID}
+              />
               <ProductStatus isAvailable={product?.sellerDetail?.length} />
-              <ProductFilter product={product} productListParam={productListParam} handleFilter={(items) => setProductListParam(items)} />
+              <ProductFilter
+                product={product}
+                productListParam={productListParam}
+                handleFilter={(items) => setProductListParam(items)}
+              />
               <ProductDescription description={product?.productMaster?.Memo} />
             </div>
           </div>
-          <Sellers sellers={sellers} hasFilterSeller={hasFilterSeller} handleFilterSeller={() => setHasFilterSeller(prev => !prev)} />
-          <ProductTabs memo={product?.productMaster?.Memo} noneEffectiveParameter={isEffectiveInPriceProductParameter(product?.productParameter, false)} />
+          <Sellers
+            sellers={sellers}
+            hasFilterSeller={hasFilterSeller}
+            handleFilterSeller={() => setHasFilterSeller((prev) => !prev)}
+          />
+          <ProductTabs
+            memo={product?.productMaster?.Memo}
+            noneEffectiveParameter={isEffectiveInPriceProductParameter(
+              product?.productParameter,
+              false
+            )}
+          />
         </div>
         <BestSeller bestSeller={bestSeller} />
       </div>

@@ -7,43 +7,37 @@ import ProductPricingStep from '@/components/base/pages/store/addProduct/Product
 import Stepper from '@/components/common/stepper/Stepper';
 import StepperButtonContainer from '@/components/common/stepper/StepperButtonContainer';
 import { useParams } from 'next/navigation';
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { FaInfoCircle } from 'react-icons/fa';
 
 export default function Page() {
-  const { productId } = useParams();
   const [loading, setLoading] = useState(false);
-  const [registeredProductId, setRegisteredProductId] = useState(productId);
+  const [registeredProductId, setRegisteredProductId] = useState(null);
   const [registeredBusinessId, setRegisteredBusinessId] = useState(null);
   const [step, setStep] = useState(4);
+  const [productId, setProductId] = useState(null);
   const childRef = useRef(null);
-  const stepperConfig = [
-    {
-      step: 1,
-      title: 'مشخصات',
-      icon: <FaInfoCircle />
-    },
-    {
-      step: 2,
-      title: 'ویژگی',
-      icon: <FaInfoCircle />
-    },
-    {
-      step: 3,
-      title: 'قیمت گذاری',
-      icon: <FaInfoCircle />
-    },
-    {
-      step: 4,
-      title: 'روش ارسال',
-      icon: <FaInfoCircle />
+  const params = useParams();
+
+  // Ensure useParams is only used on the client
+  useEffect(() => {
+    if (params?.productId) {
+      setProductId(params.productId);
+      setRegisteredProductId(params.productId);
     }
+  }, []);
+
+  const stepperConfig = [
+    { step: 1, title: 'مشخصات', icon: <FaInfoCircle /> },
+    { step: 2, title: 'ویژگی', icon: <FaInfoCircle /> },
+    { step: 3, title: 'قیمت گذاری', icon: <FaInfoCircle /> },
+    { step: 4, title: 'روش ارسال', icon: <FaInfoCircle /> }
   ];
 
   const handleLoading = (value) => setLoading(value);
   const handleStep = (step) => setStep(step);
-  const handleProductId = (step) => setRegisteredProductId(step);
-  const handleBusinessId = (step) => setRegisteredBusinessId(step);
+  const handleBusinessId = (businessId) => setRegisteredBusinessId(businessId);
+
   const handleStepActions = (step) => {
     if (!childRef.current) {
       console.error('childRef is not available');
@@ -82,7 +76,7 @@ export default function Page() {
             <ProductDetailStep
               handleStep={handleStep}
               productId={registeredProductId}
-              handleProductId={handleProductId}
+              handleProductId={setRegisteredProductId}
               handleBusinessId={handleBusinessId}
               handleLoading={handleLoading}
               ref={childRef}

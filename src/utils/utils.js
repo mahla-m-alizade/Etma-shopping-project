@@ -1,8 +1,6 @@
 export function categorySlice(data, step, parentId) {
   return data?.filter(
-    (item) =>
-      item.step === step &&
-      item.parentId === parentId
+    (item) => item.step === step && item.parentId === parentId
   );
 }
 
@@ -22,7 +20,7 @@ export function replaceArrayValue(arr, newValue, oldValue) {
   if (!oldValue) {
     newArray.push(newValue);
   } else {
-    newArray.map((item) => item === oldValue ? newValue : item)
+    newArray.map((item) => (item === oldValue ? newValue : item));
   }
   return newArray;
 }
@@ -30,8 +28,8 @@ export function replaceArrayValue(arr, newValue, oldValue) {
 export const isEffectiveInPriceProductParameter = (filters, isEffective) => {
   return filters?.filter(
     ({ EffectiveInPrice }) => EffectiveInPrice === isEffective
-  )
-}
+  );
+};
 
 export const toggleValueByTypeInput = (value, currentValues, typeInput) => {
   let valuesArray = JSON.parse(currentValues);
@@ -66,7 +64,4 @@ export const toggleValueByTypeInput = (value, currentValues, typeInput) => {
     default:
       return currentValues;
   }
-}
-
-
-
+};

@@ -1,3 +1,5 @@
+import Image from "next/image";
+
 const ProductComment = () => {
   return (
     <div className="min-h-64">
@@ -27,7 +29,7 @@ const ProductComment = () => {
             <footer className="flex justify-between items-center mb-2">
               <div className="flex items-center">
                 <p className="inline-flex items-center mr-3 text-sm text-gray-900 dark:text-white font-semibold">
-                  <img
+                  <Image
                     className="mr-2 w-6 h-6 rounded-full"
                     src="https://flowbite.com/docs/images/people/profile-picture-2.jpg"
                     alt="احمد حسنی"
@@ -124,7 +126,7 @@ const ProductComment = () => {
             <footer className="flex justify-between items-center mb-2">
               <div className="flex items-center">
                 <p className="inline-flex items-center mr-3 text-sm text-gray-900 dark:text-white font-semibold">
-                  <img
+                  <Image
                     className="mr-2 w-6 h-6 rounded-full"
                     src="https://flowbite.com/docs/images/people/profile-picture-5.jpg"
                     alt="علیرضا"

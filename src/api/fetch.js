@@ -10,7 +10,10 @@ const apiConfig = (customHeaders, nextConfig) => ({
 
 export const request = async (url, config) => {
   try {
-    const { headers, nextConfig } = apiConfig(config.headers, config.nextConfig);
+    const { headers, nextConfig } = apiConfig(
+      config.headers,
+      config.nextConfig
+    );
     const response = await fetch(url, {
       ...nextConfig,
       method: config.method,
@@ -20,14 +23,16 @@ export const request = async (url, config) => {
     if (!response.ok) throw new Error(`HTTP error! status: ${response.status}`);
     return await response.json();
   } catch (error) {
-    console.error(`Fetch ${config.method} Error:`, error);
+    console.warn(`Fetch ${config.method} Error:`, error);
     throw error;
   }
 };
 
 export const get = (url, params = {}, headers, nextConfig) => {
   const queryString = Object.keys(params)
-    .map((key) => `${encodeURIComponent(key)}=${encodeURIComponent(params[key])}`)
+    .map(
+      (key) => `${encodeURIComponent(key)}=${encodeURIComponent(params[key])}`
+    )
     .join('&');
   return request(`${url}?${queryString}`, {
     method: 'GET',

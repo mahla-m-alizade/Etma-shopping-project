@@ -1,4 +1,5 @@
 import { useLoading } from '@/context/LoadingContext';
+import Image from 'next/image';
 
 const LogoLoading = () => {
   const { loading } = useLoading();
@@ -7,7 +8,7 @@ const LogoLoading = () => {
 
   return (
     <div className="fixed inset-0 flex items-center justify-center bg-white bg-opacity-90 z-[9999] animate-fadeInOut">
-      <img
+      <Image
         src="/images/logo/logo.png"
         alt="Logo"
         className="w-[150px] h-auto animate-spin"

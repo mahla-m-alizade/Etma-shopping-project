@@ -1,25 +1,23 @@
-
 export const getBusinessBff = async (data) => {
   // { ID, Datetime, Name, IconLink, Type, Link, IsDeleted }
-  return data?.map(
-    ({ Name, IconLink, Link, Type, Datetime, ID }) => {
-      return {
-        backGround: 'bg-primary',
-        imgSrc: IconLink || '/images/businessCard/phone.png',
-        title: Name || 'Unknown',
-        navigateTo: Link,
-        dateTime: Datetime,
-        id: ID,
-        name: Name,
-        type: Type
-      };
-    },
-  );
+  return data?.map(({ Name, IconLink, Link, Type, Datetime, ID }) => {
+    return {
+      backGround: 'bg-primary',
+      imgSrc: IconLink || '/images/businessCard/phone.png',
+      title: Name || 'Unknown',
+      navigateTo: Link,
+      dateTime: Datetime,
+      id: ID,
+      name: Name,
+      type: Type
+    };
+  });
 };
 
 export const getCategoriesBff = async (data) => {
   return data?.map(
-    ({ ID,
+    ({
+      ID,
       BusinessID,
       Datetime,
       IconLink,
@@ -28,7 +26,8 @@ export const getCategoriesBff = async (data) => {
       OrderBy,
       ParentID,
       ProfileFormID,
-      Step }) => {
+      Step
+    }) => {
       return {
         id: ID,
         businessId: BusinessID,
@@ -40,8 +39,8 @@ export const getCategoriesBff = async (data) => {
         parentId: ParentID,
         profileFormId: ProfileFormID,
         step: Step
-      }
-    },
+      };
+    }
   );
 };
 
@@ -49,30 +48,28 @@ export const getGroupsBff = async (data) => {
   return data.map(({ GroupDetail }) => {
     return {
       groupDetail: JSON.parse(GroupDetail) || []
-    }
-  })[0].groupDetail
+    };
+  })[0].groupDetail;
 };
 
 export const getFiltersBff = async (data) => {
-  return data?.map(
-    ({ ID, Title, SetDetail, SelectableValues, TypeInput }) => {
-      return {
-        id: ID,
-        title: Title || 'عنوان پیدا نشد',
-        selectableValues: JSON.parse(SelectableValues) || [],
-        setDetail: JSON.parse(SetDetail) || [],
-        typeInput: TypeInput,
-      }
-    },
-  );
+  return data?.map(({ ID, Title, SetDetail, SelectableValues, TypeInput }) => {
+    return {
+      id: ID,
+      title: Title || 'عنوان پیدا نشد',
+      selectableValues: JSON.parse(SelectableValues) || [],
+      setDetail: JSON.parse(SetDetail) || [],
+      typeInput: TypeInput
+    };
+  });
 };
 
 export const handleFormBff = async (data) => {
-  return data
+  return data;
 };
 
 export const handleLoginBff = async (data) => {
-  return data
+  return data;
 };
 
 export const getProductsBff = async (data) => {
@@ -94,7 +91,8 @@ export const getProductsBff = async (data) => {
       AccountSubmitID,
       MainPhotoLink,
       PriceMemu,
-      IsDeleted }) => {
+      IsDeleted
+    }) => {
       return {
         id: ID,
         dateTime: Datetime,
@@ -113,39 +111,34 @@ export const getProductsBff = async (data) => {
         mainPhoto: MainPhotoLink,
         price: PriceMemu,
         isDeleted: IsDeleted
-      }
-    },
+      };
+    }
   );
 };
 
 export const getProductBff = async (data) => {
   return data?.map(
-    ({
-      ProductMaster,
-      ProductParametr,
-      SallerDetail,
-      GroupDetail
-    }) => {
+    ({ ProductMaster, ProductParametr, SallerDetail, GroupDetail }) => {
       return {
         productMaster: JSON.parse(ProductMaster)[0],
         productParameter: JSON.parse(ProductParametr) || [],
         sellerDetail: JSON.parse(SallerDetail),
-        groupDetail: JSON.parse(GroupDetail),
-      }
-    },
+        groupDetail: JSON.parse(GroupDetail)
+      };
+    }
   )[0];
 };
 
 export const handleProductBff = async (data) => {
-  return data
+  return data;
 };
 
 export const handleProductPricingBff = async (data) => {
-  return data
+  return data;
 };
 
 export const getProductPricingBff = async (data) => {
-  return data
+  return data;
 };
 
 export const getProductSendingMethodBff = async (data) => {
@@ -166,23 +159,16 @@ export const handleProductSupplyRangeBff = async (data) => {
 
 export const getGeoBff = async (data) => {
   return data?.map(
-    ({
-      ID,
-      Datetime,
-      IsDeleted,
-      CountryID,
-      Name,
-      Tel_prefix
-    }) => {
+    ({ ID, Datetime, IsDeleted, CountryID, Name, Tel_prefix }) => {
       return {
         id: ID,
         dateTime: Datetime,
         isDeleted: IsDeleted,
         name: Name,
         countryID: CountryID,
-        telPrefix: Tel_prefix,
-      }
-    },
+        telPrefix: Tel_prefix
+      };
+    }
   );
 };
 

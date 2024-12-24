@@ -1,15 +1,19 @@
+'use client';
+
+import Image from 'next/image';
 import Link from 'next/link';
+import { usePathname } from 'next/navigation';
 import React, { useEffect, useRef, useState } from 'react';
 import { IoClose } from 'react-icons/io5';
 import SidebarLinkGroup from './SidebarLinkGroup';
 
 const Sidebar = ({ sidebarOpen, handleIsDrawerOpen }) => {
-  const { pathname } = location;
-
+  const pathname = usePathname();
   const trigger = useRef(null);
   const sidebar = useRef(null);
+  let localStorage = typeof window !== 'undefined' ? localStorage : null;
 
-  const storedSidebarExpanded = localStorage.getItem('sidebar-expanded');
+  const storedSidebarExpanded = localStorage?.getItem('sidebar-expanded');
   const [sidebarExpanded, setSidebarExpanded] = useState(
     storedSidebarExpanded === null ? false : storedSidebarExpanded === 'true'
   );
@@ -82,7 +86,7 @@ const Sidebar = ({ sidebarOpen, handleIsDrawerOpen }) => {
   });
 
   useEffect(() => {
-    localStorage.setItem('sidebar-expanded', sidebarExpanded.toString());
+    localStorage?.setItem('sidebar-expanded', sidebarExpanded.toString());
     if (sidebarExpanded) {
       document.querySelector('body')?.classList.add('sidebar-expanded');
     } else {
@@ -109,7 +113,7 @@ const Sidebar = ({ sidebarOpen, handleIsDrawerOpen }) => {
       <div className="no-scrollbar flex flex-col overflow-y-auto duration-300 ease-linear">
         <nav className="mt-5 py-1 px-2">
           <div className="h-24 w-24">
-            <img
+            <Image
               src="/images/logo/logo.png"
               alt="Logo"
               className="w-[150px] h-auto"

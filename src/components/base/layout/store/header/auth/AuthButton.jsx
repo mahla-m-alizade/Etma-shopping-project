@@ -6,17 +6,17 @@ import Link from 'next/link';
 import { useState } from 'react';
 import { HiOutlineUserCircle } from 'react-icons/hi';
 
+const handleSignOut = () => {
+  document.cookie = `tokens=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/`;
+  document.cookie = `authToken=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/`;
+  document.cookie = `sessionId=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/`;
+  document.cookie = `csrfToken=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/`;
+};
+
 const AuthButton = () => {
   const [openMenu, setOpenMenu] = useState(false);
   const [isOpen, setIsOpen] = useState(false);
   const isAuthenticated = useAuth();
-
-  const handleSignOut = () => {
-    document.cookie = `tokens=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/`;
-    document.cookie = `authToken=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/`;
-    document.cookie = `sessionId=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/`;
-    document.cookie = `csrfToken=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/`;
-  };
 
   return (
     <div className="w-full h-full flex max-sm:hidden gap-4">

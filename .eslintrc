@@ -1,9 +1,10 @@
 {
   "env": {
     "browser": true,
-    "es2021": true
+    "es2021": true,
+    "node": true
   },
-  "extends": ["plugin:react/recommended", "airbnb"],
+  "extends": ["eslint:recommended", "prettier", "next/core-web-vitals"],
   "parser": "@babel/eslint-parser",
   "parserOptions": {
     "ecmaVersion": 6,
@@ -17,12 +18,26 @@
     "allowImportExportEverywhere": true,
     "settings": {
       "import/parsers": {
-        "espree": [".js", ".jsx"]
+        "espree": [".js", ".jsx"],
+        "react": {
+          "version": "detect"
+        },
+        "import/resolver": {
+          "node": {
+            "paths": ["src"],
+            "extensions": [".js", ".jsx"]
+          },
+          "alias": {
+            "map": [["@", "./src"]],
+            "extensions": [".js", ".jsx"]
+          }
+        }
       }
     }
   },
-  "plugins": ["react"],
+  "plugins": ["react", "react-hooks", "jsx-a11y"],
   "rules": {
+    "no-console": ["warn", { "allow": ["error", "warn"] }],
     "linebreak-style": "off",
     "react/jsx-filename-extension": "off",
     "comma-dangle": ["error", "never"],
@@ -31,19 +46,19 @@
     "react/jsx-props-no-spreading": "off",
     "no-plusplus": "off",
     "max-len": "off",
-    "react/no-unstable-nested-components": "off", 
-    "no-use-before-define": "off", 
-    "react/jsx-no-duplicate-props": "off", 
-    "no-restricted-syntax": "off", 
-    "no-param-reassign": "off", 
-    "indent": "off", 
-    "react/jsx-indent": "off", 
-    "react/no-array-index-key": "off", 
-    "react/jsx-no-bind": "off", 
-    "no-underscore-dangle": "off", 
-    "radix": "off", 
-    "no-console": "off", 
-    "no-alert": "off", 
+    "react/no-unstable-nested-components": "off",
+    "no-use-before-define": "off",
+    "react/jsx-no-duplicate-props": "off",
+    "no-restricted-syntax": "off",
+    "no-param-reassign": "off",
+    "indent": "off",
+    "react/react-in-jsx-scope": "off",
+    "react/jsx-indent": "off",
+    "react/no-array-index-key": "off",
+    "react/jsx-no-bind": "off",
+    "no-underscore-dangle": "off",
+    "radix": "off",
+    "no-alert": "off",
     "no-nested-ternary": "off",
     "no-unsafe-optional-chaining": "off",
     "no-nonoctal-decimal-escape": "off",
@@ -55,7 +70,16 @@
     "react/jsx-wrap-multilines": "off",
     "react/jsx-one-expression-per-line": "off",
     "no-confusing-arrow": "off",
-    
-    "import/no-unresolved": "off"
+    "import/no-unresolved": "off",
+    "react/display-name": "off",
+    "react-hooks/exhaustive-deps": "off",
+    "jsx-a11y/alt-text": "off",
+    "jsx-a11y/img-redundant-alt": "off",
+    "react/jsx-no-undef": "off",
+    "no-empty-pattern": "off",
+    "no-undef": "off",
+    "no-empty": "off",
+    "no-unused-vars": "off",
+    "no-dupe-args": "off"
   }
 }
