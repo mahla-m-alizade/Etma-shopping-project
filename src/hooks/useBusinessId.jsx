@@ -11,11 +11,8 @@ export function useBusinessId() {
     })();
   }, []);
 
-  useEffect(() => {
-    localStorage?.setItem('businessId', +businessId);
-  }, [businessId]);
-
   const changeBusinessId = useCallback((newBusinessId) => {
+    localStorage?.setItem('businessId', +newBusinessId);
     setBusinessId(+newBusinessId);
   }, []);
 

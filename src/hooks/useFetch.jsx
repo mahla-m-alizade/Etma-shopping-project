@@ -1,11 +1,12 @@
-'use client'
+'use client';
 import { useLoading } from '@/context/LoadingContext';
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 
 const useFetchOnce = (fetchFunction, params) => {
   const [data, setData] = useState([]);
   const [error, setError] = useState(null);
   const { loading, setLoading } = useLoading();
+  const isNotMount = useRef(true);
 
   useEffect(() => {
     const fetchData = async () => {
@@ -17,13 +18,14 @@ const useFetchOnce = (fetchFunction, params) => {
       } catch (err) {
         setError(err);
       } finally {
+        isNotMount.current = false;
         setLoading(false);
       }
     };
-
-    fetchData();
-  }, []);
-
+    if (isNotMount.current && !params[0]) {
+      fetchData();
+    }
+  }, [params]);
   return { data, loading, error };
 };
 

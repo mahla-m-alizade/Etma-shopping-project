@@ -4,7 +4,7 @@ import ProductList from '@/components/base/pages/store/products/ProductList';
 import FilterProductDialog from '@/components/common/filters/FilterProductDialog';
 import FilterProductSection from '@/components/common/filters/FilterProductSection';
 import useFetchOnce from '@/hooks/useFetch';
-import { useCallback, useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { FaFilter } from 'react-icons/fa';
 
 export default function Products() {
@@ -25,13 +25,6 @@ export default function Products() {
     byPrice: false,
     BusinessID: 1
   });
-
-  useEffect(() => {
-    window.addEventListener('scroll', handleScroll);
-    return () => {
-      window.removeEventListener('scroll', handleScroll);
-    };
-  }, [handleScroll]);
 
   useEffect(() => {
     const handleResize = () => {
