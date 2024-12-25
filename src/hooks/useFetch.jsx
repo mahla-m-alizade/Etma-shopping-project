@@ -22,7 +22,7 @@ const useFetchOnce = (fetchFunction, params) => {
         setLoading(false);
       }
     };
-    if (isNotMount.current && !params[0]) {
+    if (isNotMount.current) {
       fetchData();
     }
   }, [params]);
