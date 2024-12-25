@@ -1,3 +1,4 @@
+'use client';
 import { getCategories } from '@/api/endpoint';
 import { useBusinessId } from '@/hooks/useBusinessId';
 import useFetchOnce from '@/hooks/useFetch';

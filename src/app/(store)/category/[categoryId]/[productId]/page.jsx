@@ -1,4 +1,3 @@
-'use client';
 import { getProduct } from '@/api/endpoint';
 import BestSeller from '@/components/base/pages/store/product/BestSeller';
 import ProductDescription from '@/components/base/pages/store/product/ProductDescription';

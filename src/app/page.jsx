@@ -1,4 +1,3 @@
-'use client';
 import Services from '@/components/base/pages/store/services/Services';
 import Image from 'next/image';
 

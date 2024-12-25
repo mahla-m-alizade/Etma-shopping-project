@@ -1,3 +1,4 @@
+'use client'
 import { useLoading } from '@/context/LoadingContext';
 import { useEffect, useState } from 'react';
 

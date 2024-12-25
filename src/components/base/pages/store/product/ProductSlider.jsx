@@ -1,3 +1,4 @@
+'use client';
 import ProductSliderItem from '@/components/base/pages/store/product/ProductSliderItem';
 import { useState } from 'react';
 import { Navigation, Pagination } from 'swiper/modules';

@@ -1,3 +1,4 @@
+'use client';
 import { useBusinessId } from '@/hooks/useBusinessId';
 import Image from 'next/image';
 import { useRouter } from 'next/navigation';

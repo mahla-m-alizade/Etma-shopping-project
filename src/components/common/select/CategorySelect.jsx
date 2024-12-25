@@ -1,3 +1,4 @@
+'use client';
 import { getCategories } from '@/api/endpoint';
 import useFetchOnce from '@/hooks/useFetch';
 import { categorySlice } from '@/utils/utils';

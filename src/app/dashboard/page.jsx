@@ -1,4 +1,3 @@
-'use client';
 import Link from 'next/link';
 import { FaCircleUser } from 'react-icons/fa6';
 import { IoCloseCircleSharp, IoSettingsOutline } from 'react-icons/io5';

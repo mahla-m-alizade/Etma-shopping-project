@@ -1,5 +1,4 @@
 'use client';
-
 import ProductDeliveringStep from '@/components/base/pages/store/addProduct/ProductDeliveringStep';
 import ProductDetailStep from '@/components/base/pages/store/addProduct/ProductDetailStep';
 import ProductFeatureStep from '@/components/base/pages/store/addProduct/ProductFeatureStep';

@@ -1,3 +1,4 @@
+'use client';
 import { getCategories } from '@/api/endpoint';
 import CategoryItem from '@/components/base/layout/common/category/CategoryListItem';
 import { useBusinessId } from '@/hooks/useBusinessId';
