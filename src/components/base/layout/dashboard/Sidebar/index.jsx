@@ -139,7 +139,7 @@ const Sidebar = ({ sidebarOpen, handleIsDrawerOpen }) => {
                         pathname === '/ui' || pathname.includes('ui')
                       }
                     >
-                      {(handleClick, open) => {
+                      {(handleClick, _) => {
                         return (
                           <React.Fragment>
                             <Link

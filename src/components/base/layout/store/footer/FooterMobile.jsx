@@ -12,7 +12,7 @@ import FooterManuItem from './footerMobile/FooterManuItem';
 
 const FooterMobile = () => {
   const router = useRouter();
-  const [isOpen, setIsOpen] = useState(false);
+  const [isOpen, setIsOpen] = useState('');
   const menuItems = [
     {
       id: 1,
@@ -59,7 +59,7 @@ const FooterMobile = () => {
   }, []);
 
   useEffect(() => {
-    if (open) {
+    if (isOpen !== '') {
       document.body.classList.add('overflow-hidden');
     } else {
       document.body.classList.remove('overflow-hidden');
@@ -67,7 +67,7 @@ const FooterMobile = () => {
     return () => {
       document.body.classList.remove('overflow-hidden');
     };
-  }, [open]);
+  }, [isOpen]);
 
   return (
     <div className="sm:hidden">

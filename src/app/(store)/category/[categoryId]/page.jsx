@@ -26,15 +26,6 @@ export default function Products() {
     BusinessID: 1
   });
 
-  const handleScroll = useCallback(() => {
-    if (
-      window.scrollY + window.innerHeight + 200 >=
-      document.body.scrollHeight
-    ) {
-      // Logic for handling scroll to bottom
-    }
-  }, []);
-
   useEffect(() => {
     window.addEventListener('scroll', handleScroll);
     return () => {

@@ -4,10 +4,10 @@ const useAuth = () => {
   const [isAuthenticated, setIsAuthenticated] = useState(false);
 
   useEffect(() => {
-    const cookieString = document.cookie;
-    const checkToken = () => {
+    const checkToken = async () => {
+      const cookieString = await document.cookie;
       try {
-        const cookieParts = cookieString.split('; ');
+        const cookieParts = cookieString?.split('; ');
         const tokenCookie = cookieParts.find((cookie) =>
           cookie.startsWith(`${'tokens'}=`)
         );
@@ -29,7 +29,7 @@ const useAuth = () => {
     };
 
     checkToken();
-  }, [cookieString]);
+  }, []);
 
   return isAuthenticated;
 };
