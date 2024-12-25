@@ -4,19 +4,18 @@ import { getCategories } from '@/api/endpoint';
 import { useCallback, useEffect, useState } from 'react';
 
 export function useCategoryId({ initialCategoryId }) {
-  let localStorage = typeof window !== 'undefined' ? localStorage : null;
-
   const [] = getCategories();
-  const [categoryId, setCategoryId] = useState(() => {
-    return typeof window !== 'undefined'
-      ? localStorage?.getItem('categoryId')
-      : initialCategoryId;
-  });
+  const [categoryId, setCategoryId] = useState('');
 
   useEffect(() => {
-    if (typeof window !== 'undefined') {
-      localStorage?.setItem('categoryId', +categoryId);
-    }
+    (async () => {
+      const categoryId = await localStorage?.getItem('categoryId');
+      setCategoryId(categoryId);
+    })();
+  }, []);
+
+  useEffect(() => {
+    localStorage?.setItem('categoryId', +categoryId);
   }, [categoryId]);
 
   const changeCategoryId = useCallback((newCategoryId) => {

@@ -5,15 +5,18 @@ import React, { createContext, useContext, useEffect, useState } from 'react';
 const BasketContext = createContext();
 
 export const BasketProvider = ({ children }) => {
-  let localStorage = typeof window !== 'undefined' ? localStorage : null;
+  const [basket, setBasket] = useState([]);
 
-  const [basket, setBasket] = useState(() => {
-    // Retrieve the basket from localStorage on initial load
-    const storedBasket = localStorage?.getItem('userBasket');
-    return storedBasket ? JSON.parse(storedBasket) : [];
-  });
+  useEffect(() => {
+    (async () => {
+      const storedBasket = JSON.parse(
+        await localStorage?.getItem('userBasket')
+      );
+      if (!storedBasket) return;
+      setBasket(storedBasket);
+    })();
+  }, []);
 
-  // Update localStorage whenever the basket state changes
   useEffect(() => {
     localStorage?.setItem('userBasket', JSON.stringify(basket));
   }, [basket]);

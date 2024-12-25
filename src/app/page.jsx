@@ -1,3 +1,4 @@
+'use client';
 import Services from '@/components/base/pages/store/services/Services';
 import Image from 'next/image';
 
@@ -12,6 +13,8 @@ export default function Home() {
       <Image
         src="/images/logo/logo.png"
         alt="Logo"
+        width={50}
+        height={50}
         className="w-[150px] h-auto"
       />
       <h1 className="text-primary text-center text-blue1 md:text-4xl pt-10 md:pt-4 font-bold text-xl md:mb-10 mb-10">
@@ -31,9 +34,9 @@ export default function Home() {
   );
 }
 
-export const metadata = {
-  title: {
-    template: '%s | محصولات ما',
-    default: 'محصولات ما'
-  }
-};
+// export const metadata = {
+//   title: {
+//     template: '%s | محصولات ما',
+//     default: 'محصولات ما'
+//   }
+// };

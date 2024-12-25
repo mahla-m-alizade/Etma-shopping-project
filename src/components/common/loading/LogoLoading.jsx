@@ -11,6 +11,8 @@ const LogoLoading = () => {
       <Image
         src="/images/logo/logo.png"
         alt="Logo"
+        width={50}
+        height={50}
         className="w-[150px] h-auto animate-spin"
       />
     </div>

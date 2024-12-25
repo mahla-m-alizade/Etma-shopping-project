@@ -11,12 +11,14 @@ const Sidebar = ({ sidebarOpen, handleIsDrawerOpen }) => {
   const pathname = usePathname();
   const trigger = useRef(null);
   const sidebar = useRef(null);
-  let localStorage = typeof window !== 'undefined' ? localStorage : null;
+  const [sidebarExpanded, setSidebarExpanded] = useState();
 
-  const storedSidebarExpanded = localStorage?.getItem('sidebar-expanded');
-  const [sidebarExpanded, setSidebarExpanded] = useState(
-    storedSidebarExpanded === null ? false : storedSidebarExpanded === 'true'
-  );
+  useEffect(() => {
+    const storedSidebarExpanded = localStorage?.getItem('sidebar-expanded');
+    setSidebarExpanded(
+      storedSidebarExpanded === null ? false : storedSidebarExpanded === 'true'
+    );
+  });
 
   const manuItems = [
     {
@@ -116,6 +118,8 @@ const Sidebar = ({ sidebarOpen, handleIsDrawerOpen }) => {
             <Image
               src="/images/logo/logo.png"
               alt="Logo"
+              width={50}
+              height={50}
               className="w-[150px] h-auto"
             />
             <h1 className="text-black text-center text-blue-1 md:text-4xl pt-10 md:pt-4 font-bold text-xl md:mb-10 mb-10">

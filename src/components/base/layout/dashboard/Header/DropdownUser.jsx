@@ -2,8 +2,11 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { useState } from 'react';
 import ClickOutside from '../ClickOutside';
+import dynamic from 'next/dynamic';
 
 const DropdownUser = () => {
+  const ClickOutside = dynamic(() => import('./ClickOutside'), { ssr: false });
+
   const [dropdownOpen, setDropdownOpen] = useState(false);
 
   return (

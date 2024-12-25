@@ -2,9 +2,9 @@ import { useEffect, useState } from 'react';
 
 const useAuth = () => {
   const [isAuthenticated, setIsAuthenticated] = useState(false);
-  const cookieString = document.cookie;
 
   useEffect(() => {
+    const cookieString = document.cookie;
     const checkToken = () => {
       try {
         const cookieParts = cookieString.split('; ');

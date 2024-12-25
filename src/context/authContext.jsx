@@ -8,7 +8,6 @@ const AuthContext = createContext();
 export const AuthProvider = ({ children }) => {
   const [isLoggedIn, setIsLoggedIn] = useState(false);
   const [error, setError] = useState(false);
-  let localStorage = typeof window !== 'undefined' ? localStorage : null;
   const [profile, setProfile] = useState({
     name: '',
     region: '',
@@ -17,11 +16,13 @@ export const AuthProvider = ({ children }) => {
   });
 
   useEffect(() => {
-    const token = localStorage?.getItem('token');
-    if (token) {
-      setIsLoggedIn(true);
-      getProfile();
-    }
+    (async () => {
+      const token = await localStorage?.getItem('token');
+      if (token) {
+        setIsLoggedIn(true);
+        getProfile();
+      }
+    })();
   }, []);
 
   const handleToken = async ({ phoneNumber, code }) => {

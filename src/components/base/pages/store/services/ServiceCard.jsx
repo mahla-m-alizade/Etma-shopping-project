@@ -7,8 +7,7 @@ const ServiceCard = ({ title, backGround, imgSrc, id }) => {
   const router = useRouter();
 
   const handleSelectedBusiness = () => {
-    const userAgent =
-      typeof navigator !== 'undefined' ? navigator.userAgent : '';
+    const userAgent = navigator.userAgent;
     const isMobile =
       /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(
         userAgent

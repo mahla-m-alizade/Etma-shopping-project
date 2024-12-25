@@ -3,16 +3,17 @@
 import { useCallback, useEffect, useState } from 'react';
 
 export function useBusinessId() {
-  let localStorage = typeof window !== 'undefined' ? localStorage : null;
-
-  const [businessId, setBusinessId] = useState(() => {
-    return typeof window !== 'undefined' && localStorage?.getItem('businessId');
-  });
+  const [businessId, setBusinessId] = useState('');
 
   useEffect(() => {
-    if (typeof window !== 'undefined') {
-      localStorage?.setItem('businessId', +businessId);
-    }
+    (async () => {
+      const businessId = await localStorage?.getItem('businessId');
+      setBusinessId(businessId);
+    })();
+  }, []);
+
+  useEffect(() => {
+    localStorage?.setItem('businessId', +businessId);
   }, [businessId]);
 
   const changeBusinessId = useCallback((newBusinessId) => {

@@ -14,9 +14,7 @@ const DarkModeSwitcher = () => {
           type="checkbox"
           value={false}
           onChange={() => {
-            if (typeof setColorMode === 'function') {
-              setColorMode(colorMode === 'light' ? 'dark' : 'light');
-            }
+            setColorMode(colorMode === 'light' ? 'dark' : 'light');
           }}
           className="dur absolute top-0 z-50 m-0 h-full w-full cursor-pointer opacity-0"
         />

@@ -8,7 +8,6 @@ import {
   Input,
   Typography
 } from '@material-tailwind/react';
-import { useState } from 'react';
 import { FaPhoneAlt } from 'react-icons/fa';
 import ReactOtpInput from 'react-otp-input';
 
@@ -34,24 +33,36 @@ const LoginModal = ({ isOpen, handleClose }) => {
     setLoading(false);
   };
 
+  import { useState } from 'react';
+
   const handleAuth = async () => {
-    setLoading(true);
-    const res = await handleLogin({
-      actcode: 3,
-      Mobile: phone,
-      Param: otp,
-      IdSelected: otpInfo.ID
-    });
-    setAuthInfo(res);
-    if (res.status) {
-      handleClose();
-      const tokenString = JSON.stringify({
-        AccountToken: res.requestBody.AccountToken,
-        AppToken: res.requestBody.AppToken
+    setLoading(true); // Assume setLoading is a state setter for showing a loading spinner
+
+    try {
+      const res = await handleLogin({
+        actcode: 3,
+        Mobile: phone,
+        Param: otp,
+        IdSelected: otpInfo.ID
       });
-      document.cookie = `tokens=${tokenString}; path=/; expires=Fri, 31 Dec 9999 23:59:59 GMT`;
+
+      setAuthInfo(res); // Assume setAuthInfo stores the response in state/context
+
+      if (res.status) {
+        handleClose();
+
+        const tokenString = JSON.stringify({
+          AccountToken: res.requestBody.AccountToken,
+          AppToken: res.requestBody.AppToken
+        });
+
+        document.cookie = `tokens=${tokenString}; path=/; expires=Fri, 31 Dec 9999 23:59:59 GMT`;
+      }
+    } catch (error) {
+      console.error('Error during authentication:', error);
+    } finally {
+      setLoading(false);
     }
-    setLoading(false);
   };
 
   return (

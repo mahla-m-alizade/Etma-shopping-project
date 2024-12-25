@@ -1,8 +1,9 @@
 import Link from 'next/link';
 import { useState } from 'react';
-import ClickOutside from '../ClickOutside';
 
 const DropdownNotification = () => {
+  const ClickOutside = dynamic(() => import('./ClickOutside'), { ssr: false });
+
   const [dropdownOpen, setDropdownOpen] = useState(false);
   const [notifying, setNotifying] = useState(true);
 

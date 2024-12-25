@@ -2,18 +2,17 @@
 import { useCallback, useEffect, useState } from 'react';
 
 export function useAddressId() {
-  let localStorage = typeof window !== 'undefined' ? localStorage : null;
-
-  const [addressId, setAddressId] = useState(() => {
-    return typeof window !== 'undefined'
-      ? localStorage?.getItem('addressId')
-      : initialAddressId;
-  });
+  const [addressId, setAddressId] = useState();
 
   useEffect(() => {
-    if (typeof window !== 'undefined') {
-      localStorage?.setItem('addressId', +addressId);
-    }
+    (async () => {
+      const addressId = await localStorage?.getItem('addressId');
+      setAddressId(addressId);
+    })();
+  }, []);
+
+  useEffect(() => {
+    localStorage?.setItem('addressId', +addressId);
   }, [addressId]);
 
   const changeAddressId = useCallback((newAddressId) => {
