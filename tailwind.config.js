@@ -1,5 +1,5 @@
 const config = {
-  content: ['./src/**/**/*.{js,ts,jsx,tsx,mdx}'],
+  content: ['./src/**/*.{js,ts,jsx,tsx,mdx}'],
   theme: {
     extend: {
       backgroundImage: {
@@ -11,7 +11,7 @@ const config = {
         primary: '#27396B'
       },
       boxShadow: {
-        card: 'rgba(0, 0, 0, 0.24) 0px 3px 8px;'
+        card: 'rgba(0, 0, 0, 0.24) 0px 3px 8px'
       },
       container: {
         center: true
@@ -108,6 +108,29 @@ const config = {
       }
     }
   },
-  plugins: []
+  plugins: [
+    function ({ addComponents }) {
+      addComponents({
+        '.dialog-backdrop': {
+          display: 'grid',
+          'place-items': 'center',
+          position: 'fixed',
+          top: 0,
+          left: 0,
+          width: '100vw',
+          height: '100vh',
+          backgroundColor: 'rgba(0, 0, 0, 0.6)',
+          backdropFilter: 'blur(4px)'
+        },
+        '.dialog-container': {
+          position: 'relative',
+          backgroundColor: '#ffffff',
+          margin: '1rem',
+          borderRadius: '0.5rem',
+          boxShadow: '0 20px 25px rgba(0, 0, 0, 0.1)'
+        }
+      });
+    }
+  ]
 };
 export default config;
