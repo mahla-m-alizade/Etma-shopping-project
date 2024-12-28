@@ -16,11 +16,15 @@ import { isEffectiveInPriceProductParameter } from '@/utils/utils';
 import { useParams } from 'next/navigation';
 import { useEffect, useState } from 'react';
 
+
+
 export default function Store() {
   const { productId } = useParams();
   const { businessId } = useBusinessId();
 
   const { data: product } = useFetchOnce(getProduct, { productId, businessId });
+  console.log(product);
+  
   const [productListParam, setProductListParam] = useState([]);
   const [sellers, setSellers] = useState([]);
   const [bestSeller, setBestSellers] = useState();
@@ -45,7 +49,7 @@ export default function Store() {
 
   return (
     <div className="w-11/12 md:w-9/12 mx-auto flex flex-col justify-center mt-4 md:mt-4 min-h-96">
-      <div className="flex flex-col md:flex-row gap-4 mt-4">
+      <div className="flex flex-col md:flex-row gap-4 mt-5">
         <div className="w-12/12 md:w-9/12">
           <div className="w-12/12 flex flex-col md:flex-row gap-4">
             <ProductGalleries main={product?.productMaster?.MainPhotoLink} />

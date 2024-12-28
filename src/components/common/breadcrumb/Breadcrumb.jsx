@@ -6,10 +6,13 @@ const Breadcrumb = () => {
     { title: 'فروش', icon: '/' },
     { title: 'پژو', icon: '/' }
   ];
+
+  console.log('routes.lenges=>' ,routes.length);
+  
   return (
-    <div className="w-12/12 md:w-3/12">
+    <div className={`w-12/12 md:w-${routes.length + 1}/12`}>
       <nav
-        className="flex justify-center sm:justify-start text-gray-700 rounded-lg dark:bg-gray-800"
+        className="flex justify-center sm:justify-start text-gray-300 rounded-lg "
         aria-label="Breadcrumb"
       >
         <ol className="inline-flex items-center space-x-1 md:space-x-2 rtl:space-x-reverse">
@@ -17,8 +20,10 @@ const Breadcrumb = () => {
             <li aria-current="page" key={title}>
               <Link href="/category/product">
                 <div className="flex items-center">
+                  <div className="text-gray-400">
                   {icon}
-                  <span className="ms-1 text-sm font-medium text-gray-500 md:ms-2 ">
+                  </div>
+                  <span className="ms-1 ml-1 text-sm font-medium text-gray-500 md:ms-2 ">
                     {title}
                   </span>
                 </div>
