@@ -1,13 +1,23 @@
-const ProductInfo = ({ name, id }) => {
+import ProductStatus from "./ProductStatus";
+
+const ProductInfo = ({ name, id, isAvailable }) => {
   return (
-    <div className="gap-4 sm:justify-start text-base">
+    <div className="gap-4  sm:justify-start text-base">
       <h1 className=" text-gray-800 text-center text-base md:text-1xl md:text-right">
         {name}
       </h1>
-      <p className="text-gray-600 sm:justify-start text-center md:text-right mt-4 text-sm">
-        کد محصول:
-        {id}
-      </p>
+      <hr className="mt-4" />
+      <div className="w-10/12 lg:w-6/12 flex flex-row  justify-between mt-4 text-center md:text-right  text-sm ">
+        <div className="flex flex-row justify-center md:justify-start gap-2 xs:text-xs">
+          <p className="text-gray-600 xs:text-xs">
+            کد محصول:
+          </p>
+          <p className="text-gray-600 xs:text-xs">
+            {id}
+          </p>
+        </div>
+        <ProductStatus isAvailable={isAvailable} />
+      </div>
     </div>
   );
 };

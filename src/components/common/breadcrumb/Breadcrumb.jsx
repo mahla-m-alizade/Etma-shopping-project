@@ -7,8 +7,6 @@ const Breadcrumb = () => {
     { title: 'پژو', icon: '/' }
   ];
 
-  console.log('routes.lenges=>' ,routes.length);
-  
   return (
     <div className={`w-12/12 md:w-${routes.length + 1}/12`}>
       <nav
@@ -20,10 +18,10 @@ const Breadcrumb = () => {
             <li aria-current="page" key={title}>
               <Link href="/category/product">
                 <div className="flex items-center">
-                  <div className="text-gray-400">
-                  {icon}
+                  <div className="text-gray-400" style={{ 'fontSize': '10px' }}>
+                    {icon}
                   </div>
-                  <span className="ms-1 ml-1 text-sm font-medium text-gray-500 md:ms-2 ">
+                  <span className="ms-1 ml-1 text-sm font-medium text-cyan-500 md:ms-2 ">
                     {title}
                   </span>
                 </div>

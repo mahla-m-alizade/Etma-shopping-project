@@ -46,7 +46,7 @@ const config = {
             container: {
               position: 'relative',
               bg: 'bg-white',
-              m: 'm-4',
+              m: 'm-2',
               borderRadius: 'rounded-lg',
               boxShadow: 'shadow-2xl',
               color: 'text-blue-gray-500',

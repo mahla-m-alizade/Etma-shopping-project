@@ -2,6 +2,7 @@
 import { getProduct } from '@/api/endpoint';
 import BestSeller from '@/components/base/pages/store/product/BestSeller';
 import ProductDescription from '@/components/base/pages/store/product/ProductDescription';
+import ProductDetailGrid from '@/components/base/pages/store/product/ProductDetailGrid';
 import ProductFilter from '@/components/base/pages/store/product/ProductFilter';
 import ProductGalleries from '@/components/base/pages/store/product/ProductGalleries';
 import ProductInfo from '@/components/base/pages/store/product/ProductInfo';
@@ -10,11 +11,13 @@ import ProductStatus from '@/components/base/pages/store/product/ProductStatus';
 import ProductTabs from '@/components/base/pages/store/product/ProductTabs';
 import Sellers from '@/components/base/pages/store/product/Sellers';
 import Breadcrumb from '@/components/common/breadcrumb/Breadcrumb';
+import RoutesMain from '@/components/common/RoutesMain/RoutesMain';
 import { useBusinessId } from '@/hooks/useBusinessId';
 import useFetchOnce from '@/hooks/useFetch';
 import { isEffectiveInPriceProductParameter } from '@/utils/utils';
 import { useParams } from 'next/navigation';
 import { useEffect, useState } from 'react';
+
 
 
 
@@ -47,25 +50,34 @@ export default function Store() {
     setBestSellers(filteredSeller?.[0]);
   }, [productListParam, product, hasFilterSeller]);
 
+
+
   return (
-    <div className="w-11/12 md:w-9/12 mx-auto flex flex-col justify-center mt-5 md:mt-6 min-h-96">
-      <div className="flex flex-col md:flex-row gap-4 mt-8">
-        <div className="w-12/12 md:w-9/12">
-          <div className="w-12/12 flex flex-col md:flex-row gap-4">
+    <div className="w-12/12  mx-4 flex flex-col justify-center mt-5 md:mt-6 min-h-96">
+      <RoutesMain />
+      <div className="flex flex-col lg:flex-row gap-4 mt-8">
+        <div className="w-12/12 lg:w-9/12">
+          <div className="w-12/12 flex flex-col lg:flex-row gap-4">
             <ProductGalleries main={product?.productMaster?.MainPhotoLink} />
-            <div className="w-full md:w-8/12 flex flex-col gap-y-4">
+            <div className="w-full lg:w-8/12 flex flex-col gap-y-4">
               <Breadcrumb />
               <ProductInfo
                 name={product?.productMaster?.Name}
                 id={product?.productMaster?.ID}
+                isAvailable={product?.sellerDetail?.length}
               />
-              <ProductStatus isAvailable={product?.sellerDetail?.length} />
+              {/* <ProductStatus isAvailable={product?.sellerDetail?.length} /> */}
               <ProductFilter
                 product={product}
                 productListParam={productListParam}
                 handleFilter={(items) => setProductListParam(items)}
               />
-              <ProductDescription description={product?.productMaster?.Memo} />
+              <ProductDetailGrid
+                noneEffectiveParameter={isEffectiveInPriceProductParameter(
+                  product?.productParameter,
+                  false
+                )} />
+              {/* <ProductDescription description={product?.productMaster?.Memo} /> */}
             </div>
           </div>
           <Sellers
@@ -75,6 +87,7 @@ export default function Store() {
           />
           <ProductTabs
             memo={product?.productMaster?.Memo}
+            description={product?.productMaster?.Memo}
             noneEffectiveParameter={isEffectiveInPriceProductParameter(
               product?.productParameter,
               false
