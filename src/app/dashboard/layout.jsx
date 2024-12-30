@@ -17,13 +17,13 @@ const DefaultLayout = ({ children }) => {
         className="text-black m-4 mb-0 cursor-pointer md:hidden self-end"
         onClick={openDrawer}
       />
-      <div className="flex h-screen overflow-x-hidden">
-        <div className="max-md:hidden">
+      <div className="flex h-screen  min-h-max overflow-x-hidden">
+        <div className="max-md:hidden h-full min-h-max">
           <Sidebar sidebarOpen={sidebarOpen} setSidebarOpen={setSidebarOpen} />
         </div>
         <SidebarDrawer />
-        <div className="relative flex flex-1 flex-col overflow-y-auto overflow-x-hidden bg-gray-100 h-full">
-          <main className='h-full'>
+        <div className="relative flex flex-1 flex-col overflow-y-auto overflow-x-hidden bg-gray-100 h-full min-h-max">
+          <main className="min-h-full">
             <div className="mx-auto max-w-screen-2xl p-4 md:px-2 mt-4 2xl:p-4 h-full">
               {children}
             </div>

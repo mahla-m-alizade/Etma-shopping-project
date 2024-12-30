@@ -1,0 +1,20 @@
+'use client';
+
+export default function Container({ children, title, headerActions }) {
+  return (
+    <div className="text-black flex flex-col h-full">
+      <div className="flex items-center justify-between">
+        <h1 className="font-bold text-2xl">{title}</h1>
+        <div className="flex space-x-3">
+          {headerActions &&
+            headerActions.map((action, index) => (
+              <div key={index}>{action}</div>
+            ))}
+        </div>
+      </div>
+      <div className="bg-white shadow-lg rounded-lg border border-gray-100 p-6 mt-6 flex-1 mb-10">
+        {children}
+      </div>
+    </div>
+  );
+}

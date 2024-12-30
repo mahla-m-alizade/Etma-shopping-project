@@ -1,25 +1,31 @@
 'use client';
+import Container from '@/components/base/pages/dashboard/container/container';
 import ProductTable2 from '@/components/base/pages/store/product-list/ProductTable2';
-import { Button } from '@material-tailwind/react';
 import { useRouter } from 'next/navigation';
 
-export default function Page() {
+export default function Page({ children, title }) {
   const router = useRouter();
 
+  const headerActions = [
+    <button
+      key="add-product"
+      className="bg-primary text-white px-3 py-2"
+      onClick={() => router.push('/dashboard/products/add-product')}
+    >
+      محصول جدید
+    </button>,
+    <button
+      key="view-products"
+      className="bg-secondary text-white px-3 py-2"
+      onClick={() => router.push('/dashboard/products')}
+    >
+      مشاهده محصولات
+    </button>
+  ];
+
   return (
-    <div className="text-black flex flex-col h-full">
-      <div className="flex items-center justify-between">
-        <h1 className="font-bold text-2xl">لیست محصولات</h1>
-        <Button
-          className="bg-primary"
-          onClick={() => router.push('/dashboard/products/add-product')}
-        >
-          محصول جدید
-        </Button>
-      </div>
-      <div className="bg-white shadow-lg rounded-lg border border-gray-100 p-6 mt-6 flex-1 mb-10">
-        <ProductTable2 />
-      </div>
-    </div>
+    <Container title="محصولات" headerActions={headerActions}>
+      <ProductTable2 />
+    </Container>
   );
 }

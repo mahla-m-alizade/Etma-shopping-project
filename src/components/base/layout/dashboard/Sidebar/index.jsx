@@ -26,7 +26,7 @@ const Sidebar = ({ sidebarOpen, handleIsDrawerOpen }) => {
         // },
         {
           title: 'آدرس ها',
-          target: 'dashboard/address'
+          target: '/dashboard/address'
         }
         // {
         //   title: 'تنظیمات',
@@ -39,7 +39,7 @@ const Sidebar = ({ sidebarOpen, handleIsDrawerOpen }) => {
       items: [
         {
           title: 'محصولات',
-          target: 'dashboard/products'
+          target: '/dashboard/products'
         },
         // {
         //   title: 'تنظیمات سامانه',
@@ -47,7 +47,7 @@ const Sidebar = ({ sidebarOpen, handleIsDrawerOpen }) => {
         // },
         {
           title: 'محدود های عرضه',
-          target: 'dashboard/setting'
+          target: '/dashboard/setting'
         }
       ]
     }
@@ -82,7 +82,7 @@ const Sidebar = ({ sidebarOpen, handleIsDrawerOpen }) => {
   return (
     <div
       ref={sidebar}
-      className={`absolute left-0 top-0 z-[9999] flex h-screen w-52 flex-col overflow-y-hidden bg-gray-700 duration-300 ease-linear dark:bg-box dark md:static translate-x-0 md:min-w-72 max-md:w- px-5 pt-6 ${
+      className={`shadow-md absolute left-0 top-0 z-[9999] flex h-full w-52 flex-col overflow-y-hidden bg-gray-900 duration-300 ease-linear md:static translate-x-0 md:min-w-72 max-md:w- px-5 pt-6 ${
         sidebarOpen ? 'translate-x-0' : '-translate-x-full'
       }`}
     >

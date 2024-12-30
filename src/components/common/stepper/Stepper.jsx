@@ -13,7 +13,7 @@ const Stepper = ({ stepperConfig, step: activeStep }) => {
             {icon}
             <div className="absolute -bottom-[2rem] w-max text-center">
               <h6
-                className={`block font-sans text-base antialiased font-semibold leading-relaxed tracking-normal  ${step < activeStep + 1 ? 'text-primary' : 'text-gray-400'}`}
+                className={`block text-base antialiased font-semibold leading-relaxed tracking-normal  ${step < activeStep + 1 ? 'text-primary' : 'text-gray-400'}`}
               >
                 {title}
               </h6>
