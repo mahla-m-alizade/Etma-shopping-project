@@ -1,129 +1,136 @@
-import { getProductPricing } from '@/api/endpoint';
-import DeliveryCard from '@/components/common/card/PricingCard';
-import PricingProductModal from '@/components/common/modal/PricingProductModal';
-import { Button, Spinner } from '@material-tailwind/react';
-import { forwardRef, useEffect, useImperativeHandle, useState } from 'react';
+import { getProduct, handleInsertEditProduct } from '@/api/endpoint';
+import FileUploaderInput from '@/components/common/input/FileUploaderInput';
+import TextInput from '@/components/common/input/TextInput';
+import BusinessSelect from '@/components/common/select/BusinessSelect';
+import CategorySelect from '@/components/common/select/CategorySelect';
+import ProductTypeSelect from '@/components/common/select/PorductTypeSelect';
+import TextField from '@/components/common/textField/TextField';
+import { useFormik } from 'formik';
+import { forwardRef, useEffect, useImperativeHandle } from 'react';
+import * as Yup from 'yup';
 
 const ProductDetailStep = forwardRef(
-  ({ handleLoading, productId, categoryID, businessId, handleStep }, ref) => {
-    const [open, setOpen] = useState(false);
-    const [loading, setLoading] = useState(false);
-    const [productPricing, setProductPricing] = useState([]);
-    const [priceId, setPriceId] = useState(null);
-
+  (
+    { handleLoading, productId, handleProductId, handleBusinessId, handleStep },
+    ref
+  ) => {
     useEffect(() => {
-      handleProductPricing(productId, businessId);
-    }, [productId, businessId]);
+      if (!productId) return;
+      (async () => {
+        const productData = await getProduct({ ProductID: productId });
+        formik.setValues(productData);
+      })();
+    }, [productId]);
 
-    const handleProductPricing = async (productId, businessId) => {
-      setLoading(true);
-      const result = await getProductPricing({
-        ProductId: productId || 14,
-        businessId: businessId || 1
-      });
-      setProductPricing(result);
-      setLoading(false);
-    };
-
-    const handleDeletePrice = () => {};
+    const formik = useFormik({
+      initialValues: {
+        businessID: '',
+        categoryID: '',
+        productType: '',
+        productName: '',
+        productMemo: '',
+        uploadedFile: null
+      },
+      validationSchema: Yup.object({
+        businessID: Yup.string().required('کسب و کار الزامی است'),
+        categoryID: Yup.string().required('دسته بندی الزامی است'),
+        productType: Yup.string().required('نوع الزامی است'),
+        productName: Yup.string().required('عنوان الزامی است'),
+        productMemo: Yup.string().required('توضیحات الزامی است')
+      }),
+      validateOnChange: false,
+      validateOnBlur: false,
+      onSubmit: async (values) => {
+        handleLoading(true);
+        try {
+          const res = await handleInsertEditProduct(values);
+          if (res?.error) {
+            formik.setFieldError('general', res.error.message);
+          } else {
+            formik.resetForm();
+            handleProductId(res.result[0].ProductID);
+            handleStep(2);
+          }
+        } catch (error) {
+          console.error('Error registering product:', error);
+        } finally {
+          handleLoading(false);
+        }
+      }
+    });
 
     useImperativeHandle(ref, () => ({
-      async handleInfo() {
-        handleStep(4);
-        handleLoading(true);
-      }
+      handleInfo: formik.handleSubmit
     }));
 
-    const handleOpen = (value) => {
-      setOpen(value);
-    };
+    const handleFileSelect = (file) =>
+      formik.setFieldValue('uploadedFile', file);
 
-    const handleRefetch = () => {
-      handleOpen(false);
-      handleProductPricing(productId, businessId);
-    };
     return (
-      <>
-        {loading ? (
-          <Spinner className="h-16 w-16 text-gray-900/50" />
-        ) : productPricing?.length > 0 ? (
-          <div className="flex flex-1 justify-center align-middle h-full w-full">
-            <div className="w-full h-full">
-              <>
-                <div className="flex items-center justify-between w-full flex-row mt-8">
-                  <div>
-                    <p className="text-base font-bold">قیمت های موجود</p>
-                  </div>
-                  <div>
-                    <Button
-                      className="inline-flex items-center px-3 py-2 text-sm font-medium text-center text-white bg-yellow-700 rounded-lg hover:bg-yellow-800 focus:ring-4 focus:outline-none focus:ring-yellow-300 :hover:bg-yellow-700 dark:focus:ring-yellow-800"
-                      onClick={() => {
-                        setOpen(true);
-                      }}
-                    >
-                      افزودن قیمت
-                    </Button>
-                  </div>
-                </div>
-                <div className="flex row gap-4 w-full h-full mt-8">
-                  {productPricing.map(
-                    (
-                      {
-                        OrginalPrice,
-                        Price,
-                        ArrayParametrID,
-                        AccountProductCode,
-                        Count,
-                        businessId,
-                        ID
-                      },
-                      index
-                    ) => (
-                      <DeliveryCard
-                        OrginalPrice={OrginalPrice}
-                        Price={Price}
-                        ArrayParametrID={ArrayParametrID}
-                        AccountProductCode={AccountProductCode}
-                        Count={Count}
-                        businessId={businessId}
-                        productId={productId}
-                        key={index}
-                        handleOpen={() => handleOpen(true)}
-                        handlePriceId={(value) => setPriceId(value)}
-                        priceId={ID}
-                      />
-                    )
-                  )}
-                </div>
-              </>
-            </div>
-          </div>
-        ) : (
-          <div className="flex-1 flex items-center">
-            <div className="w-full h-full">
-              <div className="h-full flex items-center flex-col justify-center">
-                <p className="text-base font-medium">
-                  برای این محصول قیمتی تعیین نکرده اید.
-                </p>
-                <Button
-                  className="inline-flex items-center px-3 py-2 text-sm font-medium text-center text-white bg-yellow-700 rounded-lg hover:bg-yellow-800 focus:ring-4 focus:outline-none focus:ring-yellow-300 :hover:bg-yellow-700 dark:focus:ring-yellow-800 mt-4"
-                  onClick={() => setOpen(true)}
-                >
-                  افزودن قیمت
-                </Button>
-              </div>
-            </div>
-          </div>
-        )}
-        <PricingProductModal
-          open={open}
-          handleRefetch={handleRefetch}
-          productId={productId}
-          categoryID={categoryID}
-          productPricing={productPricing?.filter(({ ID }) => ID === priceId)[0]}
-          handleOpen={(value) => handleOpen(value)}
-        />
-      </>
+      <div className="flex-1">
+        <div className="flex flex-1 justify-center align-middle h-full w-full">
+          <form
+            onSubmit={formik.handleSubmit}
+            className="flex-1 flex flex-col gap-y-4 mx-28"
+          >
+            {formik.errors.general && (
+              <p className="text-red-500 text-xs">{formik.errors.general}</p>
+            )}
+            <BusinessSelect
+              title="کسب و کار"
+              value={formik.values.businessID}
+              handleChangeValue={(value) => {
+                formik.setFieldValue('businessID', value);
+                handleBusinessId(value);
+              }}
+              error={formik.errors.businessID}
+              required
+            />
+            <CategorySelect
+              title="دسته بندی"
+              error={formik.errors.categoryID}
+              id={formik.values.categoryID}
+              businessID={formik.values.businessID}
+              handleChangeValue={(value) =>
+                formik.setFieldValue('categoryID', value)
+              }
+              required
+            />
+            <ProductTypeSelect
+              title="نوع"
+              value={formik.values.productType}
+              error={formik.errors.productType}
+              handleChangeValue={(value) =>
+                formik.setFieldValue('productType', value)
+              }
+              required
+            />
+            <TextInput
+              title="عنوان"
+              value={formik.values.productName}
+              error={formik.errors.productName}
+              handleChangeValue={(value) =>
+                formik.setFieldValue('productName', value)
+              }
+              required
+            />
+            <TextField
+              title="توضیحات"
+              value={formik.values.productMemo}
+              error={formik.errors.productMemo}
+              handleChangeValue={(value) =>
+                formik.setFieldValue('productMemo', value)
+              }
+              required
+            />
+            <FileUploaderInput
+              onFileSelect={handleFileSelect}
+              title="تصاویر محصولات"
+              required
+            />
+          </form>
+        </div>
+      </div>
     );
   }
 );

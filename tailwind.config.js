@@ -109,6 +109,7 @@ const config = {
     }
   },
   plugins: [
+    require('@tailwindcss/forms'),
     function ({ addComponents }) {
       addComponents({
         '.dialog-backdrop': {
@@ -130,7 +131,7 @@ const config = {
           boxShadow: '0 20px 25px rgba(0, 0, 0, 0.1)'
         }
       });
-    }
+    },
   ]
 };
 export default config;

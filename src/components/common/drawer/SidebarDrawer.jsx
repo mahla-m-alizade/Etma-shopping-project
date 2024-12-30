@@ -1,11 +1,11 @@
 import Sidebar from '@/components/base/layout/dashboard/Sidebar/index';
-import Drawer from '../Drawer';
+import Drawer from './Drawer';
 
-const sidebarDrawer = ({ isDrawerOpen, handleIsDrawerOpen }) => {
+const SidebarDrawer = ({ isDrawerOpen, handleIsDrawerOpen }) => {
   return (
     <Drawer
       open={isDrawerOpen}
-      onClose={closeDrawer}
+      // onClose={closeDrawer}
       placement="right"
       className="bg-transparent md:hidden"
       overlayProps={{
@@ -20,4 +20,4 @@ const sidebarDrawer = ({ isDrawerOpen, handleIsDrawerOpen }) => {
   );
 };
 
-export default sidebarDrawer;
+export default SidebarDrawer;

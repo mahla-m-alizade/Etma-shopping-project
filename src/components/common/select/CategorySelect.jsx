@@ -1,5 +1,6 @@
 'use client';
 import { getCategories } from '@/api/endpoint';
+import { useBusinessId } from '@/hooks/useBusinessId';
 import useFetchOnce from '@/hooks/useFetch';
 import { categorySlice } from '@/utils/utils';
 import { Input } from '@material-tailwind/react';
@@ -49,7 +50,7 @@ const CategorySelect = ({ title, id, error, handleChangeValue, required }) => {
           <Input
             className="rounded border appearance-none border-gray-200 focus:outline-none focus:border-primary text-gray-600 w-full read-only px-9"
             value={
-              categoryList.filter((category) => category.id === id)[0]?.title ||
+              categoryList?.filter((category) => category.id === id)[0]?.title ||
               ''
             }
             icon={

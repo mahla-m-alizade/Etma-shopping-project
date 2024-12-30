@@ -12,34 +12,26 @@ const Sidebar = ({ sidebarOpen, handleIsDrawerOpen }) => {
   const trigger = useRef(null);
   const sidebar = useRef(null);
   const [sidebarExpanded, setSidebarExpanded] = useState();
-
-  useEffect(() => {
-    const storedSidebarExpanded = localStorage?.getItem('sidebar-expanded');
-    setSidebarExpanded(
-      storedSidebarExpanded === null ? false : storedSidebarExpanded === 'true'
-    );
-  });
-
   const manuItems = [
     {
       title: 'پنل کاربری',
       items: [
-        {
-          title: 'سفارشات',
-          target: 'dashboard/orders'
-        },
-        {
-          title: 'کیف پول',
-          target: 'dashboard/credit'
-        },
+        // {
+        //   title: 'سفارشات',
+        //   target: 'dashboard/orders'
+        // },
+        // {
+        //   title: 'کیف پول',
+        //   target: 'dashboard/credit'
+        // },
         {
           title: 'آدرس ها',
           target: 'dashboard/address'
-        },
-        {
-          title: 'تنظیمات',
-          target: 'dashboard/setting'
         }
+        // {
+        //   title: 'تنظیمات',
+        //   target: 'dashboard/setting'
+        // }
       ]
     },
     {
@@ -49,10 +41,10 @@ const Sidebar = ({ sidebarOpen, handleIsDrawerOpen }) => {
           title: 'محصولات',
           target: 'dashboard/products'
         },
-        {
-          title: 'تنظیمات سامانه',
-          target: 'dashboard/setting-panel'
-        },
+        // {
+        //   title: 'تنظیمات سامانه',
+        //   target: 'dashboard/setting-panel'
+        // },
         {
           title: 'محدود های عرضه',
           target: 'dashboard/setting'
@@ -85,21 +77,12 @@ const Sidebar = ({ sidebarOpen, handleIsDrawerOpen }) => {
     };
     document.addEventListener('keydown', keyHandler);
     return () => document.removeEventListener('keydown', keyHandler);
-  });
-
-  useEffect(() => {
-    localStorage?.setItem('sidebar-expanded', sidebarExpanded.toString());
-    if (sidebarExpanded) {
-      document.querySelector('body')?.classList.add('sidebar-expanded');
-    } else {
-      document.querySelector('body')?.classList.remove('sidebar-expanded');
-    }
-  }, [sidebarExpanded]);
+  }, []);
 
   return (
     <div
       ref={sidebar}
-      className={`absolute left-0 top-0 z-[9999] flex h-screen w-52 flex-col overflow-y-hidden bg-gray-700 duration-300 ease-linear dark:bg-box dark md:static translate-x-0 md:min-w-72 max-md:w- px-5 pt-24 ${
+      className={`absolute left-0 top-0 z-[9999] flex h-screen w-52 flex-col overflow-y-hidden bg-gray-700 duration-300 ease-linear dark:bg-box dark md:static translate-x-0 md:min-w-72 max-md:w- px-5 pt-6 ${
         sidebarOpen ? 'translate-x-0' : '-translate-x-full'
       }`}
     >
@@ -114,22 +97,24 @@ const Sidebar = ({ sidebarOpen, handleIsDrawerOpen }) => {
       </button>
       <div className="no-scrollbar flex flex-col overflow-y-auto duration-300 ease-linear">
         <nav className="mt-5 py-1 px-2">
-          <div className="h-24 w-24">
-            <Image
-              src="/images/logo/logo.png"
-              alt="Logo"
-              width={50}
-              height={50}
-              className="w-[150px] h-auto"
-            />
-            <h1 className="text-black text-center text-blue-1 md:text-4xl pt-10 md:pt-4 font-bold text-xl md:mb-10 mb-10">
+          <div className="h-auto text-center mb-8">
+            <div className="h-24 w-24 mx-auto">
+              <Image
+                src="/images/logo/logo.png"
+                alt="Logo"
+                width={50}
+                height={50}
+                className="w-[150px] h-auto"
+              />
+            </div>
+            <h2 className="text-white text-center text-blue-1 md:text-2xl pt-10 md:pt-4 font-bold text-xl">
               پنل کاربری اتما
-            </h1>
+            </h2>
           </div>
           <div className="flex flex-col gap-4">
             {manuItems.map(({ title, items }) => (
               <div key={title}>
-                <h3 className="mb-4 ml-2 py-1 px-2 font-semibold text-base bg-gray-600">
+                <h3 className="mx-1 py-2 px-4 font-bold text-base bg-gray-600 text-white rounded-md">
                   {title}
                 </h3>
                 {items.map(({ title, target }) => (

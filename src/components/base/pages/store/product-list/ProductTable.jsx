@@ -1,10 +1,10 @@
 'use client';
+import Image from 'next/image';
 import Link from 'next/link';
 import { useMemo, useState } from 'react';
 import { MdDelete, MdEditSquare } from 'react-icons/md';
 import TableFooter from './table-footer';
 import useTable from './use-table';
-import Image from 'next/image';
 
 export default function ProductTable() {
   const [page, setPage] = useState(1);
@@ -125,7 +125,12 @@ export default function ProductTable() {
                 className="text-center border border-gray-200 px-4 text-sm"
               >
                 <td className="p-1 w-20 text-center">
-                  <Image src={image} className="w-8 h-8" />
+                  <Image
+                    src={image}
+                    className="w-8 h-8"
+                    width={50}
+                    height={50}
+                  />
                 </td>
                 <td className="text-right w-20">{code}</td>
                 <td className="text-right">{title}</td>

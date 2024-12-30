@@ -1,3 +1,5 @@
+import Drawer from "./Drawer";
+
 const CategoryDrawer = ({ open, onClose }) => {
   return (
     <Drawer

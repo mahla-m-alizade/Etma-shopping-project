@@ -1,94 +1,103 @@
-import Link from 'next/link';
-import { FaCircleUser } from 'react-icons/fa6';
-import { IoCloseCircleSharp, IoSettingsOutline } from 'react-icons/io5';
-import { MdSupportAgent } from 'react-icons/md';
-import { RxDashboard } from 'react-icons/rx';
-
 const Dashboard = () => {
-  const dashboardShortcut = [
-    {
-      id: 1,
-      link: '#',
-      icon: (
-        <FaCircleUser className="w-4 h-4 me-2 text-gray-500 dark:text-gray-400" />
-      ),
-      title: 'Profile',
-      disabled: false
-    },
-    {
-      id: 2,
-      link: '#',
-      icon: (
-        <RxDashboard className="w-4 h-4 me-2 text-gray-500 dark:text-gray-400" />
-      ),
-      title: 'Dashboard',
-      disabled: false
-    },
-    {
-      id: 3,
-      link: '#',
-      icon: (
-        <IoSettingsOutline className="w-4 h-4 me-2 text-gray-500 dark:text-gray-400" />
-      ),
-      title: 'Setting',
-      disabled: false
-    },
-    {
-      id: 4,
-      link: '#',
-      icon: (
-        <MdSupportAgent className="w-4 h-4 me-2 text-gray-500 dark:text-gray-400" />
-      ),
-      title: 'Contact',
-      disabled: false
-    },
-    {
-      id: 5,
-      link: '#',
-      icon: (
-        <IoCloseCircleSharp className="w-4 h-4 me-2 text-gray-400 dark:text-gray-400" />
-      ),
-      title: 'Disabled',
-      disabled: true
-    }
-  ];
-
   return (
-    <div className="md:flex">
-      <ul className="flex-column space-y space-y-4 text-sm font-medium text-gray-500 dark:text-gray-400 md:me-4 mb-4 md:mb-0">
-        {dashboardShortcut.map((item) => (
-          <li key={item.id}>
-            <Link
-              href={item.link}
-              className={`inline-flex items-center px-4 py-3 rounded-lg ${
-                !item.disabled && 'hover:text-gray-900 hover:bg-gray-100'
-              }  bg-gray-50  w-full dark:bg-gray-800 dark:hover:bg-gray-700 dark:hover:text-white ${
-                item.disabled && 'text-gray-400 cursor-not-allowed'
-              }`}
-              aria-current="page"
-            >
-              {item.icon}
-              {item.title}
-            </Link>
-          </li>
-        ))}
-      </ul>
-
-      <div className="p-6 bg-gray-50 text-medium text-gray-500 dark:text-gray-400 dark:bg-gray-800 rounded-lg w-full">
-        <h3 className="text-lg font-bold text-gray-900 dark:text-white mb-2">
-          Profile Tab
-        </h3>
-        <p className="mb-2">
-          This is some placeholder content the Profile tab associated content,
-          clicking another tab will toggle the visibility of this one for the
-          next.
-        </p>
-        <p>
-          The tab JavaScript swaps classes to control the content visibility and
-          styling.
-        </p>
+    <>
+      <div className="flex flex-row gap-4 mb-10">
+        <h2 className="leading-2 text-gray-900">
+          علیرضا بابائی عزیز به اتما خوش آمدید.
+        </h2>
       </div>
-    </div>
+      {/* <div className="flex flex-row gap-4">
+        <div className="overflow-hidden rounded-lg bg-gray-200 w-full border-1 shadow-sm">
+          <div className="py-4 px-10 sm:px-6 flex flex-row justify-between">
+            <div className="flex-1 flex align-middle items-center">
+              <h3 className="text-base font-semibold leading-6 text-gray-900">
+                موجودی کیف پول شما: 10000 تومان
+              </h3>
+            </div>
+            <div className="px-4 py-4 sm:px-6">
+              <button
+                type="button"
+                className="rounded-md bg-indigo-50 px-3.5 py-2.5 text-sm font-semibold text-indigo-600 shadow-sm hover:bg-indigo-100"
+              >
+                افزایش موجودی
+              </button>
+            </div>
+          </div>
+        </div>
+      </div> */}
+      <div className="p-8 px-10 bg-white shadow-lg rounded-lg border border-gray-100 mt-4 w-4/12">
+        <div className="flex flex-row">
+          <div className="flex-1">
+            <h2>سفارش‌های من</h2>
+          </div>
+        </div>
+        <div className="flex flex-col gap-4 mt-4">
+          <div className="overflow-hidden w-full">
+            <h3 className="text-base font-semibold leading-6 text-gray-900">
+              سفارشات شما: 10000 تومان
+            </h3>
+          </div>
+          <div className="overflow-hidden w-full">
+            <h3 className="text-base font-semibold leading-6 text-gray-900">
+              سفارشات شما: 10000 تومان
+            </h3>
+          </div>
+          <div className="overflow-hidden w-full">
+            <h3 className="text-base font-semibold leading-6 text-gray-900">
+              سفارشات شما: 10000 تومان
+            </h3>
+          </div>
+        </div>
+      </div>
+      <div className="p-8 px-10 bg-white shadow-lg rounded-lg border border-gray-100 mt-4 w-4/12">
+        <div className="flex flex-row">
+          <div className="flex-1">
+            <h2>سفارش‌های من</h2>
+          </div>
+        </div>
+        <div className="flex flex-col gap-4 mt-4">
+          <div className="overflow-hidden w-full">
+            <h3 className="text-base font-semibold leading-6 text-gray-900">
+              سفارشات شما: 10000 تومان
+            </h3>
+          </div>
+          <div className="overflow-hidden w-full">
+            <h3 className="text-base font-semibold leading-6 text-gray-900">
+              سفارشات شما: 10000 تومان
+            </h3>
+          </div>
+          <div className="overflow-hidden w-full">
+            <h3 className="text-base font-semibold leading-6 text-gray-900">
+              سفارشات شما: 10000 تومان
+            </h3>
+          </div>
+        </div>
+      </div>
+      <div className="p-8 px-10 bg-white shadow-lg rounded-lg border border-gray-100 mt-4 w-4/12">
+        <div className="flex flex-row">
+          <div className="flex-1">
+            <h2>سفارش‌های من</h2>
+          </div>
+        </div>
+        <div className="flex flex-col gap-4 mt-4">
+          <div className="overflow-hidden w-full">
+            <h3 className="text-base font-semibold leading-6 text-gray-900">
+              سفارشات شما: 10000 تومان
+            </h3>
+          </div>
+          <div className="overflow-hidden w-full">
+            <h3 className="text-base font-semibold leading-6 text-gray-900">
+              سفارشات شما: 10000 تومان
+            </h3>
+          </div>
+          <div className="overflow-hidden w-full">
+            <h3 className="text-base font-semibold leading-6 text-gray-900">
+              سفارشات شما: 10000 تومان
+            </h3>
+          </div>
+        </div>
+      </div>
+    </>
   );
 };
 

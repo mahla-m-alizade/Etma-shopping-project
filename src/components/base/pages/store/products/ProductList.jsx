@@ -18,6 +18,7 @@ const ProductList = ({
     province,
     city
   },
+  isFilterProductDialogOpen,
   filters
 }) => {
   const { categoryId } = useParams();
@@ -38,7 +39,9 @@ const ProductList = ({
   });
 
   return (
-    <div className="mt-6 md:mt-0 grid gap-x-6 gap-y-10 grid-cols-2 sm:grid-cols-2 md:grid-cols-4 xl:gap-x-8">
+    <div
+      className={`mt-6 md:mt-0 grid gap-x-6 gap-y-10 grid-cols-2 sm:grid-cols-2 ${isFilterProductDialogOpen ? 'md:grid-cols-5' : 'md:grid-cols-6'}  xl:gap-x-8`}
+    >
       {productList
         ?.sort((a, b) =>
           filters.byPrice ? a.price - b.price : b.price - a.price

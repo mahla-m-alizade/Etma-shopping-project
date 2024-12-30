@@ -65,25 +65,30 @@ export default function Products() {
             </div>
           </div>
           <section aria-labelledby="products-heading" className="md:pt-6 pt-1">
-            <div className="grid grid-cols-1 gap-x-8 gap-y-10 md:grid-cols-4">
-              {isFilterProductDialogOpen && (
-                <FilterProductSection
-                  productListParam={productListParam}
-                  handleProductListParam={(key, value) =>
-                    setProductListParam((prev) => ({
-                      ...prev,
-                      [key]: value
-                    }))
-                  }
-                  filters={filters}
-                />
-              )}
-              <div className="md:col-span-3">
+            <div className="flex flex-row gap-8">
+              <div
+                className={`w-3/12 ${!isFilterProductDialogOpen && 'hidden'}`}
+              >
+                {isFilterProductDialogOpen && (
+                  <FilterProductSection
+                    productListParam={productListParam}
+                    handleProductListParam={(key, value) =>
+                      setProductListParam((prev) => ({
+                        ...prev,
+                        [key]: value
+                      }))
+                    }
+                    filters={filters}
+                  />
+                )}
+              </div>
+              <div className="flex-1">
                 <div className="bg-white">
                   <div className="mx-auto">
                     <ProductList
                       productListParam={productListParam}
                       filters={filters}
+                      isFilterProductDialogOpen={isFilterProductDialogOpen}
                     />
                   </div>
                 </div>

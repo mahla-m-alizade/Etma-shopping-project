@@ -1,4 +1,4 @@
-import Modal from './Modal';
+import Modal from "../modal/Modal";
 
 const Drawer = ({ title, isOpen, handleOpen, children }) => {
   return (

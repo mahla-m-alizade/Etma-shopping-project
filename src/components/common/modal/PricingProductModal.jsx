@@ -12,6 +12,7 @@ import { useEffect, useState } from 'react';
 import * as Yup from 'yup';
 import FromCreator from '../form/FromCreator';
 import TextInput from '../input/TextInput';
+import useFetchOnce from '@/hooks/useFetch';
 
 const PricingProductModal = ({
   open,
@@ -22,7 +23,7 @@ const PricingProductModal = ({
 }) => {
   const [loading, setLoading] = useState(false);
   const { data: filters } = useFetchOnce(getFilters, {
-    ProductID: productId || 430,
+    ProductID: productId,
     actcode: 1,
     selectedID: productPricing?.ID || null
   });
@@ -30,7 +31,7 @@ const PricingProductModal = ({
   const formik = useFormik({
     initialValues: {
       ID: null,
-      ProductId: productId || 430,
+      ProductId: productId,
       OrginalPrice: '',
       Price: '',
       ArrayParametrID: '[]',
