@@ -1,5 +1,7 @@
 
+import Link from "node_modules/next/link";
 import { title } from "process";
+import { MdOutlineKeyboardArrowLeft } from "react-icons/md";
 
 
 
@@ -57,13 +59,15 @@ const ProductDetailGrid = ({ noneEffectiveParameter }) => {
             <div className="flex justify-center items-center gap-4 mt-4">
                 <hr className="w-4/12" />
                 <button className="relative flex items-center user-select-none text-button-2 rounded-md border border-black px-2 py-2 hover:bg-black hover:text-white">
-                    <div className="flex text-xs items-center justify-center relative grow">
-                        مشاهده همه ویژگی‌ها
-                        {/* <div className="flex mr-2">
-                            <svg style={{ width: "24px", height: "24px", fill: "currentcolor" }} >
-                                <use xlink:href="#chevronLeft"></use>..
-                            </svg>
-                        </div> */}
+                    <div className="flex  items-center justify-center relative grow">
+                        <div className="flex flex-row text-xs p-1">
+                            <div className="">
+                                مشاهده همه ویژگی‌ها
+                            </div>
+                            <Link href='/' style={{ width: "24px", height: "24px", fill: "currentcolor", color: '#000', hover: "#fff" }} >
+                                <MdOutlineKeyboardArrowLeft />
+                            </Link>
+                        </div>
                     </div>
                 </button>
                 <hr className="w-4/12" />
