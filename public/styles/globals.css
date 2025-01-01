@@ -215,8 +215,6 @@ textarea:focus {
 
 .swiper-slide img {
   display: block;
-  width: 100%;
-  height: 100%;
   object-fit: cover;
 }
 
@@ -224,6 +222,11 @@ textarea:focus {
   width: 100%;
   height: 290px;
   z-index: 0;
+}
+
+.swiper-pagination{
+  display: flex;
+  justify-content: end;
 }
 
 .scrollbar-track {
