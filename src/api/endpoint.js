@@ -1,4 +1,5 @@
 import {
+  getAddressBff,
   getBusinessBff,
   getCategoriesBff,
   getFiltersBff,
@@ -328,14 +329,9 @@ export const getAddress = async ({ idSelected }) => {
       ...commonKeys,
       IdSelected: idSelected
     },
-    {
-      headers: {
-        'Content-Type': 'application/json',
-        Authorization: `Basic ${process.env.NEXT_PUBLIC_API_AUTH_TOKEN}`
-      }
-    }
+    { Authorization: `${process.env.NEXT_PUBLIC_API_AUTH_TOKEN}`}
   );
-  return result;
+  return getAddressBff(result);
 };
 
 export const handleAddress = async ({ }) => {

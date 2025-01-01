@@ -174,8 +174,47 @@ export const getGeoBff = async (data) => {
 };
 
 export const getAddressBff = async (data) => {
-  return data;
+  return data?.map(
+    ({
+      ID,
+      Datetime,
+      AccountToken,
+      Name,
+      CountryID,
+      CountryName,
+      ProvinceID,
+      ProvinceName,
+      CityID,
+      CityName,
+      PlaceID,
+      PlaceName,
+      Address,
+      AdditionalAddress,
+      ZipCode,
+      IsDeleted
+    }) => {
+      return {
+        id: ID,
+        dateTime: Datetime,
+        accountToken: AccountToken,
+        title: Name,
+        countryId: CountryID,
+        countryName: CountryName,
+        provinceId: ProvinceID,
+        provinceName: ProvinceName,
+        cityId: CityID,
+        cityName: CityName,
+        placeId: PlaceID,
+        placeName: PlaceName,
+        address: Address,
+        additionalAddress: AdditionalAddress,
+        zipCode: ZipCode,
+        isDeleted: IsDeleted
+      };
+    }
+  );
 };
+
 
 export const handleAddressBff = async (data) => {
   return data;
