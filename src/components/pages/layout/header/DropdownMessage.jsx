@@ -3,6 +3,12 @@ import { useState } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import dynamic from 'next/dynamic';
+//icons 
+import { FiMessageCircle } from 'react-icons/fi';
+
+
+
+
 
 const DropdownMessage = () => {
   const ClickOutside = dynamic(() => import('./ClickOutside'), { ssr: false });
@@ -21,13 +27,12 @@ const DropdownMessage = () => {
           href="#"
         >
           <span
-            className={`absolute -top-0.5 -right-0.5 z-1 h-2 w-2 rounded-full bg-meta-1 ${
-              notifying === false ? 'hidden' : 'inline'
-            }`}
+            className={`absolute -top-0.5 -right-0.5 z-1 h-2 w-2 rounded-full bg-meta-1 ${notifying === false ? 'hidden' : 'inline'
+              }`}
           >
             <span className="absolute -z-1 inline-flex h-full w-full animate-ping rounded-full bg-meta-1 opacity-75"></span>
           </span>
-          <svg
+          {/* <svg
             className="fill-current duration-300 ease-in-out"
             width="18"
             height="18"
@@ -51,7 +56,9 @@ const DropdownMessage = () => {
               d="M12.5719 7.28442C12.2063 7.28442 11.925 7.56567 11.925 7.9313C11.925 8.29692 12.2063 8.57817 12.5719 8.57817C12.9375 8.57817 13.2188 8.29692 13.2188 7.9313C13.2188 7.56567 12.9094 7.28442 12.5719 7.28442Z"
               fill=""
             />
-          </svg>
+          </svg> */}
+          <FiMessageCircle className="w-5 h-5 text-current duration-300 ease-in-out" />
+
         </Link>
 
         {/* <!-- Dropdown Start --> */}

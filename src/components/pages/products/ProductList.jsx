@@ -4,6 +4,7 @@ import { useBusinessId } from '@/hooks/useBusinessId';
 import useFetchOnce from '@/hooks/useFetch';
 import { useParams } from 'next/navigation';
 import ProductItem from './ProductItem';
+import { useEffect, useState } from 'react';
 
 const ProductList = ({
   productListParam: {
@@ -38,23 +39,43 @@ const ProductList = ({
     BusinessID: businessId
   });
 
+
+
+
+  const [loading, setLoading] = useState(true)
+
+  useEffect(() => {
+    if (productList) {
+      setLoading(false)
+    }
+  }, [productList])
+
+
   return (
     <div
-      className={`mt-6 md:mt-0 grid gap-x-6 gap-y-10 grid-cols-2 sm:grid-cols-2 ${isFilterProductDialogOpen ? 'md:grid-cols-5' : 'md:grid-cols-6'}  xl:gap-x-8`}
+      className={`mt-6 md:mt-0 grid gap-x-4 gap-y-10 grid-cols-2 sm:grid-cols-1 ${isFilterProductDialogOpen ? 'md:grid-cols-3' : 'md:grid-cols-4'}  xl:gap-x-8`}
     >
-      {productList
-        ?.sort((a, b) =>
-          filters.byPrice ? a.price - b.price : b.price - a.price
+      {
+        loading ? (
+          <h1> loading ....</h1>
+        ) : (
+          <>
+            {productList
+              ?.sort((a, b) =>
+                filters.byPrice ? a.price - b.price : b.price - a.price
+              )
+              ?.map(({ id, name, price, mainPhoto }) => (
+                <ProductItem
+                  id={id}
+                  key={id}
+                  name={name}
+                  price={price}
+                  mainPhoto={mainPhoto}
+                />
+              ))}
+          </>
         )
-        ?.map(({ id, name, price, mainPhoto }) => (
-          <ProductItem
-            id={id}
-            key={id}
-            name={name}
-            price={price}
-            mainPhoto={mainPhoto}
-          />
-        ))}
+      }
     </div>
   );
 };

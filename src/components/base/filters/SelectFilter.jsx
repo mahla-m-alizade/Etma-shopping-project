@@ -1,3 +1,7 @@
+import { FiChevronDown } from "react-icons/fi";
+
+
+
 const SelectFilter = ({ title, items, handleItems, className }) => {
   return (
     <div className={`flex items-center gap-y-4 mt-2 ${className}`}>
@@ -17,17 +21,8 @@ const SelectFilter = ({ title, items, handleItems, className }) => {
           ))}
         </select>
         <span className="absolute right-0 top-0 h-full w-10 text-center text-gray-600 pointer-events-none flex items-center justify-center">
-          <svg
-            fill="none"
-            stroke="currentColor"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            strokeWidth="2"
-            className="w-4 h-4"
-            viewBox="0 0 24 24"
-          >
-            <path d="M6 9l6 6 6-6"></path>
-          </svg>
+          <FiChevronDown className="w-4 h-4" />
+
         </span>
       </div>
     </div>
