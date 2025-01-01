@@ -1,5 +1,6 @@
 'use client';
 import { getCategories } from '@/api/endpoint';
+import Drawer from '@/components/common/drawer/Drawer';
 import { useBusinessId } from '@/hooks/useBusinessId';
 import useFetchOnce from '@/hooks/useFetch';
 import { categorySlice } from '@/utils/utils';
@@ -27,49 +28,51 @@ const CategoryDrawer = () => {
   // }, [parentIds, activeId, categoryList]);
 
   return (
-    <ul className="text-center flex flex-col gap-1 -z-10">
-      {parentIds.length > 0 && (
-        <Link
-          className="w-full flex flex-row gap-2 cursor-pointer hover:text-primary"
-          onClick={() => {
-            setParentIds((prevIds) => [...prevIds.slice(0, -1)]);
-            setActiveId(parentIds[parentIds.length - 1] || 0);
-          }}
-          href={`/category/${activeId}`}
-        >
-          <div className="h-4 w-4 mt-1 text-gray-500">
-            <HiOutlineChevronRight />
-          </div>
-          <Link href={``} className="text-thin text-gray-500">
-            {clickedTitle}
-          </Link>
-        </Link>
-      )}
-      {filteredCategoryList?.map(({ title, id, parentId }) => (
-        <li
-          className="cursor-pointer"
-          key={id}
-          onClick={() => {
-            if (parentIds.length > 1) {
-            } else {
-              setParentIds((prevIds) => [...prevIds, +parentId]);
-              setActiveId(id);
-              setClickedTitle(title);
-            }
-          }}
-        >
+    <Drawer >
+      <ul className="text-center flex flex-col gap-1 -z-10">
+        {parentIds.length > 0 && (
           <Link
-            href={`/category/${id}`}
-            className="text-right flex align-middle items-start text-black hover:text-primary cursor-pointer justify-between"
+            className="w-full flex flex-row gap-2 cursor-pointer hover:text-primary"
+            onClick={() => {
+              setParentIds((prevIds) => [...prevIds.slice(0, -1)]);
+              setActiveId(parentIds[parentIds.length - 1] || 0);
+            }}
+            href={`/category/${activeId}`}
           >
-            <p className="text-sm hover:text-primary">{title}</p>
-            <div className="w-3 mt-2 ml-2">
-              <HiOutlineChevronLeft />
+            <div className="h-4 w-4 mt-1 text-gray-500">
+              <HiOutlineChevronRight />
             </div>
+            <Link href={``} className="text-thin text-gray-500">
+              {clickedTitle}
+            </Link>
           </Link>
-        </li>
-      ))}
-    </ul>
+        )}
+        {filteredCategoryList?.map(({ title, id, parentId }) => (
+          <li
+            className="cursor-pointer"
+            key={id}
+            onClick={() => {
+              if (parentIds.length > 1) {
+              } else {
+                setParentIds((prevIds) => [...prevIds, +parentId]);
+                setActiveId(id);
+                setClickedTitle(title);
+              }
+            }}
+          >
+            <Link
+              href={`/category/${id}`}
+              className="text-right flex align-middle items-start text-black hover:text-primary cursor-pointer justify-between"
+            >
+              <p className="text-sm hover:text-primary">{title}</p>
+              <div className="w-3 mt-2 ml-2">
+                <HiOutlineChevronLeft />
+              </div>
+            </Link>
+          </li>
+        ))}
+      </ul>
+    </Drawer>
   );
 };
 

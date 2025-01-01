@@ -1,5 +1,4 @@
 'use client';
-import LoginModal from '@/components/common/modal/LoginModal';
 import { useRouter } from 'next/navigation';
 import { useEffect, useState } from 'react';
 import {
@@ -9,7 +8,8 @@ import {
   HiOutlineViewList
 } from 'react-icons/hi';
 import FooterManuItem from './footerMobile/FooterManuItem';
-import CategoryDrawer from '@/components/common/drawer/categoryDrawer';
+import CategoryDrawer from '../../common/category/drawer/CategoryDrawer';
+import LoginModal from '@/components/common/modal/LoginModal';
 
 const FooterMobile = () => {
   const router = useRouter();
