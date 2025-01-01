@@ -7,6 +7,8 @@ import {
   getGroupsBff,
   getProductPricingBff,
   getProductsBff,
+  getProductSupplyRangeBff,
+  getSupplyRangeBff,
   handleFormBff,
   handleLoginBff,
   handleProductBff,
@@ -260,28 +262,17 @@ export const handleProductSendingMethod = async ({
   return result;
 };
 
-export const getProductSupplyRange = async ({
-  name,
-  provinesArray,
-  cityArray,
-  paceArray,
-  isDeleted,
-  idSelected
-}) => {
+
+export const getProductSupplyRange = async ({ idSelected }) => {
   const { result } = await post(
     `${process.env.NEXT_PUBLIC_API_URL}${getProductSupplyRangeUrl}`,
     {
       ...commonKeys,
-      Name: name,
-      ProvinesArray: provinesArray,
-      CityArray: cityArray,
-      PlaceArray: paceArray,
-      IsDeleted: isDeleted,
       IdSelected: idSelected
     },
     { Authorization: `${process.env.NEXT_PUBLIC_API_AUTH_TOKEN}` }
   );
-  return result;
+  return getSupplyRangeBff(result);
 };
 
 export const handleProductSupplyRange = async ({ isDeleted, idSelected, name, provincesArray, cityArray, placeArray }) => {
@@ -329,7 +320,7 @@ export const getAddress = async ({ idSelected }) => {
       ...commonKeys,
       IdSelected: idSelected
     },
-    { Authorization: `${process.env.NEXT_PUBLIC_API_AUTH_TOKEN}`}
+    { Authorization: `${process.env.NEXT_PUBLIC_API_AUTH_TOKEN}` }
   );
   return getAddressBff(result);
 };

@@ -150,9 +150,51 @@ export const handleProductSendingMethodBff = async (data) => {
   return data;
 };
 
-export const getProductSupplyRangeBff = async (data) => {
-  return data;
+export const getSupplyRangeBff = (data) => {
+  return data?.map(
+    ({
+      ID,
+      Datetime,
+      Name,
+      IsDeleted,
+      CountryArray,
+      CountryArrayName,
+      ProvinceArray,
+      ProvinceArrayName,
+      CityArray,
+      CityArrayName,
+      PlaceArray,
+      PlaceArrayName,
+      AccountToken
+    }) => {
+      return {
+        id: ID,
+        dateTime: Datetime,
+        name: Name,
+        isDeleted: IsDeleted,
+        countryArray: CountryArray,
+        countryArrayName: CountryArrayName.startsWith('[')
+          ? CountryArrayName.replace(/^\[|\]$/g, '').replace(/"/g, '').split(',').join(', ')
+          : CountryArrayName,
+        provinceArray: ProvinceArray,
+        provinceArrayName: ProvinceArrayName.startsWith('[')
+          ? ProvinceArrayName.replace(/^\[|\]$/g, '').replace(/"/g, '').split(',').join(', ')
+          : ProvinceArrayName,
+        cityArray: CityArray,
+        cityArrayName: CityArrayName.startsWith('[')
+          ? CityArrayName.replace(/^\[|\]$/g, '').replace(/"/g, '').split(',').join(', ')
+          : CityArrayName,
+        placeArray: PlaceArray,
+        placeArrayName: PlaceArrayName.startsWith('[')
+          ? PlaceArrayName.replace(/^\[|\]$/g, '').replace(/"/g, '').split(',').join(', ')
+          : PlaceArrayName,
+        accountToken: AccountToken
+      };
+    }
+
+  );
 };
+
 
 export const handleProductSupplyRangeBff = async (data) => {
   return data;
