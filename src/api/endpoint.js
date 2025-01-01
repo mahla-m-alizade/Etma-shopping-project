@@ -4,7 +4,6 @@ import {
   getFiltersBff,
   getGeoBff,
   getGroupsBff,
-  getProductBff,
   getProductPricingBff,
   getProductsBff,
   handleFormBff,
@@ -23,7 +22,6 @@ import {
   getProductPricingUrl,
   getProductSupplyRangeUrl,
   getProductsUrl,
-  getProductUrl,
   handleAddressUrl,
   handleFormUrl,
   handleProductPricingUrl,
@@ -37,6 +35,7 @@ const AccountToken = 'B81273F4-026B-4AEC-A876-BE8FB8013718';
 const LnID = 1;
 const commonKeys = {
   AppToken,
+  AccountToken,
   actcode: 1,
   LnID
 };
@@ -105,7 +104,6 @@ export const handleForm = async ({ businessId }) => {
     `${process.env.NEXT_PUBLIC_API_URL}${handleFormUrl}`,
     {
       ...commonKeys,
-      AccountToken,
       BusinessID: businessId,
       FormData: null
     },
@@ -117,14 +115,20 @@ export const handleForm = async ({ businessId }) => {
   return handleFormBff(result);
 };
 
-export const handleLogin = async ({ userId, typeMessage, deviceType }) => {
+export const handleLogin = async ({ mobile, id, code }) => {
   const result = await post(
     `${process.env.NEXT_PUBLIC_API_URL}${handleSendMessageUrl}`,
     {
       ...commonKeys,
-      UserID: userId || 0,
-      TypeMessage: typeMessage || 1,
-      DeviceType: deviceType || 1
+      actcode: !code ? '2' : '3',
+      Mobile: mobile,
+      Message: "تست پیامک******",
+      TypeMessage: 1,
+      DeviceType: 1,
+      IdSelected: 93,
+      Param: code,
+      UserID: id,
+      LnID: 1
     },
     {
       Authorization: `${process.env.NEXT_PUBLIC_API_AUTH_TOKEN}`
@@ -134,38 +138,50 @@ export const handleLogin = async ({ userId, typeMessage, deviceType }) => {
   return handleLoginBff(result);
 };
 
-export const getProducts = async (data) => {
+export const getProducts = async ({
+  businessId,
+  productId,
+  categoryId,
+  selectedItems,
+  minPrice,
+  maxPrice,
+  search,
+  pageIndex,
+  pageCount,
+  isExist,
+  country,
+  province,
+  city
+}) => {
   const { result } = await post(
     `${process.env.NEXT_PUBLIC_API_URL}${getProductsUrl}`,
     {
       ...commonKeys,
-      ...data
+      BusinessID: businessId,
+      ProductId: productId,
+      CategoryID: +categoryId,
+      SearchArray: selectedItems,
+      MinAmount: minPrice,
+      MaxAmount: maxPrice,
+      Param: search,
+      PageSelected: pageIndex,
+      PageSize: pageCount,
+      ExistStatus: +isExist,
+      CountryArray: country,
+      Province: province,
+      CityArray: city
     },
     { Authorization: `${process.env.NEXT_PUBLIC_API_AUTH_TOKEN}` }
-  );
+  )
   return getProductsBff(result);
 };
 
-export const getProduct = async ({ businessId, productId }) => {
-  const { result } = await post(
-    `${process.env.NEXT_PUBLIC_API_URL}${getProductUrl}`,
-    {
-      ...commonKeys,
-      BusinessID: businessId,
-      ProductId: productId
-    },
-    { Authorization: `${process.env.NEXT_PUBLIC_API_AUTH_TOKEN}` }
-  );
-
-  return getProductBff(result);
-};
 
 export const handleProduct = async (data = {}) => {
   const result = await post(
     `${process.env.NEXT_PUBLIC_API_URL}${handleProductUrl}`,
     {
       ...commonKeys,
-      AccountToken,
       ...data
     },
     {
@@ -180,7 +196,6 @@ export const getProductPricing = async () => {
     `${process.env.NEXT_PUBLIC_API_URL}${getProductPricingUrl}`,
     {
       ...commonKeys,
-      AccountToken,
       IsDeleted: 0,
       Actcode: 1
     },
@@ -197,7 +212,6 @@ export const handleProductPricing = async () => {
     `${process.env.NEXT_PUBLIC_API_URL}${handleProductPricingUrl}`,
     {
       ...commonKeys,
-      AccountToken,
       Actcode: 1,
       FormData: null
     },
@@ -225,7 +239,6 @@ export const handleProductSendingMethod = async ({
     `${process.env.NEXT_PUBLIC_API_URL}${handleProductSendingMethodUrl}`,
     {
       ...commonKeys,
-      AccountToken,
       BusinessID: businessId,
       ProductId: productId,
       SourceAddressID: sourceAddressID,
@@ -258,7 +271,6 @@ export const getProductSupplyRange = async ({
     `${process.env.NEXT_PUBLIC_API_URL}${getProductSupplyRangeUrl}`,
     {
       ...commonKeys,
-      AccountToken,
       Name: name,
       ProvinesArray: provinesArray,
       CityArray: cityArray,
@@ -271,7 +283,28 @@ export const getProductSupplyRange = async ({
   return result;
 };
 
-export const handleProductSupplyRange = async () => { };
+export const handleProductSupplyRange = async ({ isDeleted, idSelected, name, provincesArray, cityArray, placeArray }) => {
+  const { result } = await post(
+    `${process.env.NEXT_PUBLIC_API_URL}${getProductSupplyRangeUrl}`,
+    {
+      ...commonKeys,
+      Name: name,
+      ProvinesArray: provincesArray,
+      CityArray: cityArray,
+      PlaceArray: placeArray,
+      IsDeleted: isDeleted,
+      IdSelected: idSelected
+    },
+    {
+      headers: {
+        'Content-Type': 'application/json',
+        Authorization: `Basic ${process.env.NEXT_PUBLIC_API_AUTH_TOKEN}`
+      }
+    }
+  );
+  return result;
+};
+
 
 export const getGeo = async ({ businessId }) => {
   const { result } = await post(
@@ -288,13 +321,12 @@ export const getGeo = async ({ businessId }) => {
   return getGeoBff(result);
 };
 
-export const getAddress = async ({ idSelected, accountToken }) => {
+export const getAddress = async ({ idSelected }) => {
   const { result } = await post(
     `${process.env.NEXT_PUBLIC_API_URL}${getAddressUrl}`,
     {
       ...commonKeys,
-      IdSelected: idSelected,
-      AccountToken: accountToken
+      IdSelected: idSelected
     },
     {
       headers: {
@@ -311,7 +343,6 @@ export const handleAddress = async ({ }) => {
     `${process.env.NEXT_PUBLIC_API_URL}${handleAddressUrl}`,
     {
       ...commonKeys,
-      AccountToken,
       ProductID: null,
       IdSelected: null
     },

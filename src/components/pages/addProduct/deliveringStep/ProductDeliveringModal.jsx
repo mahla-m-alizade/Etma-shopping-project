@@ -2,6 +2,7 @@ import {
   getProductSupplyRange,
   handleProductSupplyRange
 } from '@/api/endpoint';
+import TextInput from '@/components/base/input/TextInput';
 import {
   Button,
   Dialog,
@@ -13,7 +14,6 @@ import {
 import { useFormik } from 'formik';
 import { useEffect, useState } from 'react';
 import * as Yup from 'yup';
-import TextInput from '../../../base/input/TextInput';
 
 const ProductDelivering = ({
   open,

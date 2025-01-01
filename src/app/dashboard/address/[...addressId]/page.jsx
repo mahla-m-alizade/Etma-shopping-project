@@ -1,11 +1,11 @@
 'use client';
+import Stepper from '@/components/base/stepper/Stepper';
+import StepperButtonContainer from '@/components/base/stepper/StepperButtonContainer';
 import ProductDeliveringStep from '@/components/pages/addProduct/ProductDeliveringStep';
 import ProductDetailStep from '@/components/pages/addProduct/ProductDetailStep';
 import ProductFeatureStep from '@/components/pages/addProduct/ProductFeatureStep';
 import ProductPricingStep from '@/components/pages/addProduct/ProductPricingStep';
 import Container from '@/components/pages/layout/container/Container';
-import Stepper from '@/components/base/stepper/Stepper';
-import StepperButtonContainer from '@/components/base/stepper/StepperButtonContainer';
 import { useParams } from 'next/navigation';
 import { useEffect, useRef, useState } from 'react';
 import { FaInfoCircle } from 'react-icons/fa';

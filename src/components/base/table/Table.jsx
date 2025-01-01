@@ -1,0 +1,100 @@
+'use client';
+
+import Pagination from '@/components/base/pagination/Pagination';
+import Image from 'next/image';
+import { MdDelete, MdEdit } from 'react-icons/md';
+
+export default function ProductTable({ tableBody }) {
+  const tableHeader = tableBody.length
+    ? Object.keys(tableBody[0]).map((key) => ({
+      name: key,
+      key: key,
+      textAlign: key === 'image' || key === 'actions' ? 'text-center' : 'text-left'
+    }))
+    : [];
+
+  return (
+    <div className="sm:mx-6 lg:mx-2 py-4 flex flex-col h-full">
+      <div className="w-12/12 align-middle mb-auto overflow-x-auto">
+        <table className="min-w-full divide-y divide-gray-300">
+          <thead>
+            <tr>
+              {tableHeader.map(({ key, name, textAlign }) => (
+                <th
+                  key={key}
+                  scope="col"
+                  className={`py-3.5 pl-4 pr-3 ${textAlign} text-sm font-semibold text-gray-900 sm:pl-0`}
+                >
+                  {name}
+                </th>
+              ))}
+            </tr>
+          </thead>
+          <tbody className="divide-y divide-gray-200 bg-white">
+            {tableBody.map((row, rowIndex) => (
+              <tr key={row.id || rowIndex}>
+                {tableHeader.map(({ key, textAlign }) => {
+                  const cellValue = row[key];
+
+                  if (key === 'image') {
+                    return (
+                      <td
+                        key={`${rowIndex}-${key}`}
+                        className="whitespace-nowrap py-2 pl-4 pr-3 text-sm sm:pl-0"
+                      >
+                        <div className="flex items-center gap-4">
+                          <div className="h-11 w-11 flex-shrink-0">
+                            <Image
+                              alt={row.title || 'Product image'}
+                              src={cellValue}
+                              className="h-11 w-11 rounded-full"
+                              width={50}
+                              height={50}
+                            />
+                          </div>
+                        </div>
+                      </td>
+                    );
+                  }
+
+                  if (key === 'actions') {
+                    return (
+                      <td
+                        key={`${rowIndex}-${key}`}
+                        className="relative whitespace-nowrap py-2 pl-3 pr-4 text-left text-sm font-medium sm:pr-0"
+                      >
+                        <div className="flex flex-row gap-4 justify-end">
+                          <a
+                            href="#"
+                            className="text-primary hover:text-indigo-900 text-bold font-semibold"
+                          >
+                            <MdEdit size={22} />
+                          </a>
+                          <a href="#" className="text-primary hover:text-indigo-900">
+                            <MdDelete size={22} />
+                          </a>
+                        </div>
+                      </td>
+                    );
+                  }
+
+                  return (
+                    <td
+                      key={`${rowIndex}-${key}`}
+                      className={`whitespace-nowrap px-3 py-2 text-sm ${textAlign} text-gray-500`}
+                    >
+                      {cellValue}
+                    </td>
+                  );
+                })}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <div className="w-4/12 mx-auto">
+        <Pagination />
+      </div>
+    </div>
+  );
+}

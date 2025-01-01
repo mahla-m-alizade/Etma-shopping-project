@@ -24,18 +24,7 @@ const ProductList = ({
   const { categoryId } = useParams();
   const { businessId } = useBusinessId();
   const { data: productList } = useFetchOnce(getProducts, {
-    CategoryID: +categoryId,
-    SearchArray: selectedItems,
-    MinAmount: minPrice,
-    MaxAmount: maxPrice,
-    Param: search,
-    PageSelected: pageIndex,
-    PageSize: pageCount,
-    ExistStatus: +isExist,
-    CountryArray: country,
-    Province: province,
-    CityArray: city,
-    BusinessID: businessId
+    categoryId, selectedItems, minPrice, maxPrice, search, pageIndex, pageCount, isExist, country, province, city, businessId
   });
 
   return (

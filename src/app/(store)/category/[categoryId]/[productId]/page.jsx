@@ -18,8 +18,6 @@ import { useParams } from 'next/navigation';
 import { useEffect, useState } from 'react';
 
 
-
-
 export default function Store() {
 
   const [loading, setLoading] = useState(true)
@@ -27,7 +25,6 @@ export default function Store() {
   const { businessId } = useBusinessId();
 
   const { data: product } = useFetchOnce(getProduct, { productId, businessId });
-  console.log(product);
 
   const [productListParam, setProductListParam] = useState([]);
   const [sellers, setSellers] = useState([]);

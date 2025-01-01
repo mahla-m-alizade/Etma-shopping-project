@@ -113,8 +113,8 @@ export default function DefaultLayout({ children }) {
                             href={item.href}
                             className={classNames(
                               item.current
-                                ? 'bg-gray-50 text-indigo-600'
-                                : 'text-gray-700 hover:bg-gray-50 hover:text-indigo-600',
+                                ? 'bg-gray-50 text-primary'
+                                : 'text-gray-700 hover:bg-gray-50 hover:text-primary',
                               'group flex gap-x-3 rounded-md p-2 text-sm font-semibold leading-6'
                             )}
                           >
@@ -122,8 +122,8 @@ export default function DefaultLayout({ children }) {
                               aria-hidden="true"
                               className={classNames(
                                 item.current
-                                  ? 'text-indigo-600'
-                                  : 'text-gray-400 group-hover:text-indigo-600',
+                                  ? 'text-primary'
+                                  : 'text-gray-400 group-hover:text-primary',
                                 'h-6 w-6 shrink-0'
                               )}
                             />
@@ -144,8 +144,8 @@ export default function DefaultLayout({ children }) {
                             href={team.href}
                             className={classNames(
                               team.current
-                                ? 'bg-gray-50 text-indigo-600'
-                                : 'text-gray-700 hover:bg-gray-50 hover:text-indigo-600',
+                                ? 'bg-gray-50 text-primary'
+                                : 'text-gray-700 hover:bg-gray-50 hover:text-primary',
                               'group flex gap-x-3 rounded-md p-2 text-sm font-semibold leading-6'
                             )}
                           >
@@ -206,8 +206,8 @@ export default function DefaultLayout({ children }) {
                         href={item.href}
                         className={classNames(
                           item.current
-                            ? 'bg-gray-50 text-indigo-600'
-                            : 'text-gray-700 hover:bg-gray-50 hover:text-indigo-600',
+                            ? 'bg-gray-50 text-primary'
+                            : 'text-gray-700 hover:bg-gray-50 hover:text-primary',
                           'group flex gap-x-3 rounded-md p-2 text-sm font-semibold leading-6'
                         )}
                       >
@@ -215,8 +215,8 @@ export default function DefaultLayout({ children }) {
                           aria-hidden="true"
                           className={classNames(
                             item.current
-                              ? 'text-indigo-600'
-                              : 'text-gray-400 group-hover:text-indigo-600',
+                              ? 'text-primary'
+                              : 'text-gray-400 group-hover:text-primary',
                             'h-6 w-6 shrink-0'
                           )}
                         />
@@ -237,16 +237,16 @@ export default function DefaultLayout({ children }) {
                         href={team.href}
                         className={classNames(
                           team.current
-                            ? 'bg-gray-50 text-indigo-600'
-                            : 'text-gray-700 hover:bg-gray-50 hover:text-indigo-600',
+                            ? 'bg-gray-50 text-primary'
+                            : 'text-gray-700 hover:bg-gray-50 hover:text-primary',
                           'group flex gap-x-3 rounded-md p-2 text-sm font-semibold leading-6'
                         )}
                       >
                         <span
                           className={classNames(
                             team.current
-                              ? 'border-indigo-600 text-indigo-600'
-                              : 'border-gray-200 text-gray-400 group-hover:border-indigo-600 group-hover:text-indigo-600',
+                              ? 'border-indigo-600 text-primary'
+                              : 'border-gray-200 text-gray-400 group-hover:border-indigo-600 group-hover:text-primary',
                             'flex h-6 w-6 shrink-0 items-center justify-center rounded-lg border bg-white text-[0.625rem] font-medium'
                           )}
                         >
@@ -261,11 +261,11 @@ export default function DefaultLayout({ children }) {
               <li className="mt-auto">
                 <a
                   href="#"
-                  className="group -mx-2 flex gap-x-3 rounded-md p-2 text-sm font-semibold leading-6 text-gray-700 hover:bg-gray-50 hover:text-indigo-600"
+                  className="group -mx-2 flex gap-x-3 rounded-md p-2 text-sm font-semibold leading-6 text-gray-700 hover:bg-gray-50 hover:text-primary"
                 >
                   <Cog6ToothIcon
                     aria-hidden="true"
-                    className="h-6 w-6 shrink-0 text-gray-400 group-hover:text-indigo-600"
+                    className="h-6 w-6 shrink-0 text-gray-400 group-hover:text-primary"
                   />
                   تنظیمات
                 </a>
@@ -292,26 +292,28 @@ export default function DefaultLayout({ children }) {
               className="h-6 w-px bg-gray-200 lg:hidden"
             />
             <div className="flex flex-1 gap-x-4 self-stretch lg:gap-x-6">
-              <form
-                action="#"
-                method="GET"
-                className="relative flex flex-1 border-1 border-gray-500"
-              >
-                <label htmlFor="search-field" className="sr-only">
-                  جستجو
-                </label>
-                <MagnifyingGlassIcon
-                  aria-hidden="true"
-                  className="pointer-events-none absolute inset-y-0 left-0 h-full w-5 text-gray-400"
-                />
-                <input
-                  id="search-field"
-                  name="search"
-                  type="search"
-                  placeholder="جستجوی صفحه مورد نظر..."
-                  className="block h-full w-full border-0 py-0 pl-8 pr-0 text-gray-900 placeholder:text-gray-400 focus:ring-0 sm:text-sm"
-                />
-              </form>
+              <div className='w-4/12 ml-auto flex align-middle'>
+                <form
+                  action="#"
+                  method="GET"
+                  className="relative flex flex-1 border-1 border-gray-500"
+                >
+                  <label htmlFor="search-field" className="sr-only">
+                    جستجو
+                  </label>
+                  <MagnifyingGlassIcon
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-y-0 left-0 h-full w-5 text-gray-400"
+                  />
+                  <input
+                    id="search-field"
+                    name="search"
+                    type="search"
+                    placeholder="جستجوی صفحه مورد نظر..."
+                    className="block h-full w-full border-0 py-0 pl-8 pr-0 text-gray-900 placeholder:text-gray-400 focus:ring-0 sm:text-sm"
+                  />
+                </form>
+              </div>
               <div className="flex items-center gap-x-4 lg:gap-x-6">
                 <button
                   type="button"

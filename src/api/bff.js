@@ -71,17 +71,16 @@ export const handleFormBff = async (data) => {
 export const handleLoginBff = async (data) => {
   return data;
 };
-
-export const getProductsBff = async (data) => {
-  return data?.map(
+export const getProductsBff = async (data) =>
+  data?.map(
     ({
       ID,
       Datetime,
       Name,
       StatusApproval,
+      StatusApprovalName,
       ProductType,
       BusinessID,
-      AccountCreatorID,
       CategoryIDLevel1,
       CategoryIDLevel2,
       CategoryIDLevel3,
@@ -91,30 +90,32 @@ export const getProductsBff = async (data) => {
       AccountSubmitID,
       MainPhotoLink,
       PriceMemu,
-      IsDeleted
-    }) => {
-      return {
-        id: ID,
-        dateTime: Datetime,
-        name: Name,
-        statusApproval: StatusApproval,
-        productType: ProductType,
-        businessID: BusinessID,
-        accountCreatorID: AccountCreatorID,
-        categoryIDLevel1: CategoryIDLevel1,
-        categoryIDLevel2: CategoryIDLevel2,
-        categoryIDLevel3: CategoryIDLevel3,
-        memo: Memo,
-        arrayParameterID: ArrayParametrID,
-        arrayParameterValue: ArrayParametrValue,
-        accountSubmitID: AccountSubmitID,
-        mainPhoto: MainPhotoLink,
-        price: PriceMemu,
-        isDeleted: IsDeleted
-      };
-    }
+      DiscountMemu,
+      IsDeleted,
+      StatusSeller
+    }) => ({
+      id: ID,
+      dateTime: Datetime,
+      name: Name,
+      statusApproval: StatusApproval,
+      productType: ProductType,
+      businessID: BusinessID,
+      categoryIDLevel1: CategoryIDLevel1,
+      categoryIDLevel2: CategoryIDLevel2,
+      categoryIDLevel3: CategoryIDLevel3,
+      memo: Memo,
+      arrayParameterID: ArrayParametrID,
+      arrayParameterValue: ArrayParametrValue,
+      accountSubmitID: AccountSubmitID,
+      mainPhoto: MainPhotoLink,
+      price: PriceMemu,
+      discount: DiscountMemu, // Mapped DiscountMemu to discount
+      statusApprovalName: StatusApprovalName,
+      isDeleted: IsDeleted,
+      statusSeller: StatusSeller
+    })
   );
-};
+
 
 export const getProductBff = async (data) => {
   return data?.map(

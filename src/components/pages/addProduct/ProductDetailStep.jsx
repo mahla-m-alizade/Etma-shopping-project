@@ -14,14 +14,6 @@ const ProductDetailStep = forwardRef(
     { handleLoading, productId, handleProductId, handleBusinessId, handleStep },
     ref
   ) => {
-    useEffect(() => {
-      if (!productId) return;
-      (async () => {
-        const productData = await getProduct({ ProductID: productId });
-        formik.setValues(productData);
-      })();
-    }, [productId]);
-
     const formik = useFormik({
       initialValues: {
         businessID: '',
@@ -58,6 +50,14 @@ const ProductDetailStep = forwardRef(
         }
       }
     });
+
+    useEffect(() => {
+      if (!productId) return;
+      (async () => {
+        const productData = await getProduct({ ProductID: productId });
+        formik.setValues(productData);
+      })();
+    }, [productId]);
 
     useImperativeHandle(ref, () => ({
       handleInfo: formik.handleSubmit

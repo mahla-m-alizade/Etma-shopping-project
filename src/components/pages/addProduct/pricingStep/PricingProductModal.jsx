@@ -1,4 +1,7 @@
 import { getFilters, handleProductPricing } from '@/api/endpoint';
+import FromCreator from '@/components/base/form/FromCreator';
+import TextInput from '@/components/base/input/TextInput';
+import useFetchOnce from '@/hooks/useFetch';
 import {
   Button,
   Dialog,
@@ -10,9 +13,6 @@ import {
 import { useFormik } from 'formik';
 import { useEffect, useState } from 'react';
 import * as Yup from 'yup';
-import FromCreator from '../form/FromCreator';
-import TextInput from '../input/TextInput';
-import useFetchOnce from '@/hooks/useFetch';
 
 const PricingProductModal = ({
   open,
