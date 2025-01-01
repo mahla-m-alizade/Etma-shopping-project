@@ -1,6 +1,6 @@
-import FooterDesktop from '@/components/base/layout/store/footer/FooterDesktop';
-import FooterMobile from '@/components/base/layout/store/footer/FooterMobile';
-import Header from '@/components/base/layout/store/header/Header';
+import FooterDesktop from '@/components/pages/layout/footer/FooterDesktop';
+import FooterMobile from '@/components/pages/layout/footer/FooterMobile';
+import Header from '@/components/pages/layout/header/Header';
 
 export const metadata = {
   title: 'سوپر اپلیکیشن اتما',

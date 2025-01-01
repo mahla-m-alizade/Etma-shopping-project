@@ -1,6 +1,6 @@
 'use client';
 import { getGroups } from '@/api/endpoint';
-import ProductSlider from '@/components/base/pages/store/product/ProductSlider';
+import ProductSlider from '@/components/pages/product/ProductSlider';
 import { useBusinessId } from '@/hooks/useBusinessId';
 import useFetchOnce from '@/hooks/useFetch';
 

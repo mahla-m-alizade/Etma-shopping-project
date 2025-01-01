@@ -1,6 +1,6 @@
 'use client';
-import Container from '@/components/base/pages/dashboard/container/container';
-import ProductTable2 from '@/components/base/pages/store/product-list/ProductTable2';
+import Container from '@/components/pages/layout/container/Container';
+import ProductTable from '@/components/pages/product-list/ProductTable';
 import { useRouter } from 'next/navigation';
 
 export default function Page({ children, title }) {
@@ -18,7 +18,7 @@ export default function Page({ children, title }) {
 
   return (
     <Container title="محصولات" headerActions={headerActions}>
-      <ProductTable2 />
+      <ProductTable />
     </Container>
   );
 }

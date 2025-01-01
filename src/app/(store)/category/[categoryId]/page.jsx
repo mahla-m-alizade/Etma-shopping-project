@@ -1,8 +1,8 @@
 'use client';
 import { getFilters } from '@/api/endpoint';
-import ProductList from '@/components/base/pages/store/products/ProductList';
-import FilterProductDialog from '@/components/common/filters/FilterProductDialog';
-import FilterProductSection from '@/components/common/filters/FilterProductSection';
+import FilterProductDialog from '@/components/base/filters/FilterProductDialog';
+import FilterProductSection from '@/components/base/filters/FilterProductSection';
+import ProductList from '@/components/pages/products/ProductList';
 import useFetchOnce from '@/hooks/useFetch';
 import { useEffect, useState } from 'react';
 import { FaFilter } from 'react-icons/fa';
@@ -57,9 +57,8 @@ export default function Products() {
                 className="p-2 text-sm text-primary inline-flex items-center md:border-2 md:border-primary gap-2"
                 onClick={() => setFilterProductDialogOpen((prev) => !prev)}
               >
-                <span className="hidden md:block">{` ${
-                  isFilterProductDialogOpen ? 'عدم' : ''
-                } نمایش فیلتر`}</span>
+                <span className="hidden md:block">{` ${isFilterProductDialogOpen ? 'عدم' : ''
+                  } نمایش فیلتر`}</span>
                 <FaFilter />
               </button>
             </div>

@@ -296,7 +296,6 @@ export default function DefaultLayout({ children }) {
                 action="#"
                 method="GET"
                 className="relative flex flex-1 border-1 border-gray-500"
-                w-64
               >
                 <label htmlFor="search-field" className="sr-only">
                   جستجو
@@ -332,13 +331,13 @@ export default function DefaultLayout({ children }) {
                 <Menu as="div" className="relative">
                   <MenuButton className="-m-1.5 flex items-center p-1.5">
                     <span className="sr-only">Open user menu</span>
-                    <Image
+                    {/* <Image
                       alt=""
                       width={50}
                       height={50}
                       src=""
                       className="h-8 w-8 rounded-full bg-gray-50"
-                    />
+                    /> */}
                     <span className="hidden lg:flex lg:items-center">
                       <span
                         aria-hidden="true"
