@@ -5,7 +5,7 @@ export default function Container({ children, title, headerActions }) {
     <div className="text-black flex flex-col h-full">
       <div className="flex items-center justify-between">
         <h1 className="font-bold text-2xl">{title}</h1>
-        <div className="flex space-x-3">
+        <div className="flex gap-4 justify-between">
           {headerActions &&
             headerActions.map((action, index) => (
               <div key={index}>{action}</div>

@@ -1,10 +1,8 @@
 'use client';
 
-import Image from 'next/image';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import React, { useEffect, useRef, useState } from 'react';
-import { IoClose } from 'react-icons/io5';
+import React, { useRef, useState } from 'react';
 import SidebarLinkGroup from './SidebarLinkGroup';
 
 const Sidebar = ({ sidebarOpen, handleIsDrawerOpen }) => {
@@ -14,142 +12,46 @@ const Sidebar = ({ sidebarOpen, handleIsDrawerOpen }) => {
   const [sidebarExpanded, setSidebarExpanded] = useState();
   const manuItems = [
     {
-      title: 'پنل کاربری',
-      items: [
-        // {
-        //   title: 'سفارشات',
-        //   target: 'dashboard/orders'
-        // },
-        // {
-        //   title: 'کیف پول',
-        //   target: 'dashboard/credit'
-        // },
-        {
-          title: 'آدرس ها',
-          target: '/dashboard/address'
-        }
-        // {
-        //   title: 'تنظیمات',
-        //   target: 'dashboard/setting'
-        // }
-      ]
+      title: 'محصولات',
+      target: '/dashboard/products'
     },
     {
-      title: 'پنل مدیر',
-      items: [
-        {
-          title: 'محصولات',
-          target: '/dashboard/products'
-        },
-        // {
-        //   title: 'تنظیمات سامانه',
-        //   target: 'dashboard/setting-panel'
-        // },
-        {
-          title: 'محدود های عرضه',
-          target: '/dashboard/setting'
-        }
-      ]
+      title: 'آدرس ها',
+      target: 'dashboard/setting-panel'
+    },
+    {
+      title: 'محدود های عرضه',
+      target: '/dashboard/supplyRange'
     }
   ];
 
-  // close on click outside
-  useEffect(() => {
-    const clickHandler = ({ target }) => {
-      if (!sidebar.current || !trigger.current) return;
-      if (
-        !sidebarOpen ||
-        sidebar.current.contains(target) ||
-        trigger.current.contains(target)
-      )
-        return;
-      handleIsDrawerOpen(false);
-    };
-    document.addEventListener('click', clickHandler);
-    return () => document.removeEventListener('click', clickHandler);
-  });
-
-  // close if the esc key is pressed
-  useEffect(() => {
-    const keyHandler = ({ keyCode }) => {
-      if (!sidebarOpen || keyCode !== 27) return;
-      handleIsDrawerOpen(false);
-    };
-    document.addEventListener('keydown', keyHandler);
-    return () => document.removeEventListener('keydown', keyHandler);
-  }, []);
-
   return (
-    <div
-      ref={sidebar}
-      className={`shadow-md absolute left-0 top-0 z-[9999] flex h-full w-52 flex-col overflow-y-hidden bg-gray-900 duration-300 ease-linear md:static translate-x-0 md:min-w-72 max-md:w- px-5 pt-6 ${
-        sidebarOpen ? 'translate-x-0' : '-translate-x-full'
-      }`}
-    >
-      <button
-        ref={trigger}
-        onClick={() => handleIsDrawerOpen(false)}
-        aria-controls="sidebar"
-        aria-expanded={sidebarOpen}
-        className="md:hidden flex justify-end m-2"
-      >
-        <IoClose size={30} />
-      </button>
-      <div className="no-scrollbar flex flex-col overflow-y-auto duration-300 ease-linear">
-        <nav className="mt-5 py-1 px-2">
-          <div className="h-auto text-center mb-8">
-            <div className="h-24 w-24 mx-auto">
-              <Image
-                src="/images/logo/logo.png"
-                alt="Logo"
-                width={50}
-                height={50}
-                className="w-[150px] h-auto"
-              />
-            </div>
-            <h2 className="text-white text-center text-blue-1 md:text-2xl pt-10 md:pt-4 font-bold text-xl">
-              پنل کاربری اتما
-            </h2>
-          </div>
-          <div className="flex flex-col gap-4">
-            {manuItems.map(({ title, items }) => (
-              <div key={title}>
-                <h3 className="mx-1 py-2 px-4 font-bold text-base bg-gray-600 text-white rounded-md">
-                  {title}
-                </h3>
-                {items.map(({ title, target }) => (
-                  <ul className="mb-1 flex flex-col gap-1" key={title}>
-                    <SidebarLinkGroup
-                      activeCondition={
-                        pathname === '/ui' || pathname.includes('ui')
-                      }
-                    >
-                      {(handleClick, _) => {
-                        return (
-                          <React.Fragment>
-                            <Link
-                              href={target}
-                              className={`group relative flex items-center gap-2.5 rounded-sm px-4 py-2 font-medium text-sm duration-300 ease-in-out hover:bg-gray text-white ${
-                                (pathname === '/ui' ||
-                                  pathname.includes('ui')) &&
-                                'bg-graydark dark:bg-meta-4'
-                              }`}
-                              replace
-                            >
-                              {title}
-                            </Link>
-                          </React.Fragment>
-                        );
-                      }}
-                    </SidebarLinkGroup>
-                  </ul>
-                ))}
-              </div>
-            ))}
-          </div>
-        </nav>
-      </div>
-    </div>
+    <Drawer>
+      {items.map(({ title, target }) => (
+        <ul className="mb-1 flex flex-col gap-1" key={title}>
+          <SidebarLinkGroup
+            activeCondition={pathname === '/ui' || pathname.includes('ui')}
+          >
+            {(handleClick, _) => {
+              return (
+                <React.Fragment>
+                  <Link
+                    href={target}
+                    className={`group relative flex items-center gap-2.5 rounded-sm px-4 py-2 font-medium text-sm duration-300 ease-in-out hover:bg-gray text-white ${
+                      (pathname === '/ui' || pathname.includes('ui')) &&
+                      'bg-graydark dark:bg-meta-4'
+                    }`}
+                    replace
+                  >
+                    {title}
+                  </Link>
+                </React.Fragment>
+              );
+            }}
+          </SidebarLinkGroup>
+        </ul>
+      ))}
+    </Drawer>
   );
 };
 

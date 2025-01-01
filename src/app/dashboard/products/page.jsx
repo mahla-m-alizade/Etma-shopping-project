@@ -9,17 +9,10 @@ export default function Page({ children, title }) {
   const headerActions = [
     <button
       key="add-product"
-      className="bg-primary text-white px-3 py-2"
+      className="bg-primary text-white px-3 py-2 shadow-lg"
       onClick={() => router.push('/dashboard/products/add-product')}
     >
       محصول جدید
-    </button>,
-    <button
-      key="view-products"
-      className="bg-secondary text-white px-3 py-2"
-      onClick={() => router.push('/dashboard/products')}
-    >
-      مشاهده محصولات
     </button>
   ];
 

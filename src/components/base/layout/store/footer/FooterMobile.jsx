@@ -13,7 +13,7 @@ import CategoryDrawer from '@/components/common/drawer/categoryDrawer';
 
 const FooterMobile = () => {
   const router = useRouter();
-  const [isOpen, setIsOpen] = useState('');
+  const [open, setOpen] = useState('');
   const menuItems = [
     {
       id: 1,
@@ -60,7 +60,7 @@ const FooterMobile = () => {
   }, []);
 
   useEffect(() => {
-    if (isOpen !== '') {
+    if (open !== '') {
       document.body.classList.add('overflow-hidden');
     } else {
       document.body.classList.remove('overflow-hidden');
@@ -68,7 +68,7 @@ const FooterMobile = () => {
     return () => {
       document.body.classList.remove('overflow-hidden');
     };
-  }, [isOpen]);
+  }, [open]);
 
   return (
     <div className="sm:hidden">
@@ -92,8 +92,8 @@ const FooterMobile = () => {
       </div>
       <CategoryDrawer />
       <LoginModal
-        isOpen={isOpen === 'login'}
-        handleClose={() => setIsOpen('')}
+        open={open === 'login'}
+        setOpen={setOpen}
       />
     </div>
   );

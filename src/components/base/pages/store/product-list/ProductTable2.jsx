@@ -40,8 +40,8 @@ const tableBodyTest = [
 
 export default function ProductTable2() {
   return (
-    <div className="overflow-x-auto sm:mx-6 lg:mx-2 py-4 flex flex-col h-full">
-      <div className="w-12/12 align-middle mb-auto">
+    <div className="sm:mx-6 lg:mx-2 py-4 flex flex-col h-full">
+      <div className="w-12/12 align-middle mb-auto overflow-x-auto ">
         <table className="min-w-full divide-y divide-gray-300">
           <thead>
             <tr>

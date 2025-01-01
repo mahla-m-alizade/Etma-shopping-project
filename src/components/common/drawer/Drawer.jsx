@@ -1,60 +1,59 @@
-import Modal from "../modal/Modal";
+'use client';
 
-const Drawer = ({ title, isOpen, handleOpen, children }) => {
+import { Dialog, DialogPanel, DialogTitle } from '@headlessui/react';
+import { XMarkIcon } from '@heroicons/react/24/outline';
+import { useState } from 'react';
+
+export default function Drawer({ title, isOpen, handleOpen, children }) {
+  const [open, setOpen] = useState(true);
+
   return (
-    isOpen && (
-      <Modal handleOpen={handleOpen}>
-        <div
-          id="drawer-bottom-example"
-          className="fixed bottom-0 left-0 right-0  w-full p-4 overflow-y-auto transition-transform :hidden pb-5 bg-primary rounded-t-lg z-50"
-          tabIndex={-1}
-          aria-labelledby="drawer-bottom-label"
-        >
-          <h5
-            id="drawer-bottom-label"
-            className="inline-flex items-center mb-2 text-base font-semibold text-white "
-          >
-            <svg
-              className="w-4 h-4 me-2.5"
-              aria-hidden="true"
-              xmlns="http://www.w3.org/2000/svg"
-              fill="currentColor"
-              viewBox="0 0 20 20"
+    <Dialog open={open} onClose={setOpen} className="relative z-10">
+      <div className="fixed inset-0" />
+      <div className="fixed inset-0 overflow-hidden">
+        <div className="absolute inset-0 overflow-hidden">
+          <div className="pointer-events-none fixed inset-y-auto ease-in-out md:bottom-0 bottom-20 flex max-w-full">
+            <DialogPanel
+              transition
+              className="pointer-events-auto w-screen max-w-md transform transition duration-500 ease-in-out data-[closed]:translate-y-30 sm:duration-700"
             >
-              ÷
-              <path d="M10 .5a9.5 9.5 0 1 0 9.5 9.5A9.51 9.51 0 0 0 10 .5ZM9.5 4a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3ZM12 15H8a1 1 0 0 1 0-2h1v-3H8a1 1 0 0 1 0-2h2a1 1 0 0 1 1 1v4h1a1 1 0 0 1 0 2Z" />
-            </svg>
-            {title}
-          </h5>
-          <button
-            type="button"
-            onClick={handleOpen}
-            data-drawer-hide="drawer-bottom-example"
-            aria-controls="drawer-bottom-example"
-            className="text-gray-400 bg-transparent hover:bg-gray-200 hover:text-gray-900 rounded-lg text-sm w-8 h-8 absolute top-2.5 end-2.5 inline-flex items-center justify-center dark:hover:bg-gray-600 "
-          >
-            <svg
-              className="w-3 h-3"
-              aria-hidden="true"
-              xmlns="http://www.w3.org/2000/svg"
-              fill="none"
-              viewBox="0 0 14 14"
-            >
-              <path
-                stroke="currentColor"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                strokeWidth="2"
-                d="m1 1 6 6m0 0 6 6M7 7l6-6M7 7l-6 6"
-              />
-            </svg>
-            <span className="sr-only">Close menu</span>
-          </button>
-          {children}
+              <div className="flex h-full flex-col divide-y divide-gray-200 bg-white shadow-xl rounded-lg">
+                <div className="flex min-h-0 flex-1 flex-col overflow-y-scroll py-6">
+                  <div className="px-4 sm:px-6">
+                    <div className="flex items-start justify-between">
+                      <DialogTitle className="text-base font-semibold leading-6 text-gray-900">
+                        {title}
+                      </DialogTitle>
+                      <div className="ml-3 flex h-7 items-center">
+                        <button
+                          type="button"
+                          onClick={() => setOpen(false)}
+                          className="relative rounded-md bg-white text-gray-400 hover:text-gray-500 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                        >
+                          <span className="absolute -inset-2.5" />
+                          <span className="sr-only">Close panel</span>
+                          <XMarkIcon aria-hidden="true" className="h-6 w-6" />
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+                  <div className="relative mt-6 flex-1 px-4 sm:px-6">
+                    {children}
+                  </div>
+                </div>
+                <div className="flex flex-shrink-0 justify-end px-4 py-4">
+                  <button
+                    type="submit"
+                    className="ml-4 inline-flex justify-center rounded-md bg-indigo-600 w-full py-2 text-sm font-semibold text-white shadow-sm hover:bg-indigo-500 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-500"
+                  >
+                    Save
+                  </button>
+                </div>
+              </div>
+            </DialogPanel>
+          </div>
         </div>
-      </Modal>
-    )
+      </div>
+    </Dialog>
   );
-};
-
-export default Drawer;
+}

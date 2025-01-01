@@ -15,7 +15,7 @@ const handleSignOut = () => {
 
 const AuthButton = () => {
   const [openMenu, setOpenMenu] = useState(false);
-  const [isOpen, setIsOpen] = useState(false);
+  const [open, setOpen] = useState(false);
   const isAuthenticated = useAuth();
 
   return (
@@ -57,13 +57,13 @@ const AuthButton = () => {
           <Button
             variant="text"
             className="border-2 border-white w-16 font-bold h-10 text-white p-0"
-            onClick={() => setIsOpen(true)}
+            onClick={() => setOpen(true)}
           >
             ورود
           </Button>
         </div>
       )}
-      <LoginModal isOpen={isOpen} handleOpen={setIsOpen} />
+      <LoginModal open={open} setOpen={setOpen} />
     </div>
   );
 };
