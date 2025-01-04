@@ -60,7 +60,7 @@ export default function SupplyRangeTable({ tableBody, tableHeader }) {
           </tbody>
         </table>
       </div>
-      <div className="w-4/12 mx-auto mt-auto">
+      <div className="w-full md:w-4/12 mx-auto mt-auto">
         <Pagination />
       </div>
     </div>

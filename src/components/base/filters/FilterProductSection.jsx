@@ -1,3 +1,4 @@
+import FilterContainerProductList from '@/components/pages/product-list/FilterContainerProductList';
 import { memo } from 'react';
 import ColorFilterProducts from './ColorFilterProducts';
 import GeoFilter from './GeoFilter';
@@ -15,11 +16,13 @@ const FilterProductSection = memo(
           productListParam={productListParam}
           handleProductListParam={handleProductListParam}
         />
-        <GeoFilter
+        <FilterContainerProductList
           mainTitle="موقعیت"
           productListParam={productListParam}
           handleProductListParam={handleProductListParam}
-        />
+        >
+          <GeoFilter />
+        </FilterContainerProductList>
         <PriceFilter
           mainTitle="قیمت"
           productListParam={productListParam}

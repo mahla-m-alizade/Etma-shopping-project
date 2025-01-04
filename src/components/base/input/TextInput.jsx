@@ -1,11 +1,11 @@
 import { Input } from '@material-tailwind/react';
 
 const TextInput = ({
-  title,
+  label,
   required,
   error,
   value,
-  handleChangeValue,
+  onChange,
   className
 }) => {
   return (
@@ -15,7 +15,7 @@ const TextInput = ({
           htmlFor="business"
           className="text-sm font-semibold text-gray-900 flex flex-row gap-1"
         >
-          <span>{title}</span>
+          <span>{label}</span>
           <span className="text-primary">{required && '*'}</span>
         </label>
         <p className="text-primary text-xs">{error}</p>

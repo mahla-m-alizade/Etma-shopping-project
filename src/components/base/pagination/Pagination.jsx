@@ -18,7 +18,7 @@ export default function Pagination() {
           قبلی
         </a>
       </div>
-      <div className="hidden md:-mt-px md:flex">
+      <div className="md:-mt-px md:flex">
         <a
           href="#"
           className="inline-flex items-center border-t-2 border-transparent px-4 pt-4 text-sm font-medium text-gray-500 hover:border-gray-300 hover:text-gray-700"
@@ -53,12 +53,6 @@ export default function Pagination() {
           className="inline-flex items-center border-t-2 border-transparent px-4 pt-4 text-sm font-medium text-gray-500 hover:border-gray-300 hover:text-gray-700"
         >
           9
-        </a>
-        <a
-          href="#"
-          className="inline-flex items-center border-t-2 border-transparent px-4 pt-4 text-sm font-medium text-gray-500 hover:border-gray-300 hover:text-gray-700"
-        >
-          10
         </a>
       </div>
       <div className="-mt-px flex w-0 flex-1 justify-end">

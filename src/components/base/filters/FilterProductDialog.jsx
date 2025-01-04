@@ -5,6 +5,7 @@ import MultiSelectFilter from './MultiSelectFilter';
 import PriceFilter from './PriceFilter';
 import SortFilterProduct from './SortFilter';
 import ToggleFilter from './ToggleFilter';
+import FilterContainerProductList from '@/components/pages/product-list/FilterContainerProductList';
 
 const FilterProductDialog = ({
   productListParam,
@@ -35,11 +36,13 @@ const FilterProductDialog = ({
               productListParam={productListParam}
               handleProductListParam={handleProductListParam}
             />
-            <GeoFilter
+            <FilterContainerProductList
               mainTitle="موقعیت"
               productListParam={productListParam}
               handleProductListParam={handleProductListParam}
-            />
+            >
+              <GeoFilter />
+            </FilterContainerProductList>
             <PriceFilter
               mainTitle="قیمت"
               productListParam={productListParam}

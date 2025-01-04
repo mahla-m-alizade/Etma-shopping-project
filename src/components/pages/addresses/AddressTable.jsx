@@ -1,7 +1,6 @@
 'use client';
 
 import Pagination from '@/components/base/pagination/Pagination';
-import Image from 'next/image';
 import { MdDelete, MdEdit } from 'react-icons/md';
 
 export default function AddressTable({ tableBody, tableHeader }) {
@@ -46,7 +45,7 @@ export default function AddressTable({ tableBody, tableHeader }) {
           </tbody>
         </table>
       </div>
-      <div className="w-4/12 mx-auto mt-auto">
+      <div className="w-full md:w-4/12 mx-auto mt-auto">
         <Pagination />
       </div>
     </div>

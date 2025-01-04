@@ -1,6 +1,6 @@
 import { Textarea } from '@material-tailwind/react';
 
-const TextField = ({ title, required, error, value, handleChangeValue }) => {
+const TextField = ({ title, required, error, value, onChange }) => {
   return (
     <div className="text-right">
       <div className="flex flex-row justify-between">
@@ -18,7 +18,7 @@ const TextField = ({ title, required, error, value, handleChangeValue }) => {
         variant="outlined"
         className="mt-2 min-h-28"
         value={value}
-        onChange={(e) => handleChangeValue(e.target.value)}
+        onChange={(e) => onChange(e.target.value)}
       />
     </div>
   );

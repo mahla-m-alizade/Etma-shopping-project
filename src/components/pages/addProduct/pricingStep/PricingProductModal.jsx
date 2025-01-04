@@ -1,6 +1,6 @@
 import { getFilters, handleProductPricing } from '@/api/endpoint';
 import FromCreator from '@/components/base/form/FromCreator';
-import TextInput from '@/components/base/input/TextInput';
+import InputTypeBase from '@/components/base/input/InputTypeBase';
 import useFetchOnce from '@/hooks/useFetch';
 import {
   Button,
@@ -112,8 +112,9 @@ const PricingProductModal = ({
           {formik.errors.general && (
             <p className="text-primary text-xs">{formik.errors.general}</p>
           )}
-          <TextInput
-            title="کد محصول"
+          <InputTypeBase
+            label="کد محصول"
+            type="1"
             value={formik.values.AccountProductCode}
             handleChangeValue={(value) =>
               formik.setFieldValue('AccountProductCode', value)
@@ -130,16 +131,18 @@ const PricingProductModal = ({
               handleInfo={updateInfo}
             />
           )}
-          <TextInput
-            title="موجودی"
+          <InputTypeBase
+            label="موجودی"
+            type="1"
             value={formik.values.Count}
             handleChangeValue={(value) => formik.setFieldValue('Count', value)}
             className="w-full"
             error={formik.errors.Count}
             required
           />
-          <TextInput
-            title="قیمت"
+          <InputTypeBase
+            label="قیمت"
+            type="1"
             value={formik.values.OrginalPrice}
             handleChangeValue={(value) =>
               formik.setFieldValue('OrginalPrice', value)
@@ -148,8 +151,9 @@ const PricingProductModal = ({
             error={formik.errors.OrginalPrice}
             required
           />
-          <TextInput
-            title="قیمت بدون تخفیف"
+          <InputTypeBase
+            label="قیمت بدون تخفیف"
+            type="1"
             value={formik.values.Price}
             handleChangeValue={(value) => formik.setFieldValue('Price', value)}
             className="w-full"

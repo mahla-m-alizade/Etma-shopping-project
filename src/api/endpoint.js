@@ -7,7 +7,6 @@ import {
   getGroupsBff,
   getProductPricingBff,
   getProductsBff,
-  getProductSupplyRangeBff,
   getSupplyRangeBff,
   handleFormBff,
   handleLoginBff,
@@ -298,12 +297,14 @@ export const handleProductSupplyRange = async ({ isDeleted, idSelected, name, pr
 };
 
 
-export const getGeo = async ({ businessId }) => {
+export const getGeo = async ({ actCode, IdSelected, businessId }) => {
   const { result } = await post(
     `${process.env.NEXT_PUBLIC_API_URL}${getGeoUrl}`,
     {
       ...commonKeys,
-      BusinessID: businessId
+      BusinessID: businessId,
+      actcode: actCode,
+      IdSelected
     },
     {
       Authorization: `${process.env.NEXT_PUBLIC_API_AUTH_TOKEN}`

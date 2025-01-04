@@ -1,3 +1,16 @@
+input types:
+1. Short Text
+2. Long Text
+3. Number
+4. Date
+5. Color
+6. Single Choice Option
+7. Multiple Choice Option
+8. Image
+9. Video
+10. Voice
+
+
 auth flow:
 act1: just send massage
 act2: send auth massage
@@ -21,3 +34,12 @@ SpGetProductList
 act 1: products
 act 2: user Products
 required: appToken
+should exhibit: statusApproach + statusSeller
+
+
+SpInsertEditProduct:
++ user should just edit two least step in edit mode
+
+
+SpGetAddress: 
+just gives one address

@@ -2,7 +2,7 @@ import {
   getProductSupplyRange,
   handleProductSupplyRange
 } from '@/api/endpoint';
-import TextInput from '@/components/base/input/TextInput';
+import InputTypeBase from '@/components/base/input/InputTypeBase';
 import {
   Button,
   Dialog,
@@ -110,8 +110,9 @@ const ProductDelivering = ({
           {formik.errors.general && (
             <p className="text-primary text-xs">{formik.errors.general}</p>
           )}
-          <TextInput
+          <InputTypeBase
             title="نام محل عرضه"
+            type="1"
             value={formik.values.name}
             handleChangeValue={(value) => formik.setFieldValue('name', value)}
             className="w-full"

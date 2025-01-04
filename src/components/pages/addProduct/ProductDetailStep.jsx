@@ -1,7 +1,7 @@
 import { getProduct, handleInsertEditProduct } from '@/api/endpoint';
 import FileUploaderInput from '@/components/base/input/FileUploaderInput';
+import InputTypeBase from '@/components/base/input/InputTypeBase';
 import TextField from '@/components/base/input/TextField';
-import TextInput from '@/components/base/input/TextInput';
 import BusinessSelect from '@/components/base/select/BusinessSelect';
 import CategorySelect from '@/components/base/select/CategorySelect';
 import ProductTypeSelect from '@/components/base/select/PorductTypeSelect';
@@ -105,8 +105,9 @@ const ProductDetailStep = forwardRef(
               }
               required
             />
-            <TextInput
-              title="عنوان"
+            <InputTypeBase
+              label="عنوان"
+              type="1"
               value={formik.values.productName}
               error={formik.errors.productName}
               handleChangeValue={(value) =>
@@ -115,7 +116,7 @@ const ProductDetailStep = forwardRef(
               required
             />
             <TextField
-              title="توضیحات"
+              label="توضیحات"
               value={formik.values.productMemo}
               error={formik.errors.productMemo}
               handleChangeValue={(value) =>
