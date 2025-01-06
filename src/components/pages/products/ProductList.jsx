@@ -44,10 +44,6 @@ const ProductList = ({
   const [listItems, setListItems] = useState([]);
   const [loading, setLoading] = useState(true);
 
-  // function handleScroll() {
-  //   if (window.innerHeight + document.documentElement.scrollTop !== document.documentElement.offsetHeight) return;
-  //   console.log('Fetch more list items!');
-  // }
 
 
   useEffect(() => {
@@ -168,20 +164,24 @@ export default ProductList;
 //         CityArray: city,
 //         BusinessID: businessId
 //       });
-//       console.log(data);
+//       if (data) {
+//         setProducts((prevProducts) => [...prevProducts, ...data]);
 
-//       setProducts((prevProducts) => [...prevProducts, ...data]);
+//       }
 //       setPageIndex((prevPage) => prevPage + 1);
 //       if (data?.length < 10) setHasMore(false); // بررسی پایان لیست
 //     } catch (err) {
 //       console.error('Error fetching products:', err);
 //     } finally {
 //       setIsFetching(false);
+
 //     }
 
 
 
 //   };
+//   console.log(data);
+//   console.log(products);
 
 //   // تنظیم Observer برای تشخیص اسکرول به آخر لیست
 //   const lastProductRef = (node) => {
