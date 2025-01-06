@@ -11,7 +11,7 @@ import { useState } from 'react';
 
 export default function Page({ children, title }) {
   const router = useRouter();
-  const [open, setOpen] = useState(false)
+  const [open, setOpen] = useState(true)
   const { businessId } = useBusinessId();
   const { data: tableBody } = useFetchOnce(getAddress, { idSelected: null });
   const tableHeader = [

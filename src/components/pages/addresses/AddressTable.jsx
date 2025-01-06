@@ -22,7 +22,7 @@ export default function AddressTable({ tableBody, tableHeader }) {
           </thead>
           <tbody className="divide-y divide-gray-200 bg-white">
             {tableBody?.map(({ id, dateTime, accountToken, title, countryId, countryName, provinceId, provinceName, cityId, cityName, placeId, placeName, address, additionalAddress, zipCode, isDeleted }, index) => (
-              <tr key={index}>
+              <tr key={id}>
                 <td className="px-3 py-2 text-sm text-center text-gray-500">{title}</td>
                 <td className="px-3 py-2 text-sm text-center text-gray-500">{zipCode}</td>
                 <td className="px-3 py-2 text-sm text-center text-gray-500">{countryName}</td>

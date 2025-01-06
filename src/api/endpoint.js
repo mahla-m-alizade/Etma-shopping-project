@@ -297,14 +297,15 @@ export const handleProductSupplyRange = async ({ isDeleted, idSelected, name, pr
 };
 
 
-export const getGeo = async ({ actCode, IdSelected, businessId }) => {
+export const getGeo = async ({ actCode, IdSelected, businessId, parentId }) => {
   const { result } = await post(
     `${process.env.NEXT_PUBLIC_API_URL}${getGeoUrl}`,
     {
       ...commonKeys,
       BusinessID: businessId,
       actcode: actCode,
-      IdSelected
+      IdSelected,
+      ParentId: parentId
     },
     {
       Authorization: `${process.env.NEXT_PUBLIC_API_AUTH_TOKEN}`
