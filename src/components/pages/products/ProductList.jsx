@@ -25,7 +25,7 @@ const ProductList = ({
 }) => {
   const { categoryId } = useParams();
   const { businessId } = useBusinessId();
-  const { data: productList } = useFetchOnce(getProducts, {
+  const { data: productList, loading } = useFetchOnce(getProducts, {
     CategoryID: +categoryId,
     SearchArray: selectedItems,
     MinAmount: minPrice,
@@ -40,15 +40,18 @@ const ProductList = ({
     BusinessID: businessId
   });
 
+  console.log(loading);
+
+
 
   const [listItems, setListItems] = useState([]);
-  const [loading, setLoading] = useState(true);
+  // const [loading, setLoading] = useState(true);
 
 
 
   useEffect(() => {
     if (productList) {
-      setLoading(false);
+      // setLoading(false);
       setListItems(productList)
     }
 
