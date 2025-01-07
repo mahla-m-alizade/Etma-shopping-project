@@ -10,9 +10,9 @@ import {
 import { useFormik } from 'formik';
 import { useEffect, useState } from 'react';
 import * as Yup from 'yup';
-import FromCreator from '../form/FromCreator';
-import TextInput from '../input/TextInput';
 import useFetchOnce from '@/hooks/useFetch';
+import FromCreator from '@/components/base/form/FromCreator';
+import TextInput from '@/components/base/input/TextInput';
 
 const PricingProductModal = ({
   open,

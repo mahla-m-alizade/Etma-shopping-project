@@ -22,12 +22,10 @@ import { useEffect, useState } from 'react';
 
 export default function Store() {
 
-  const [loading, setLoading] = useState(true)
   const { productId } = useParams();
   const { businessId } = useBusinessId();
 
   const { data: product, loading } = useFetchOnce(getProduct, { productId, businessId });
-  console.log(product);
 
   const [productListParam, setProductListParam] = useState([]);
   const [sellers, setSellers] = useState([]);
@@ -49,9 +47,6 @@ export default function Store() {
     );
     setSellers(filteredSeller);
     setBestSellers(filteredSeller?.[0]);
-    if (product) {
-      setLoading(false)
-    }
   }, [productListParam, product, hasFilterSeller]);
 
 

@@ -1,9 +1,9 @@
 import { getProductPricing } from '@/api/endpoint';
 import DeliveryCard from '@/components/base/card/PricingCard';
-import PricingProductModal from '@/components/common/modal/PricingProductModal';
 import useFetchOnce from '@/hooks/useFetch';
 import { Button, Spinner } from '@material-tailwind/react';
 import { forwardRef, useEffect, useImperativeHandle, useState } from 'react';
+import PricingProductModal from './pricingStep/PricingProductModal';
 
 const PricingProductStep = forwardRef(
   ({ handleLoading, productId, categoryID, businessId, handleStep }, ref) => {
