@@ -11,8 +11,8 @@ import ProductTabs from '@/components/pages/product/ProductTabs';
 import Sellers from '@/components/pages/product/Sellers';
 import ShoppingFacilities from '@/components/pages/product/ShoppingFacilities';
 import RoutesMain from '@/components/pages/singleProduct/RoutesMain/RoutesMain';
-import { useBusinessId } from '@/hooks/useBusinessId';
 import useFetchOnce from '@/hooks/useFetch';
+import { usePersistentState } from '@/hooks/usePersistentState';
 import { isEffectiveInPriceProductParameter } from '@/utils/utils';
 import { useParams } from 'next/navigation';
 import { useMemo, useState } from 'react';
@@ -20,7 +20,7 @@ import { useMemo, useState } from 'react';
 
 export default function Store() {
   const { productId } = useParams();
-  const { businessId } = useBusinessId();
+  const { value: businessId } = usePersistentState('businessId');
 
   const { data: product, loading } = useFetchOnce(getProduct, { productId, businessId });
   const [productListParam, setProductListParam] = useState([]);

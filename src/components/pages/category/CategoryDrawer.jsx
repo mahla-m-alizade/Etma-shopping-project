@@ -1,8 +1,8 @@
 'use client';
 import { getCategories } from '@/api/endpoint';
 import Drawer from '@/components/base/drawer/Drawer';
-import { useBusinessId } from '@/hooks/useBusinessId';
 import useFetchOnce from '@/hooks/useFetch';
+import { usePersistentState } from '@/hooks/usePersistentState';
 import { categorySlice } from '@/utils/utils';
 import Link from 'next/link';
 import { useState } from 'react';
@@ -12,7 +12,7 @@ const CategoryDrawer = () => {
   const [parentIds, setParentIds] = useState([]);
   const [clickedTitle, setClickedTitle] = useState('');
   const [activeId, setActiveId] = useState(0);
-  const { businessId } = useBusinessId();
+  const { value: businessId } = usePersistentState('businessId');
   const { data: categoryList } = useFetchOnce(getCategories, { businessId });
   const filteredCategoryList = categorySlice(
     categoryList,

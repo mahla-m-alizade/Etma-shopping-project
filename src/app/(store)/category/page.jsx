@@ -1,11 +1,11 @@
 'use client';
 import { getGroups } from '@/api/endpoint';
 import ProductSlider from '@/components/pages/product/ProductSlider';
-import { useBusinessId } from '@/hooks/useBusinessId';
 import useFetchOnce from '@/hooks/useFetch';
+import { usePersistentState } from '@/hooks/usePersistentState';
 
 export default function Store() {
-  const { businessId } = useBusinessId();
+  const { value: businessId } = usePersistentState('businessId');
   const { data: groups } = useFetchOnce(getGroups, { businessId });
 
   return (

@@ -1,18 +1,18 @@
 'use client';
 import { getCategories } from '@/api/endpoint';
 import CategoryItem from '@/components/pages/category/CategoryListItem';
-import { useBusinessId } from '@/hooks/useBusinessId';
 import useFetch from '@/hooks/useFetch';
 import { categorySlice } from '@/utils/utils';
 import { Menu, MenuHandler, MenuList } from '@material-tailwind/react';
 import { useState } from 'react';
 import { HiOutlineChevronDown } from 'react-icons/hi';
 import MegaMnuSection from './MegaMnuSection';
+import { usePersistentState } from '@/hooks/usePersistentState';
 
 const MegaManu = () => {
   const [selectedCategoryId, setSelectedCategoryId] = useState();
   const [isMenuOpen, setIsMenuOpen] = useState(false);
-  const { businessId } = useBusinessId();
+  const { value: businessId } = usePersistentState('businessId');
   const { data: categoryList } = useFetch(getCategories, { businessId });
 
   return (

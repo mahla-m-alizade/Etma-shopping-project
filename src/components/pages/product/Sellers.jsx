@@ -1,10 +1,8 @@
-import { useMediaQueryWrapper } from '@/hooks/useBreakpoints';
 import { useState } from 'react';
 import ToggleFilter from '../../base/filters/ToggleFilter';
 import SellersItem from './SellersItem';
 
 const Sellers = ({ sellers, hasFilterSeller, handleFilterSeller }) => {
-  const isMobile = useMediaQueryWrapper();
   const [showAll, setShowAll] = useState(!isMobile);
   const sellersItems = showAll ? sellers : sellers?.slice(0, 1);
 
@@ -30,10 +28,10 @@ const Sellers = ({ sellers, hasFilterSeller, handleFilterSeller }) => {
             <SellersItem seller={seller} key={index} index={index} />
           ))}
         </div>
-        {isMobile && sellers?.length > 1 && (
+        {sellers?.length > 1 && (
           <div>
             <button
-              className="bg-blue-500 text-white py-2 px-4 w-full text-sm font-medium rounded-lg"
+              className="bg-blue-500 text-white py-2 px-4 w-full text-sm font-medium rounded-lg md:hidden"
               onClick={() => setShowAll((prev) => !prev)}
             >
               {showAll ? 'نمایش فروشنده برتر' : 'نمایش تمام فروشندگان'}

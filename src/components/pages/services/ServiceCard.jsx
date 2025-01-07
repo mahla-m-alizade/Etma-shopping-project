@@ -1,10 +1,10 @@
 'use client';
-import { useBusinessId } from '@/hooks/useBusinessId';
+import { usePersistentState } from '@/hooks/usePersistentState';
 import Image from 'next/image';
 import { useRouter } from 'next/navigation';
 
 const ServiceCard = ({ title, backGround, imgSrc, id }) => {
-  const { changeBusinessId } = useBusinessId();
+  const { changeValue: changeBusinessId } = usePersistentState('businessId');
   const router = useRouter();
 
   const handleSelectedBusiness = () => {
