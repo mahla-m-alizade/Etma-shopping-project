@@ -3,26 +3,17 @@ import Link from "node_modules/next/link";
 import { title } from "process";
 import { useEffect, useState } from "react";
 import { MdOutlineKeyboardArrowLeft } from "react-icons/md";
-// add skeleton
-import Skeleton from 'react-loading-skeleton';
-import 'react-loading-skeleton/dist/skeleton.css';
 
 
 
-const ProductDetailGrid = ({ noneEffectiveParameter }) => {
 
-    const [loading, setLoading] = useState(true)
+const ProductDetailGrid = ({ noneEffectiveParameter, loading }) => {
+
 
     const lessData = noneEffectiveParameter?.filter(
         (item) => item.SelectedValues.split(/\s+/).length < 10
     );
 
-
-    useEffect(() => {
-        if (noneEffectiveParameter) {
-            setLoading(false)
-        }
-    }, [noneEffectiveParameter])
 
     return (
         <div className="container mx-auto p-4">
@@ -39,42 +30,35 @@ const ProductDetailGrid = ({ noneEffectiveParameter }) => {
             {/* Product Details Grid */}
 
             <div className="overflow-hidden hide-scrollbar">
-                {
-                    loading ?
-                        <>
-                            <Skeleton width={100} height={20} baseColor="#e0e0e0" highlightColor="#FAFAFA" />
+                <ul className="flex gap-1 w-12/12 lg:w-auto lg:gap-2 mt-2 lg:grid grid-cols-3 lg:overflow-hidden">
+                    {lessData?.slice(0, 5)?.map(
+                        ({ Title, SetDetail, SelectedValues }) => {
+                            const value = SetDetail
+                                ? SetDetail?.map(({ Name }) => Name)?.join('-')
+                                : SelectedValues;
+                            return (
 
-                        </> : (
-                            <ul className="flex gap-1 w-12/12 lg:w-auto lg:gap-2 mt-2 lg:grid grid-cols-3 lg:overflow-hidden">
-                                {lessData?.slice(0, 5)?.map(
-                                    ({ Title, SetDetail, SelectedValues }) => {
-                                        const value = SetDetail
-                                            ? SetDetail?.map(({ Name }) => Name)?.join('-')
-                                            : SelectedValues;
-                                        return (
+                                <li
+                                    className="flex flex-col items-start justify-start bg-gray-100 p-4 rounded-md shadow-sm"
+                                    key={Title}
+                                >
+                                    <div className="flex flex-col gap-2 max-w-xs">
+                                        <div>
+                                            <p className="text-gray-500 text-sm leading-none lg:leading-6 break-words overflow-hidden truncate">
+                                                {Title}
+                                            </p>
+                                            <p className="text-sm mt-2 font-semibold text-gray-700 leading-none lg:leading-6 break-words overflow-hidden truncate">
+                                                {value}
+                                            </p>
+                                        </div>
+                                    </div>
+                                </li>
 
-                                            <li
-                                                className="flex flex-col items-start justify-start bg-gray-100 p-4 rounded-md shadow-sm"
-                                                key={Title}
-                                            >
-                                                <div className="flex flex-col gap-2 max-w-xs">
-                                                    <div>
-                                                        <p className="text-gray-500 text-sm leading-none lg:leading-6 break-words overflow-hidden truncate">
-                                                            {Title}
-                                                        </p>
-                                                        <p className="text-sm mt-2 font-semibold text-gray-700 leading-none lg:leading-6 break-words overflow-hidden truncate">
-                                                            {value}
-                                                        </p>
-                                                    </div>
-                                                </div>
-                                            </li>
+                            );
+                        }
+                    )}
+                </ul>
 
-                                        );
-                                    }
-                                )}
-                            </ul>
-                        )
-                }
 
             </div>
 

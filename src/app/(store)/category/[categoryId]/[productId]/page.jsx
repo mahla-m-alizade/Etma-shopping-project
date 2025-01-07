@@ -26,7 +26,7 @@ export default function Store() {
   const { productId } = useParams();
   const { businessId } = useBusinessId();
 
-  const { data: product } = useFetchOnce(getProduct, { productId, businessId });
+  const { data: product, loading } = useFetchOnce(getProduct, { productId, businessId });
   console.log(product);
 
   const [productListParam, setProductListParam] = useState([]);
@@ -79,7 +79,9 @@ export default function Store() {
                 noneEffectiveParameter={isEffectiveInPriceProductParameter(
                   product?.productParameter,
                   false
-                )} />
+                )}
+                loading={loading}
+              />
               {/* <ProductDescription description={product?.productMaster?.Memo} /> */}
             </div>
           </div>
