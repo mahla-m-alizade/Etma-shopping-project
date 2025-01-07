@@ -1,11 +1,10 @@
 'use client';
-import { useLoading } from '@/context/LoadingContext';
 import { useEffect, useRef, useState } from 'react';
 
 const useFetchOnce = (fetchFunction, params) => {
   const [data, setData] = useState([]);
   const [error, setError] = useState(null);
-  const { loading, setLoading } = useLoading();
+  const [loading, setLoading] = useState();
   const isNotMount = useRef(true);
 
   useEffect(() => {

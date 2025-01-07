@@ -15,37 +15,34 @@ import { useBusinessId } from '@/hooks/useBusinessId';
 import useFetchOnce from '@/hooks/useFetch';
 import { isEffectiveInPriceProductParameter } from '@/utils/utils';
 import { useParams } from 'next/navigation';
-import { useEffect, useState } from 'react';
+import { useMemo, useState } from 'react';
 
 
 export default function Store() {
-
   const { productId } = useParams();
   const { businessId } = useBusinessId();
 
   const { data: product, loading } = useFetchOnce(getProduct, { productId, businessId });
-
   const [productListParam, setProductListParam] = useState([]);
   const [sellers, setSellers] = useState([]);
-  const [bestSeller, setBestSellers] = useState();
   const [hasFilterSeller, setHasFilterSeller] = useState(true);
 
-  useEffect(() => {
+  useMemo(() => {
     const selectedIds = productListParam
       .filter(({ id }) => id !== 0)
       .map(({ id }) => id);
-    const filteredSeller = product?.sellerDetail?.filter(
-      ({ ArrayParametrID: ArrayParameterID }) => {
-        const parsedArray = JSON.parse(ArrayParameterID);
-        if (!hasFilterSeller) return true;
-        if (selectedIds.length === 1)
-          return parsedArray.includes(selectedIds[0]);
-        return parsedArray.every((val) => selectedIds.includes(val));
-      }
-    );
-    setSellers(filteredSeller);
-    setBestSellers(filteredSeller?.[0]);
+    const filteredSellers = product?.sellerDetail?.filter(({ ArrayParametrID: ArrayParameterID }) => {
+      if (!hasFilterSeller) return true;
+
+      const parsedArray = JSON.parse(ArrayParameterID);
+      return selectedIds.length === 1
+        ? parsedArray.includes(selectedIds[0])
+        : parsedArray.every((val) => selectedIds.includes(val));
+    });
+    setSellers(filteredSellers);
   }, [productListParam, product, hasFilterSeller]);
+
+  console.log(loading)
 
 
   return (
@@ -92,7 +89,7 @@ export default function Store() {
             )}
           />
         </div>
-        <BestSeller bestSeller={bestSeller} />
+        <BestSeller bestSeller={sellers?.[0]} />
       </div>
       <ShoppingFacilities className="flex  md:block" />
       <ProductRelated product={product} />
@@ -103,6 +100,3 @@ export default function Store() {
 function async() {
   throw new Error('Function not implemented.');
 }
-
-
-// =======================================================================================================================

@@ -9,11 +9,9 @@ import { MdOutlineKeyboardArrowLeft } from "react-icons/md";
 
 const ProductDetailGrid = ({ noneEffectiveParameter, loading }) => {
 
-
     const lessData = noneEffectiveParameter?.filter(
         (item) => item.SelectedValues.split(/\s+/).length < 10
     );
-
 
     return (
         <div className="container mx-auto p-4">
@@ -26,9 +24,7 @@ const ProductDetailGrid = ({ noneEffectiveParameter, loading }) => {
                     </div>
                 </div>
             </div>
-
             {/* Product Details Grid */}
-
             <div className="overflow-hidden hide-scrollbar">
                 <ul className="flex gap-1 w-12/12 lg:w-auto lg:gap-2 mt-2 lg:grid grid-cols-3 lg:overflow-hidden">
                     {lessData?.slice(0, 5)?.map(
@@ -58,14 +54,9 @@ const ProductDetailGrid = ({ noneEffectiveParameter, loading }) => {
                         }
                     )}
                 </ul>
-
-
             </div>
 
             {/* Linked to Detials */}
-
-
-
             <div className="flex justify-center items-center gap-4 mt-4">
                 {
                     loading ? '' : (
@@ -87,7 +78,6 @@ const ProductDetailGrid = ({ noneEffectiveParameter, loading }) => {
                         </>
                     )
                 }
-
             </div>
         </div>
     );

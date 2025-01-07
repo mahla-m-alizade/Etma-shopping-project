@@ -108,34 +108,34 @@ const GeoFilter = ({ label, required, error, mainTitle = 'مرتب بر اساس
         <div
           className="space-y-1 mt-2 h-48 overflow-y-scroll">
           <ul className="list-none text-gray-800 text-sm">
-            {fuzzySearch(provinces, search, !provincesId,)?.map(({ name, id: provincesIdItem }) => (
+            {fuzzySearch(provinces, search, !provincesId,)?.map(({ name: provinceNameItem, id: provinceIdItem }) => (
               <li
-                key={provincesIdItem}
+                key={provinceIdItem}
                 className="cursor-pointer mt-1 font-medium"
               >
                 <div className="flex items-center mb-4 gap-2">
                   <input type="checkbox"
-                    checked={multiSelect ? provincesIds.includes(provincesIdItem) : provincesId === provincesIdItem}
+                    checked={multiSelect ? provincesIds.includes(provinceIdItem) : provincesId === provinceIdItem}
                     onChange={() => {
                       setCityId(null)
                       setPlaceId(null);
                       setSearch('');
                       multiSelect
-                        ? toggleItem(setProvincesIds, provincesIds, provincesIdItem)
-                        : setProvincesId((prev) => (prev === provincesIdItem ? '' : provincesIdItem))
+                        ? toggleItem(setProvincesIds, provincesIds, provinceIdItem)
+                        : setProvincesId((prev) => (prev === provinceIdItem ? '' : provinceIdItem))
                     }
                     }
                     className="w-4 h-4 bg-gray-100 border-gray-300 rounded"
                   />
                   <p onClick={() => {
-                    setSearchPlaceHolder(provincesId ? '' : `استان ${name}`)
-                    setProvincesId((prev) => (prev === provincesIdItem ? '' : provincesIdItem))
-                  }}>{typeof name === 'string' ? name : 'Invalid name'}</p>
+                    setSearchPlaceHolder(provincesId ? '' : `استان ${provinceNameItem}`)
+                    setProvincesId((prev) => (prev === provinceIdItem ? '' : provinceIdItem))
+                  }}>{typeof provinceNameItem === 'string' ? provinceNameItem : 'Invalid name'}</p>
                 </div>
-                {provincesId && provincesId === provincesIdItem && (
+                {provincesId && provincesId === provinceIdItem && (
                   <ul className="mr-4">
-                    {fuzzySearch(cities, search, !!provincesId && !cityId && !placeId)?.map(({ name, id: cityIdItem }) => (
-                      <li className="mt-1" key={`${provincesIdItem}${cityIdItem}`}>
+                    {fuzzySearch(cities, search, !!provincesId && !cityId && !placeId)?.map(({ name: cityNameItem, id: cityIdItem }) => (
+                      <li className="mt-1" key={`${provinceIdItem}${cityIdItem}`}>
                         <div className="flex items-center mb-4 gap-2">
                           <input
                             type="checkbox"
@@ -151,14 +151,14 @@ const GeoFilter = ({ label, required, error, mainTitle = 'مرتب بر اساس
                             className="w-4 h-4 bg-gray-100 border-gray-300 rounded"
                           />
                           <p onClick={() => {
-                            setSearchPlaceHolder(cityId ? '' : `شهر ${name}`)
+                            setSearchPlaceHolder(cityId ? '' : `شهر ${cityNameItem}`)
                             setCityId((prev) => (prev === cityIdItem ? '' : cityIdItem));
-                          }}>{typeof name === 'string' ? name : 'Invalid name'}</p>
+                          }}>{typeof cityNameItem === 'string' ? cityNameItem : 'Invalid name'}</p>
                         </div>
                         {cityId && cityId === cityIdItem && (
                           <ul className="mr-4">
-                            {fuzzySearch(places, search, provincesId && cityIds && !placeId)?.map(({ name, id: placeIdItem }) => (
-                              <li className="mt-1" key={`${provincesIdItem}${cityIdItem}${placeIdItem}`}>
+                            {fuzzySearch(places, search, provincesId && cityIds && !placeId)?.map(({ name: placeNameItem, id: placeIdItem }) => (
+                              <li className="mt-1" key={`${provinceIdItem}${cityIdItem}${placeIdItem}`}>
                                 <div className="flex items-center mb-4 gap-2">
                                   <input
                                     type="checkbox"
@@ -170,7 +170,7 @@ const GeoFilter = ({ label, required, error, mainTitle = 'مرتب بر اساس
                                     }
                                     className="w-4 h-4 bg-gray-100 border-gray-300 rounded"
                                   />
-                                  <p onClick={() => setPlaceId((prev) => (prev === placeIdItem ? '' : placeIdItem))}>{typeof name === 'string' ? name : 'Invalid name'}</p>
+                                  <p onClick={() => setPlaceId((prev) => (prev === placeIdItem ? '' : placeIdItem))}>{typeof placeNameItem === 'string' ? placeNameItem : 'Invalid name'}</p>
                                 </div>
                               </li>
                             ))}

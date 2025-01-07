@@ -6,7 +6,6 @@ import SellersItem from './SellersItem';
 const Sellers = ({ sellers, hasFilterSeller, handleFilterSeller }) => {
   const isMobile = useMediaQueryWrapper();
   const [showAll, setShowAll] = useState(!isMobile);
-
   const sellersItems = showAll ? sellers : sellers?.slice(0, 1);
 
   return (

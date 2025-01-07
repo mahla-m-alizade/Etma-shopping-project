@@ -18,7 +18,7 @@ const ColorFilter = ({
     if (hasDefault && items.length > 0) {
       handleItems({ title, id: items[0].ID });
     }
-  }, [hasDefault, items, handleItems, title]);
+  }, [hasDefault, items, title]);
 
   return (
     <div className="flex gap-2 flex-row">
@@ -28,9 +28,8 @@ const ColorFilter = ({
           const tailwindValueColor = hexToTailwindColor[Memo] || 'bg-gray-200'; // Fallback color
           return (
             <div
-              className={`border-2 border-gray-300 rounded-full w-6 h-6 focus:outline-none ${tailwindValueColor} ${
-                selectedItems?.includes(ID) ? 'border-3 border-gray-950' : ''
-              }`}
+              className={`border-2 border-gray-300 rounded-full w-6 h-6 focus:outline-none ${tailwindValueColor} ${selectedItems?.includes(ID) ? 'border-3 border-gray-950' : ''
+                }`}
               onClick={() => handleItems({ title, id: ID })}
               key={ID}
             ></div>
