@@ -1,17 +1,10 @@
 import { useEffect, useState } from "react";
 import ProductStatus from "./ProductStatus";
-// add skeleton
-import Skeleton from 'react-loading-skeleton';
-import 'react-loading-skeleton/dist/skeleton.css';
+
 const ProductInfo = ({ name, id, isAvailable }) => {
 
-  const [loading, setLoading] = useState(true)
 
-  useEffect(() => {
-    if (name && id && isAvailable) {
-      setLoading(false)
-    }
-  }, [name, id, isAvailable])
+
 
 
   return (
