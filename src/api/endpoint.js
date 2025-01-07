@@ -178,6 +178,19 @@ export const getProducts = async ({
   return getProductsBff(result);
 };
 
+export const getProduct = async ({ businessId, productId }) => {
+  const { result } = await post(
+    `${process.env.NEXT_PUBLIC_API_URL}${getProductUrl}`,
+    {
+      ...commonKeys,
+      BusinessID: businessId,
+      ProductId: productId
+    },
+    { Authorization: `${process.env.NEXT_PUBLIC_API_AUTH_TOKEN}` }
+  );
+
+  return getProductBff(result);
+};
 
 export const handleProduct = async (data = {}) => {
   const result = await post(

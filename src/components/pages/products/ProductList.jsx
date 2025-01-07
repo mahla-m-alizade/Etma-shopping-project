@@ -4,8 +4,8 @@ import { getProducts } from '@/api/endpoint';
 import { useBusinessId } from '@/hooks/useBusinessId';
 import useFetchOnce from '@/hooks/useFetch';
 import { useParams } from 'next/navigation';
-import ProductItem from './ProductItem';
 import { useEffect, useState } from 'react';
+import ProductItem from './ProductItem';
 
 const ProductList = ({
   productListParam: {
@@ -40,7 +40,6 @@ const ProductList = ({
     BusinessID: businessId
   });
 
-  console.log(loading);
 
 
 
@@ -60,14 +59,11 @@ const ProductList = ({
 
     function handleScroll() {
       if (window.innerHeight + document.documentElement.scrollTop !== document.documentElement.offsetHeight) return;
-      console.log('Fetch more list items!');
-
     }
 
 
   }, [productList]);
 
-  console.log('window.innerHeight', window.innerHeight + document.documentElement.scrollTop);
 
   return (
     <div
@@ -183,8 +179,6 @@ export default ProductList;
 
 
 //   };
-//   console.log(data);
-//   console.log(products);
 
 //   // تنظیم Observer برای تشخیص اسکرول به آخر لیست
 //   const lastProductRef = (node) => {
