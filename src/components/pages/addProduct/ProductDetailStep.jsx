@@ -1,4 +1,4 @@
-import { getProduct, handleInsertEditProduct } from '@/api/endpoint';
+import { getProduct, handleInsertEditProduct, handleProduct } from '@/api/endpoint';
 import FileUploaderInput from '@/components/base/input/FileUploaderInput';
 import InputTypeBase from '@/components/base/input/InputTypeBase';
 import TextField from '@/components/base/input/TextField';
@@ -35,7 +35,7 @@ const ProductDetailStep = forwardRef(
       onSubmit: async (values) => {
         handleLoading(true);
         try {
-          const res = await handleInsertEditProduct(values);
+          const res = await handleProduct(values);
           if (res?.error) {
             formik.setFieldError('general', res.error.message);
           } else {

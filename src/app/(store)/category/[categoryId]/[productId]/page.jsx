@@ -20,11 +20,10 @@ import { useEffect, useState } from 'react';
 
 export default function Store() {
 
-  const [loading, setLoading] = useState(true)
   const { productId } = useParams();
   const { businessId } = useBusinessId();
 
-  const { data: product } = useFetchOnce(getProduct, { productId, businessId });
+  const { data: product, loading } = useFetchOnce(getProduct, { productId, businessId });
 
   const [productListParam, setProductListParam] = useState([]);
   const [sellers, setSellers] = useState([]);
@@ -46,9 +45,6 @@ export default function Store() {
     );
     setSellers(filteredSeller);
     setBestSellers(filteredSeller?.[0]);
-    if (product) {
-      setLoading(false)
-    }
   }, [productListParam, product, hasFilterSeller]);
 
 
@@ -76,7 +72,9 @@ export default function Store() {
                 noneEffectiveParameter={isEffectiveInPriceProductParameter(
                   product?.productParameter,
                   false
-                )} />
+                )}
+                loading={loading}
+              />
               {/* <ProductDescription description={product?.productMaster?.Memo} /> */}
             </div>
           </div>

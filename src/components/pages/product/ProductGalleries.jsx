@@ -138,7 +138,7 @@
 'use client'
 
 import Image from 'next/image';
-import React, { useEffect, useState } from 'react';
+import React, { useState } from 'react';
 // Import Swiper React components
 import { Swiper, SwiperSlide } from 'swiper/react';
 // Import Swiper styles
@@ -147,7 +147,7 @@ import 'swiper/css/free-mode';
 import 'swiper/css/navigation';
 import 'swiper/css/thumbs';
 // Import required modules
-import { FreeMode, Navigation, Thumbs, Pagination } from 'swiper/modules';
+import { FreeMode, Navigation, Pagination, Thumbs } from 'swiper/modules';
 
 
 
@@ -158,7 +158,7 @@ const ProductGalleries = ({ main }) => {
     { id: 1, name: 'image-1', src: `${main}` },
     { id: 2, name: 'image-2', src: `${main}` },
     { id: 3, name: 'image-3', src: `${main}` },
-    { id: 4, name: 'image-4', src: `${main}` },
+    { id: 4, name: 'image-4', src: `${main}` }
   ];
 
 
@@ -230,11 +230,11 @@ const ProductGalleries = ({ main }) => {
               pagination={true}
               style={{
                 '--swiper-navigation-color': '#fff',
-                '--swiper-pagination-color': '#fff',
+                '--swiper-pagination-color': '#fff'
               }}
               lazy="true"
               pagination={{
-                clickable: true,
+                clickable: true
               }}
               modules={[Pagination]}
               className="mySwiper"
