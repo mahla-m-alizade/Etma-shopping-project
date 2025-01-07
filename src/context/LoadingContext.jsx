@@ -3,9 +3,10 @@ import { createContext, useContext, useState } from 'react';
 
 const LoadingContext = createContext({
   loading: false,
-  setLoading: () => {}
+  setLoading: () => { }
 });
 
+//mona
 export const LoadingProvider = ({ children }) => {
   const [loading, setLoading] = useState(false);
 
