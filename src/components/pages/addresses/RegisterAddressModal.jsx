@@ -8,10 +8,7 @@ const RegisterAddressModal = ({ open, setOpen }) => {
         <Modal open={open} setOpen={setOpen} title="ثبت آدرس">
             <div className='flex flex-col w-full gap-4'>
                 <InputTypeBase type="1" label="عنوان" required />
-                <GeoFilter label="موقعیت" required />
-                <InputTypeBase type="1" label="کد پستی" required />
-                <InputTypeBase type="1" label="آدرس" required />
-                <InputTypeBase type="1" label="ادرس تکمیلی" required />
+                <GeoFilter label="موقعیت" multiSelect required />
             </div>
         </Modal>
     );

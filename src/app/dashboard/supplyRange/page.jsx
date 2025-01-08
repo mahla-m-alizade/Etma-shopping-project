@@ -1,13 +1,16 @@
 'use client';
 import { getProductSupplyRange } from '@/api/endpoint';
+import RegisterAddressModal from '@/components/pages/addresses/RegisterAddressModal';
 import Container from '@/components/pages/layout/container/Container';
 import SupplyRangeTable from '@/components/pages/supplyRange/supplyRangeTable';
 import useFetchOnce from '@/hooks/useFetch';
 import { usePersistentState } from '@/hooks/usePersistentState';
 import { useRouter } from 'next/navigation';
+import { useState } from 'react';
 
 export default function Page({ children, title }) {
   const router = useRouter();
+  const [open, setOpen] = useState(true)
   const { value: businessId } = usePersistentState('businessId');
   const { data: tableBody } = useFetchOnce(getProductSupplyRange, { idSelected: null });
   const tableHeader = [
@@ -32,6 +35,7 @@ export default function Page({ children, title }) {
   return (
     <Container title='محدوده های عرضه' headerActions={headerActions}>
       <SupplyRangeTable tableBody={tableBody} tableHeader={tableHeader} />
+      <RegisterAddressModal open={open} setOpen={setOpen} />
     </Container>
   );
 }
