@@ -1,31 +1,31 @@
 'use client';
+
+import { useParams } from 'next/navigation';
+import { Suspense, lazy, useEffect, useRef, useState } from 'react';
+import { FaInfoCircle } from 'react-icons/fa';
+
 import Stepper from '@/components/base/stepper/Stepper';
 import StepperButtonContainer from '@/components/base/stepper/StepperButtonContainer';
-import ProductDeliveringStep from '@/components/pages/addProduct/ProductDeliveringStep';
-import ProductDetailStep from '@/components/pages/addProduct/ProductDetailStep';
-import ProductFeatureStep from '@/components/pages/addProduct/ProductFeatureStep';
-import ProductPricingStep from '@/components/pages/addProduct/ProductPricingStep';
 import Container from '@/components/pages/layout/container/Container';
-import { useParams } from 'next/navigation';
-import { useEffect, useRef, useState } from 'react';
-import { FaInfoCircle } from 'react-icons/fa';
+
+const ProductDeliveringStep = lazy(() => import('@/components/pages/addProduct/ProductDeliveringStep'));
+const ProductDetailStep = lazy(() => import('@/components/pages/addProduct/ProductDetailStep'));
+const ProductFeatureStep = lazy(() => import('@/components/pages/addProduct/ProductFeatureStep'));
+const ProductPricingStep = lazy(() => import('@/components/pages/addProduct/ProductPricingStep'));
 
 export default function Page() {
   const [loading, setLoading] = useState(false);
   const [registeredProductId, setRegisteredProductId] = useState(null);
   const [registeredBusinessId, setRegisteredBusinessId] = useState(null);
   const [step, setStep] = useState(1);
-  const [productId, setProductId] = useState(null);
   const childRef = useRef(null);
   const params = useParams();
 
-  // Ensure useParams is only used on the client
   useEffect(() => {
     if (params?.productId) {
-      setProductId(params.productId);
       setRegisteredProductId(params.productId);
     }
-  }, []);
+  }, [params]);
 
   const stepperConfig = [
     { step: 1, title: 'مشخصات', icon: <FaInfoCircle /> },
@@ -35,26 +35,26 @@ export default function Page() {
   ];
 
   const handleLoading = (value) => setLoading(value);
-  const handleStep = (step) => setStep(step);
+  const handleStep = (newStep) => setStep(newStep);
   const handleBusinessId = (businessId) => setRegisteredBusinessId(businessId);
 
-  const handleStepActions = (step) => {
+  const handleStepActions = (currentStep) => {
     if (!childRef.current) {
       console.error('childRef is not available');
       return;
     }
 
-    switch (step) {
-      case 2:
+    switch (currentStep) {
+      case 1:
         childRef.current.handleInfo?.();
         break;
-      case 3:
+      case 2:
         childRef.current.handleFeature?.();
         break;
-      case 4:
+      case 3:
         childRef.current.handlePricing?.();
         break;
-      case 5:
+      case 4:
         childRef.current.handleDelivering?.();
         break;
       default:
@@ -65,49 +65,56 @@ export default function Page() {
   return (
     <Container title="لیست محصولات">
       <div className="flex flex-col justify-between h-full flex-1">
+        {/* Stepper Component */}
         <div className="w-4/12 mx-auto">
           <Stepper stepperConfig={stepperConfig} step={step} />
         </div>
+
+        {/* Step Content */}
         <div className="w-8/12 mx-auto mt-8">
-          {step === 1 && (
-            <ProductDetailStep
-              handleStep={handleStep}
-              productId={registeredProductId}
-              handleProductId={setRegisteredProductId}
-              handleBusinessId={handleBusinessId}
-              handleLoading={handleLoading}
-              ref={childRef}
-            />
-          )}
-          {step === 2 && (
-            <ProductFeatureStep
-              handleStep={handleStep}
-              productId={registeredProductId}
-              businessId={registeredBusinessId}
-              handleLoading={handleLoading}
-              ref={childRef}
-            />
-          )}
-          {step === 3 && (
-            <ProductPricingStep
-              handleStep={handleStep}
-              productId={registeredProductId}
-              businessId={registeredBusinessId}
-              handleLoading={handleLoading}
-              ref={childRef}
-            />
-          )}
-          {step === 4 && (
-            <ProductDeliveringStep
-              handleStep={handleStep}
-              productId={registeredProductId}
-              businessId={registeredBusinessId}
-              handleLoading={handleLoading}
-              ref={childRef}
-            />
-          )}
+          <Suspense fallback={<div>Loading...</div>}>
+            {step === 1 && (
+              <ProductDetailStep
+                handleStep={handleStep}
+                productId={registeredProductId}
+                handleProductId={setRegisteredProductId}
+                handleBusinessId={handleBusinessId}
+                handleLoading={handleLoading}
+                ref={childRef}
+              />
+            )}
+            {step === 2 && (
+              <ProductFeatureStep
+                handleStep={handleStep}
+                productId={registeredProductId}
+                businessId={registeredBusinessId}
+                handleLoading={handleLoading}
+                ref={childRef}
+              />
+            )}
+            {step === 3 && (
+              <ProductPricingStep
+                handleStep={handleStep}
+                productId={registeredProductId}
+                businessId={registeredBusinessId}
+                handleLoading={handleLoading}
+                ref={childRef}
+              />
+            )}
+            {step === 4 && (
+              <ProductDeliveringStep
+                handleStep={handleStep}
+                productId={registeredProductId}
+                businessId={registeredBusinessId}
+                handleLoading={handleLoading}
+                ref={childRef}
+              />
+            )}
+          </Suspense>
         </div>
-        <div className="mt- w-8/12 mx-auto mt-8">
+
+        {/* Stepper Button Container */}
+        <div className="w-8/12 mx-auto mt-8">
           <StepperButtonContainer
             loading={loading}
             stepperConfig={stepperConfig}

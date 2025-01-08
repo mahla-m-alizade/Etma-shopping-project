@@ -1,9 +1,5 @@
 import { useState } from 'react';
-import { CloudUploadIcon } from "@heroicons/react/20/solid";
-
-
-
-
+import { FaCloudUploadAlt } from "react-icons/fa";
 
 const FileUploaderInput = ({
   title,
@@ -47,7 +43,7 @@ const FileUploaderInput = ({
           className="flex flex-col items-center justify-center w-full h-64 border-2 border-gray-300 border-dashed rounded-lg cursor-pointer bg-gray-50 :bg-gray-100 :hover:border-gray-500 dark:hover:bg-gray-600"
         >
           <div className="flex flex-col items-center justify-center pt-5 pb-6">
-            <CloudUploadIcon className="w-8 h-8 mb-4 text-gray-500" />
+            <FaCloudUploadAlt className="w-8 h-8 mb-4 text-gray-500" />
             <p className="mb-2 text-sm text-gray-500 ">
               <span className="font-semibold">برای آپلود کلیک کنید</span> یا
               فایل را بکشید و رها کنید.

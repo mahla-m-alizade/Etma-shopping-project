@@ -3,7 +3,7 @@
 import Pagination from '@/components/base/pagination/Pagination';
 import { MdDelete, MdEdit } from 'react-icons/md';
 
-export default function AddressTable({ tableBody, tableHeader }) {
+export default function AddressTable({ tableBody, tableHeader, handleEdit, handleDelete }) {
   return (
     <div className="sm:mx-6 lg:mx-2 py-4 flex flex-col h-full">
       <div className="w-full overflow-x-auto">
@@ -32,10 +32,10 @@ export default function AddressTable({ tableBody, tableHeader }) {
                 <td className="px-3 py-2 text-sm text-center text-gray-500">{`${address} ${additionalAddress}`}</td>
                 <td className="py-2 px-3 text-sm text-left">
                   <div className="flex justify-end gap-4">
-                    <a href="#" className="text-primary hover:text-indigo-900">
+                    <a href="#" className="text-primary hover:text-indigo-900" onClick={() => handleEdit(id)}>
                       <MdEdit size={22} />
                     </a>
-                    <a href="#" className="text-primary hover:text-indigo-900">
+                    <a href="#" className="text-primary hover:text-indigo-900" onClick={() => handleDelete(id)}>
                       <MdDelete size={22} />
                     </a>
                   </div>

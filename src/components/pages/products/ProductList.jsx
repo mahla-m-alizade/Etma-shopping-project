@@ -44,13 +44,11 @@ const ProductList = ({
 
 
   const [listItems, setListItems] = useState([]);
-  // const [loading, setLoading] = useState(true);
 
 
 
   useEffect(() => {
     if (productList) {
-      // setLoading(false);
       setListItems(productList)
     }
 

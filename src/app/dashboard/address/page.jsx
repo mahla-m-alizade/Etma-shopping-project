@@ -1,35 +1,47 @@
 'use client';
+
 import { getAddress } from '@/api/endpoint';
-import AddressTable from '@/components/pages/addresses/AddressTable';
-import RegisterAddressModal from '@/components/pages/addresses/RegisterAddressModal';
 import Container from '@/components/pages/layout/container/Container';
 import useFetchOnce from '@/hooks/useFetch';
 import { usePersistentState } from '@/hooks/usePersistentState';
-import { useRouter } from 'next/navigation';
-import { useState } from 'react';
+import { Suspense, lazy, useState } from 'react';
 
+const AddressTable = lazy(() => import('@/components/pages/addresses/AddressTable'));
+const RegisterAddressModal = lazy(() => import('@/components/pages/addresses/RegisterAddressModal'));
+const DeleteModal = lazy(() => import('@/components/base/modal/DeleteModal'));
 
-export default function Page({ children, title }) {
-  const router = useRouter();
-  const [open, setOpen] = useState(true)
+export default function Page() {
+  const [editOpen, setEditOpen] = useState(false);
+  const [deleteOpen, setDeleteOpen] = useState(false);
+  const [id, setId] = useState('');
   const { value: businessId } = usePersistentState('businessId');
-  const { data: tableBody } = useFetchOnce(getAddress, { idSelected: null });
+  const { data: tableBody, error, isLoading } = useFetchOnce(getAddress, { idSelected: null });
+
   const tableHeader = [
     { id: 1, name: 'عنوان', align: 'text-right' },
-    { id: 5, name: 'کد پستی', align: 'text-center' },
-    { id: 5, name: 'کشور', align: 'text-center' },
-    { id: 5, name: 'استان', align: 'text-center' },
-    { id: 4, name: 'شهر', align: 'text-center' },
-    { id: 4, name: 'محله', align: 'text-center' },
-    { id: 6, name: 'آدرس', align: 'text-center' },
+    { id: 2, name: 'کد پستی', align: 'text-center' },
+    { id: 3, name: 'کشور', align: 'text-center' },
+    { id: 4, name: 'استان', align: 'text-center' },
+    { id: 5, name: 'شهر', align: 'text-center' },
+    { id: 6, name: 'محله', align: 'text-center' },
+    { id: 7, name: 'آدرس', align: 'text-center' },
     { id: 8, name: 'عملیات', align: 'pl-8 text-left' }
   ];
 
+  const handleEdit = (id) => {
+    setEditOpen(true);
+    setId(id)
+  }
+  const handleDelete = (id) => {
+    setDeleteOpen(true);
+    setId(id)
+  }
+
   const headerActions = [
     <button
-      key="add-product"
+      key="add-address"
       className="bg-primary text-white px-3 py-2 shadow-lg"
-      onClick={() => setOpen(true)}
+      onClick={() => setEditId('new')}
     >
       آدرس جدید
     </button>
@@ -37,8 +49,15 @@ export default function Page({ children, title }) {
 
   return (
     <Container title="آدرس ها" headerActions={headerActions}>
-      <AddressTable tableBody={tableBody} tableHeader={tableHeader} />
-      <RegisterAddressModal open={open} setOpen={setOpen} />
+      <Suspense fallback={<div>Loading table...</div>}>
+        <AddressTable tableBody={tableBody} tableHeader={tableHeader} handleEdit={handleEdit} handleDelete={handleDelete} />
+      </Suspense>
+      <Suspense fallback={<div>Loading modal...</div>}>
+        <RegisterAddressModal open={editOpen} setOpen={setEditOpen} id={id} />
+      </Suspense>
+      <Suspense fallback={<div>Loading modal...</div>}>
+        <DeleteModal open={deleteOpen} setOpen={setDeleteOpen}  title="آدرس" />
+      </Suspense>
     </Container>
   );
 }

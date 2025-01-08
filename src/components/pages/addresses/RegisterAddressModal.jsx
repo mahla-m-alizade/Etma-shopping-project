@@ -2,7 +2,7 @@ import GeoFilter from '@/components/base/filters/GeoFilter';
 import InputTypeBase from '@/components/base/input/InputTypeBase';
 import Modal from '@/components/base/modal/Modal';
 
-const RegisterAddressModal = ({ open, setOpen }) => {
+const RegisterAddressModal = ({ open, setOpen, id }) => {
 
     return (
         <Modal open={open} setOpen={setOpen} title="ثبت آدرس">

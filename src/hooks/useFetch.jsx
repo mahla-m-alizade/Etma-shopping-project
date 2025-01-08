@@ -4,13 +4,11 @@ import { useEffect, useRef, useState } from 'react';
 const useFetchOnce = (fetchFunction, params) => {
   const [data, setData] = useState([]);
   const [error, setError] = useState(null);
-  const [loading, setLoading] = useState();
+  const [loading, setLoading] = useState(true);
   const isNotMount = useRef(true);
 
   useEffect(() => {
     const fetchData = async () => {
-      setLoading(true);
-
       try {
         const result = await fetchFunction(params);
         setData(result);

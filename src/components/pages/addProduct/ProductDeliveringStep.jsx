@@ -49,7 +49,7 @@ const ProductDeliveringStep = forwardRef(
                   </div>
                   <div>
                     <Button
-                      className="inline-flex items-center px-3 py-2 text-sm font-medium text-center text-white bg-yellow-700 rounded-lg hover:bg-yellow-800 focus:ring-4 focus:outline-none focus:ring-yellow-300 :hover:bg-yellow-700 dark:focus:ring-yellow-800"
+                      className="inline-flex items-center px-3 py-3 text-sm font-medium text-center text-white border-primary rounded-lg hover:border-primary bg-gray-900"
                       onClick={() => {
                         setOpen(true);
                       }}
@@ -80,7 +80,7 @@ const ProductDeliveringStep = forwardRef(
                   برای این محصول روش ارسالی تعیین نکرده اید.
                 </p>
                 <Button
-                  className="inline-flex items-center px-3 py-2 text-sm font-medium text-center text-white bg-yellow-700 rounded-lg hover:bg-yellow-800 focus:ring-4 focus:outline-none focus:ring-yellow-300 :hover:bg-yellow-700 dark:focus:ring-yellow-800 mt-4"
+                  className="inline-flex items-center px-3 py-3 text-sm font-medium text-center text-white border-primary rounded-lg hover:border-primary mt-4 bg-gray-900"
                   onClick={() => setOpen(true)}
                 >
                   افزودن روش ارسال
