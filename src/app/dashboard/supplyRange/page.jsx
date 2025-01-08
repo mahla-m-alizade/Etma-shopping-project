@@ -1,15 +1,14 @@
 'use client';
-import { getAddress, getProductSupplyRange } from '@/api/endpoint';
-import AddressTable from '@/components/pages/addresses/AddressTable';
+import { getProductSupplyRange } from '@/api/endpoint';
 import Container from '@/components/pages/layout/container/Container';
 import SupplyRangeTable from '@/components/pages/supplyRange/supplyRangeTable';
-import { useBusinessId } from '@/hooks/useBusinessId';
 import useFetchOnce from '@/hooks/useFetch';
+import { usePersistentState } from '@/hooks/usePersistentState';
 import { useRouter } from 'next/navigation';
 
 export default function Page({ children, title }) {
   const router = useRouter();
-  const { businessId } = useBusinessId();
+  const { value: businessId } = usePersistentState('businessId');
   const { data: tableBody } = useFetchOnce(getProductSupplyRange, { idSelected: null });
   const tableHeader = [
     { id: 1, name: 'عنوان', align: 'text-right' },

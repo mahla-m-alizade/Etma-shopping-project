@@ -139,17 +139,12 @@
 
 import Image from 'next/image';
 import React, { useState } from 'react';
-// Import Swiper React components
 import { Swiper, SwiperSlide } from 'swiper/react';
-// Import Swiper styles
 import 'swiper/css';
 import 'swiper/css/free-mode';
 import 'swiper/css/navigation';
 import 'swiper/css/thumbs';
-// Import required modules
 import { FreeMode, Navigation, Pagination, Thumbs } from 'swiper/modules';
-
-
 
 const ProductGalleries = ({ main }) => {
   const [thumbsSwiper, setThumbsSwiper] = useState(null);
@@ -186,7 +181,6 @@ const ProductGalleries = ({ main }) => {
                 </SwiperSlide>
               ))}
             </Swiper>
-
             {/* Bottom slider */}
             <div className="flex flex-row min-h-10 w-10/12 text-center mt-4">
               <div className="flex flex-row w-8/12 md:w-full md:h-30">
@@ -200,7 +194,6 @@ const ProductGalleries = ({ main }) => {
                   className="mySwiper2 w-full h-100"
                 >
                   {
-
                     Images.map((image, index) => (
                       <SwiperSlide key={index}>
                         <div className="flex flex-row aspect-square w-4/12 md:w-full md:h-16 border border-gray-400 rounded m-1 overflow-hidden ">
@@ -221,11 +214,9 @@ const ProductGalleries = ({ main }) => {
                 </Swiper>
               </div>
             </div>
-
           </div>
         ) : (
           <>
-
             <Swiper
               pagination={true}
               style={{
@@ -255,7 +246,6 @@ const ProductGalleries = ({ main }) => {
                 </SwiperSlide>
               ))}
             </Swiper>
-
           </>
         )}
       </div>

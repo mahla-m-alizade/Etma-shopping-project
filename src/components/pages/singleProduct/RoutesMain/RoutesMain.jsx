@@ -8,11 +8,10 @@ const RoutesMain = () => {
         { title: 'نام محصول', icon: '/' }
     ];
 
-
     return (
         <div className={`w-12/12 md:w-${routes.length + 1}/12`}>
             <nav
-                className="flex  justify-start "
+                className="flex  justify-start"
                 aria-label="RoutesMain"
             >
                 <ol className="inline-flex items-center space-x-1 md:space-x-2 rtl:space-x-reverse">

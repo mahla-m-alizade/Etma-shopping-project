@@ -1,8 +1,8 @@
 'use client';
 
 import { getProducts } from '@/api/endpoint';
-import { useBusinessId } from '@/hooks/useBusinessId';
 import useFetchOnce from '@/hooks/useFetch';
+import { usePersistentState } from '@/hooks/usePersistentState';
 import { useParams } from 'next/navigation';
 import { useEffect, useState } from 'react';
 import ProductItem from './ProductItem';
@@ -24,7 +24,7 @@ const ProductList = ({
   filters
 }) => {
   const { categoryId } = useParams();
-  const { businessId } = useBusinessId();
+  const { value: businessId } = usePersistentState('businessId');
   const { data: productList, loading } = useFetchOnce(getProducts, {
     CategoryID: +categoryId,
     SearchArray: selectedItems,
@@ -113,7 +113,6 @@ export default ProductList;
 // 'use client';
 
 // import { getProducts } from '@/api/endpoint';
-// import { useBusinessId } from '@/hooks/useBusinessId';
 // import { useParams } from 'next/navigation';
 // import ProductItem from './ProductItem';
 // import { useEffect, useState, useRef } from 'react';
@@ -133,7 +132,7 @@ export default ProductList;
 //   filters
 // }) => {
 //   const { categoryId } = useParams();
-//   const { businessId } = useBusinessId();
+//   const { value: businessId } = usePersistentState('businessId');
 
 //   // استیت‌ها برای مدیریت داده‌ها، صفحه‌بندی و وضعیت بارگذاری
 //   const [products, setProducts] = useState([]);

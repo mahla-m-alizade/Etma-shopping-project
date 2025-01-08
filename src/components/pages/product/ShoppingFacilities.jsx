@@ -56,11 +56,11 @@
 // _____________________________________________________________________________________________________________________
 
 
-import { TbTruckDelivery } from "react-icons/tb";
 import { BiSupport } from "react-icons/bi";
 import { BsCashCoin } from "react-icons/bs";
 import { GiReturnArrow } from "react-icons/gi";
 import { IoRibbonOutline } from "react-icons/io5";
+import { TbTruckDelivery } from "react-icons/tb";
 
 const Facilities = [
     { title: ' امکان تحویل اکسپرس ', icon: <TbTruckDelivery size={25} /> },

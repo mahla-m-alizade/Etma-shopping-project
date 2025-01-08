@@ -7,10 +7,7 @@ import SelectFilter from '../../base/filters/SelectFilter';
 
 
 const ProductFilter = ({ product, productListParam, handleFilter }) => {
-
   const selectedItems = productListParam.map(({ id }) => id);
-
-
 
   return (
     <div className="flex items-center justify-start py-5 border-y-2 border-gray-100 gap-2 flex-col md:flex-row">
@@ -73,9 +70,7 @@ const ProductFilter = ({ product, productListParam, handleFilter }) => {
             )}
           </React.Fragment>
         ))
-
       }
-
     </div>
   );
 };

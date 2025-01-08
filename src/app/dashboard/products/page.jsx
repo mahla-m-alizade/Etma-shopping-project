@@ -2,13 +2,13 @@
 import { getProducts } from '@/api/endpoint';
 import Container from '@/components/pages/layout/container/Container';
 import ProductTable from '@/components/pages/product-list/ProductTable';
-import { useBusinessId } from '@/hooks/useBusinessId';
 import useFetchOnce from '@/hooks/useFetch';
+import { usePersistentState } from '@/hooks/usePersistentState';
 import { useRouter } from 'next/navigation';
 
 export default function Page({ children, title }) {
   const router = useRouter();
-  const { businessId } = useBusinessId();
+  const { value: businessId } = usePersistentState('businessId');
   const { data: tableBody } = useFetchOnce(getProducts, { businessId });
   const tableHeader = [
     { id: 1, name: 'تصویر', align: 'text-right' },
