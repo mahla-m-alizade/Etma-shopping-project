@@ -1,5 +1,6 @@
 
 import BoxLoader from "@/components/base/loaders/BoxLoader";
+import { textFilterArray, textShortener } from "@/utils/utils";
 import Link from "node_modules/next/link";
 import { title } from "process";
 import { useEffect, useState } from "react";
@@ -10,9 +11,14 @@ import { MdOutlineKeyboardArrowLeft } from "react-icons/md";
 
 const ProductDetailGrid = ({ noneEffectiveParameter, loading }) => {
 
-    const lessData = noneEffectiveParameter?.filter(
-        (item) => item.SelectedValues.split(/\s+/).length < 10
-    );
+    console.log('noneEffectiveParameter ====>', noneEffectiveParameter);
+
+    // const lessData = noneEffectiveParameter?.filter(
+    //     (item) => item.SelectedValues.split(/\s+/).length < 10
+    // );
+
+    const lessDetails = textFilterArray(noneEffectiveParameter, 10)
+    console.log('lessData ====>>>>>>>>', lessDetails);
 
     return (
         <div className="container mx-auto p-4">
@@ -30,7 +36,7 @@ const ProductDetailGrid = ({ noneEffectiveParameter, loading }) => {
                 {
                     loading ? <BoxLoader width="list" variant="list" /> :
                         <ul className="flex gap-1 w-12/12 lg:w-auto lg:gap-2 mt-2 lg:grid grid-cols-3 lg:overflow-hidden">
-                            {lessData?.slice(0, 5)?.map(
+                            {lessDetails?.slice(0, 5)?.map(
                                 ({ Title, SetDetail, SelectedValues }) => {
                                     const value = SetDetail
                                         ? SetDetail?.map(({ Name }) => Name)?.join('-')

@@ -1,3 +1,4 @@
+import { amountFormatter } from '@/utils/utils';
 import Image from 'next/image';
 import { BiCartAdd } from 'react-icons/bi';
 import { HiOutlineTruck } from 'react-icons/hi';
@@ -44,7 +45,7 @@ const SingleTableSeller = ({ seller }) => {
           </p>
         </div> */}
         <div className="flex justify-end">
-          <p className="text-sm text-gray-800">{`${seller?.Price} تومان`}</p>
+          <p className="text-sm text-gray-800">{`${amountFormatter(seller?.Price)} تومان`}</p>
         </div>
       </div>
       <div className="w-auto flex justify-center items-center text-center">

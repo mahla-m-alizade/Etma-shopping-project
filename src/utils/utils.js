@@ -65,3 +65,37 @@ export const toggleValueByTypeInput = (value, currentValues, typeInput) => {
       return currentValues;
   }
 };
+
+
+export function amountFormatter(number) {
+  const numberString = number.toString();
+  return numberString.replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+}
+
+
+
+
+export function textShortener(str, num) {
+  if (str.length > num) {
+      return str.slice(0, num) + '...';
+  }
+  return str; 
+}
+
+//   const lessData = noneEffectiveParameter?.filter(
+//   (item) => item.SelectedValues.split(/\s+/).length < 10
+// );
+
+
+export function textFilterArray( arr , num){
+  if(arr){
+    return (
+      arr?.filter(
+        (item) => item.SelectedValues.split(/\s+/).length < num
+      )
+    )
+  }
+
+
+  return arr;
+}

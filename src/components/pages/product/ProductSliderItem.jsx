@@ -1,3 +1,4 @@
+import { amountFormatter } from '@/utils/utils';
 import Image from 'next/image';
 import Link from 'next/link';
 
@@ -20,7 +21,7 @@ const ProductSliderItem = ({ imageUrl, title, url, PriceMemu }) => {
         <div>
           <div>
             <p className="text-center text-sm font-bold text-gray-700 rounded-lg py-1 w-full">
-              {`${PriceMemu} تومان`}
+              {`${amountFormatter(PriceMemu)} تومان`}
             </p>
           </div>
         </div>

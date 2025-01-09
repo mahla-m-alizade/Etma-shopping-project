@@ -1,3 +1,5 @@
+import { amountFormatter } from "@/utils/utils";
+
 const Dashboard = () => {
   return (
     <>
@@ -34,41 +36,17 @@ const Dashboard = () => {
         <div className="flex flex-col gap-4 mt-4">
           <div className="overflow-hidden w-full">
             <h3 className="text-base font-semibold leading-6 text-gray-900">
-              سفارشات شما: 10000 تومان
+              {`سفارشات شما: ${amountFormatter(1000)} تومان`}
             </h3>
           </div>
           <div className="overflow-hidden w-full">
             <h3 className="text-base font-semibold leading-6 text-gray-900">
-              سفارشات شما: 10000 تومان
+              {`سفارشات شما: ${amountFormatter(1000)} تومان`}
             </h3>
           </div>
           <div className="overflow-hidden w-full">
             <h3 className="text-base font-semibold leading-6 text-gray-900">
-              سفارشات شما: 10000 تومان
-            </h3>
-          </div>
-        </div>
-      </div>
-      <div className="p-8 px-10 bg-white shadow-lg rounded-lg border border-gray-100 mt-4 w-4/12">
-        <div className="flex flex-row">
-          <div className="flex-1">
-            <h2>سفارش‌های من</h2>
-          </div>
-        </div>
-        <div className="flex flex-col gap-4 mt-4">
-          <div className="overflow-hidden w-full">
-            <h3 className="text-base font-semibold leading-6 text-gray-900">
-              سفارشات شما: 10000 تومان
-            </h3>
-          </div>
-          <div className="overflow-hidden w-full">
-            <h3 className="text-base font-semibold leading-6 text-gray-900">
-              سفارشات شما: 10000 تومان
-            </h3>
-          </div>
-          <div className="overflow-hidden w-full">
-            <h3 className="text-base font-semibold leading-6 text-gray-900">
-              سفارشات شما: 10000 تومان
+              {`سفارشات شما: ${amountFormatter(1000)} تومان`}
             </h3>
           </div>
         </div>
@@ -76,23 +54,47 @@ const Dashboard = () => {
       <div className="p-8 px-10 bg-white shadow-lg rounded-lg border border-gray-100 mt-4 w-4/12">
         <div className="flex flex-row">
           <div className="flex-1">
-            <h2>سفارش‌های من</h2>
+            {`سفارشات شما: ${amountFormatter(1000)} تومان`}
           </div>
         </div>
         <div className="flex flex-col gap-4 mt-4">
           <div className="overflow-hidden w-full">
             <h3 className="text-base font-semibold leading-6 text-gray-900">
-              سفارشات شما: 10000 تومان
+              {`سفارشات شما: ${amountFormatter(1000)} تومان`}
             </h3>
           </div>
           <div className="overflow-hidden w-full">
             <h3 className="text-base font-semibold leading-6 text-gray-900">
-              سفارشات شما: 10000 تومان
+              {`سفارشات شما: ${amountFormatter(1000)} تومان`}
             </h3>
           </div>
           <div className="overflow-hidden w-full">
             <h3 className="text-base font-semibold leading-6 text-gray-900">
-              سفارشات شما: 10000 تومان
+              {`سفارشات شما: ${amountFormatter(1000)} تومان`}
+            </h3>
+          </div>
+        </div>
+      </div>
+      <div className="p-8 px-10 bg-white shadow-lg rounded-lg border border-gray-100 mt-4 w-4/12">
+        <div className="flex flex-row">
+          <div className="flex-1">
+            {`سفارشات شما: ${amountFormatter(1000)} تومان`}
+          </div>
+        </div>
+        <div className="flex flex-col gap-4 mt-4">
+          <div className="overflow-hidden w-full">
+            <h3 className="text-base font-semibold leading-6 text-gray-900">
+              {`سفارشات شما: ${amountFormatter(1000)} تومان`}
+            </h3>
+          </div>
+          <div className="overflow-hidden w-full">
+            <h3 className="text-base font-semibold leading-6 text-gray-900">
+              {`سفارشات شما: ${amountFormatter(1000)} تومان`}
+            </h3>
+          </div>
+          <div className="overflow-hidden w-full">
+            <h3 className="text-base font-semibold leading-6 text-gray-900">
+              {`سفارشات شما: ${amountFormatter(1000)} تومان`}
             </h3>
           </div>
         </div>

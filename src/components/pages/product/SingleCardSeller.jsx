@@ -2,6 +2,7 @@ import { HiOutlineShieldCheck } from 'react-icons/hi';
 
 import Image from 'next/image';
 import { RiAlignItemLeftLine } from 'react-icons/ri';
+import { amountFormatter } from '@/utils/utils';
 
 const SingleCardSeller = ({ seller, title, loading }) => {
   return (
@@ -58,7 +59,7 @@ const SingleCardSeller = ({ seller, title, loading }) => {
             </p>
           </div> */}
           <div className="flex justify-end">
-            <p className="text-base">{`${seller?.Price} تومان`}</p>
+            <p className="text-base">{`${amountFormatter(seller?.Price)} تومان`}</p>
           </div>
         </div>
         <div className="w-full">
