@@ -42,7 +42,7 @@ export default function Store() {
     setSellers(filteredSellers);
   }, [productListParam, product, hasFilterSeller]);
 
-  console.log(loading)
+  console.log('productItems page =>> ', loading)
 
 
   return (
@@ -51,19 +51,21 @@ export default function Store() {
       <div className="flex flex-col lg:flex-row gap-4 mt-8">
         <div className="w-12/12 lg:w-9/12">
           <div className="w-12/12 flex flex-col lg:flex-row gap-4">
-            <ProductGalleries main={product?.productMaster?.MainPhotoLink} />
+            <ProductGalleries main={product?.productMaster?.MainPhotoLink} loading={loading} />
             <div className="w-full lg:w-8/12 flex flex-col gap-y-4">
               <Breadcrumb />
               <ProductInfo
                 name={product?.productMaster?.Name}
                 id={product?.productMaster?.ID}
                 isAvailable={product?.sellerDetail?.length}
+                loading={loading}
               />
               {/* <ProductStatus isAvailable={product?.sellerDetail?.length} /> */}
               <ProductFilter
                 product={product}
                 productListParam={productListParam}
                 handleFilter={(items) => setProductListParam(items)}
+                loading={loading}
               />
               <ProductDetailGrid
                 noneEffectiveParameter={isEffectiveInPriceProductParameter(
@@ -79,6 +81,7 @@ export default function Store() {
             sellers={sellers}
             hasFilterSeller={hasFilterSeller}
             handleFilterSeller={() => setHasFilterSeller((prev) => !prev)}
+            loading={loading}
           />
           <ProductTabs
             memo={product?.productMaster?.Memo}
@@ -87,9 +90,10 @@ export default function Store() {
               product?.productParameter,
               false
             )}
+            loading={loading}
           />
         </div>
-        <BestSeller bestSeller={sellers?.[0]} />
+        <BestSeller bestSeller={sellers?.[0]} loading={loading} />
       </div>
       <ShoppingFacilities className="flex  md:block" />
       <ProductRelated product={product} />

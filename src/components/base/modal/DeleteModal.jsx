@@ -6,7 +6,8 @@ import {
   DialogPanel,
   DialogTitle
 } from '@headlessui/react';
-import { ExclamationTriangleIcon } from '@heroicons/react/24/outline';
+import { HiOutlineExclamation } from "react-icons/hi";
+
 
 export default function DeleteModal({ children, title, open, setOpen }) {
   return (
@@ -24,7 +25,7 @@ export default function DeleteModal({ children, title, open, setOpen }) {
           >
             <div className="sm:flex sm:items-start w-full">
               <div className="mx-auto flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-full bg-red-100 sm:mx-0 sm:h-10 sm:w-10">
-                <ExclamationTriangleIcon
+                <HiOutlineExclamation
                   aria-hidden="true"
                   className="h-6 w-6 text-red-600"
                 />

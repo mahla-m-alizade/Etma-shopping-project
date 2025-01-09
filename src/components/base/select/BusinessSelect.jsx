@@ -1,7 +1,8 @@
 import { getBusiness } from '@/api/endpoint';
 import useFetchOnce from '@/hooks/useFetch';
 import { useEffect } from 'react';
-import { ChevronDownIcon } from "@heroicons/react/20/solid";
+import { HiChevronDown } from "react-icons/hi";
+
 
 
 
@@ -48,7 +49,7 @@ const BusinessSelect = ({
           ))}
         </select>
         <span className="absolute right-0 top-0 h-full w-10 text-center text-gray-600 pointer-events-none flex items-center justify-center">
-          <ChevronDownIcon className="w-4 h-4" />
+          <HiChevronDown className="w-4 h-4" />
 
         </span>
       </div>

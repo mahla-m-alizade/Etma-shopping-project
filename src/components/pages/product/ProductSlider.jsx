@@ -1,18 +1,17 @@
 'use client';
+import BoxLoader from '@/components/base/loaders/BoxLoader';
 import ProductSliderItem from '@/components/pages/product/ProductSliderItem';
 import { useState } from 'react';
 import { Navigation, Pagination } from 'swiper/modules';
 import { Swiper, SwiperSlide } from 'swiper/react';
 
-const ProductSlider = ({ title, productGroup }) => {
+const ProductSlider = ({ title, productGroup, loading }) => {
   const [swiperRef, setSwiperRef] = useState(null);
 
 
 
   return (
-
-    title && productGroup
-      ?
+    loading ? <BoxLoader width='item' variant='list' /> :
       <div className="my-8 px-8 py-8 ext-xs text-gray-700 bg-gray-50 border border-1 border-gray-300 rounded-lg shadow">
         <div className="w-full">
           <div className="flex w-full justify-between mb-4">
@@ -45,6 +44,7 @@ const ProductSlider = ({ title, productGroup }) => {
             }}
           >
             {productGroup?.map(({ MainPhotoLink, Name, ID, PriceMemu }) => (
+
               <SwiperSlide className="w-full h-full" key={ID}>
                 <ProductSliderItem
                   imageUrl={MainPhotoLink}
@@ -58,10 +58,6 @@ const ProductSlider = ({ title, productGroup }) => {
           </Swiper>
         </div>
       </div>
-      :
-      <>
-        <h1> loadin.....................................</h1>
-      </>
   );
 };
 

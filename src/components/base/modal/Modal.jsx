@@ -6,7 +6,8 @@ import {
   DialogPanel,
   DialogTitle
 } from '@headlessui/react';
-import { XMarkIcon } from '@heroicons/react/24/outline';
+import { HiOutlineX } from "react-icons/hi";
+
 
 export default function Modal({ children, title, open, setOpen, handleSubmit, handleCancel }) {
   return (
@@ -29,7 +30,7 @@ export default function Modal({ children, title, open, setOpen, handleSubmit, ha
                 className="rounded-md bg-white text-gray-400 hover:text-gray-500 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2"
               >
                 <span className="sr-only">Close</span>
-                <XMarkIcon aria-hidden="true" className="h-6 w-6" />
+                <HiOutlineX aria-hidden="true" className="h-6 w-6" />
               </button>
             </div>
             <div className="sm:flex sm:items-start">

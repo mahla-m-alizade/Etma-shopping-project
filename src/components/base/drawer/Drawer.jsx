@@ -1,7 +1,8 @@
 'use client';
 
 import { Dialog, DialogPanel, DialogTitle } from '@headlessui/react';
-import { XMarkIcon } from '@heroicons/react/24/outline';
+import { HiOutlineX } from "react-icons/hi";
+
 import { useState } from 'react';
 
 export default function Drawer({ title, isOpen, handleOpen, children }) {
@@ -32,7 +33,7 @@ export default function Drawer({ title, isOpen, handleOpen, children }) {
                         >
                           <span className="absolute -inset-2.5" />
                           <span className="sr-only">Close panel</span>
-                          <XMarkIcon aria-hidden="true" className="h-6 w-6" />
+                          <HiOutlineX aria-hidden="true" className="h-6 w-6" />
                         </button>
                       </div>
                     </div>

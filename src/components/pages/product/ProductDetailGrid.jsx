@@ -1,4 +1,5 @@
 
+import BoxLoader from "@/components/base/loaders/BoxLoader";
 import Link from "node_modules/next/link";
 import { title } from "process";
 import { useEffect, useState } from "react";
@@ -19,41 +20,44 @@ const ProductDetailGrid = ({ noneEffectiveParameter, loading }) => {
                 <div className="break-words py-3">
                     <div className="flex items-center">
                         <p className="flex-grow text-xl text-gray-900">
-                            <span className="relative">ویژگی‌ها</span>
+                            <span className="relative"> {loading ? <BoxLoader width="smTitle" variant="text" /> : 'ویژگی ها'} </span>
                         </p>
                     </div>
                 </div>
             </div>
             {/* Product Details Grid */}
             <div className="overflow-hidden hide-scrollbar">
-                <ul className="flex gap-1 w-12/12 lg:w-auto lg:gap-2 mt-2 lg:grid grid-cols-3 lg:overflow-hidden">
-                    {lessData?.slice(0, 5)?.map(
-                        ({ Title, SetDetail, SelectedValues }) => {
-                            const value = SetDetail
-                                ? SetDetail?.map(({ Name }) => Name)?.join('-')
-                                : SelectedValues;
-                            return (
+                {
+                    loading ? <BoxLoader width="list" variant="list" /> :
+                        <ul className="flex gap-1 w-12/12 lg:w-auto lg:gap-2 mt-2 lg:grid grid-cols-3 lg:overflow-hidden">
+                            {lessData?.slice(0, 5)?.map(
+                                ({ Title, SetDetail, SelectedValues }) => {
+                                    const value = SetDetail
+                                        ? SetDetail?.map(({ Name }) => Name)?.join('-')
+                                        : SelectedValues;
+                                    return (
 
-                                <li
-                                    className="flex flex-col items-start justify-start bg-gray-100 p-4 rounded-md shadow-sm"
-                                    key={Title}
-                                >
-                                    <div className="flex flex-col gap-2 max-w-xs">
-                                        <div>
-                                            <p className="text-gray-500 text-sm leading-none lg:leading-6 break-words overflow-hidden truncate">
-                                                {Title}
-                                            </p>
-                                            <p className="text-sm mt-2 font-semibold text-gray-700 leading-none lg:leading-6 break-words overflow-hidden truncate">
-                                                {value}
-                                            </p>
-                                        </div>
-                                    </div>
-                                </li>
+                                        <li
+                                            className="flex flex-col items-start justify-start bg-gray-100 p-4 rounded-md shadow-sm"
+                                            key={Title}
+                                        >
+                                            <div className="flex flex-col gap-2 max-w-xs">
+                                                <div>
+                                                    <p className="text-gray-500 text-sm leading-none lg:leading-6 break-words overflow-hidden truncate">
+                                                        {Title}
+                                                    </p>
+                                                    <p className="text-sm mt-2 font-semibold text-gray-700 leading-none lg:leading-6 break-words overflow-hidden truncate">
+                                                        {value}
+                                                    </p>
+                                                </div>
+                                            </div>
+                                        </li>
 
-                            );
-                        }
-                    )}
-                </ul>
+                                    );
+                                }
+                            )}
+                        </ul>
+                }
             </div>
 
             {/* Linked to Detials */}
