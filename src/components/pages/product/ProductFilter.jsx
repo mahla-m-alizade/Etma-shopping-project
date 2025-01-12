@@ -7,8 +7,8 @@ import SelectFilter from '../../base/filters/SelectFilter';
 
 
 
-const ProductFilter = ({ product, productsInfo, handleFilter, loading }) => {
-  const selectedItems = productsInfo.map(({ id }) => id);
+const ProductFilter = ({ product, productsFilter, handleFilter, loading }) => {
+  const selectedItems = productsFilter.map(({ id }) => id);
 
   return (
     <div className="flex items-center justify-start py-5 border-y-2 border-gray-100 gap-2 flex-col md:flex-row">
@@ -32,17 +32,17 @@ const ProductFilter = ({ product, productsInfo, handleFilter, loading }) => {
                       handleItems={({ title, id }) => {
                         const obj = { title, id };
                         handleFilter(() => {
-                          const index = productsInfo.findIndex(
+                          const index = productsFilter.findIndex(
                             (item) => item.title === title
                           );
                           if (index !== -1) {
                             return [
-                              ...productsInfo.slice(0, index),
-                              { ...productsInfo[index], ...obj },
-                              ...productsInfo.slice(index + 1)
+                              ...productsFilter.slice(0, index),
+                              { ...productsFilter[index], ...obj },
+                              ...productsFilter.slice(index + 1)
                             ];
                           } else {
-                            return [...productsInfo, { ...obj, id }];
+                            return [...productsFilter, { ...obj, id }];
                           }
                         });
                       }}
@@ -58,17 +58,17 @@ const ProductFilter = ({ product, productsInfo, handleFilter, loading }) => {
                       handleItems={({ title, id }) => {
                         const obj = { title, id };
                         handleFilter(() => {
-                          const index = productsInfo.findIndex(
+                          const index = productsFilter.findIndex(
                             (item) => item.title === title
                           );
                           if (index !== -1) {
                             return [
-                              ...productsInfo.slice(0, index),
-                              { ...productsInfo[index], ...obj },
-                              ...productsInfo.slice(index + 1)
+                              ...productsFilter.slice(0, index),
+                              { ...productsFilter[index], ...obj },
+                              ...productsFilter.slice(index + 1)
                             ];
                           } else {
-                            return [...productsInfo, { ...obj, id }];
+                            return [...productsFilter, { ...obj, id }];
                           }
                         });
                       }}

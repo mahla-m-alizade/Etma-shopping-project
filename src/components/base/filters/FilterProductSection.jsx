@@ -8,31 +8,31 @@ import SortFilterProduct from './SortFilter';
 import ToggleFilter from './ToggleFilter';
 
 const FilterProductSection = memo(
-  ({ productsInfo, handleProductsInfo, filters }) => {
+  ({ productsFilter, handleProductsFilter, filters }) => {
     return (
       <form className="hidden md:block border rounded-lg border-gray-300 py-8 px-4">
         <SortFilterProduct
           mainTitle="مرتب سازی"
-          productsInfo={productsInfo}
-          handleProductsInfo={handleProductsInfo}
+          productsFilter={productsFilter}
+          handleProductsFilter={handleProductsFilter}
         />
         <FilterContainerProductList
           mainTitle="موقعیت"
-          productsInfo={productsInfo}
-          handleProductsInfo={handleProductsInfo}
+          productsFilter={productsFilter}
+          handleProductsFilter={handleProductsFilter}
         >
           <GeoFilter />
         </FilterContainerProductList>
         <PriceFilter
           mainTitle="قیمت"
-          productsInfo={productsInfo}
-          handleProductsInfo={handleProductsInfo}
+          productsFilter={productsFilter}
+          handleProductsFilter={handleProductsFilter}
         />
         <ToggleFilter
           title="فقط محصولات موجود"
-          value={productsInfo.isExist}
+          value={productsFilter.isExist}
           handleCheck={() =>
-            handleProductsInfo('isExist', !productsInfo.isExist)
+            handleProductsFilter('isExist', !productsFilter.isExist)
           }
           hasBorder
         />
@@ -48,8 +48,8 @@ const FilterProductSection = memo(
                   <MultiSelectFilter
                     key={ID}
                     mainTitle={title}
-                    productsInfo={productsInfo}
-                    handleProductsInfo={handleProductsInfo}
+                    productsFilter={productsFilter}
+                    handleProductsFilter={handleProductsFilter}
                     items={items}
                   />
                 )}
@@ -57,8 +57,8 @@ const FilterProductSection = memo(
                   <ColorFilterProducts
                     key={ID}
                     mainTitle={title}
-                    productsInfo={productsInfo}
-                    handleProductsInfo={handleProductsInfo}
+                    productsFilter={productsFilter}
+                    handleProductsFilter={handleProductsFilter}
                     items={items}
                   />
                 )}

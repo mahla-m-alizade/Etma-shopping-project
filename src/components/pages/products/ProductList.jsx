@@ -9,14 +9,14 @@ import { useEffect, useState } from 'react';
 import ProductItem from './ProductItem';
 
 const ProductList = ({
-  productsInfo,
-  isFilterProductDialogOpen,
+  productsFilter,
+  isFilterOpen,
   filters
 }) => {
   const { categoryId } = useParams();
   const { value: businessId } = usePersistentState('businessId');
   const { data: productList, loading } = useFetchOnce(getProducts, {
-    ...productsInfo,
+    ...productsFilter,
     businessId
   });
 
@@ -42,7 +42,7 @@ const ProductList = ({
 
   return (
     <div
-      className={` mt-6 md:mt-0 grid gap-0 flex-grow ${isFilterProductDialogOpen
+      className={` mt-6 md:mt-0 grid gap-0 flex-grow ${isFilterOpen
         ? 'grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-3 xl:grid-cols-3'
         : 'grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-4'
         }`}

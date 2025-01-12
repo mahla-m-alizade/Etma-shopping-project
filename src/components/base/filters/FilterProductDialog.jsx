@@ -8,8 +8,8 @@ import SortFilterProduct from './SortFilter';
 import ToggleFilter from './ToggleFilter';
 
 const FilterProductDialog = ({
-  productsInfo,
-  handleProductsInfo,
+  productsFilter,
+  handleProductsFilter,
   filters,
   handleOpenDialog
 }) => {
@@ -33,26 +33,26 @@ const FilterProductDialog = ({
           <form className="rounded-lg py-8 px-4">
             <SortFilterProduct
               mainTitle="مرتب سازی"
-              productsInfo={productsInfo}
-              handleProductsInfo={handleProductsInfo}
+              productsFilter={productsFilter}
+              handleProductsFilter={handleProductsFilter}
             />
             <FilterContainerProductList
               mainTitle="موقعیت"
-              productsInfo={productsInfo}
-              handleProductsInfo={handleProductsInfo}
+              productsFilter={productsFilter}
+              handleProductsFilter={handleProductsFilter}
             >
               <GeoFilter />
             </FilterContainerProductList>
             <PriceFilter
               mainTitle="قیمت"
-              productsInfo={productsInfo}
-              handleProductsInfo={handleProductsInfo}
+              productsFilter={productsFilter}
+              handleProductsFilter={handleProductsFilter}
             />
             <ToggleFilter
               mainTitle="فقط محصولات موجود"
-              value={productsInfo.isExist}
-              handleProductsInfo={() =>
-                handleProductsInfo('isExist', !productsInfo.isExist)
+              value={productsFilter.isExist}
+              handleProductsFilter={() =>
+                handleProductsFilter('isExist', !productsFilter.isExist)
               }
             />
             {filters?.map(
@@ -67,8 +67,8 @@ const FilterProductDialog = ({
                       <MultiSelectFilter
                         key={ID}
                         mainTitle={title}
-                        productsInfo={productsInfo}
-                        handleProductsInfo={handleProductsInfo}
+                        productsFilter={productsFilter}
+                        handleProductsFilter={handleProductsFilter}
                         items={items}
                       />
                     )}
@@ -76,8 +76,8 @@ const FilterProductDialog = ({
                       <ColorFilterProducts
                         key={ID}
                         mainTitle={title}
-                        productsInfo={productsInfo}
-                        handleProductsInfo={handleProductsInfo}
+                        productsFilter={productsFilter}
+                        handleProductsFilter={handleProductsFilter}
                         items={items}
                       />
                     )}

@@ -8,10 +8,10 @@ import { useEffect, useState } from 'react';
 import { FaFilter } from 'react-icons/fa';
 
 export default function Products() {
-  const [isFilterProductDialogOpen, setFilterProductDialogOpen] =
+  const [isFilterOpen, setFilterProductDialogOpen] =
     useState(true);
   const { data: filters } = useFetchOnce(getFilters);
-  const [productsInfo, setProductsInfo] = useState({
+  const [productsFilter, setProductsFilter] = useState({
     selectedItems: [],
     minPrice: null,
     maxPrice: null,
@@ -57,7 +57,7 @@ export default function Products() {
                 className="p-2 text-sm text-primary inline-flex items-center md:border-2 md:border-primary gap-2"
                 onClick={() => setFilterProductDialogOpen((prev) => !prev)}
               >
-                <span className="hidden md:block">{` ${isFilterProductDialogOpen ? 'عدم' : ''
+                <span className="hidden md:block">{` ${isFilterOpen ? 'عدم' : ''
                   } نمایش فیلتر`}</span>
                 <FaFilter />
               </button>
@@ -66,13 +66,13 @@ export default function Products() {
           <section aria-labelledby="products-heading" className="md:pt-6 pt-1">
             <div className="flex flex-row gap-8">
               <div
-                className={`w-3/12 ${!isFilterProductDialogOpen && 'hidden'}`}
+                className={`w-3/12 ${!isFilterOpen && 'hidden'}`}
               >
-                {isFilterProductDialogOpen && (
+                {isFilterOpen && (
                   <FilterProductSection
-                    productsInfo={productsInfo}
-                    handleProductsInfo={(key, value) =>
-                      setProductsInfo((prev) => ({
+                    productsFilter={productsFilter}
+                    handleProductsFilter={(key, value) =>
+                      setProductsFilter((prev) => ({
                         ...prev,
                         [key]: value
                       }))
@@ -85,9 +85,9 @@ export default function Products() {
                 <div className="bg-white">
                   <div className="mx-auto">
                     <ProductList
-                      productsInfo={productsInfo}
+                      productsFilter={productsFilter}
                       filters={filters}
-                      isFilterProductDialogOpen={isFilterProductDialogOpen}
+                      isFilterOpen={isFilterOpen}
                     />
                   </div>
                 </div>
@@ -96,11 +96,11 @@ export default function Products() {
           </section>
         </div>
       </div>
-      {isFilterProductDialogOpen && (
+      {isFilterOpen && (
         <FilterProductDialog
-          productsInfo={productsInfo}
-          handleProductsInfo={(key, value) =>
-            setProductsInfo((prev) => ({
+          productsFilter={productsFilter}
+          handleProductsFilter={(key, value) =>
+            setProductsFilter((prev) => ({
               ...prev,
               [key]: value
             }))
