@@ -71,8 +71,8 @@ export const handleFormBff = async (data) => {
 export const handleLoginBff = async (data) => {
   return data;
 };
-export const getProductsBff = async (data) =>
-  data?.map(
+export const getProductsBff = async (data) => {
+  const item = data?.map(
     ({
       ID,
       Datetime,
@@ -115,6 +115,9 @@ export const getProductsBff = async (data) =>
       statusSeller: StatusSeller
     })
   );
+  console.log(item);
+  return item;
+}
 
 
 export const getProductBff = async (data) => {

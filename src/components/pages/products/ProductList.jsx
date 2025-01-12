@@ -9,41 +9,16 @@ import { useEffect, useState } from 'react';
 import ProductItem from './ProductItem';
 
 const ProductList = ({
-  productListParam: {
-    selectedItems,
-    minPrice,
-    maxPrice,
-    pageIndex,
-    search,
-    isExist,
-    pageCount,
-    country,
-    province,
-    city
-  },
+  productListParam,
   isFilterProductDialogOpen,
   filters
 }) => {
   const { categoryId } = useParams();
   const { value: businessId } = usePersistentState('businessId');
   const { data: productList, loading } = useFetchOnce(getProducts, {
-    CategoryID: +categoryId,
-    SearchArray: selectedItems,
-    MinAmount: minPrice,
-    MaxAmount: maxPrice,
-    Param: search,
-    PageSelected: pageIndex,
-    PageSize: pageCount,
-    ExistStatus: +isExist,
-    CountryArray: country,
-    Province: province,
-    CityArray: city,
+    ...productListParam,
     businessId
   });
-
-  console.log('productlist =>>>>>>>>>>>>>', productList);
-
-
 
   const [listItems, setListItems] = useState([]);
 

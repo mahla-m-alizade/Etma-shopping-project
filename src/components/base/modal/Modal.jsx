@@ -47,7 +47,7 @@ export default function Modal({ children, title, open, setOpen, handleSubmit, ha
                 onClick={() => setOpen(false)}
                 className="rounded-md bg-white text-gray-400 hover:text-gray-500 p-0"
               >
-                <XMarkIcon aria-hidden="true" className="h-6 w-6" />
+                <HiOutlineX aria-hidden="true" className="h-6 w-6" />
               </button>
             </div>
             </div>

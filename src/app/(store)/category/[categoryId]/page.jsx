@@ -18,12 +18,12 @@ export default function Products() {
     pageIndex: 1,
     pageCount: 10,
     isExist: true,
-    CountryArray: [1],
-    ProvincesArray: null,
-    CityArray: null,
+    countryArray: [1],
+    provincesArray: null,
+    cityArray: null,
     PlaceArray: null,
     byPrice: false,
-    BusinessID: 1
+    businessID: 1
   });
 
   useEffect(() => {

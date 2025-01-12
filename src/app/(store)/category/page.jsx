@@ -7,7 +7,7 @@ import { usePersistentState } from '@/hooks/usePersistentState';
 
 export default function Store() {
   const { value: businessId } = usePersistentState('businessId');
-  const { data: groups } = useFetchOnce(getGroups, { businessId });
+  const { data: groups, loading } = useFetchOnce(getGroups, { businessId });
 
   return (
     <div className="flex flex-col justify-center mx-4 md:mx-44">

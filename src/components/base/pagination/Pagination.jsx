@@ -1,5 +1,5 @@
 
-import { HiArrowLongLeft, HiArrowLongRight } from "react-icons/hi";
+import { HiArrowLongRight,HiArrowLongLeft } from "react-icons/hi2";
 
 
 export default function Pagination() {

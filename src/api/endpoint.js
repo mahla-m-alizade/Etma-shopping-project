@@ -161,8 +161,8 @@ export const getProducts = async ({
     `${process.env.NEXT_PUBLIC_API_URL}${getProductsUrl}`,
     {
       ...commonKeys,
-      businessId,
-      categoryID: +categoryId,
+      BusinessID: businessId,
+      CategoryID: +categoryId,
       SearchArray: selectedItems,
       MinAmount: minPrice,
       MaxAmount: maxPrice,
@@ -170,11 +170,10 @@ export const getProducts = async ({
       PageSelected: pageIndex,
       PageSize: pageCount,
       ExistStatus: +isExist,
-      countryArray,
-      province,
-      cityArray,
-      productId,
-      search,
+      CountryArray: country,
+      Province: province,
+      CityArray: city,
+      productId
     },
     { Authorization: `${process.env.NEXT_PUBLIC_API_AUTH_TOKEN}` }
   )
