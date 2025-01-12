@@ -1,11 +1,10 @@
+import BoxLoader from '@/components/base/loaders/BoxLoader';
 import { useState } from 'react';
 import ToggleFilter from '../../base/filters/ToggleFilter';
 import SellersItem from './SellersItem';
-import BoxLoader from '@/components/base/loaders/BoxLoader';
 
 const Sellers = ({ main, sellers, hasFilterSeller, handleFilterSeller, loading }) => {
-  const isMobile = useMediaQueryWrapper();
-  const [showAll, setShowAll] = useState(!isMobile);
+  const [showAll, setShowAll] = useState();
   const sellersItems = showAll ? sellers : sellers?.slice(0, 1);
 
   return (

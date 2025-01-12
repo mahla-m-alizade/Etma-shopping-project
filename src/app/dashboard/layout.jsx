@@ -1,5 +1,6 @@
 'use client';
 
+
 import {
   Dialog,
   DialogBackdrop,
@@ -10,21 +11,24 @@ import {
   MenuItems,
   TransitionChild
 } from '@headlessui/react';
-
-import { HiChevronDown, HiMagnifyingGlass } from "react-icons/hi";
+import Image from 'next/image';
+import { useState } from 'react';
 
 import {
-  HiOutlineMenuAlt3,
   HiOutlineBell,
   HiOutlineCalendar,
   HiOutlineCog,
   HiOutlineFolder,
   HiOutlineHome,
+  HiOutlineMenuAlt3,
   HiOutlineUsers,
   HiOutlineX,
+  HiChevronDown
 } from "react-icons/hi";
-import Image from 'next/image';
-import { useState } from 'react';
+
+import { HiMagnifyingGlass } from "react-icons/hi2";
+
+
 
 const navigation = [
   { name: 'پیشخوان', href: '/dashboard', icon: HiOutlineHome, current: true },
@@ -59,7 +63,7 @@ function classNames(...classes) {
   return classes.filter(Boolean).join(' ');
 }
 
-export default function DefaultLayout({ children }) {
+export default function Layout({ children }) {
   const [sidebarOpen, setSidebarOpen] = useState(false);
 
   return (

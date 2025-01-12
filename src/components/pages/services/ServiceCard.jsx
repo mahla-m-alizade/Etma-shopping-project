@@ -3,8 +3,8 @@ import { usePersistentState } from '@/hooks/usePersistentState';
 import Image from 'next/image';
 import { useRouter } from 'next/navigation';
 
-const ServiceCard = ({ title, backGround, imgSrc, id }) => {
-  const { changeValue: changeBusinessId } = usePersistentState('businessId');
+const ServiceCard = ({ title, backGround, imgSrc, id, loading }) => {
+  const { updateValue: changeBusinessId } = usePersistentState('businessId');
   const router = useRouter();
 
   const handleSelectedBusiness = () => {
