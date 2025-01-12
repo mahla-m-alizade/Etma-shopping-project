@@ -21,7 +21,7 @@ const ProductSliderItem = ({ imageUrl, title, url, PriceMemu }) => {
         <div>
           <div>
             <p className="text-center text-sm font-bold text-gray-700 rounded-lg py-1 w-full">
-              {`${amountFormatter(PriceMemu)} تومان`}
+              {`${amountFormatter(PriceMemu)}تومان`}
             </p>
           </div>
         </div>

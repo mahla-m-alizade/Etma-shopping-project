@@ -4,7 +4,9 @@ import Image from 'next/image';
 import { RiAlignItemLeftLine } from 'react-icons/ri';
 import { amountFormatter } from '@/utils/utils';
 
-const SingleCardSeller = ({ seller, title, loading }) => {
+const SingleCardSeller = ({ main, seller, title, loading }) => {
+  console.log('seller====>', seller);
+
   return (
     <div className="justify-center flex mb-4">
       <div className="flex flex-col w-full bg-gray-100 rounded-lg border border-gray-300 text-gray-800 h-80 px-4 py-4 content-between justify-between sticky top-7">
@@ -14,7 +16,7 @@ const SingleCardSeller = ({ seller, title, loading }) => {
         <div className="flex justify-between gap-2">
           <div className="aspect-square w-9 md:h-9 rounded-lg mt-2">
             <Image
-              src="/images/product-image.jpg"
+              src={main}
               width={100}
               height={100}
               className="h-full w-full object-cover object-center group-hover:opacity-75 rounded-lg"
@@ -45,7 +47,7 @@ const SingleCardSeller = ({ seller, title, loading }) => {
           </div>
           <div>
             <p className="text-xs mt-1">
-              {`${seller?.PeriodSending} روز پس از تکمیل مدارک`}
+              {`${seller?.Count} روز پس از تکمیل مدارک`}
             </p>
           </div>
         </div>

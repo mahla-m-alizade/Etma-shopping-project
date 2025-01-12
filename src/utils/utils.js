@@ -82,10 +82,6 @@ export function textShortener(str, num) {
   return str; 
 }
 
-//   const lessData = noneEffectiveParameter?.filter(
-//   (item) => item.SelectedValues.split(/\s+/).length < 10
-// );
-
 
 export function textFilterArray( arr , num){
   if(arr){
@@ -95,7 +91,5 @@ export function textFilterArray( arr , num){
       )
     )
   }
-
-
   return arr;
 }

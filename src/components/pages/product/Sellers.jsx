@@ -4,7 +4,7 @@ import ToggleFilter from '../../base/filters/ToggleFilter';
 import SellersItem from './SellersItem';
 import BoxLoader from '@/components/base/loaders/BoxLoader';
 
-const Sellers = ({ sellers, hasFilterSeller, handleFilterSeller, loading }) => {
+const Sellers = ({ main, sellers, hasFilterSeller, handleFilterSeller, loading }) => {
   const isMobile = useMediaQueryWrapper();
   const [showAll, setShowAll] = useState(!isMobile);
   const sellersItems = showAll ? sellers : sellers?.slice(0, 1);
@@ -36,7 +36,7 @@ const Sellers = ({ sellers, hasFilterSeller, handleFilterSeller, loading }) => {
 
             loading ? <BoxLoader width='item' variant='list' /> :
               (sellersItems?.map((seller, index) => (
-                <SellersItem seller={seller} key={index} index={index} loading={loading} />
+                <SellersItem main={main} seller={seller} key={index} index={index} loading={loading} />
               )))
           }
         </div>

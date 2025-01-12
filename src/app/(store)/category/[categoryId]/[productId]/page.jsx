@@ -78,6 +78,7 @@ export default function Store() {
             </div>
           </div>
           <Sellers
+            main={product?.productMaster?.MainPhotoLink}
             sellers={sellers}
             hasFilterSeller={hasFilterSeller}
             handleFilterSeller={() => setHasFilterSeller((prev) => !prev)}
@@ -93,7 +94,7 @@ export default function Store() {
             loading={loading}
           />
         </div>
-        <BestSeller bestSeller={sellers?.[0]} loading={loading} />
+        <BestSeller main={product?.productMaster?.MainPhotoLink} bestSeller={sellers?.[0]} loading={loading} />
       </div>
       <ShoppingFacilities className="flex  md:block" />
       <ProductRelated product={product} />

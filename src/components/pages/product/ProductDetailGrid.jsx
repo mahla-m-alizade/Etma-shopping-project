@@ -11,14 +11,7 @@ import { MdOutlineKeyboardArrowLeft } from "react-icons/md";
 
 const ProductDetailGrid = ({ noneEffectiveParameter, loading }) => {
 
-    console.log('noneEffectiveParameter ====>', noneEffectiveParameter);
-
-    // const lessData = noneEffectiveParameter?.filter(
-    //     (item) => item.SelectedValues.split(/\s+/).length < 10
-    // );
-
     const lessDetails = textFilterArray(noneEffectiveParameter, 10)
-    console.log('lessData ====>>>>>>>>', lessDetails);
 
     return (
         <div className="container mx-auto p-4">
