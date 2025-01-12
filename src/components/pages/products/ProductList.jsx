@@ -37,7 +37,7 @@ const ProductList = ({
     CountryArray: country,
     Province: province,
     CityArray: city,
-    BusinessID: businessId
+    businessId
   });
 
 

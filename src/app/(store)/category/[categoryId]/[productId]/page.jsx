@@ -42,8 +42,6 @@ export default function Store() {
     setSellers(filteredSellers);
   }, [productListParam, product, hasFilterSeller]);
 
-  console.log(loading)
-
 
   return (
     <div className="w-11/12  mx-2 flex flex-col justify-center  mt-5 md:mt-6 min-h-96">

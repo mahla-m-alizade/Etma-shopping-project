@@ -13,6 +13,7 @@ const ServiceCard = ({ title, backGround, imgSrc, id }) => {
       /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(
         userAgent
       );
+    console.log({ id })
     changeBusinessId(id);
     const path = isMobile ? '/category/product' : '/category';
     router.push(path);
