@@ -13,7 +13,6 @@ const ServiceCard = ({ title, backGround, imgSrc, id }) => {
       /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(
         userAgent
       );
-    console.log({ id })
     changeBusinessId(id);
     const path = isMobile ? '/category/product' : '/category';
     router.push(path);
@@ -24,35 +23,35 @@ const ServiceCard = ({ title, backGround, imgSrc, id }) => {
       className={`relative group gap-x-3 w-32 h-32 content-center md:h-36 md:w-36 flex flex-col rounded-xl bg-clip-border shadow-card ${backGround}  duration-300 group-hover:opacity-[0.9]md:py-2 cursor-pointer hover:scale-125 shadow-md`}
     >
       {
-          <div
-            className="h-full flex flex-col justify-center"
-            onClick={handleSelectedBusiness}
-          >
-            <div className="md:relative md:h-16">
-              <div
-                className={`flex justify-center align-center h-14 md:h-14 w-full text-white rounded-xl justify-items-center align-middle`}
-              >
-                <Image
-                  src={imgSrc}
-                  alt={title}
-                  width={50}
-                  height={50}
-                  className="rounded-lg object-contain"
-                  style={{
-                    height: 'auto',
-                    width: 'auto',
-                    maxWidth: '100%',
-                    maxHeight: '100%'
-                  }}
-                />
-              </div>
-            </div>
-            <div className="w-full mt-2 md:mb-2">
-              <p className="inline-block text-center w-full text-sm md:text-lg text-white font-normal">
-                {title}
-              </p>
+        <div
+          className="h-full flex flex-col justify-center"
+          onClick={handleSelectedBusiness}
+        >
+          <div className="md:relative md:h-16">
+            <div
+              className={`flex justify-center align-center h-14 md:h-14 w-full text-white rounded-xl justify-items-center align-middle`}
+            >
+              <Image
+                src={imgSrc}
+                alt={title}
+                width={50}
+                height={50}
+                className="rounded-lg object-contain"
+                style={{
+                  height: 'auto',
+                  width: 'auto',
+                  maxWidth: '100%',
+                  maxHeight: '100%'
+                }}
+              />
             </div>
           </div>
+          <div className="w-full mt-2 md:mb-2">
+            <p className="inline-block text-center w-full text-sm md:text-lg text-white font-normal">
+              {title}
+            </p>
+          </div>
+        </div>
       }
     </div>
   );

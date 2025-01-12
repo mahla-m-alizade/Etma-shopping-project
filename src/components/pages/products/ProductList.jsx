@@ -27,6 +27,7 @@ const ProductList = ({
   const { categoryId } = useParams();
   const { value: businessId } = usePersistentState('businessId');
   const { data: productList, loading } = useFetchOnce(getProducts, {
+    businessId: businessId,
     CategoryID: +categoryId,
     SearchArray: selectedItems,
     MinAmount: minPrice,
@@ -38,7 +39,6 @@ const ProductList = ({
     CountryArray: country,
     Province: province,
     CityArray: city,
-    businessId
   });
 
   console.log('productlist =>>>>>>>>>>>>>', productList);

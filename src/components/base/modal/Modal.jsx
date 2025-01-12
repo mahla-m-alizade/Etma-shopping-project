@@ -41,15 +41,15 @@ export default function Modal({ children, title, open, setOpen, handleSubmit, ha
                   {title}
                 </DialogTitle>
               </div>
-            <div className="hidden sm:block">
-              <button
-                type="button"
-                onClick={() => setOpen(false)}
-                className="rounded-md bg-white text-gray-400 hover:text-gray-500 p-0"
-              >
-                <XMarkIcon aria-hidden="true" className="h-6 w-6" />
-              </button>
-            </div>
+              <div className="hidden sm:block">
+                <button
+                  type="button"
+                  onClick={() => setOpen(false)}
+                  className="rounded-md bg-white text-gray-400 hover:text-gray-500 p-0"
+                >
+                  <HiOutlineX aria-hidden="true" className="h-6 w-6" />
+                </button>
+              </div>
             </div>
             <div className="flex justify-center mt-6">{children}</div>
             <div className="mt-5 sm:mt-4 sm:flex sm:flex-row-reverse gap-4">

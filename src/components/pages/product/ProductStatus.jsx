@@ -6,8 +6,8 @@ const ProductStatus = ({ isAvailable, loading }) => {
       {
         loading ? <BoxLoader width='list' variant='text' /> :
           <>
-            <p className="text-center md:text-right text-gray-600">وضعیت:</p>
-            <p className={` text-center md:text-right ${isAvailable ? 'text-green-600' : 'text-red-600'}`}>
+            <p className="text-sm text-center md:text-right text-gray-600"> وضعیت {" "} : </p>
+            <p className={` text-sm text-center md:text-right ${isAvailable ? 'text-green-600' : 'text-red-600'}`}>
               {isAvailable ? 'موجود' : 'ناموجود'}
             </p>
           </>
