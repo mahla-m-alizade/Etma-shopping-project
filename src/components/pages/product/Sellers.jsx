@@ -1,8 +1,10 @@
 import { useState } from 'react';
 import ToggleFilter from '../../base/filters/ToggleFilter';
 import SellersItem from './SellersItem';
+import BoxLoader from '@/components/base/loaders/BoxLoader';
 
-const Sellers = ({ sellers, hasFilterSeller, handleFilterSeller }) => {
+const Sellers = ({ main, sellers, hasFilterSeller, handleFilterSeller, loading }) => {
+  const isMobile = useMediaQueryWrapper();
   const [showAll, setShowAll] = useState(!isMobile);
   const sellersItems = showAll ? sellers : sellers?.slice(0, 1);
 
@@ -10,23 +12,32 @@ const Sellers = ({ sellers, hasFilterSeller, handleFilterSeller }) => {
     sellers?.length > 0 && (
       <div className="w-12/12 py-4  min-h-4">
         <div className="flex row gap-4">
-          <div className="w-auto inline align-middle h-min">
-            <span className="font-semibold text-base md:text-base md:font-bold text-gray-700 dark:text-gray-300">
-              فروشندگان
-            </span>
-          </div>
-          <div className="w-auto h-min">
-            <ToggleFilter
-              title="اعمال فیلتر"
-              value={hasFilterSeller}
-              handleCheck={handleFilterSeller}
-            />
-          </div>
+          {
+            loading ? <BoxLoader width='text' variant='text' /> :
+              <>
+                <div className="w-auto inline align-middle h-min">
+                  <span className="font-semibold text-base md:text-base md:font-bold text-gray-700 dark:text-gray-300">
+                    فروشندگان
+                  </span>
+                </div>
+                <div className="w-auto h-min">
+                  <ToggleFilter
+                    title="اعمال فیلتر"
+                    value={hasFilterSeller}
+                    handleCheck={handleFilterSeller}
+                  />
+                </div>
+              </>
+          }
         </div>
         <div className="inline-block min-w-full shadow rounded-lg mt-4 content-center overflow-x-auto">
-          {sellersItems?.map((seller, index) => (
-            <SellersItem seller={seller} key={index} index={index} />
-          ))}
+          {
+
+            loading ? <BoxLoader width='item' variant='list' /> :
+              (sellersItems?.map((seller, index) => (
+                <SellersItem main={main} seller={seller} key={index} index={index} loading={loading} />
+              )))
+          }
         </div>
         {sellers?.length > 1 && (
           <div>
@@ -38,6 +49,7 @@ const Sellers = ({ sellers, hasFilterSeller, handleFilterSeller }) => {
             </button>
           </div>
         )}
+
       </div>
     )
   );

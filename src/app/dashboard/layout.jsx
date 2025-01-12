@@ -10,41 +10,40 @@ import {
   MenuItems,
   TransitionChild
 } from '@headlessui/react';
+
+import { HiChevronDown, HiMagnifyingGlass } from "react-icons/hi";
+
 import {
-  ChevronDownIcon,
-  MagnifyingGlassIcon
-} from '@heroicons/react/20/solid';
-import {
-  Bars3Icon,
-  BellIcon,
-  CalendarIcon,
-  Cog6ToothIcon,
-  FolderIcon,
-  HomeIcon,
-  UsersIcon,
-  XMarkIcon
-} from '@heroicons/react/24/outline';
+  HiOutlineMenuAlt3,
+  HiOutlineBell,
+  HiOutlineCalendar,
+  HiOutlineCog,
+  HiOutlineFolder,
+  HiOutlineHome,
+  HiOutlineUsers,
+  HiOutlineX,
+} from "react-icons/hi";
 import Image from 'next/image';
 import { useState } from 'react';
 
 const navigation = [
-  { name: 'پیشخوان', href: '/dashboard', icon: HomeIcon, current: true },
+  { name: 'پیشخوان', href: '/dashboard', icon: HiOutlineHome, current: true },
   {
     name: 'محصولات',
     href: '/dashboard/products',
-    icon: UsersIcon,
+    icon: HiOutlineUsers,
     current: false
   },
   {
     name: 'آدرس ها',
     href: '/dashboard/address',
-    icon: FolderIcon,
+    icon: HiOutlineFolder,
     current: false
   },
   {
     name: 'محدوه های عرضه',
     href: '/dashboard/supplyRange',
-    icon: CalendarIcon,
+    icon: HiOutlineCalendar,
     current: false
   }
 ];
@@ -87,7 +86,7 @@ export default function DefaultLayout({ children }) {
                   className="-m-2.5 p-2.5"
                 >
                   <span className="sr-only">Close sidebar</span>
-                  <XMarkIcon
+                  <HiOutlineX
                     aria-hidden="true"
                     className="h-6 w-6 text-white"
                   />
@@ -170,7 +169,7 @@ export default function DefaultLayout({ children }) {
                       href="#"
                       className="group -mx-2 flex gap-x-3 rounded-md p-2 text-sm font-semibold leading-6 text-gray-700 hover:bg-gray-50 hover:text-indigo-600"
                     >
-                      <Cog6ToothIcon
+                      <HiOutlineCog
                         aria-hidden="true"
                         className="h-6 w-6 shrink-0 text-gray-400 group-hover:text-indigo-600"
                       />
@@ -263,7 +262,7 @@ export default function DefaultLayout({ children }) {
                   href="#"
                   className="group -mx-2 flex gap-x-3 rounded-md p-2 text-sm font-semibold leading-6 text-gray-700 hover:bg-gray-50 hover:text-primary"
                 >
-                  <Cog6ToothIcon
+                  <HiOutlineCog
                     aria-hidden="true"
                     className="h-6 w-6 shrink-0 text-gray-400 group-hover:text-primary"
                   />
@@ -283,7 +282,7 @@ export default function DefaultLayout({ children }) {
               className="-m-2.5 p-2.5 text-gray-700 lg:hidden"
             >
               <span className="sr-only">Open sidebar</span>
-              <Bars3Icon aria-hidden="true" className="h-6 w-6" />
+              <HiOutlineMenuAlt3 aria-hidden="true" className="h-6 w-6" />
             </button>
 
             {/* Separator */}
@@ -301,7 +300,7 @@ export default function DefaultLayout({ children }) {
                   <label htmlFor="search-field" className="sr-only">
                     جستجو
                   </label>
-                  <MagnifyingGlassIcon
+                  <HiMagnifyingGlass
                     aria-hidden="true"
                     className="pointer-events-none absolute inset-y-0 left-0 h-full w-5 text-gray-400"
                   />
@@ -320,7 +319,7 @@ export default function DefaultLayout({ children }) {
                   className="-m-2.5 p-2.5 text-gray-400 hover:text-gray-500"
                 >
                   <span className="sr-only">View notifications</span>
-                  <BellIcon aria-hidden="true" className="h-6 w-6" />
+                  <HiOutlineBell aria-hidden="true" className="h-6 w-6" />
                 </button>
 
                 {/* Separator */}
@@ -347,7 +346,7 @@ export default function DefaultLayout({ children }) {
                       >
                         علیرضا باباِیی
                       </span>
-                      <ChevronDownIcon
+                      <HiChevronDown
                         aria-hidden="true"
                         className="ml-2 h-5 w-5 text-white"
                       />

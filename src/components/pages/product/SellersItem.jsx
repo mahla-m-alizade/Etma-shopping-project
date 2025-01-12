@@ -1,7 +1,7 @@
 import SingleCardSeller from './SingleCardSeller';
 import SingleTableSeller from './SingleTableSeller';
 
-const SellersItem = ({ seller, index }) => {
+const SellersItem = ({ main, seller, index, loading }) => {
   return (
     <div>
       <div className="md:hidden">
@@ -11,7 +11,7 @@ const SellersItem = ({ seller, index }) => {
         />
       </div>
       <div className="hidden md:block">
-        <SingleTableSeller seller={seller} />
+        <SingleTableSeller main={main} seller={seller} />
       </div>
     </div>
   );

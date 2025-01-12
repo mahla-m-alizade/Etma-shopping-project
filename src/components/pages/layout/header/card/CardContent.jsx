@@ -1,3 +1,4 @@
+import { amountFormatter } from '@/utils/utils';
 import NavbarCardItem from './CardItem';
 
 const CardContent = () => {
@@ -10,7 +11,7 @@ const CardContent = () => {
       <div className="text-center w-full">
         <div className="flex flex-row justify-between text-gray-800">
           <p>جمع کل:</p>
-          <p>1200 تومان</p>
+          <p>{`${amountFormatter(1200)} تومان`}</p>
         </div>
         <button
           className={`bg-transparent font-semibold py-2 px-4 border border-gray-500 hover:border-transparent rounded mt-4 text-gray-800`}
