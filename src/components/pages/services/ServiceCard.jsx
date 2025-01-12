@@ -3,7 +3,7 @@ import { usePersistentState } from '@/hooks/usePersistentState';
 import Image from 'next/image';
 import { useRouter } from 'next/navigation';
 
-const ServiceCard = ({ title, backGround, imgSrc, id, loading }) => {
+const ServiceCard = ({ title, backGround, imgSrc, id }) => {
   const { updateValue: changeBusinessId } = usePersistentState('businessId');
   const router = useRouter();
 
@@ -24,9 +24,6 @@ const ServiceCard = ({ title, backGround, imgSrc, id, loading }) => {
       className={`relative group gap-x-3 w-32 h-32 content-center md:h-36 md:w-36 flex flex-col rounded-xl bg-clip-border shadow-card ${backGround}  duration-300 group-hover:opacity-[0.9]md:py-2 cursor-pointer hover:scale-125 shadow-md`}
     >
       {
-        loading ?
-          <BoxLoader width='item' variant='item' /> :
-
           <div
             className="h-full flex flex-col justify-center"
             onClick={handleSelectedBusiness}
