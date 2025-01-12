@@ -6,8 +6,8 @@ import { useState } from 'react';
 const MultiSelectFilter = ({
   mainTitle,
   items,
-  productListParam: { selectedItems },
-  handleProductListParam
+  productsInfo: { selectedItems },
+  handleProductsInfo
 }) => {
   const [isOpen, setOpen] = useState(false);
   const [search, setSearch] = useState('');
@@ -81,7 +81,7 @@ const MultiSelectFilter = ({
               <div
                 className="flex items-center"
                 onClick={() =>
-                  handleProductListParam(
+                  handleProductsInfo(
                     'selectedItems',
                     toggleItem(selectedItems, ID)
                   )

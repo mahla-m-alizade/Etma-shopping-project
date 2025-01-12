@@ -11,7 +11,7 @@ export default function Products() {
   const [isFilterProductDialogOpen, setFilterProductDialogOpen] =
     useState(true);
   const { data: filters } = useFetchOnce(getFilters);
-  const [productListParam, setProductListParam] = useState({
+  const [productsInfo, setProductsInfo] = useState({
     selectedItems: [],
     minPrice: null,
     maxPrice: null,
@@ -70,9 +70,9 @@ export default function Products() {
               >
                 {isFilterProductDialogOpen && (
                   <FilterProductSection
-                    productListParam={productListParam}
-                    handleProductListParam={(key, value) =>
-                      setProductListParam((prev) => ({
+                    productsInfo={productsInfo}
+                    handleProductsInfo={(key, value) =>
+                      setProductsInfo((prev) => ({
                         ...prev,
                         [key]: value
                       }))
@@ -85,7 +85,7 @@ export default function Products() {
                 <div className="bg-white">
                   <div className="mx-auto">
                     <ProductList
-                      productListParam={productListParam}
+                      productsInfo={productsInfo}
                       filters={filters}
                       isFilterProductDialogOpen={isFilterProductDialogOpen}
                     />
@@ -98,9 +98,9 @@ export default function Products() {
       </div>
       {isFilterProductDialogOpen && (
         <FilterProductDialog
-          productListParam={productListParam}
-          handleProductListParam={(key, value) =>
-            setProductListParam((prev) => ({
+          productsInfo={productsInfo}
+          handleProductsInfo={(key, value) =>
+            setProductsInfo((prev) => ({
               ...prev,
               [key]: value
             }))

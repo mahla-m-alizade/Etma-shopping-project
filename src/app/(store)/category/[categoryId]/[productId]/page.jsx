@@ -23,12 +23,12 @@ export default function Store() {
   const { value: businessId } = usePersistentState('businessId');
 
   const { data: product, loading } = useFetchOnce(getProduct, { productId, businessId });
-  const [productListParam, setProductListParam] = useState([]);
+  const [productsInfo, setProductsInfo] = useState([]);
   const [sellers, setSellers] = useState([]);
   const [hasFilterSeller, setHasFilterSeller] = useState(true);
 
   useMemo(() => {
-    const selectedIds = productListParam
+    const selectedIds = productsInfo
       .filter(({ id }) => id !== 0)
       .map(({ id }) => id);
     const filteredSellers = product?.sellerDetail?.filter(({ ArrayParametrID: ArrayParameterID }) => {
@@ -40,7 +40,7 @@ export default function Store() {
         : parsedArray.every((val) => selectedIds.includes(val));
     });
     setSellers(filteredSellers);
-  }, [productListParam, product, hasFilterSeller]);
+  }, [productsInfo, product, hasFilterSeller]);
 
 
   return (
@@ -61,8 +61,8 @@ export default function Store() {
               {/* <ProductStatus isAvailable={product?.sellerDetail?.length} /> */}
               <ProductFilter
                 product={product}
-                productListParam={productListParam}
-                handleFilter={(items) => setProductListParam(items)}
+                productsInfo={productsInfo}
+                handleFilter={(items) => setProductsInfo(items)}
                 loading={loading}
               />
               <ProductDetailGrid

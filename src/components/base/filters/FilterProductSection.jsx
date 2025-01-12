@@ -8,31 +8,31 @@ import SortFilterProduct from './SortFilter';
 import ToggleFilter from './ToggleFilter';
 
 const FilterProductSection = memo(
-  ({ productListParam, handleProductListParam, filters }) => {
+  ({ productsInfo, handleProductsInfo, filters }) => {
     return (
       <form className="hidden md:block border rounded-lg border-gray-300 py-8 px-4">
         <SortFilterProduct
           mainTitle="مرتب سازی"
-          productListParam={productListParam}
-          handleProductListParam={handleProductListParam}
+          productsInfo={productsInfo}
+          handleProductsInfo={handleProductsInfo}
         />
         <FilterContainerProductList
           mainTitle="موقعیت"
-          productListParam={productListParam}
-          handleProductListParam={handleProductListParam}
+          productsInfo={productsInfo}
+          handleProductsInfo={handleProductsInfo}
         >
           <GeoFilter />
         </FilterContainerProductList>
         <PriceFilter
           mainTitle="قیمت"
-          productListParam={productListParam}
-          handleProductListParam={handleProductListParam}
+          productsInfo={productsInfo}
+          handleProductsInfo={handleProductsInfo}
         />
         <ToggleFilter
           title="فقط محصولات موجود"
-          value={productListParam.isExist}
+          value={productsInfo.isExist}
           handleCheck={() =>
-            handleProductListParam('isExist', !productListParam.isExist)
+            handleProductsInfo('isExist', !productsInfo.isExist)
           }
           hasBorder
         />
@@ -48,8 +48,8 @@ const FilterProductSection = memo(
                   <MultiSelectFilter
                     key={ID}
                     mainTitle={title}
-                    productListParam={productListParam}
-                    handleProductListParam={handleProductListParam}
+                    productsInfo={productsInfo}
+                    handleProductsInfo={handleProductsInfo}
                     items={items}
                   />
                 )}
@@ -57,8 +57,8 @@ const FilterProductSection = memo(
                   <ColorFilterProducts
                     key={ID}
                     mainTitle={title}
-                    productListParam={productListParam}
-                    handleProductListParam={handleProductListParam}
+                    productsInfo={productsInfo}
+                    handleProductsInfo={handleProductsInfo}
                     items={items}
                   />
                 )}

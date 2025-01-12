@@ -1,3 +1,4 @@
+import FilterContainerProductList from '@/components/pages/product-list/FilterContainerProductList';
 import { IoMdClose } from 'react-icons/io';
 import ColorFilterProducts from './ColorFilterProducts';
 import GeoFilter from './GeoFilter';
@@ -5,11 +6,10 @@ import MultiSelectFilter from './MultiSelectFilter';
 import PriceFilter from './PriceFilter';
 import SortFilterProduct from './SortFilter';
 import ToggleFilter from './ToggleFilter';
-import FilterContainerProductList from '@/components/pages/product-list/FilterContainerProductList';
 
 const FilterProductDialog = ({
-  productListParam,
-  handleProductListParam,
+  productsInfo,
+  handleProductsInfo,
   filters,
   handleOpenDialog
 }) => {
@@ -33,26 +33,26 @@ const FilterProductDialog = ({
           <form className="rounded-lg py-8 px-4">
             <SortFilterProduct
               mainTitle="مرتب سازی"
-              productListParam={productListParam}
-              handleProductListParam={handleProductListParam}
+              productsInfo={productsInfo}
+              handleProductsInfo={handleProductsInfo}
             />
             <FilterContainerProductList
               mainTitle="موقعیت"
-              productListParam={productListParam}
-              handleProductListParam={handleProductListParam}
+              productsInfo={productsInfo}
+              handleProductsInfo={handleProductsInfo}
             >
               <GeoFilter />
             </FilterContainerProductList>
             <PriceFilter
               mainTitle="قیمت"
-              productListParam={productListParam}
-              handleProductListParam={handleProductListParam}
+              productsInfo={productsInfo}
+              handleProductsInfo={handleProductsInfo}
             />
             <ToggleFilter
               mainTitle="فقط محصولات موجود"
-              value={productListParam.isExist}
-              handleProductListParam={() =>
-                handleProductListParam('isExist', !productListParam.isExist)
+              value={productsInfo.isExist}
+              handleProductsInfo={() =>
+                handleProductsInfo('isExist', !productsInfo.isExist)
               }
             />
             {filters?.map(
@@ -67,8 +67,8 @@ const FilterProductDialog = ({
                       <MultiSelectFilter
                         key={ID}
                         mainTitle={title}
-                        productListParam={productListParam}
-                        handleProductListParam={handleProductListParam}
+                        productsInfo={productsInfo}
+                        handleProductsInfo={handleProductsInfo}
                         items={items}
                       />
                     )}
@@ -76,8 +76,8 @@ const FilterProductDialog = ({
                       <ColorFilterProducts
                         key={ID}
                         mainTitle={title}
-                        productListParam={productListParam}
-                        handleProductListParam={handleProductListParam}
+                        productsInfo={productsInfo}
+                        handleProductsInfo={handleProductsInfo}
                         items={items}
                       />
                     )}

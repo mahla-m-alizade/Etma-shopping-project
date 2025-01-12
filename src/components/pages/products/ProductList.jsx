@@ -9,14 +9,14 @@ import { useEffect, useState } from 'react';
 import ProductItem from './ProductItem';
 
 const ProductList = ({
-  productListParam,
+  productsInfo,
   isFilterProductDialogOpen,
   filters
 }) => {
   const { categoryId } = useParams();
   const { value: businessId } = usePersistentState('businessId');
   const { data: productList, loading } = useFetchOnce(getProducts, {
-    ...productListParam,
+    ...productsInfo,
     businessId
   });
 
