@@ -47,7 +47,7 @@ const SingleCardSeller = ({ main, seller, title, loading }) => {
           </div>
           <div>
             <p className="text-xs mt-1">
-              {`${seller?.Count} روز پس از تکمیل مدارک`}
+              {` تعداد موجودی در انبار:   ${seller?.Count}   `}
             </p>
           </div>
         </div>

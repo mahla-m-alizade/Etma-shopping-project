@@ -11,7 +11,7 @@ const ProductFilter = ({ product, productsFilter, handleFilter, loading }) => {
   const selectedItems = productsFilter.map(({ id }) => id);
 
   return (
-    <div className="flex items-center justify-start py-5 border-y-2 border-gray-100 gap-2 flex-col md:flex-row">
+    <div className="flex items-center justify-start py-5 border-y-2 border-gray-100 gap-5 flex-col md:flex-row">
       {
         loading ?
           <BoxLoader width='text' variant='text' />

@@ -3,6 +3,7 @@
 
 const BoxLoader = ({ width = "default", variant = "default" }) => {
     const heights = {
+        full: "h-full",
         item: 'h-72',
         list: 'h-32',
         text: 'h-6',
