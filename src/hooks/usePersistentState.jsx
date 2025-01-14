@@ -2,18 +2,24 @@
 import { useCallback, useEffect, useState } from 'react';
 
 export function usePersistentState(key, initialValue = '') {
-    const [value, setValue] = useState(() => {
-        // Initialize state with the value from localStorage, if available
-        const storedValue = localStorage?.getItem(key);
-        return storedValue !== null ? JSON.parse(storedValue) : initialValue;
-    });
+    const [value, setValue] = useState(initialValue); // Initial state doesn't rely on localStorage
+    const [isInitialized, setIsInitialized] = useState(false); // Track initialization status
 
     useEffect(() => {
-        // Synchronize localStorage whenever `value` changes
-        if (value !== undefined && value !== null) {
-            localStorage?.setItem(key, JSON.stringify(value));
+        // Initialize state with the value from localStorage after the component has mounted
+        if (typeof window !== 'undefined') {
+            const storedValue = localStorage.getItem(key);
+            setValue(storedValue !== null ? JSON.parse(storedValue) : initialValue);
+            setIsInitialized(true); // Mark as initialized after loading
         }
-    }, [key, value]);
+    }, [key, initialValue]);
+
+    useEffect(() => {
+        // Synchronize localStorage whenever `value` changes, but only after initialization
+        if (isInitialized) {
+            localStorage.setItem(key, JSON.stringify(value));
+        }
+    }, [key, value, isInitialized]);
 
     const updateValue = useCallback((newValue) => {
         setValue(newValue);

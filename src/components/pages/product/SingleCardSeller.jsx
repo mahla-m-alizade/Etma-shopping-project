@@ -1,12 +1,10 @@
 import { HiOutlineShieldCheck } from 'react-icons/hi';
 
+import { amountFormatter } from '@/utils/utils';
 import Image from 'next/image';
 import { RiAlignItemLeftLine } from 'react-icons/ri';
-import { amountFormatter } from '@/utils/utils';
 
 const SingleCardSeller = ({ main, seller, title, loading }) => {
-  console.log('seller====>', seller);
-
   return (
     <div className="justify-center flex mb-4">
       <div className="flex flex-col w-full bg-gray-100 rounded-lg border border-gray-300 text-gray-800 h-80 px-4 py-4 content-between justify-between sticky top-7">

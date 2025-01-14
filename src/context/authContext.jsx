@@ -1,99 +1,73 @@
 'use client';
 
-import React, { createContext, useContext, useEffect, useState } from 'react';
-import { getInfo } from '../api/apis';
+import React, { createContext, useContext, useEffect, useMemo, useState } from 'react';
 
 const AuthContext = createContext();
 
 export const AuthProvider = ({ children }) => {
   const [isLoggedIn, setIsLoggedIn] = useState(false);
-  const [error, setError] = useState(false);
-  const [profile, setProfile] = useState({
-    name: '',
-    region: '',
-    address: '',
-    address_id: ''
-  });
+  const [error, setError] = useState(null);
 
   useEffect(() => {
-    const checkToken = async () => {
-      const cookieString = document.cookie;
+    const checkAuthToken = async () => {
       try {
-        const cookieParts = cookieString?.split('; ');
-        const tokenCookie = cookieParts.find((cookie) =>
-          cookie.startsWith(`${'tokens'}=`)
-        );
+        const token = getCookie('tokens'); // Fetch token from cookies
 
-        if (tokenCookie) {
-          const [, tokenValue] = tokenCookie.split('=');
-          if (tokenValue && tokenValue.trim() !== '') {
-            setIsLoggedIn(true);
-            await getProfile();
-          } else {
-            setIsLoggedIn(false);
-          }
+        if (token) {
+          setIsLoggedIn(true);
+          await getProfile(); // Ensure this function is defined and functional
         } else {
           setIsLoggedIn(false);
         }
-      } catch (error) {
-        console.error('Error checking authentication token:', error);
+      } catch (err) {
+        console.error('Error verifying authentication token:', err);
         setIsLoggedIn(false);
       }
     };
 
-    checkToken();
+    checkAuthToken();
   }, []);
 
-  const handleToken = async (items) => {
-    try {
-      const res = await handleLogin(items);
-      if (res.token) {
-        document.cookie = `tokens=${res.token}; path=/;`;
-        setIsLoggedIn(true);
-      }
-      if (res.state === 'wrong') {
-        setError('رمز وارد شده صحیح نمی باشد.');
-      }
-    } catch (error) {
-      console.error('Error fetching token:', error);
-    }
+  // Helper function to parse cookies
+  const getCookie = (name) => {
+    const cookies = document.cookie.split('; ').reduce((acc, cookie) => {
+      const [key, value] = cookie.split('=');
+      acc[key] = value;
+      return acc;
+    }, {});
+    return cookies[name] || null;
   };
 
-  const getProfile = async () => {
-    try {
-      const res = await getInfo();
-      setProfile({
-        name: res.name,
-        address: res.address,
-        region: res.region,
-        address_id: res.address_id
-      });
-    } catch (error) {
-      console.error('Error fetching profile:', error);
-    }
-  };
-
-  const login = async ({ phoneNumber, code }) => {
-    await handleToken({ phoneNumber, code });
-    await getProfile();
-  };
-
-  const logout = () => {
-    document.cookie = 'tokens=; path=/; expires=Thu, 01 Jan 1970 00:00:00 UTC;';
-    setIsLoggedIn(false);
-  };
-
-  return (
-    <AuthContext.Provider value={{ isLoggedIn, profile, error, login, logout }}>
-      {children}
-    </AuthContext.Provider>
+  const contextValue = useMemo(
+    () => ({
+      isLoggedIn,
+      error
+    }),
+    [isLoggedIn, error]
   );
+
+  return <AuthContext.Provider value={contextValue}>{children}</AuthContext.Provider>;
 };
 
 export const useAuth = () => {
   const context = useContext(AuthContext);
+  const [isClient, setIsClient] = useState(false);
+
+  useEffect(() => {
+    setIsClient(true); // Ensure that the hook detects client-side execution.
+  }, []);
+
   if (!context) {
     throw new Error('useAuth must be used within an AuthProvider');
   }
+
+  // Return default values during SSR
+  if (!isClient) {
+    return {
+      isLoggedIn: false,
+      error: null
+    };
+  }
+
   return context;
 };

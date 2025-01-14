@@ -21,7 +21,6 @@ import { useMemo, useState } from 'react';
 export default function Store() {
   const { productId } = useParams();
   const { value: businessId } = usePersistentState('businessId');
-
   const { data: product, loading } = useFetch(getProduct, { productId, businessId });
   const [productsFilter, setProductsFilter] = useState([]);
   const [sellers, setSellers] = useState([]);
