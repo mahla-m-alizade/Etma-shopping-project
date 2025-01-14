@@ -26,11 +26,13 @@ The authentication process involves the following steps:
 3. **Act 3**: Authorization.
 
 ### Required Parameters:
+
 - **Code**
 - **ID**
 - **PhoneNumber**
 
 ### Example Response:
+
 ```json
 {
     "status": "DONE",
@@ -50,6 +52,7 @@ The authentication process involves the following steps:
 ## Stored Procedures
 
 ### 1. **SpGetProductList**
+
 - **Actions**:
   - Fetch products.
   - Fetch user-specific products.
@@ -59,11 +62,15 @@ The authentication process involves the following steps:
   - `statusSeller`
 
 ### 2. **SpInsertEditProduct**
+
 - Users can only edit the last two steps when in edit mode.
 
 ### 3. **SpGetAddress**
+
 - Returns a single address.
 
 ---
 
-This document provides an overview of the key features, flows, and API responses for the project. For further details, refer to the project specifications or contact the development team.
+This document provides an overview of the key features, flows, and API responses
+for the project. For further details, refer to the project specifications or
+contact the development team.

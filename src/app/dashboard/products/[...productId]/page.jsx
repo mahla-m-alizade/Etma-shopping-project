@@ -8,10 +8,18 @@ import Stepper from '@/components/base/stepper/Stepper';
 import StepperButtonContainer from '@/components/base/stepper/StepperButtonContainer';
 import Container from '@/components/pages/layout/container/Container';
 
-const ProductDeliveringStep = lazy(() => import('@/components/pages/addProduct/ProductDeliveringStep'));
-const ProductDetailStep = lazy(() => import('@/components/pages/addProduct/ProductDetailStep'));
-const ProductFeatureStep = lazy(() => import('@/components/pages/addProduct/ProductFeatureStep'));
-const ProductPricingStep = lazy(() => import('@/components/pages/addProduct/ProductPricingStep'));
+const ProductDeliveringStep = lazy(
+  () => import('@/components/pages/addProduct/ProductDeliveringStep')
+);
+const ProductDetailStep = lazy(
+  () => import('@/components/pages/addProduct/ProductDetailStep')
+);
+const ProductFeatureStep = lazy(
+  () => import('@/components/pages/addProduct/ProductFeatureStep')
+);
+const ProductPricingStep = lazy(
+  () => import('@/components/pages/addProduct/ProductPricingStep')
+);
 
 export default function Page() {
   const [loading, setLoading] = useState(false);

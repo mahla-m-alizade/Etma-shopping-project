@@ -90,14 +90,8 @@ const FooterMobile = () => {
           />
         ))}
       </div>
-      <CategoryDrawer
-        open={open === 'category'}
-        handleOpen={() => setOpen()}
-      />
-      <LoginModal
-        open={open === 'login'}
-        setOpen={setOpen}
-      />
+      <CategoryDrawer open={open === 'category'} handleOpen={() => setOpen()} />
+      <LoginModal open={open === 'login'} setOpen={setOpen} />
     </div>
   );
 };

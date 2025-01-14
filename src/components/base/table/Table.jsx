@@ -7,10 +7,11 @@ import { MdDelete, MdEdit } from 'react-icons/md';
 export default function ProductTable({ tableBody }) {
   const tableHeader = tableBody.length
     ? Object.keys(tableBody[0]).map((key) => ({
-      name: key,
-      key: key,
-      textAlign: key === 'image' || key === 'actions' ? 'text-center' : 'text-left'
-    }))
+        name: key,
+        key: key,
+        textAlign:
+          key === 'image' || key === 'actions' ? 'text-center' : 'text-left'
+      }))
     : [];
 
   return (
@@ -70,7 +71,10 @@ export default function ProductTable({ tableBody }) {
                           >
                             <MdEdit size={22} />
                           </a>
-                          <a href="#" className="text-primary hover:text-indigo-900">
+                          <a
+                            href="#"
+                            className="text-primary hover:text-indigo-900"
+                          >
                             <MdDelete size={22} />
                           </a>
                         </div>

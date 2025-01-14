@@ -125,7 +125,7 @@ export const handleLogin = async ({ mobile, id, code }) => {
       ...commonKeys,
       actcode: !code ? '2' : '3',
       Mobile: mobile,
-      Message: "تست پیامک******",
+      Message: 'تست پیامک******',
       TypeMessage: 1,
       DeviceType: 1,
       IdSelected: 93,
@@ -175,7 +175,7 @@ export const getProducts = async ({
       productId
     },
     { Authorization: `${process.env.NEXT_PUBLIC_API_AUTH_TOKEN}` }
-  )
+  );
   return getProductsBff(result);
 };
 
@@ -239,7 +239,6 @@ export const handleProductPricing = async () => {
   return handleProductPricingBff(result);
 };
 
-
 export const handleProductSendingMethod = async ({
   businessId,
   productId,
@@ -275,7 +274,6 @@ export const handleProductSendingMethod = async ({
   return result;
 };
 
-
 export const getProductSupplyRange = async ({ idSelected }) => {
   const { result } = await post(
     `${process.env.NEXT_PUBLIC_API_URL}${getProductSupplyRangeUrl}`,
@@ -288,7 +286,14 @@ export const getProductSupplyRange = async ({ idSelected }) => {
   return getSupplyRangeBff(result);
 };
 
-export const handleProductSupplyRange = async ({ isDeleted, idSelected, name, provincesArray, cityArray, placeArray }) => {
+export const handleProductSupplyRange = async ({
+  isDeleted,
+  idSelected,
+  name,
+  provincesArray,
+  cityArray,
+  placeArray
+}) => {
   const { result } = await post(
     `${process.env.NEXT_PUBLIC_API_URL}${getProductSupplyRangeUrl}`,
     {
@@ -309,7 +314,6 @@ export const handleProductSupplyRange = async ({ isDeleted, idSelected, name, pr
   );
   return result;
 };
-
 
 export const getGeo = async ({ actCode, IdSelected, businessId, parentId }) => {
   const { result } = await post(
@@ -341,7 +345,7 @@ export const getAddress = async ({ idSelected }) => {
   return getAddressBff(result);
 };
 
-export const handleAddress = async ({ }) => {
+export const handleAddress = async ({}) => {
   const { result } = await post(
     `${process.env.NEXT_PUBLIC_API_URL}${handleAddressUrl}`,
     {

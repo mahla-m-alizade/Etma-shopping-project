@@ -19,7 +19,6 @@ import { MdDelete, MdEdit } from 'react-icons/md';
 //   "IsDeleted": 0
 // }
 
-
 export default function SupplyRangeTable({ tableBody, tableHeader }) {
   return (
     <div className="sm:mx-6 lg:mx-2 py-4 flex flex-col h-full">
@@ -38,25 +37,60 @@ export default function SupplyRangeTable({ tableBody, tableHeader }) {
             </tr>
           </thead>
           <tbody className="divide-y divide-gray-200 bg-white">
-            {tableBody?.map(({ id, dateTime, name, isDeleted, countryArray, countryArrayName, provinceArray, provinceArrayName, cityArray, cityArrayName, placeArray, placeArrayName, accountToken }, index) => (
-              <tr key={index}>
-                <td className="px-3 py-2 text-sm text-right text-gray-500">{name}</td>
-                <td className="px-3 py-2 text-sm text-center text-gray-500">{countryArrayName}</td>
-                <td className="px-3 py-2 text-sm text-center text-gray-500">{provinceArrayName}</td>
-                <td className="px-3 py-2 text-sm text-center text-gray-500">{cityArrayName}</td>
-                <td className="px-3 py-2 text-sm text-center text-gray-500">{placeArrayName}</td>
-                <td className="py-2 px-3 text-sm text-left">
-                  <div className="flex justify-end gap-4">
-                    <a href="#" className="text-primary hover:text-indigo-900">
-                      <MdEdit size={22} />
-                    </a>
-                    <a href="#" className="text-primary hover:text-indigo-900">
-                      <MdDelete size={22} />
-                    </a>
-                  </div>
-                </td>
-              </tr>
-            ))}
+            {tableBody?.map(
+              (
+                {
+                  id,
+                  dateTime,
+                  name,
+                  isDeleted,
+                  countryArray,
+                  countryArrayName,
+                  provinceArray,
+                  provinceArrayName,
+                  cityArray,
+                  cityArrayName,
+                  placeArray,
+                  placeArrayName,
+                  accountToken
+                },
+                index
+              ) => (
+                <tr key={index}>
+                  <td className="px-3 py-2 text-sm text-right text-gray-500">
+                    {name}
+                  </td>
+                  <td className="px-3 py-2 text-sm text-center text-gray-500">
+                    {countryArrayName}
+                  </td>
+                  <td className="px-3 py-2 text-sm text-center text-gray-500">
+                    {provinceArrayName}
+                  </td>
+                  <td className="px-3 py-2 text-sm text-center text-gray-500">
+                    {cityArrayName}
+                  </td>
+                  <td className="px-3 py-2 text-sm text-center text-gray-500">
+                    {placeArrayName}
+                  </td>
+                  <td className="py-2 px-3 text-sm text-left">
+                    <div className="flex justify-end gap-4">
+                      <a
+                        href="#"
+                        className="text-primary hover:text-indigo-900"
+                      >
+                        <MdEdit size={22} />
+                      </a>
+                      <a
+                        href="#"
+                        className="text-primary hover:text-indigo-900"
+                      >
+                        <MdDelete size={22} />
+                      </a>
+                    </div>
+                  </td>
+                </tr>
+              )
+            )}
           </tbody>
         </table>
       </div>

@@ -6,10 +6,16 @@ import {
   DialogPanel,
   DialogTitle
 } from '@headlessui/react';
-import { HiOutlineX } from "react-icons/hi";
+import { HiOutlineX } from 'react-icons/hi';
 
-
-export default function Modal({ children, title, open, setOpen, handleSubmit, handleCancel }) {
+export default function Modal({
+  children,
+  title,
+  open,
+  setOpen,
+  handleSubmit,
+  handleCancel
+}) {
   return (
     <Dialog open={open} onClose={setOpen} className="relative z-50">
       <DialogBackdrop
@@ -41,23 +47,23 @@ export default function Modal({ children, title, open, setOpen, handleSubmit, ha
                   {title}
                 </DialogTitle>
               </div>
-            <div className="hidden sm:block">
-              <button
-                type="button"
-                onClick={() => setOpen(false)}
-                className="rounded-md bg-white text-gray-400 hover:text-gray-500 p-0"
-              >
-                <HiOutlineX aria-hidden="true" className="h-6 w-6" />
-              </button>
-            </div>
+              <div className="hidden sm:block">
+                <button
+                  type="button"
+                  onClick={() => setOpen(false)}
+                  className="rounded-md bg-white text-gray-400 hover:text-gray-500 p-0"
+                >
+                  <HiOutlineX aria-hidden="true" className="h-6 w-6" />
+                </button>
+              </div>
             </div>
             <div className="flex justify-center mt-6">{children}</div>
             <div className="mt-5 sm:mt-4 sm:flex sm:flex-row-reverse gap-4">
               <button
                 type="button"
                 onClick={() => {
-                  handleSubmit()
-                  setOpen(false)
+                  handleSubmit();
+                  setOpen(false);
                 }}
                 className="inline-flex w-full justify-center rounded-md bg-primary text-sm font-semibold text-white shadow-sm hover:bg-primary sm:w-auto px-8 py-2"
               >
@@ -66,8 +72,8 @@ export default function Modal({ children, title, open, setOpen, handleSubmit, ha
               <button
                 type="button"
                 onClick={() => {
-                  handleSubmit()
-                  setOpen(false)
+                  handleSubmit();
+                  setOpen(false);
                 }}
                 className=" w-full justify-center rounded-md bg-white px-8 py-2 text-sm font-semibold text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 hover:bg-gray-50 sm:mt-0 sm:w-auto"
               >

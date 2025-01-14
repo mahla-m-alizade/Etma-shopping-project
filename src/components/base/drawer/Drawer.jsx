@@ -1,12 +1,11 @@
 'use client';
 
 import { Dialog, DialogPanel, DialogTitle } from '@headlessui/react';
-import { HiOutlineX } from "react-icons/hi";
+import { HiOutlineX } from 'react-icons/hi';
 
 import { useState } from 'react';
 
 export default function Drawer({ title, open, handleOpen, children }) {
-
   return (
     <Dialog open={open} onClose={handleOpen} className="relative z-10">
       <div className="fixed inset-0" />

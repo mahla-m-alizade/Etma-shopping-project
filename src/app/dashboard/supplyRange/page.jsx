@@ -8,8 +8,12 @@ import { useRouter } from 'next/navigation';
 import { Suspense, lazy, useState } from 'react';
 
 // Lazy import components
-const RegisterAddressModal = lazy(() => import('@/components/pages/addresses/RegisterAddressModal'));
-const SupplyRangeTable = lazy(() => import('@/components/pages/supplyRange/supplyRangeTable'));
+const RegisterAddressModal = lazy(
+  () => import('@/components/pages/addresses/RegisterAddressModal')
+);
+const SupplyRangeTable = lazy(
+  () => import('@/components/pages/supplyRange/supplyRangeTable')
+);
 const DeleteModal = lazy(() => import('@/components/base/modal/DeleteModal'));
 
 export default function Page() {
@@ -17,7 +21,11 @@ export default function Page() {
   const [open, setOpen] = useState(false);
   const [deleteOpen, setDeleteOpen] = useState(false);
   const { value: businessId } = usePersistentState('businessId');
-  const { data: tableBody, error, isLoading } = useFetch(getProductSupplyRange, { idSelected: null });
+  const {
+    data: tableBody,
+    error,
+    isLoading
+  } = useFetch(getProductSupplyRange, { idSelected: null });
 
   const tableHeader = [
     { id: 1, name: 'عنوان', align: 'text-right' },
@@ -47,11 +55,11 @@ export default function Page() {
   }
 
   const handleEdit = (id) => {
-    setDeleteOpen(true)
-  }
+    setDeleteOpen(true);
+  };
   const handleDelete = (id) => {
-    setDeleteOpen(true)
-  }
+    setDeleteOpen(true);
+  };
 
   return (
     <Container title="محدوده های عرضه" headerActions={headerActions}>

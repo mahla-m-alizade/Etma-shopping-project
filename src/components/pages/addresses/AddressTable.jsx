@@ -3,7 +3,12 @@
 import Pagination from '@/components/base/pagination/Pagination';
 import { MdDelete, MdEdit } from 'react-icons/md';
 
-export default function AddressTable({ tableBody, tableHeader, handleEdit, handleDelete }) {
+export default function AddressTable({
+  tableBody,
+  tableHeader,
+  handleEdit,
+  handleDelete
+}) {
   return (
     <div className="sm:mx-6 lg:mx-2 py-4 flex flex-col h-full">
       <div className="w-full overflow-x-auto">
@@ -21,27 +26,69 @@ export default function AddressTable({ tableBody, tableHeader, handleEdit, handl
             </tr>
           </thead>
           <tbody className="divide-y divide-gray-200 bg-white">
-            {tableBody?.map(({ id, dateTime, accountToken, title, countryId, countryName, provinceId, provinceName, cityId, cityName, placeId, placeName, address, additionalAddress, zipCode, isDeleted }, index) => (
-              <tr key={id}>
-                <td className="px-3 py-2 text-sm text-center text-gray-500">{title}</td>
-                <td className="px-3 py-2 text-sm text-center text-gray-500">{zipCode}</td>
-                <td className="px-3 py-2 text-sm text-center text-gray-500">{countryName}</td>
-                <td className="px-3 py-2 text-sm text-center text-gray-500">{provinceName}</td>
-                <td className="px-3 py-2 text-sm text-center text-gray-500">{cityName}</td>
-                <td className="px-3 py-2 text-sm text-center text-gray-500">{placeName}</td>
-                <td className="px-3 py-2 text-sm text-center text-gray-500">{`${address} ${additionalAddress}`}</td>
-                <td className="py-2 px-3 text-sm text-left">
-                  <div className="flex justify-end gap-4">
-                    <a href="#" className="text-primary hover:text-indigo-900" onClick={() => handleEdit(id)}>
-                      <MdEdit size={22} />
-                    </a>
-                    <a href="#" className="text-primary hover:text-indigo-900" onClick={() => handleDelete(id)}>
-                      <MdDelete size={22} />
-                    </a>
-                  </div>
-                </td>
-              </tr>
-            ))}
+            {tableBody?.map(
+              (
+                {
+                  id,
+                  dateTime,
+                  accountToken,
+                  title,
+                  countryId,
+                  countryName,
+                  provinceId,
+                  provinceName,
+                  cityId,
+                  cityName,
+                  placeId,
+                  placeName,
+                  address,
+                  additionalAddress,
+                  zipCode,
+                  isDeleted
+                },
+                index
+              ) => (
+                <tr key={id}>
+                  <td className="px-3 py-2 text-sm text-center text-gray-500">
+                    {title}
+                  </td>
+                  <td className="px-3 py-2 text-sm text-center text-gray-500">
+                    {zipCode}
+                  </td>
+                  <td className="px-3 py-2 text-sm text-center text-gray-500">
+                    {countryName}
+                  </td>
+                  <td className="px-3 py-2 text-sm text-center text-gray-500">
+                    {provinceName}
+                  </td>
+                  <td className="px-3 py-2 text-sm text-center text-gray-500">
+                    {cityName}
+                  </td>
+                  <td className="px-3 py-2 text-sm text-center text-gray-500">
+                    {placeName}
+                  </td>
+                  <td className="px-3 py-2 text-sm text-center text-gray-500">{`${address} ${additionalAddress}`}</td>
+                  <td className="py-2 px-3 text-sm text-left">
+                    <div className="flex justify-end gap-4">
+                      <a
+                        href="#"
+                        className="text-primary hover:text-indigo-900"
+                        onClick={() => handleEdit(id)}
+                      >
+                        <MdEdit size={22} />
+                      </a>
+                      <a
+                        href="#"
+                        className="text-primary hover:text-indigo-900"
+                        onClick={() => handleDelete(id)}
+                      >
+                        <MdDelete size={22} />
+                      </a>
+                    </div>
+                  </td>
+                </tr>
+              )
+            )}
           </tbody>
         </table>
       </div>

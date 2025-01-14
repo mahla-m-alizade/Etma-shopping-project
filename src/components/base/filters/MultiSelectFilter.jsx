@@ -74,8 +74,9 @@ const MultiSelectFilter = ({
             />
           </div>
           <div
-            className={`space-y-1 mt-4 max-h-28 ${items.length > 3 ? 'overflow-y-scroll' : ''
-              }`}
+            className={`space-y-1 mt-4 max-h-28 ${
+              items.length > 3 ? 'overflow-y-scroll' : ''
+            }`}
           >
             {fuzzySearch(items, search).map(({ Name, ID }) => (
               <div

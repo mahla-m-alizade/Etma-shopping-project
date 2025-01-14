@@ -8,8 +8,7 @@ import { useEffect, useState } from 'react';
 import { FaFilter } from 'react-icons/fa';
 
 export default function Products() {
-  const [isFilterOpen, setFilterProductDialogOpen] =
-    useState(true);
+  const [isFilterOpen, setFilterProductDialogOpen] = useState(true);
   const { data: filters } = useFetch(getFilters);
   const [productsFilter, setProductsFilter] = useState({
     selectedItems: [],
@@ -57,17 +56,16 @@ export default function Products() {
                 className="p-2 text-sm text-primary inline-flex items-center md:border-2 md:border-primary gap-2"
                 onClick={() => setFilterProductDialogOpen((prev) => !prev)}
               >
-                <span className="hidden md:block">{` ${isFilterOpen ? 'عدم' : ''
-                  } نمایش فیلتر`}</span>
+                <span className="hidden md:block">{` ${
+                  isFilterOpen ? 'عدم' : ''
+                } نمایش فیلتر`}</span>
                 <FaFilter />
               </button>
             </div>
           </div>
           <section aria-labelledby="products-heading" className="md:pt-6 pt-1">
             <div className="flex flex-row gap-8">
-              <div
-                className={`w-3/12 ${!isFilterOpen && 'hidden'}`}
-              >
+              <div className={`w-3/12 ${!isFilterOpen && 'hidden'}`}>
                 {isFilterOpen && (
                   <FilterProductSection
                     productsFilter={productsFilter}

@@ -1,9 +1,5 @@
 import { useState } from 'react';
-import { HiCloudUpload } from "react-icons/hi";
-
-
-
-
+import { HiCloudUpload } from 'react-icons/hi';
 
 const FileUploaderInput = ({
   title,

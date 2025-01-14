@@ -1,4 +1,4 @@
-import { amountFormatter } from "@/utils/utils";
+import { amountFormatter } from '@/utils/utils';
 
 const Dashboard = () => {
   return (

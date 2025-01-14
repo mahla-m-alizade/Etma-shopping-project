@@ -40,9 +40,7 @@ const PriceFilter = ({
               className="bg-gray-50 border border-gray-300 text-gray-900 text-sm block w-full p-2.5"
               value={maxPrice}
               placeholder={`تا - تومان`}
-              onChange={(e) =>
-                handleProductsFilter('maxPrice', e.target.value)
-              }
+              onChange={(e) => handleProductsFilter('maxPrice', e.target.value)}
             />
           </div>
         </div>

@@ -129,7 +129,6 @@ button {
   font-family: 'IRANSansX';
 }
 
-
 button:disabled {
   background-color: #ccc;
   cursor: not-allowed;
@@ -295,7 +294,6 @@ textarea:focus {
 }
 
 @keyframes show {
-
   0%,
   49.99% {
     opacity: 0;

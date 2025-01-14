@@ -4,20 +4,12 @@ import { useState } from 'react';
 import ClickOutside from './dashboard/ClickOutside';
 import dynamic from 'next/dynamic';
 //icons
-import { FaChevronDown } from "react-icons/fa";
-import { FaUser } from "react-icons/fa";
-import { MdOutlineClipboard } from "react-icons/md";
+import { FaChevronDown } from 'react-icons/fa';
+import { FaUser } from 'react-icons/fa';
+import { MdOutlineClipboard } from 'react-icons/md';
 import { AiOutlineSearch } from 'react-icons/ai';
 import { FiSettings } from 'react-icons/fi';
 import { FiLogOut } from 'react-icons/fi';
-
-
-
-
-
-
-
-
 
 const DropdownUser = () => {
   const ClickOutside = dynamic(() => import('./ClickOutside'), { ssr: false });
@@ -48,7 +40,6 @@ const DropdownUser = () => {
           />
         </span>
         <FaChevronDown className="hidden sm:block w-3 h-3 fill-current text-gray-500" />
-
       </Link>
 
       {/* <!-- Dropdown Start --> */}
@@ -72,7 +63,6 @@ const DropdownUser = () => {
                 className="flex items-center gap-3.5 text-sm font-medium duration-300 ease-in-out hover:text-primary md:text-base"
               >
                 <MdOutlineClipboard className="w-6 h-6 text-gray-500" />
-
                 My Contacts
               </Link>
             </li>
@@ -99,7 +89,6 @@ const DropdownUser = () => {
                   />
                 </svg> */}
                 <FiSettings className="w-5 h-5 text-current" />
-
                 Account Settings
               </Link>
             </li>
@@ -123,7 +112,6 @@ const DropdownUser = () => {
               />
             </svg> */}
             <FiLogOut className="w-5 h-5 text-current" />
-
             Log Out
           </button>
         </div>

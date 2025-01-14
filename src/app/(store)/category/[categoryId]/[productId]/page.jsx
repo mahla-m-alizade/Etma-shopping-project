@@ -17,11 +17,13 @@ import { isEffectiveInPriceProductParameter } from '@/utils/utils';
 import { useParams } from 'next/navigation';
 import { useMemo, useState } from 'react';
 
-
 export default function Store() {
   const { productId } = useParams();
   const { value: businessId } = usePersistentState('businessId');
-  const { data: product, loading } = useFetch(getProduct, { productId, businessId });
+  const { data: product, loading } = useFetch(getProduct, {
+    productId,
+    businessId
+  });
   const [productsFilter, setProductsFilter] = useState([]);
   const [sellers, setSellers] = useState([]);
   const [hasFilterSeller, setHasFilterSeller] = useState(true);
@@ -30,17 +32,18 @@ export default function Store() {
     const selectedIds = productsFilter
       .filter(({ id }) => id !== 0)
       .map(({ id }) => id);
-    const filteredSellers = product?.sellerDetail?.filter(({ ArrayParametrID: ArrayParameterID }) => {
-      if (!hasFilterSeller) return true;
+    const filteredSellers = product?.sellerDetail?.filter(
+      ({ ArrayParametrID: ArrayParameterID }) => {
+        if (!hasFilterSeller) return true;
 
-      const parsedArray = JSON.parse(ArrayParameterID);
-      return selectedIds.length === 1
-        ? parsedArray.includes(selectedIds[0])
-        : parsedArray.every((val) => selectedIds.includes(val));
-    });
+        const parsedArray = JSON.parse(ArrayParameterID);
+        return selectedIds.length === 1
+          ? parsedArray.includes(selectedIds[0])
+          : parsedArray.every((val) => selectedIds.includes(val));
+      }
+    );
     setSellers(filteredSellers);
   }, [productsFilter, product, hasFilterSeller]);
-
 
   return (
     <div className="w-12/12  mx-2 flex flex-col justify-center  mt-5 md:mt-6 min-h-96">
@@ -48,7 +51,10 @@ export default function Store() {
       <div className="flex flex-col lg:flex-row gap-4 mt-8 mx-6">
         <div className="w-12/12 lg:w-9/12">
           <div className="w-12/12 flex flex-col lg:flex-row gap-4">
-            <ProductGalleries main={product?.productMaster?.MainPhotoLink} loading={loading} />
+            <ProductGalleries
+              main={product?.productMaster?.MainPhotoLink}
+              loading={loading}
+            />
             <div className="w-full lg:w-8/12 flex flex-col gap-y-4">
               <Breadcrumb />
               <ProductInfo
@@ -91,13 +97,16 @@ export default function Store() {
             loading={loading}
           />
         </div>
-        <BestSeller main={product?.productMaster?.MainPhotoLink} bestSeller={sellers?.[0]} loading={loading} />
+        <BestSeller
+          main={product?.productMaster?.MainPhotoLink}
+          bestSeller={sellers?.[0]}
+          loading={loading}
+        />
       </div>
       <ShoppingFacilities />
       <ProductRelated product={product} />
     </div>
-
-  )
+  );
 }
 function async() {
   throw new Error('Function not implemented.');

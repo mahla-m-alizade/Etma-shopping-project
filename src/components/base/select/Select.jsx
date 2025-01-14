@@ -1,8 +1,4 @@
-import { FiChevronDown } from "react-icons/fi";
-
-
-
-
+import { FiChevronDown } from 'react-icons/fi';
 
 const Select = ({ title, items, value, onClick, required, error }) => {
   return (
@@ -32,7 +28,6 @@ const Select = ({ title, items, value, onClick, required, error }) => {
         </select>
         <span className="absolute right-0 top-0 h-full w-10 text-center text-gray-600 pointer-events-none flex items-center justify-center">
           <FiChevronDown className="w-4 h-4" />
-
         </span>
       </div>
     </div>

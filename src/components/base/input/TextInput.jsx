@@ -1,13 +1,6 @@
 import { Input } from '@material-tailwind/react';
 
-const TextInput = ({
-  label,
-  required,
-  error,
-  value,
-  onChange,
-  className
-}) => {
+const TextInput = ({ label, required, error, value, onChange, className }) => {
   return (
     <div className={`text-right ${className}`}>
       <div className="flex flex-row justify-between">

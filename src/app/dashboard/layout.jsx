@@ -1,6 +1,5 @@
 'use client';
 
-
 import {
   Dialog,
   DialogBackdrop,
@@ -24,11 +23,9 @@ import {
   HiOutlineUsers,
   HiOutlineX,
   HiChevronDown
-} from "react-icons/hi";
+} from 'react-icons/hi';
 
-import { HiMagnifyingGlass } from "react-icons/hi2";
-
-
+import { HiMagnifyingGlass } from 'react-icons/hi2';
 
 const navigation = [
   { name: 'پیشخوان', href: '/dashboard', icon: HiOutlineHome, current: true },
@@ -295,7 +292,7 @@ export default function Layout({ children }) {
               className="h-6 w-px bg-gray-200 lg:hidden"
             />
             <div className="flex flex-1 gap-x-4 self-stretch lg:gap-x-6">
-              <div className='w-4/12 ml-auto flex align-middle'>
+              <div className="w-4/12 ml-auto flex align-middle">
                 <form
                   action="#"
                   method="GET"

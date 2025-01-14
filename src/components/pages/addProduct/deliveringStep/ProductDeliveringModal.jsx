@@ -1,7 +1,4 @@
-import {
-  getProductSupplyRange,
-  handleProductSupplyRange
-} from '@/api/apis';
+import { getProductSupplyRange, handleProductSupplyRange } from '@/api/apis';
 import InputTypeBase from '@/components/base/input/InputTypeBase';
 import {
   Button,

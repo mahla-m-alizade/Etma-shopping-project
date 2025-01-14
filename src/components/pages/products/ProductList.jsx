@@ -8,11 +8,7 @@ import { useParams } from 'next/navigation';
 import { useEffect, useState } from 'react';
 import ProductItem from './ProductItem';
 
-const ProductList = ({
-  productsFilter,
-  isFilterOpen,
-  filters
-}) => {
+const ProductList = ({ productsFilter, isFilterOpen, filters }) => {
   const { categoryId } = useParams();
   const { value: businessId } = usePersistentState('businessId');
   const { data: productList, loading } = useFetch(getProducts, {
@@ -21,8 +17,6 @@ const ProductList = ({
   });
 
   // const [listItems, setListItems] = useState([]);
-
-
 
   // useEffect(() => {
   //   if (productList) {
@@ -36,21 +30,20 @@ const ProductList = ({
   //     if (window.innerHeight + document.documentElement.scrollTop !== document.documentElement.offsetHeight) return;
   //   }
 
-
   // }, [productList]);
-
 
   return (
     <div
-      className={` mt-6 md:mt-0 grid gap-0 flex-grow ${isFilterOpen
-        ? 'grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-3 xl:grid-cols-3'
-        : 'grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-4'
-        }`}
+      className={` mt-6 md:mt-0 grid gap-0 flex-grow ${
+        isFilterOpen
+          ? 'grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-3 xl:grid-cols-3'
+          : 'grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-4'
+      }`}
     >
-      {loading
-        ?
+      {loading ? (
         <CardLoader length={25} />
-        : productList
+      ) : (
+        productList
           ?.sort((a, b) =>
             filters.byPrice ? a.price - b.price : b.price - a.price
           )
@@ -63,11 +56,10 @@ const ProductList = ({
               mainPhoto={mainPhoto}
               loading={loading}
             />
-          ))}
+          ))
+      )}
     </div>
   );
 };
 
 export default ProductList;
-
-

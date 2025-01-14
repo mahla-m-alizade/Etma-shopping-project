@@ -18,7 +18,7 @@ const Breadcrumb = () => {
             <li aria-current="page" key={title}>
               <Link href="/category/product">
                 <div className="flex items-center">
-                  <div className="text-gray-400" style={{ 'fontSize': '10px' }}>
+                  <div className="text-gray-400" style={{ fontSize: '10px' }}>
                     {icon}
                   </div>
                   <span className="ms-1 ml-1 text-sm font-medium text-cyan-500 md:ms-2 ">

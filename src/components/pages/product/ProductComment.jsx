@@ -1,13 +1,8 @@
-import Image from "next/image";
-// icons 
-import { FaEllipsisH } from "react-icons/fa";
-import { FaSave } from "react-icons/fa";
+import Image from 'next/image';
+// icons
+import { FaEllipsisH } from 'react-icons/fa';
+import { FaSave } from 'react-icons/fa';
 import { FiFolder } from 'react-icons/fi';
-
-
-
-
-
 
 const ProductComment = () => {
   return (
@@ -179,7 +174,6 @@ const ProductComment = () => {
                 className="flex items-center text-sm text-gray-500 hover:underline dark:text-gray-400 font-medium"
               >
                 <FiFolder className="mr-1.5 w-3.5 h-3.5 text-current" />
-
                 دیدگاه
               </button>
             </div>

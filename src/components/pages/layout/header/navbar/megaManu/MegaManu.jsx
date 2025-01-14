@@ -32,8 +32,9 @@ const MegaManu = () => {
             دسته بندی
             <HiOutlineChevronDown
               strokeWidth={2.5}
-              className={` transition-transform cursor-pointer ${isMenuOpen ? 'rotate-180' : ''
-                }`}
+              className={` transition-transform cursor-pointer ${
+                isMenuOpen ? 'rotate-180' : ''
+              }`}
             />
           </div>
         </MenuHandler>

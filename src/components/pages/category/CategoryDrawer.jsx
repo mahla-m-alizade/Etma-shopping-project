@@ -21,7 +21,7 @@ const CategoryDrawer = ({ open, handleOpen }) => {
   );
 
   return (
-    <Drawer open={open} handleOpen={handleOpen} >
+    <Drawer open={open} handleOpen={handleOpen}>
       <ul className="text-center flex flex-col gap-1 -z-10">
         {parentIds.length > 0 && (
           <Link
@@ -65,7 +65,7 @@ const CategoryDrawer = ({ open, handleOpen }) => {
           </li>
         ))}
       </ul>
-    </Drawer >
+    </Drawer>
   );
 };
 

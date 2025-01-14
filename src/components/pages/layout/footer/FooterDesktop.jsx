@@ -1,15 +1,10 @@
 import Link from 'next/link';
 import FooterCategoryManu from './footerDesktop/FooterCategoryManu';
-import { FaFacebook } from "react-icons/fa";
-import { FaInstagram } from "react-icons/fa";
-import { FaTwitter } from "react-icons/fa";
-import { FaGithub } from "react-icons/fa";
-import { FaGoogle } from "react-icons/fa";
-
-
-
-
-
+import { FaFacebook } from 'react-icons/fa';
+import { FaInstagram } from 'react-icons/fa';
+import { FaTwitter } from 'react-icons/fa';
+import { FaGithub } from 'react-icons/fa';
+import { FaGoogle } from 'react-icons/fa';
 
 const FooterDesktop = () => {
   return (
@@ -32,13 +27,11 @@ const FooterDesktop = () => {
             <li>
               <Link href="#" className="text-white hover:text-gray-400">
                 <FaFacebook className="w-8 h-8" />
-
               </Link>
             </li>
             <li>
               <Link href="#" className="text-white hover:text-gray-400">
                 <FaInstagram className="w-8 h-8" />
-
               </Link>
             </li>
             <li>
@@ -49,13 +42,11 @@ const FooterDesktop = () => {
             <li>
               <Link href="#" className="text-white hover:text-gray-400">
                 <FaGithub className="w-8 h-8" />
-
               </Link>
             </li>
             <li>
               <Link href="#" className="text-white hover:text-gray-400">
                 <FaGoogle className="w-8 h-8" />
-
               </Link>
             </li>
           </ul>

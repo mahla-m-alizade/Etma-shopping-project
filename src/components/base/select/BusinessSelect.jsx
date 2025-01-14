@@ -1,11 +1,7 @@
 import { getBusiness } from '@/api/apis';
 import useFetch from '@/hooks/useFetch';
 import { useEffect } from 'react';
-import { HiChevronDown } from "react-icons/hi";
-
-
-
-
+import { HiChevronDown } from 'react-icons/hi';
 
 const BusinessSelect = ({
   title,
@@ -50,7 +46,6 @@ const BusinessSelect = ({
         </select>
         <span className="absolute right-0 top-0 h-full w-10 text-center text-gray-600 pointer-events-none flex items-center justify-center">
           <HiChevronDown className="w-4 h-4" />
-
         </span>
       </div>
     </div>

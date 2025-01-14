@@ -115,9 +115,7 @@ export const getProductsBff = async (data) => {
       statusSeller: StatusSeller
     })
   );
-}
-
-
+};
 
 export const handleProductBff = async (data) => {
   return data;
@@ -163,27 +161,37 @@ export const getSupplyRangeBff = (data) => {
         isDeleted: IsDeleted,
         countryArray: CountryArray,
         countryArrayName: CountryArrayName.startsWith('[')
-          ? CountryArrayName.replace(/^\[|\]$/g, '').replace(/"/g, '').split(',').join(', ')
+          ? CountryArrayName.replace(/^\[|\]$/g, '')
+              .replace(/"/g, '')
+              .split(',')
+              .join(', ')
           : CountryArrayName,
         provinceArray: ProvinceArray,
         provinceArrayName: ProvinceArrayName.startsWith('[')
-          ? ProvinceArrayName.replace(/^\[|\]$/g, '').replace(/"/g, '').split(',').join(', ')
+          ? ProvinceArrayName.replace(/^\[|\]$/g, '')
+              .replace(/"/g, '')
+              .split(',')
+              .join(', ')
           : ProvinceArrayName,
         cityArray: CityArray,
         cityArrayName: CityArrayName.startsWith('[')
-          ? CityArrayName.replace(/^\[|\]$/g, '').replace(/"/g, '').split(',').join(', ')
+          ? CityArrayName.replace(/^\[|\]$/g, '')
+              .replace(/"/g, '')
+              .split(',')
+              .join(', ')
           : CityArrayName,
         placeArray: PlaceArray,
         placeArrayName: PlaceArrayName.startsWith('[')
-          ? PlaceArrayName.replace(/^\[|\]$/g, '').replace(/"/g, '').split(',').join(', ')
+          ? PlaceArrayName.replace(/^\[|\]$/g, '')
+              .replace(/"/g, '')
+              .split(',')
+              .join(', ')
           : PlaceArrayName,
         accountToken: AccountToken
       };
     }
-
   );
 };
-
 
 export const handleProductSupplyRangeBff = async (data) => {
   return data;
@@ -245,7 +253,6 @@ export const getAddressBff = async (data) => {
     }
   );
 };
-
 
 export const handleAddressBff = async (data) => {
   return data;

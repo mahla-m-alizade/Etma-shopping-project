@@ -6,10 +6,16 @@ import {
   DialogPanel,
   DialogTitle
 } from '@headlessui/react';
-import { HiOutlineExclamation } from "react-icons/hi";
+import { HiOutlineExclamation } from 'react-icons/hi';
 
-
-export default function DeleteModal({ children, title= "آیتم", open, setOpen, onConfirm, onCancel }) {
+export default function DeleteModal({
+  children,
+  title = 'آیتم',
+  open,
+  setOpen,
+  onConfirm,
+  onCancel
+}) {
   return (
     <Dialog open={open} onClose={setOpen} className="relative z-10">
       <DialogBackdrop
@@ -28,12 +34,14 @@ export default function DeleteModal({ children, title= "آیتم", open, setOpen
                 <DialogTitle
                   as="h3"
                   className="text-base font-semibold leading-6 text-gray-900 text-right"
-                >{`
+                >
+                  {`
                   حذف ${title}
                 `}
                 </DialogTitle>
                 <div className="mt-2">
-                  <p className="text-sm text-right text-gray-500">{`
+                  <p className="text-sm text-right text-gray-500">
+                    {`
                     از حذف ${title} خود اطمینان دارید؟ در صورت حذف این ${title} اطلاعات آن قابل بازگشت نمی باشد.
                     `}
                   </p>

@@ -5,8 +5,12 @@ import useFetch from '@/hooks/useFetch';
 import { usePersistentState } from '@/hooks/usePersistentState';
 import { Suspense, lazy, useState } from 'react';
 
-const AddressTable = lazy(() => import('@/components/pages/addresses/AddressTable'));
-const RegisterAddressModal = lazy(() => import('@/components/pages/addresses/RegisterAddressModal'));
+const AddressTable = lazy(
+  () => import('@/components/pages/addresses/AddressTable')
+);
+const RegisterAddressModal = lazy(
+  () => import('@/components/pages/addresses/RegisterAddressModal')
+);
 const DeleteModal = lazy(() => import('@/components/base/modal/DeleteModal'));
 
 export default function Page() {
@@ -14,7 +18,11 @@ export default function Page() {
   const [deleteOpen, setDeleteOpen] = useState(false);
   const [id, setId] = useState('');
   const { value: businessId } = usePersistentState('businessId');
-  const { data: tableBody, error, isLoading } = useFetch(getAddress, { idSelected: null });
+  const {
+    data: tableBody,
+    error,
+    isLoading
+  } = useFetch(getAddress, { idSelected: null });
 
   const tableHeader = [
     { id: 1, name: 'عنوان', align: 'text-right' },
@@ -29,12 +37,12 @@ export default function Page() {
 
   const handleEdit = (id) => {
     setEditOpen(true);
-    setId(id)
-  }
+    setId(id);
+  };
   const handleDelete = (id) => {
     setDeleteOpen(true);
-    setId(id)
-  }
+    setId(id);
+  };
 
   const headerActions = [
     <button
@@ -49,7 +57,12 @@ export default function Page() {
   return (
     <Container title="آدرس ها" headerActions={headerActions}>
       <Suspense fallback={<div>Loading table...</div>}>
-        <AddressTable tableBody={tableBody} tableHeader={tableHeader} handleEdit={handleEdit} handleDelete={handleDelete} />
+        <AddressTable
+          tableBody={tableBody}
+          tableHeader={tableHeader}
+          handleEdit={handleEdit}
+          handleDelete={handleDelete}
+        />
       </Suspense>
       <Suspense fallback={<div>Loading modal...</div>}>
         <RegisterAddressModal open={editOpen} setOpen={setEditOpen} id={id} />
