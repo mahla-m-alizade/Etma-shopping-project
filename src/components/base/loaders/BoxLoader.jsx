@@ -1,4 +1,4 @@
-const BoxLoader = ({ variant = 'default' }) => {
+const BoxLoader = ({ size = 'default', width, height }) => {
   const sizes = {
     full: 'h-full w-full',
     item: 'h-72 w-full',
@@ -10,9 +10,11 @@ const BoxLoader = ({ variant = 'default' }) => {
     default: 'h-14'
   };
 
+  const customStyles = `${height ? height : ''} ${width ? width : ''}`;
+
   return (
     <div
-      className={`animate-pulse bg-gray-200 rounded ${sizes[size]}`}
+      className={`animate-pulse bg-gray-200 rounded ${sizes[size]} ${customStyles}`}
     ></div>
   );
 };
