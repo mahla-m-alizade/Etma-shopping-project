@@ -2,11 +2,12 @@
 import { getProduct } from '@/api/endpoint';
 import Breadcrumb from '@/components/base/breadcrumb/Breadcrumb';
 import BestSeller from '@/components/pages/product/BestSeller';
-import ProductDetailGrid from '@/components/pages/product/ProductDetailGrid';
+import ProductDescription from '@/components/pages/product/ProductDescription';
 import ProductFilter from '@/components/pages/product/ProductFilter';
 import ProductGalleries from '@/components/pages/product/ProductGalleries';
 import ProductInfo from '@/components/pages/product/ProductInfo';
 import ProductRelated from '@/components/pages/product/ProductRelated';
+import ProductStatus from '@/components/pages/product/ProductStatus';
 import ProductTabs from '@/components/pages/product/ProductTabs';
 import Sellers from '@/components/pages/product/Sellers';
 import ShoppingFacilities from '@/components/pages/product/ShoppingFacilities';
@@ -58,30 +59,30 @@ export default function Store() {
                 isAvailable={product?.sellerDetail?.length}
                 loading={loading}
               />
-              {/* <ProductStatus isAvailable={product?.sellerDetail?.length} /> */}
+              <ProductStatus isAvailable={product?.sellerDetail?.length} />
               <ProductFilter
                 product={product}
                 productsFilter={productsFilter}
                 handleFilter={(items) => setProductsFilter(items)}
                 loading={loading}
               />
-              <ProductDetailGrid
+              {/* <ProductDetailGrid
                 noneEffectiveParameter={isEffectiveInPriceProductParameter(
                   product?.productParameter,
                   false
                 )}
                 loading={loading}
-              />
-              {/* <ProductDescription description={product?.productMaster?.Memo} /> */}
+              /> */}
+              <ProductDescription description={product?.productMaster?.Memo} />
             </div>
           </div>
-          <Sellers
+          {/* <Sellers
             main={product?.productMaster?.MainPhotoLink}
             sellers={sellers}
             hasFilterSeller={hasFilterSeller}
             handleFilterSeller={() => setHasFilterSeller((prev) => !prev)}
             loading={loading}
-          />
+          /> */}
           <ProductTabs
             memo={product?.productMaster?.Memo}
             description={product?.productMaster?.Memo}
