@@ -1,4 +1,4 @@
-import { getFilters, handleProductPricing } from '@/api/endpoint';
+import { getFilters, handleProductPricing } from '@/api/apis';
 import FromCreator from '@/components/base/form/FromCreator';
 import InputTypeBase from '@/components/base/input/InputTypeBase';
 import useFetchOnce from '@/hooks/useFetch';

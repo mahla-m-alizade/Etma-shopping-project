@@ -1,6 +1,6 @@
 'use client';
 
-import { getProducts } from '@/api/endpoint';
+import { getProducts } from '@/api/apis';
 import CardLoader from '@/components/base/loaders/CardLoader';
 import useFetchOnce from '@/hooks/useFetch';
 import { usePersistentState } from '@/hooks/usePersistentState';

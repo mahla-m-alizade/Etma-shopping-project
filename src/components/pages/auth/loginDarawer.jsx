@@ -1,4 +1,4 @@
-import { handleLogin } from '@/api/endpoint';
+import { handleLogin } from '@/api/apis';
 import {
   Button,
   Dialog,

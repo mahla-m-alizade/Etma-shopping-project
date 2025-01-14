@@ -1,6 +1,6 @@
-import { getProductSupplyRange } from '@/api/endpoint';
-import ProductDeliveringModal from '@/components/pages/addProduct/deliveringStep/ProductDeliveringModal';
+import { getProductSupplyRange } from '@/api/apis';
 import DeliveryCard from '@/components/base/card/DeliveryCard';
+import ProductDeliveringModal from '@/components/pages/addProduct/deliveringStep/ProductDeliveringModal';
 import useFetchOnce from '@/hooks/useFetch';
 import { Button, Spinner } from '@material-tailwind/react';
 import { forwardRef, useImperativeHandle, useState } from 'react';

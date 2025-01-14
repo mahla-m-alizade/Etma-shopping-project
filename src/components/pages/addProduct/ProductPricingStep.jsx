@@ -1,4 +1,4 @@
-import { getProductPricing } from '@/api/endpoint';
+import { getProductPricing } from '@/api/apis';
 import DeliveryCard from '@/components/base/card/PricingCard';
 import useFetchOnce from '@/hooks/useFetch';
 import { Button, Spinner } from '@material-tailwind/react';

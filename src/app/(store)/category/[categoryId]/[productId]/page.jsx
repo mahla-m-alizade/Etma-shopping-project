@@ -1,5 +1,5 @@
 'use client';
-import { getProduct } from '@/api/endpoint';
+import { getProduct } from '@/api/apis';
 import Breadcrumb from '@/components/base/breadcrumb/Breadcrumb';
 import BestSeller from '@/components/pages/product/BestSeller';
 import ProductDescription from '@/components/pages/product/ProductDescription';
@@ -9,7 +9,6 @@ import ProductInfo from '@/components/pages/product/ProductInfo';
 import ProductRelated from '@/components/pages/product/ProductRelated';
 import ProductStatus from '@/components/pages/product/ProductStatus';
 import ProductTabs from '@/components/pages/product/ProductTabs';
-import Sellers from '@/components/pages/product/Sellers';
 import ShoppingFacilities from '@/components/pages/product/ShoppingFacilities';
 import RoutesMain from '@/components/pages/singleProduct/RoutesMain/RoutesMain';
 import useFetchOnce from '@/hooks/useFetch';

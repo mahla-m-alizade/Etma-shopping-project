@@ -1,6 +1,6 @@
 'use client';
 
-import { getProductSupplyRange } from '@/api/endpoint';
+import { getProductSupplyRange } from '@/api/apis';
 import Container from '@/components/pages/layout/container/Container';
 import useFetchOnce from '@/hooks/useFetch';
 import { usePersistentState } from '@/hooks/usePersistentState';

@@ -1,7 +1,7 @@
 'use client';
 
 import React, { createContext, useContext, useEffect, useState } from 'react';
-import { getInfo, getToken } from '../api/endpoint';
+import { getInfo, getToken } from '../api/apis';
 
 const AuthContext = createContext();
 

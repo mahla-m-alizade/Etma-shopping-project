@@ -1,13 +1,13 @@
 'use client';
-import { getCategories } from '@/api/endpoint';
+import { getCategories } from '@/api/apis';
 import CategoryItem from '@/components/pages/category/CategoryListItem';
 import useFetch from '@/hooks/useFetch';
+import { usePersistentState } from '@/hooks/usePersistentState';
 import { categorySlice } from '@/utils/utils';
 import { Menu, MenuHandler, MenuList } from '@material-tailwind/react';
 import { useState } from 'react';
 import { HiOutlineChevronDown } from 'react-icons/hi';
 import MegaMnuSection from './MegaMnuSection';
-import { usePersistentState } from '@/hooks/usePersistentState';
 
 const MegaManu = () => {
   const [selectedCategoryId, setSelectedCategoryId] = useState();

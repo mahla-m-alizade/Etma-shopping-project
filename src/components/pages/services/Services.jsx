@@ -1,5 +1,5 @@
 'use client';
-import { getBusiness } from '@/api/endpoint';
+import { getBusiness } from '@/api/apis';
 import useFetchOnce from '@/hooks/useFetch';
 import ServiceCard from './ServiceCard';
 import ServicesLoading from './ServicesLoading';

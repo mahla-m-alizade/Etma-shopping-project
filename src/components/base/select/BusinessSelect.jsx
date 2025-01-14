@@ -1,4 +1,4 @@
-import { getBusiness } from '@/api/endpoint';
+import { getBusiness } from '@/api/apis';
 import useFetchOnce from '@/hooks/useFetch';
 import { useEffect } from 'react';
 import { HiChevronDown } from "react-icons/hi";

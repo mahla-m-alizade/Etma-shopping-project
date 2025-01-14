@@ -1,5 +1,5 @@
 'use client';
-import { getCategories } from '@/api/endpoint';
+import { getCategories } from '@/api/apis';
 import Drawer from '@/components/base/drawer/Drawer';
 import useFetchOnce from '@/hooks/useFetch';
 import { usePersistentState } from '@/hooks/usePersistentState';

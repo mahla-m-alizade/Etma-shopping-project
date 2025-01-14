@@ -1,5 +1,5 @@
 'use client';
-import { getCategories } from '@/api/endpoint';
+import { getCategories } from '@/api/apis';
 import useFetchOnce from '@/hooks/useFetch';
 import { usePersistentState } from '@/hooks/usePersistentState';
 import { categorySlice } from '@/utils/utils';

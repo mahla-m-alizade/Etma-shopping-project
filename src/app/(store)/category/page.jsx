@@ -1,5 +1,5 @@
 'use client';
-import { getGroups } from '@/api/endpoint';
+import { getGroups } from '@/api/apis';
 import BoxLoader from '@/components/base/loaders/BoxLoader';
 import ProductSlider from '@/components/pages/product/ProductSlider';
 import useFetchOnce from '@/hooks/useFetch';

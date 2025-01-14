@@ -1,8 +1,8 @@
-import { handleLogin } from '@/api/endpoint';
-import { useState } from 'react';
-import ReactOtpInput from 'react-otp-input';
+import { handleLogin } from '@/api/apis';
 import PhoneNumberInput from '@/components/base/input/PhonenumberInput';
 import Modal from '@/components/base/modal/Modal';
+import { useState } from 'react';
+import ReactOtpInput from 'react-otp-input';
 
 const LoginModal = ({ open, setOpen }) => {
   const [isOtpStep, setOtpStep] = useState(false);

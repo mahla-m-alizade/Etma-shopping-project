@@ -1,6 +1,6 @@
 'use client';
 
-import { getAddress } from '@/api/endpoint';
+import { getAddress } from '@/api/apis';
 import Container from '@/components/pages/layout/container/Container';
 import useFetchOnce from '@/hooks/useFetch';
 import { usePersistentState } from '@/hooks/usePersistentState';
@@ -56,7 +56,7 @@ export default function Page() {
         <RegisterAddressModal open={editOpen} setOpen={setEditOpen} id={id} />
       </Suspense>
       <Suspense fallback={<div>Loading modal...</div>}>
-        <DeleteModal open={deleteOpen} setOpen={setDeleteOpen}  title="آدرس" />
+        <DeleteModal open={deleteOpen} setOpen={setDeleteOpen} title="آدرس" />
       </Suspense>
     </Container>
   );

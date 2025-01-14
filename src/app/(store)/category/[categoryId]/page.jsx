@@ -1,5 +1,5 @@
 'use client';
-import { getFilters } from '@/api/endpoint';
+import { getFilters } from '@/api/apis';
 import FilterProductDialog from '@/components/base/filters/FilterProductDialog';
 import FilterProductSection from '@/components/base/filters/FilterProductSection';
 import ProductList from '@/components/pages/products/ProductList';

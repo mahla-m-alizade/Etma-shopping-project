@@ -1,10 +1,10 @@
 'use client';
-import { getCategories } from '@/api/endpoint';
+import { getCategories } from '@/api/apis';
 import { LuCircle } from 'react-icons/lu';
 
 import useFetchOnce from '@/hooks/useFetch';
-import Link from 'next/link';
 import { usePersistentState } from '@/hooks/usePersistentState';
+import Link from 'next/link';
 
 const FooterCategoryManu = () => {
   const { value: businessId } = usePersistentState('businessId');

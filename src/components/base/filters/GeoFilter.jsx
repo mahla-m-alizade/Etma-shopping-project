@@ -1,4 +1,4 @@
-import { getGeo } from '@/api/endpoint';
+import { getGeo } from '@/api/apis';
 import { useEffect, useState } from 'react';
 
 const GeoFilter = ({ label, required, error, mainTitle = 'مرتب بر اساس', multiSelect = false }) => {

@@ -1,4 +1,4 @@
-import { getProduct, handleInsertEditProduct, handleProduct } from '@/api/endpoint';
+import { getProduct, handleProduct } from '@/api/apis';
 import FileUploaderInput from '@/components/base/input/FileUploaderInput';
 import InputTypeBase from '@/components/base/input/InputTypeBase';
 import TextField from '@/components/base/input/TextField';

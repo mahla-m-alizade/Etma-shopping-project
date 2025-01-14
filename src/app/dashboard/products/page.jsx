@@ -1,5 +1,5 @@
 'use client';
-import { getProducts } from '@/api/endpoint';
+import { getProducts } from '@/api/apis';
 import Container from '@/components/pages/layout/container/Container';
 import ProductTable from '@/components/pages/product-list/ProductTable';
 import useFetchOnce from '@/hooks/useFetch';
