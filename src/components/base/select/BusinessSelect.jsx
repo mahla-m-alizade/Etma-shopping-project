@@ -1,5 +1,5 @@
 import { getBusiness } from '@/api/apis';
-import useFetchOnce from '@/hooks/useFetch';
+import useFetch from '@/hooks/useFetch';
 import { useEffect } from 'react';
 import { HiChevronDown } from "react-icons/hi";
 
@@ -14,7 +14,7 @@ const BusinessSelect = ({
   handleChangeValue,
   required
 }) => {
-  const { data: businessList } = useFetchOnce(getBusiness);
+  const { data: businessList } = useFetch(getBusiness);
 
   useEffect(() => {
     if (businessList.length && !value) {

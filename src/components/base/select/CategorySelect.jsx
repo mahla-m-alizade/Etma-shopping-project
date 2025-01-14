@@ -1,6 +1,6 @@
 'use client';
 import { getCategories } from '@/api/apis';
-import useFetchOnce from '@/hooks/useFetch';
+import useFetch from '@/hooks/useFetch';
 import { usePersistentState } from '@/hooks/usePersistentState';
 import { categorySlice } from '@/utils/utils';
 import { Input } from '@material-tailwind/react';
@@ -13,7 +13,7 @@ const CategorySelect = ({ title, id, error, handleChangeValue, required }) => {
   const [selectedValues, setSelectedValues] = useState([null, null, null]);
   const [disabled, setDisabled] = useState('');
   const { value: businessId } = usePersistentState('businessId');
-  const { data: categoryList } = useFetchOnce(getCategories, { businessId });
+  const { data: categoryList } = useFetch(getCategories, { businessId });
 
   useEffect(() => {
     if (!categoryList) {

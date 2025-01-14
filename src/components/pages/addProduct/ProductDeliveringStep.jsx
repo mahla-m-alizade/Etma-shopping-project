@@ -1,7 +1,7 @@
 import { getProductSupplyRange } from '@/api/apis';
 import DeliveryCard from '@/components/base/card/DeliveryCard';
 import ProductDeliveringModal from '@/components/pages/addProduct/deliveringStep/ProductDeliveringModal';
-import useFetchOnce from '@/hooks/useFetch';
+import useFetch from '@/hooks/useFetch';
 import { Button, Spinner } from '@material-tailwind/react';
 import { forwardRef, useImperativeHandle, useState } from 'react';
 
@@ -13,7 +13,7 @@ const ProductDeliveringStep = forwardRef(
       data: ProductDelivering,
       loading,
       refetch
-    } = useFetchOnce(getProductSupplyRange);
+    } = useFetch(getProductSupplyRange);
 
     const handleProductDelivery = async () => {
       refetch();

@@ -11,7 +11,7 @@ import ProductStatus from '@/components/pages/product/ProductStatus';
 import ProductTabs from '@/components/pages/product/ProductTabs';
 import ShoppingFacilities from '@/components/pages/product/ShoppingFacilities';
 import RoutesMain from '@/components/pages/singleProduct/RoutesMain/RoutesMain';
-import useFetchOnce from '@/hooks/useFetch';
+import useFetch from '@/hooks/useFetch';
 import { usePersistentState } from '@/hooks/usePersistentState';
 import { isEffectiveInPriceProductParameter } from '@/utils/utils';
 import { useParams } from 'next/navigation';
@@ -22,7 +22,7 @@ export default function Store() {
   const { productId } = useParams();
   const { value: businessId } = usePersistentState('businessId');
 
-  const { data: product, loading } = useFetchOnce(getProduct, { productId, businessId });
+  const { data: product, loading } = useFetch(getProduct, { productId, businessId });
   const [productsFilter, setProductsFilter] = useState([]);
   const [sellers, setSellers] = useState([]);
   const [hasFilterSeller, setHasFilterSeller] = useState(true);

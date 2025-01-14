@@ -1,11 +1,11 @@
 'use client';
 import { getBusiness } from '@/api/apis';
-import useFetchOnce from '@/hooks/useFetch';
+import useFetch from '@/hooks/useFetch';
 import ServiceCard from './ServiceCard';
 import ServicesLoading from './ServicesLoading';
 
 const Services = () => {
-  const { data: businessList, loading } = useFetchOnce(getBusiness, {});
+  const { data: businessList, loading } = useFetch(getBusiness, {});
 
   return (
     <div className="grid grid-cols-2 xl:grid-cols-4 justify-center items-center content-center gap-5 md:gap-x-5 md:gap-y-5 md:grid-cols-3">

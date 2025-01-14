@@ -2,12 +2,12 @@
 import { getGroups } from '@/api/apis';
 import BoxLoader from '@/components/base/loaders/BoxLoader';
 import ProductSlider from '@/components/pages/product/ProductSlider';
-import useFetchOnce from '@/hooks/useFetch';
+import useFetch from '@/hooks/useFetch';
 import { usePersistentState } from '@/hooks/usePersistentState';
 
 export default function Store() {
   const { value: businessId } = usePersistentState('businessId');
-  const { data: groups, loading } = useFetchOnce(getGroups, { businessId });
+  const { data: groups, loading } = useFetch(getGroups, { businessId });
 
   return (
     <div className="flex flex-col justify-center mx-4 md:mx-44">

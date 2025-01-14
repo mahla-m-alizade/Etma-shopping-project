@@ -2,7 +2,7 @@
 
 import { getProductSupplyRange } from '@/api/apis';
 import Container from '@/components/pages/layout/container/Container';
-import useFetchOnce from '@/hooks/useFetch';
+import useFetch from '@/hooks/useFetch';
 import { usePersistentState } from '@/hooks/usePersistentState';
 import { useRouter } from 'next/navigation';
 import { Suspense, lazy, useState } from 'react';
@@ -17,7 +17,7 @@ export default function Page() {
   const [open, setOpen] = useState(false);
   const [deleteOpen, setDeleteOpen] = useState(false);
   const { value: businessId } = usePersistentState('businessId');
-  const { data: tableBody, error, isLoading } = useFetchOnce(getProductSupplyRange, { idSelected: null });
+  const { data: tableBody, error, isLoading } = useFetch(getProductSupplyRange, { idSelected: null });
 
   const tableHeader = [
     { id: 1, name: 'عنوان', align: 'text-right' },

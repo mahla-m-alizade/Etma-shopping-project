@@ -2,7 +2,7 @@
 
 import { getProducts } from '@/api/apis';
 import CardLoader from '@/components/base/loaders/CardLoader';
-import useFetchOnce from '@/hooks/useFetch';
+import useFetch from '@/hooks/useFetch';
 import { usePersistentState } from '@/hooks/usePersistentState';
 import { useParams } from 'next/navigation';
 import { useEffect, useState } from 'react';
@@ -15,7 +15,7 @@ const ProductList = ({
 }) => {
   const { categoryId } = useParams();
   const { value: businessId } = usePersistentState('businessId');
-  const { data: productList, loading } = useFetchOnce(getProducts, {
+  const { data: productList, loading } = useFetch(getProducts, {
     ...productsFilter,
     businessId
   });

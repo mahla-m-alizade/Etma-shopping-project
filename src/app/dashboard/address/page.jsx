@@ -2,7 +2,7 @@
 
 import { getAddress } from '@/api/apis';
 import Container from '@/components/pages/layout/container/Container';
-import useFetchOnce from '@/hooks/useFetch';
+import useFetch from '@/hooks/useFetch';
 import { usePersistentState } from '@/hooks/usePersistentState';
 import { Suspense, lazy, useState } from 'react';
 
@@ -15,7 +15,7 @@ export default function Page() {
   const [deleteOpen, setDeleteOpen] = useState(false);
   const [id, setId] = useState('');
   const { value: businessId } = usePersistentState('businessId');
-  const { data: tableBody, error, isLoading } = useFetchOnce(getAddress, { idSelected: null });
+  const { data: tableBody, error, isLoading } = useFetch(getAddress, { idSelected: null });
 
   const tableHeader = [
     { id: 1, name: 'عنوان', align: 'text-right' },

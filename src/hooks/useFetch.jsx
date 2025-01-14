@@ -1,7 +1,7 @@
 'use client';
 import { useEffect, useRef, useState } from 'react';
 
-const useFetchOnce = (fetchFunction, params) => {
+const useFetch = (fetchFunction, params) => {
   const [data, setData] = useState([]);
   const [error, setError] = useState(null);
   const [loading, setLoading] = useState(true);
@@ -26,4 +26,4 @@ const useFetchOnce = (fetchFunction, params) => {
   return { data, loading, error };
 };
 
-export default useFetchOnce;
+export default useFetch;

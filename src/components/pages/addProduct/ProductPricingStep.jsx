@@ -1,6 +1,6 @@
 import { getProductPricing } from '@/api/apis';
 import DeliveryCard from '@/components/base/card/PricingCard';
-import useFetchOnce from '@/hooks/useFetch';
+import useFetch from '@/hooks/useFetch';
 import { Button, Spinner } from '@material-tailwind/react';
 import { forwardRef, useEffect, useImperativeHandle, useState } from 'react';
 import PricingProductModal from './pricingStep/PricingProductModal';
@@ -13,7 +13,7 @@ const PricingProductStep = forwardRef(
       data: productPricing,
       loading,
       refetch
-    } = useFetchOnce(getProductPricing, {
+    } = useFetch(getProductPricing, {
       ProductId: productId,
       businessId: businessId
     });

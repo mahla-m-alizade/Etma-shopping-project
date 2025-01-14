@@ -1,12 +1,12 @@
 import { getFilters, handleForm } from '@/api/apis';
 import FromCreator from '@/components/base/form/FromCreator';
-import useFetchOnce from '@/hooks/useFetch';
+import useFetch from '@/hooks/useFetch';
 import { forwardRef, useImperativeHandle, useState } from 'react';
 
 const FeatureProductStep = forwardRef(
   ({ handleLoading, productId, businessID: businessId, handleStep }, ref) => {
     const [error, setError] = useState('');
-    const { data: filters } = useFetchOnce(getFilters, {
+    const { data: filters } = useFetch(getFilters, {
       ProductID: productId
     });
 

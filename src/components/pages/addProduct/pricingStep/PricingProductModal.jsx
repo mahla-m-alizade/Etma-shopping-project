@@ -1,7 +1,7 @@
 import { getFilters, handleProductPricing } from '@/api/apis';
 import FromCreator from '@/components/base/form/FromCreator';
 import InputTypeBase from '@/components/base/input/InputTypeBase';
-import useFetchOnce from '@/hooks/useFetch';
+import useFetch from '@/hooks/useFetch';
 import {
   Button,
   Dialog,
@@ -22,7 +22,7 @@ const PricingProductModal = ({
   productPricing
 }) => {
   const [loading, setLoading] = useState(false);
-  const { data: filters } = useFetchOnce(getFilters, {
+  const { data: filters } = useFetch(getFilters, {
     ProductID: productId,
     actcode: 1,
     selectedID: productPricing?.ID || null

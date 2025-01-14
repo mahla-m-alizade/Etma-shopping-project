@@ -3,14 +3,14 @@ import { getFilters } from '@/api/apis';
 import FilterProductDialog from '@/components/base/filters/FilterProductDialog';
 import FilterProductSection from '@/components/base/filters/FilterProductSection';
 import ProductList from '@/components/pages/products/ProductList';
-import useFetchOnce from '@/hooks/useFetch';
+import useFetch from '@/hooks/useFetch';
 import { useEffect, useState } from 'react';
 import { FaFilter } from 'react-icons/fa';
 
 export default function Products() {
   const [isFilterOpen, setFilterProductDialogOpen] =
     useState(true);
-  const { data: filters } = useFetchOnce(getFilters);
+  const { data: filters } = useFetch(getFilters);
   const [productsFilter, setProductsFilter] = useState({
     selectedItems: [],
     minPrice: null,
