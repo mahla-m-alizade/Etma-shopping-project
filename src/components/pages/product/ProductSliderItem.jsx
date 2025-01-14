@@ -8,7 +8,7 @@ const ProductSliderItem = ({ imageUrl, title, url, PriceMemu }) => {
 
     <Link href={url} className="rounded  w-full h-full">
       <div
-        className='relative flex flex-col items-center  w-full h-full bg-white'
+        className='relative flex flex-col items-center  w-full h-5/6 bg-white'
       >
         <div className='aspect-h-1 aspect-w-2 w-32 h-32  rounded-sm bg-gray-500 md:aspect-none  md:h-32'>
           <Image

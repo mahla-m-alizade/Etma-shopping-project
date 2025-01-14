@@ -62,7 +62,7 @@ const ProductSlider = ({ title, productGroup, loading }) => {
                 spaceBetween: 10
               },
               1024: {
-                slidesPerView: 4.5,
+                slidesPerView: 5.5,
                 spaceBetween: 10
               }
             }}
