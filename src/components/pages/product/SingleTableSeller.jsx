@@ -24,10 +24,10 @@ const SingleTableSeller = ({ main, seller }) => {
           <HiOutlineTruck size={28} />
         </div>
         <div>
-          <p className="text-sm mt-1 text-primary">{` تعداد موجودی در انبار:   ${seller?.Count} `}</p>
+          <p className="text-sm mt-1 text-primary">{` تعداد موجودی در انبار:   ${seller?.Count}   `}</p>
         </div>
       </div>
-      <div className="w-5/12 flex justify-start items-center gap-2 text-green-600">
+      <div className="w-5/12 flex justify-start items-center gap-2 text-red-600">
         <div className="aspect-square w-7 md:h-7 rounded-lg">
           <RiAlignItemLeftLine size={28} />
         </div>

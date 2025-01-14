@@ -93,7 +93,7 @@ export default function Store() {
         </div>
         <BestSeller main={product?.productMaster?.MainPhotoLink} bestSeller={sellers?.[0]} loading={loading} />
       </div>
-      <ShoppingFacilities className="flex  md:block" />
+      <ShoppingFacilities />
       <ProductRelated product={product} />
     </div>
 

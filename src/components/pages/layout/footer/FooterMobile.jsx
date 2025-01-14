@@ -71,7 +71,7 @@ const FooterMobile = () => {
   }, [open]);
 
   return (
-    <div className="sm:hidden">
+    <div className="sm:hidden fixed">
       <div className="h-20 bg-gray-900 flex items-center justify-center gap-1 px-4 fixed right-0 left-0 bottom-0">
         {menuItems.map((item) => (
           <FooterManuItem

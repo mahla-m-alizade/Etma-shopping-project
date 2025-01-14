@@ -52,7 +52,7 @@ const ProductDetailGrid = ({ noneEffectiveParameter, loading }) => {
                                         >
                                             <div className="flex flex-col gap-2 max-w-xs overflow-hidden">
                                                 <div className="overflow-clip">
-                                                    <p className="text-gray-500 text-sm leading-none lg:leading-6 break-words truncate">
+                                                    <p className="text-xs lg:text-sm text-gray-500  leading-none lg:leading-6 break-words truncate">
                                                         {Title}
                                                     </p>
                                                     <p className="text-xs lg:text-sm mt-4 font-semibold text-gray-700 leading-none lg:leading-6 break-words truncate">

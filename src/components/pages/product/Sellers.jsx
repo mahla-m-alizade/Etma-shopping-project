@@ -15,11 +15,11 @@ const Sellers = ({ main, sellers, hasFilterSeller, handleFilterSeller, loading }
             loading ? <BoxLoader width='text' variant='text' /> :
               <>
                 <div className="w-auto inline align-middle h-min">
-                  <span className="font-semibold text-base md:text-base md:font-bold text-gray-700 dark:text-gray-300">
+                  <span className="font-semibold text-sm md:text-base md:font-bold text-gray-700 dark:text-gray-300">
                     فروشندگان
                   </span>
                 </div>
-                <div className="w-auto h-min">
+                <div className="text-xs lg:text-sm w-auto h-min">
                   <ToggleFilter
                     title="اعمال فیلتر"
                     value={hasFilterSeller}
