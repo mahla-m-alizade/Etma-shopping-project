@@ -96,7 +96,7 @@ export default function Products() {
           </section>
         </div>
       </div>
-      {isFilterOpen && (
+      {/* {isFilterOpen && (
         <FilterProductDialog
           productsFilter={productsFilter}
           handleProductsFilter={(key, value) =>
@@ -108,7 +108,7 @@ export default function Products() {
           filters={filters}
           handleOpenDialog={() => setFilterProductDialogOpen(false)}
         />
-      )}
+      )} */}
     </div>
   );
 }

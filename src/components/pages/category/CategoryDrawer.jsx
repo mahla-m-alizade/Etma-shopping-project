@@ -8,7 +8,7 @@ import Link from 'next/link';
 import { useState } from 'react';
 import { HiOutlineChevronLeft, HiOutlineChevronRight } from 'react-icons/hi';
 
-const CategoryDrawer = () => {
+const CategoryDrawer = ({ open, handleOpen }) => {
   const [parentIds, setParentIds] = useState([]);
   const [clickedTitle, setClickedTitle] = useState('');
   const [activeId, setActiveId] = useState(0);
@@ -20,15 +20,8 @@ const CategoryDrawer = () => {
     activeId
   );
 
-  // useEffect(() => {
-  //   const filterCategories = async () => {
-  //     setFilteredCategoryList();
-  //   };
-  //   filterCategories();
-  // }, [parentIds, activeId, categoryList]);
-
   return (
-    <Drawer >
+    <Drawer open={open} handleOpen={handleOpen} >
       <ul className="text-center flex flex-col gap-1 -z-10">
         {parentIds.length > 0 && (
           <Link
@@ -72,7 +65,7 @@ const CategoryDrawer = () => {
           </li>
         ))}
       </ul>
-    </Drawer>
+    </Drawer >
   );
 };
 

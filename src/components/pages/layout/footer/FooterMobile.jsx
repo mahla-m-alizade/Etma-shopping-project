@@ -7,9 +7,9 @@ import {
   HiOutlineViewGrid,
   HiOutlineViewList
 } from 'react-icons/hi';
+import LoginModal from '../../auth/LoginModal';
 import CategoryDrawer from '../../category/CategoryDrawer';
 import FooterManuItem from './footerMobile/FooterManuItem';
-import LoginModal from '../../auth/LoginModal';
 
 const FooterMobile = () => {
   const router = useRouter();
@@ -90,7 +90,10 @@ const FooterMobile = () => {
           />
         ))}
       </div>
-      <CategoryDrawer />
+      <CategoryDrawer
+        open={open === 'category'}
+        handleOpen={() => setOpen()}
+      />
       <LoginModal
         open={open === 'login'}
         setOpen={setOpen}

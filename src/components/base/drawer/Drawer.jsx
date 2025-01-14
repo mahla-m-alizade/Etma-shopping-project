@@ -5,11 +5,10 @@ import { HiOutlineX } from "react-icons/hi";
 
 import { useState } from 'react';
 
-export default function Drawer({ title, isOpen, handleOpen, children }) {
-  const [open, setOpen] = useState(true);
+export default function Drawer({ title, open, handleOpen, children }) {
 
   return (
-    <Dialog open={open} onClose={setOpen} className="relative z-10">
+    <Dialog open={open} onClose={handleOpen} className="relative z-10">
       <div className="fixed inset-0" />
       <div className="fixed inset-0 overflow-hidden">
         <div className="absolute inset-0 overflow-hidden">

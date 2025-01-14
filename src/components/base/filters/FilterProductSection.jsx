@@ -11,7 +11,7 @@ const FilterProductSection = memo(
   ({ productsFilter, handleProductsFilter, filters }) => {
     return (
       <form className="hidden md:block border rounded-lg border-gray-300 py-8 px-4">
-        <SortFilterProduct
+        {/* <SortFilterProduct
           mainTitle="مرتب سازی"
           productsFilter={productsFilter}
           handleProductsFilter={handleProductsFilter}
@@ -35,7 +35,7 @@ const FilterProductSection = memo(
             handleProductsFilter('isExist', !productsFilter.isExist)
           }
           hasBorder
-        />
+        /> */}
         {filters?.map(
           ({ ID, title, setDetail, selectableValues, typeInput }) => {
             const items = setDetail?.filter((detail) =>
