@@ -61,11 +61,11 @@ const SingleCardSeller = ({ main, seller, title, loading }) => {
             </p>
           </div> */}
           <div className="flex justify-end">
-            <p className="text-base">{`${amountFormatter(seller?.Price)} تومان`}</p>
+            <p className="text-sm lg:text-base">{`${amountFormatter(seller?.Price)} تومان`}</p>
           </div>
         </div>
         <div className="w-full">
-          <button className="bg-primary text-white py-2 px-4 w-full text-base font-bold rounded-lg">
+          <button className="bg-primary text-white py-2 px-4 w-full text-sm lg:text-base font-bold rounded-lg">
             افزودن به سبد
           </button>
         </div>

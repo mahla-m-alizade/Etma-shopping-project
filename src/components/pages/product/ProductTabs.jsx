@@ -19,7 +19,7 @@ const ProductTabs = ({ noneEffectiveParameter, description, memo, loading }) => 
           <ul className="flex flex-wrap -mb-px">
             {tabs.map((item) => (
               <li
-                className={`inline-block p-2 md:p-4 rounded-t-lg border-b-2 font-semibold md:font-bold md:text-base ${activeTab === item
+                className={`inline-block p-2 md:p-4 rounded-t-lg border-b-2 font-semibold md:font-bold text-xs md:text-base ${activeTab === item
                   ? 'text-primary border-primary'
                   : ' text-gray-600'
                   }`}
@@ -31,7 +31,7 @@ const ProductTabs = ({ noneEffectiveParameter, description, memo, loading }) => 
             ))}
           </ul>
       }
-
+      {/* Details */}
       {activeTab === tabs[0] && (
         <div className="mt-8">
           <div className="text-right cursor-pointer">

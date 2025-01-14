@@ -20,24 +20,24 @@ const ProductList = ({
     businessId
   });
 
-  const [listItems, setListItems] = useState([]);
+  // const [listItems, setListItems] = useState([]);
 
 
 
-  useEffect(() => {
-    if (productList) {
-      setListItems(productList)
-    }
+  // useEffect(() => {
+  //   if (productList) {
+  //     setListItems(productList)
+  //   }
 
-    window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
+  //   window.addEventListener('scroll', handleScroll);
+  //   return () => window.removeEventListener('scroll', handleScroll);
 
-    function handleScroll() {
-      if (window.innerHeight + document.documentElement.scrollTop !== document.documentElement.offsetHeight) return;
-    }
+  //   function handleScroll() {
+  //     if (window.innerHeight + document.documentElement.scrollTop !== document.documentElement.offsetHeight) return;
+  //   }
 
 
-  }, [productList]);
+  // }, [productList]);
 
 
   return (
