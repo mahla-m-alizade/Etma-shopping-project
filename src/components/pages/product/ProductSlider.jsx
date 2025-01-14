@@ -1,14 +1,13 @@
 'use client';
 import BoxLoader from '@/components/base/loaders/BoxLoader';
 import ProductSliderItem from '@/components/pages/product/ProductSliderItem';
-import { useState, useEffect } from 'react';
-import { Navigation, Pagination } from 'swiper/modules';
-import { Swiper, SwiperSlide } from 'swiper/react';
+import { useEffect, useState } from 'react';
 import {
   MdOutlineKeyboardArrowLeft,
   MdOutlineKeyboardArrowRight
 } from 'react-icons/md';
-import Link from 'node_modules/next/link';
+import { Navigation, Pagination } from 'swiper/modules';
+import { Swiper, SwiperSlide } from 'swiper/react';
 
 const ProductSlider = ({ title, productGroup, loading }) => {
   const [swiperRef, setSwiperRef] = useState(null);
@@ -21,7 +20,7 @@ const ProductSlider = ({ title, productGroup, loading }) => {
   }, [swiperRef]);
 
   return loading ? (
-    <BoxLoader width="item" variant="list" />
+    <BoxLoader variant="item" />
   ) : (
     <div className="relative my-8 px-8 py-8 ext-xs text-gray-700 bg-gray-100 border border-1 border-gray-300 rounded-lg shadow">
       <div className="w-full">

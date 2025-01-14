@@ -1,10 +1,7 @@
 import BoxLoader from '@/components/base/loaders/BoxLoader';
-import { textFilterArray, textShortener } from '@/utils/utils';
+import { textFilterArray } from '@/utils/utils';
 import Link from 'node_modules/next/link';
-import { title } from 'process';
-import { useEffect, useState } from 'react';
-import { MdOutlineKeyboardArrowLeft } from 'react-icons/md';
-import { MdArrowBackIos } from 'react-icons/md';
+import { MdArrowBackIos, MdOutlineKeyboardArrowLeft } from 'react-icons/md';
 
 const ProductDetailGrid = ({ noneEffectiveParameter, loading }) => {
   const lessDetails = textFilterArray(noneEffectiveParameter, 10);
@@ -15,7 +12,7 @@ const ProductDetailGrid = ({ noneEffectiveParameter, loading }) => {
         <div className="break-words py-3">
           <div className="flex justify-between items-center">
             {loading ? (
-              <BoxLoader width="smTitle" variant="text" />
+              <BoxLoader variant="smTitle" />
             ) : (
               <>
                 <p className="flex  text-sm lg:text-base text-gray-900">
@@ -33,7 +30,7 @@ const ProductDetailGrid = ({ noneEffectiveParameter, loading }) => {
       {/* Product Details Grid */}
       <div className="overflow-hidden hide-scrollbar">
         {loading ? (
-          <BoxLoader width="list" variant="list" />
+          <BoxLoader variant="list"/>
         ) : (
           <ul className="flex gap-1 w-12/12 lg:w-auto lg:gap-2 mt-2 lg:grid grid-cols-3 lg:overflow-hidden">
             {lessDetails

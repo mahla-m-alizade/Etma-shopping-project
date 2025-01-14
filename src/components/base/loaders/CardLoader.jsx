@@ -6,10 +6,10 @@ const CardLoader = ({ length }) => {
       key={index}
       className="group  border-b border-r border-gray-200 my-8 p-2 py-6 relative flex flex-row sm:flex-col   hover:shadow-2xl"
     >
-      <BoxLoader width="item" variant="imgList" />
+      <BoxLoader variant="item" />
       <div className="mt-8 space-y-2">
-        <BoxLoader width="item" variant="text" />
-        <BoxLoader width="list" variant="text" />
+        <BoxLoader variant="item" />
+        <BoxLoader variant="list" />
       </div>
     </div>
   ));

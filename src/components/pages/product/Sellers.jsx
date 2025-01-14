@@ -18,7 +18,7 @@ const Sellers = ({
       <div className="w-12/12 py-4  min-h-4">
         <div className="flex row gap-4">
           {loading ? (
-            <BoxLoader width="text" variant="text" />
+            <BoxLoader variant="text" />
           ) : (
             <>
               <div className="w-auto inline align-middle h-min">
@@ -38,7 +38,7 @@ const Sellers = ({
         </div>
         <div className="inline-block min-w-full shadow rounded-lg mt-4 content-center overflow-x-auto">
           {loading ? (
-            <BoxLoader width="item" variant="list" />
+            <BoxLoader variant="item" />
           ) : (
             sellersItems?.map((seller, index) => (
               <SellersItem

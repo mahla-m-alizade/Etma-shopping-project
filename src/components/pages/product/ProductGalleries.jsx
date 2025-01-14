@@ -1,14 +1,14 @@
 'use client';
 
+import BoxLoader from '@/components/base/loaders/BoxLoader';
 import Image from 'next/image';
 import React, { useState } from 'react';
-import { Swiper, SwiperSlide } from 'swiper/react';
 import 'swiper/css';
 import 'swiper/css/free-mode';
 import 'swiper/css/navigation';
 import 'swiper/css/thumbs';
 import { FreeMode, Navigation, Pagination, Thumbs } from 'swiper/modules';
-import BoxLoader from '@/components/base/loaders/BoxLoader';
+import { Swiper, SwiperSlide } from 'swiper/react';
 
 const ProductGalleries = ({ main, loading }) => {
   const [thumbsSwiper, setThumbsSwiper] = useState(null);
@@ -33,7 +33,7 @@ const ProductGalleries = ({ main, loading }) => {
               {Images.map((image, index) => (
                 <SwiperSlide key={index} className="aspect-square">
                   {loading ? (
-                    <BoxLoader width="item" variant="item" />
+                    <BoxLoader variant="item" />
                   ) : (
                     <Image
                       src={main}
@@ -63,7 +63,7 @@ const ProductGalleries = ({ main, loading }) => {
                     <SwiperSlide key={index}>
                       <div className="flex flex-row aspect-square w-4/12 md:w-full md:h-16 border border-gray-400 rounded m-1 overflow-hidden ">
                         {loading ? (
-                          <BoxLoader width="item" variant="item" />
+                          <BoxLoader variant="item" />
                         ) : (
                           <Image
                             src={main}
@@ -99,7 +99,7 @@ const ProductGalleries = ({ main, loading }) => {
               {Images.map((image, index) => (
                 <SwiperSlide key={index} style={{ alignContent: 'center' }}>
                   {loading ? (
-                    <BoxLoader width="item" variant="item" />
+                    <BoxLoader variant="item" />
                   ) : (
                     <div className="flex flex-row w-12/12 justify-center md:w-full bg-black ">
                       <Image

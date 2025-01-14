@@ -7,16 +7,10 @@ const ServicesLoading = ({ length }) => {
       key={index}
     >
       <div className="h-full flex flex-col justify-center">
-        <BoxLoader width="list" variant="list" key={index} />
+        <BoxLoader variant="list" key={index} />
       </div>
     </div>
   ));
-
-  // return (
-  //     [...Array(length)].map((_, index) => (
-  //         <BoxLoader width="list" variant="list" key={index} />
-  //     ))
-  // )
 };
 
 export default ServicesLoading;
