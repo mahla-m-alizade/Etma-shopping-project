@@ -7,7 +7,7 @@ const ServicesLoading = ({ length }) => {
       key={index}
     >
       <div className="h-full flex flex-col justify-center">
-        <BoxLoader variant="list" key={index} />
+        <BoxLoader className="w-32 h-32" key={index} />
       </div>
     </div>
   ));
