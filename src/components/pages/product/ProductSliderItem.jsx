@@ -2,11 +2,11 @@ import { amountFormatter, textShortener } from '@/utils/utils';
 import Image from 'next/image';
 import Link from 'next/link';
 
-const ProductSliderItem = ({ imageUrl, title, url, PriceMemu }) => {
+const ProductSliderItem = ({ imageUrl, title, url, PriceMemu, categories }) => {
   return (
-    <Link href={url} className="rounded  w-full h-full">
-      <div className="relative flex flex-col items-center  w-full h-5/6 bg-white">
-        <div className="aspect-h-1 aspect-w-2 w-32 h-32  rounded-sm bg-gray-500 md:aspect-none  md:h-32">
+    <Link href={url} className="rounded w-full h-full border-r border-gray-200 px-4">
+      <div className="relative flex flex-col items-center w-full h-5/6 bg-white">
+        <div className="aspect-h-1 aspect-w-2 w-32 h-32 rounded-sm md:aspect-none md:h-32">
           <Image
             src={imageUrl}
             alt={title}
@@ -16,16 +16,23 @@ const ProductSliderItem = ({ imageUrl, title, url, PriceMemu }) => {
           />
         </div>
         <div className="ml-4 sm:ml-0 sm:mt-4 p-1 pt-2 flex flex-col justify-between">
+          <div className="text-right mb-2">
+            {
+              categories.map((categoryId) => {
+                <span class="bg-red-100 text-red-800 text-sm font-medium me-2 px-2.5 py-0.5 rounded dark:bg-red-900 dark:text-red-300">{categoryId}</span>
+              })
+            }
+          </div>
           <div className="text-right">
-            <h3 className="text-xs font-normal text-gray-600">
-              {textShortener(title, 35)}
+            <h3 className="text-sm font-normal text-gray-600">
+              {textShortener(title, 75)}
             </h3>
           </div>
-          <div className="text-xs ml-6 lg:text-sm text-gray-800 flex justify-end mt-8">
-            <h3 className="ml-1 text-xs  font-normal">
+          <div className="ml-6 lg:text-sm flex justify-end mt-auto text-gray-600">
+            <h3 className="ml-1 font-medium text-base">
               {amountFormatter(PriceMemu)}{' '}
             </h3>
-            <h5 className="text-xs font-normal size-1">تومان</h5>
+            <h5 className="size-1 font-medium text-base">تومان</h5>
           </div>
         </div>
       </div>

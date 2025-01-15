@@ -2,6 +2,7 @@
 import BoxLoader from '@/components/base/loaders/BoxLoader';
 import ProductSliderItem from '@/components/pages/product/ProductSliderItem';
 import { useEffect, useState } from 'react';
+import { IoIosArrowBack } from "react-icons/io";
 import {
   MdOutlineKeyboardArrowLeft,
   MdOutlineKeyboardArrowRight
@@ -22,19 +23,23 @@ const ProductSlider = ({ title, productGroup, loading }) => {
   return loading ? (
     <BoxLoader variant="item" />
   ) : (
-    <div className="relative my-8 px-8 py-8 ext-xs text-gray-700 bg-gray-100 border border-1 border-gray-300 rounded-lg shadow">
+    <div className="relative my-8 px-8 pt-8 ext-xs text-gray-700 border border-1 border-gray-300 rounded-lg shadow w-11/12">
       <div className="w-full">
-        <div className="flex w-full justify-between mb-4">
-          <h2 className="text-black text-base md:text-lg ">{title}</h2>
+        <div className='flex flex-row mb-4 justify-between'>
+          <div className="flex w-1/12 justify-between">
+            <h2 className="text-black text-base font-bold md:text-lg pb-2 border-primary border-b-2">{title}</h2>
+          </div>
+          <div className='flex align-middle'>
+            <h2 className="text-base font-bold md:text-sm pb-2">نمایش همه</h2>
+            <IoIosArrowBack size={20} className="text-primary" />
+          </div>
         </div>
-        <div className="custom-prev bg-white border rounded-full w-8 h-8 md:w-12 md:h-12 flex justify-center items-center absolute left-2 top-1/2 transform -translate-y-1/2 text-gray-600 hover:text-black z-10">
-          <MdOutlineKeyboardArrowLeft size={20} />
+        <div className="custom-prev text-primary hover:text-white bg-white hover:bg-primary border rounded-full w-8 h-8 md:w-12 md:h-12 flex justify-center items-center absolute left-2 top-1/2 transform -translate-y-1/2 z-10 cursor-pointer">
+          <MdOutlineKeyboardArrowLeft size={32} />
         </div>
-
-        <div className="custom-next bg-white border rounded-full w-8 h-8 md:w-12 md:h-12  flex justify-center items-center absolute right-2 top-1/2 transform -translate-y-1/2 text-gray-600 hover:text-black z-10">
-          <MdOutlineKeyboardArrowRight size={20} />
+        <div className="custom-next text-primary hover:text-white bg-white hover:bg-primary border rounded-full w-8 h-8 md:w-12 md:h-12  flex justify-center items-center absolute right-2 top-1/2 transform -translate-y-1/2z-10 cursor-pointer">
+          <MdOutlineKeyboardArrowRight size={32} />
         </div>
-
         <Swiper
           onSwiper={setSwiperRef}
           centeredSlides={true}

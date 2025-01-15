@@ -59,7 +59,8 @@ export const getFiltersBff = async (data) => {
       title: Title || 'عنوان پیدا نشد',
       selectableValues: JSON.parse(SelectableValues) || [],
       setDetail: JSON.parse(SetDetail) || [],
-      typeInput: TypeInput
+      typeInput: TypeInput,
+      categories: [CategoryIDLevel1, CategoryIDLevel2, CategoryIDLevel3]
     };
   });
 };
@@ -162,30 +163,30 @@ export const getSupplyRangeBff = (data) => {
         countryArray: CountryArray,
         countryArrayName: CountryArrayName.startsWith('[')
           ? CountryArrayName.replace(/^\[|\]$/g, '')
-              .replace(/"/g, '')
-              .split(',')
-              .join(', ')
+            .replace(/"/g, '')
+            .split(',')
+            .join(', ')
           : CountryArrayName,
         provinceArray: ProvinceArray,
         provinceArrayName: ProvinceArrayName.startsWith('[')
           ? ProvinceArrayName.replace(/^\[|\]$/g, '')
-              .replace(/"/g, '')
-              .split(',')
-              .join(', ')
+            .replace(/"/g, '')
+            .split(',')
+            .join(', ')
           : ProvinceArrayName,
         cityArray: CityArray,
         cityArrayName: CityArrayName.startsWith('[')
           ? CityArrayName.replace(/^\[|\]$/g, '')
-              .replace(/"/g, '')
-              .split(',')
-              .join(', ')
+            .replace(/"/g, '')
+            .split(',')
+            .join(', ')
           : CityArrayName,
         placeArray: PlaceArray,
         placeArrayName: PlaceArrayName.startsWith('[')
           ? PlaceArrayName.replace(/^\[|\]$/g, '')
-              .replace(/"/g, '')
-              .split(',')
-              .join(', ')
+            .replace(/"/g, '')
+            .split(',')
+            .join(', ')
           : PlaceArrayName,
         accountToken: AccountToken
       };
