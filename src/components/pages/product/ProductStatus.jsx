@@ -4,7 +4,7 @@ const ProductStatus = ({ isAvailable, loading }) => {
   return (
     <div className="flex justify-center md:justify-start gap-2">
       {loading ? (
-        <BoxLoader width="list" variant="text" />
+        <BoxLoader variant="list" />
       ) : (
         <>
           <p className="text-sm text-center md:text-right text-gray-600">

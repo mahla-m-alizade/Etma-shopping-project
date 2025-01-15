@@ -1,11 +1,11 @@
 'use client';
 
+import BoxLoader from '@/components/base/loaders/BoxLoader';
 import { useState } from 'react';
 import ProductComment from './ProductComment';
+import ProductDescription from './ProductDescription';
 import ProductDetail from './ProductDetail';
 import ProductReview from './ProductReview';
-import ProductDescription from './ProductDescription';
-import BoxLoader from '@/components/base/loaders/BoxLoader';
 
 const ProductTabs = ({
   noneEffectiveParameter,
@@ -20,16 +20,15 @@ const ProductTabs = ({
   return (
     <div className="text-sm font-medium text-center mb-6">
       {loading ? (
-        <BoxLoader width="text" variant="text" />
+        <BoxLoader variant="text" />
       ) : (
         <ul className="flex flex-wrap -mb-px">
           {tabs.map((item) => (
             <li
-              className={`inline-block p-2 md:p-4 rounded-t-lg border-b-2 font-semibold md:font-bold text-xs md:text-base ${
-                activeTab === item
-                  ? 'text-primary border-primary'
-                  : ' text-gray-600'
-              }`}
+              className={`inline-block p-2 md:p-4 rounded-t-lg border-b-2 font-semibold md:font-bold text-xs md:text-base ${activeTab === item
+                ? 'text-primary border-primary'
+                : ' text-gray-600'
+                }`}
               onClick={() => setActiveTab(item)}
               key={item}
             >
@@ -43,7 +42,7 @@ const ProductTabs = ({
         <div className="mt-8">
           <div className="text-right cursor-pointer">
             <h3 className="font-semibold text-sm text-gray-700 dark:text-gray-300">
-              {loading ? <BoxLoader width="smTitle" variant="text" /> : tabs[0]}
+              {loading ? <BoxLoader variant="smTitle" /> : tabs[0]}
             </h3>
           </div>
           <div className="overflow-x-auto mt-4">
@@ -59,7 +58,7 @@ const ProductTabs = ({
         <div className="mt-8 w-12/12">
           <div className="text-right cursor-pointer">
             <h3 className="font-semibold text-sm text-gray-700 dark:text-gray-300">
-              {loading ? <BoxLoader width="smTitle" variant="text" /> : tabs[1]}
+              {loading ? <BoxLoader variant="smTitle" /> : tabs[1]}
             </h3>
           </div>
           <div>
@@ -72,7 +71,7 @@ const ProductTabs = ({
         <div className="mt-8 w-12/12">
           <div className="text-right cursor-pointer">
             <h3 className="font-semibold text-sm text-gray-700 dark:text-gray-300">
-              {loading ? <BoxLoader width="smTitle" variant="text" /> : tabs[2]}
+              {loading ? <BoxLoader variant="smTitle" /> : tabs[2]}
             </h3>
           </div>
           <div>
@@ -87,7 +86,7 @@ const ProductTabs = ({
         <div className="mt-8 w-12/12">
           <div className="text-right cursor-pointer">
             <h3 className="font-semibold text-sm text-gray-700 dark:text-gray-300">
-              {loading ? <BoxLoader width="smTitle" variant="text" /> : tabs[3]}
+              {loading ? <BoxLoader variant="smTitle" /> : tabs[3]}
             </h3>
           </div>
           <div>
