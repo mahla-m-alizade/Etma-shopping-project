@@ -123,7 +123,8 @@ export const handleLogin = async ({ mobile, id, code }) => {
     `${process.env.NEXT_PUBLIC_API_URL}${handleSendMessageUrl}`,
     {
       ...commonKeys,
-      actcode: !code ? '2' : '3',
+      AccountToken: null,
+      actcode: !code ? '123456' : '123000',
       Mobile: mobile,
       Message: 'تست پیامک******',
       TypeMessage: 1,
@@ -345,7 +346,7 @@ export const getAddress = async ({ idSelected }) => {
   return getAddressBff(result);
 };
 
-export const handleAddress = async ({}) => {
+export const handleAddress = async ({ }) => {
   const { result } = await post(
     `${process.env.NEXT_PUBLIC_API_URL}${handleAddressUrl}`,
     {

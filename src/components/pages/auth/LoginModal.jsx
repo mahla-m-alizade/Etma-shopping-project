@@ -1,114 +1,4 @@
-// import { handleLogin } from '@/api/apis';
-// import PhoneNumberInput from '@/components/base/input/PhonenumberInput';
-// import Modal from '@/components/base/modal/Modal';
-// import { useState } from 'react';
-// import ReactOtpInput from 'react-otp-input';
 
-// const LoginModal = ({ open, setOpen }) => {
-//   const [isOtpStep, setOtpStep] = useState(false);
-//   const [phone, setPhone] = useState('');
-//   const [otp, setOtp] = useState('');
-//   const [otpInfo, setOtpInfo] = useState({});
-//   const [authInfo, setAuthInfo] = useState();
-//   const [loading, setLoading] = useState(false);
-
-//   const handleSendCode = async () => {
-//     setLoading(true);
-//     const res = await handleLogin({
-//       actcode: 2,
-//       Message: 'تست پیامک******',
-//       Mobile: phone
-//     });
-//     setOtpInfo(res);
-//     if (res?.ID) {
-//       setOtpStep(true);
-//     }
-//     setLoading(false);
-//   };
-
-//   const handleAuth = async () => {
-//     setLoading(true);
-//     const res = await handleLogin({
-//       actcode: 3,
-//       Mobile: phone,
-//       Param: otp,
-//       IdSelected: otpInfo.ID
-//     });
-//     setAuthInfo(res);
-//     if (res.status) {
-//       handleClose();
-//       const tokenString = JSON.stringify({
-//         AccountToken: res.requestBody.AccountToken,
-//         AppToken: res.requestBody.AppToken
-//       });
-//       document.cookie = `tokens=${tokenString}; path=/; expires=Fri, 31 Dec 9999 23:59:59 GMT`;
-//     }
-//     setLoading(false);
-//   };
-
-//   return (
-//     <Modal open={open} setOpen={setOpen}>
-//       {!isOtpStep && (
-//         <div className="w-12/12" dir="ltr">
-//           <p className="text-right text-gray-700">
-//             شمارهٔ موبایل خود را وارد کنید
-//           </p>
-//           <p className="text-right text-gray-700">
-//             کد تأیید به این شماره پیامک می‌شود.
-//           </p>
-//           <PhoneNumberInput
-//             className="flex justify-center items-center text-gray-800 pl-8 text-2xl font-normal h-18 border border-primary hover:border-2 hover:border-primary rounded-md"
-//             onChange={(e) => setPhone(e.target.value)}
-//           />
-//           <p className="text-right text-gray-700">
-//             شرایط استفاده از خدمات و حریم خصوصی دیوار را می‌پذیرم.
-//           </p>
-//         </div>
-//       )}
-//       {isOtpStep && (
-//         <div className="flex flex-col items-center space-y-4">
-//           <p className="text-sm text-slate-600">
-//             6 رقم کد ارسالی به شماره{' '}
-//             <span className="font-bold py-2">{phone}</span>وارد کنید.
-//           </p>
-//           {authInfo?.Msg && (
-//             <p className="text-sm text-right text-primary">{authInfo?.Msg}</p>
-//           )}
-//           <div className="flex items-center space-x-2" dir="ltr">
-//             <ReactOtpInput
-//               value={otp}
-//               onChange={setOtp}
-//               numInputs={6}
-//               renderSeparator={<span>-</span>}
-//               inputStyle={{
-//                 border: '1px #155e75 solid',
-//                 width: '30px',
-//                 height: '35px',
-//                 color: 'black',
-//                 borderRadius: '50'
-//               }}
-//               renderInput={(props) => <input {...props} />}
-//             />
-//           </div>
-//           <p className="text-xs text-gray-500 mt-4 mb-4">
-//             کد را دریافت نکردید?{' '}
-//             <span
-//               className="font-bold cursor-pointer"
-//               onClick={() => setOtpStep(false)}
-//             >
-//               ارسال دوباره
-//             </span>
-//           </p>
-//         </div>
-//       )}
-//     </Modal>
-//   );
-// };
-
-// export default LoginModal;
-
-
-// ==================================================================================================================
 
 
 import { handleLogin } from '@/api/apis';
@@ -118,18 +8,19 @@ import { useAuth } from '@/context/authContext';
 import { useRouter } from 'node_modules/next/navigation';
 import { useState } from 'react';
 import OtpInput from 'react-otp-input';
-
+// +989185514535
+// +989306885720
 const LoginModal = ({ open, setOpen }) => {
-  const [isOtpStep, setOtpStep] = useState(false);
+  const [step, setStep] = useState(1);
   const [PhoneNumber, setPhoneNumber] = useState('');
-  const [otp, setOtp] = useState('');
-  const [error, setError] = useState(false)
+  const [otp, setOtp] = useState('-');
+  const [error, setError] = useState(false);
+  const [id, setId] = useState()
   const [otpInfo, setOtpInfo] = useState({});
   const [authInfo, setAuthInfo] = useState();
   const [loading, setLoading] = useState(false);
   const { login } = useAuth()
-  const router = useRouter();
-  // const { phone, id } = router.query;
+
 
 
 
@@ -139,50 +30,110 @@ const LoginModal = ({ open, setOpen }) => {
   };
 
   const handleSubmit = async () => {
-    // e.preventDefault();
-    console.log('handleSubmit');
-    if (!validatePhoneNumber(PhoneNumber)) {
-      setError(true);
-      return;
-    }
+    if (step === 1) {
+      // if (!validatePhoneNumber(PhoneNumber)) {
+      //   return (
+      //     setOpen(true),
+      //     setError(true)
+      //   )
+      // }
 
+      const { result, status } = await handleLogin({ PhoneNumber });
+      if (status === 'DONE') {
+        const ID = result[0]?.ID
+        setId(ID)
+        setOpen(true)
+        setStep(2)
+      }
+
+
+      console.log(result);
+    }
+    //step 2
+    if (step === 2) {
+      const res = login({
+        PhoneNumber, id, otp
+      })
+      console.log('res step 2', res);
+
+    }
   }
 
 
 
   return (
-    <Modal open={open} setOpen={setOpen} handleSubmit={handleSubmit} error={error} >
-      {!isOtpStep && (
-        <div className="w-12/12" dir="ltr">
+    <Modal
+      title={step === 1 ? ' ورود | ثبت‌نام ' : 'کد ارسال شده به موبایل خود را وارد کنید '}
+      open={open}
+      setOpen={setOpen}
+      handleSubmit={handleSubmit}
+      error={error}
+      cancleStyle='hidden'
+    >
+      {step === 1 && (
+        <div className="w-12/12" >
           <PhoneNumberInput
-            className="flex justify-center items-center text-gray-800 pl-8 text-2xl font-normal h-18 border border-primary hover:border-2 hover:border-primary rounded-md"
-            onChange={(e) => setPhoneNumber(e.target.value)}
-          />
+            styleInput="w-full p-3 text-lg border border-gray-300 rounded-lg mb-4 text-center focus:outline-none focus:ring-2 focus:ring-indigo-500"
+            setPhoneNumber={setPhoneNumber} />
           <div className={`${error ? 'text-red-600 text-xs text-right mt-4' : ''}`}>
             {error ? 'شماره موبایل نامعتبر است' : ''}
           </div>
+          <p className="  text-xs text-gray-500 my-4">
+            با ثبت نام در  اتما , <a href="#" className="text-indigo-600 hover:underline text-xs">قوانین و مقررات</a> استفاده از آن را می‌پذیرم.
+          </p>
         </div>
       )}
-      {isOtpStep && (
-        <div className="flex flex-col items-center space-y-4">
+      {step === 2 && (
+        <div className=" flex flex-col items-center space-y-4">
 
-          {authInfo?.Msg && (
+          {/* {authInfo?.Msg && (
             <p className="text-sm text-right text-primary">{authInfo?.Msg}</p>
-          )}
+          )} */}
+          {/* <div className="flex items-center space-x-2" dir="ltr">
+            <OtpInput
+              value={otp}
+              onChange={setOtp}
+              numInputs={6}
+              renderSeparator={<div style={{ width: '10px' }}></div>}
+              inputStyle={{
+                border: '1px solid #e0e0e0
+                width: '50px',             
+                height: '50px',              
+                borderRadius: '8px',         
+                backgroundColor: '#f9fafc', 
+                color: '#b0b0b0',       
+                textAlign: 'center',        
+                fontSize: '18px',         
+                fontWeight: 'bold',   
+                boxShadow: '0 2px 4px rgba(0, 0, 0, 0.1)', 
+              }}
+              renderInput={(props) => <input {...props} />}
+            />
+          </div> */}
           <div className="flex items-center space-x-2" dir="ltr">
             <OtpInput
               value={otp}
               onChange={setOtp}
               numInputs={6}
-              renderSeparator={<span>-</span>}
-              inputStyle={{
-                border: '1px #155e75 solid',
-                width: '30px',
-                height: '35px',
-                color: 'black',
-                borderRadius: '50'
-              }}
-              renderInput={(props) => <input {...props} />}
+              renderSeparator={<div style={{ width: '10px' }}></div>}
+              renderInput={(props, index) => (
+                <input
+                  {...props}
+                  style={{
+                    border: "1px solid #e0e0e0",
+                    width: "50px",
+                    height: "50px",
+                    borderRadius: "8px",
+                    backgroundColor: "#f9fafc",
+                    color: "#666468",
+                    textAlign: "center",
+                    fontSize: "18px",
+                    fontWeight: "bold",
+                    boxShadow: "0 2px 4px rgba(0, 0, 0, 0.1)",
+                  }}
+                  value={otp[index] || "-"}
+                />
+              )}
             />
           </div>
         </div>
@@ -192,3 +143,8 @@ const LoginModal = ({ open, setOpen }) => {
 };
 
 export default LoginModal;
+
+//نکات
+
+//  زماتی که  شماره نادرست باشد ارور نمایش داده میشود اما بعد از قرار گیزی شماره درست خطا ناپدید نمیشود و دکمه تایید کار نمیکند
+//
