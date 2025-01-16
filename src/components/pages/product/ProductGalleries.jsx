@@ -33,7 +33,7 @@ const ProductGalleries = ({ main, loading }) => {
               {Images.map((image, index) => (
                 <SwiperSlide key={index} className="aspect-square">
                   {loading ? (
-                    <BoxLoader variant="item" />
+                    <BoxLoader size="item" />
                   ) : (
                     <Image
                       src={main}
@@ -63,7 +63,7 @@ const ProductGalleries = ({ main, loading }) => {
                     <SwiperSlide key={index}>
                       <div className="flex flex-row aspect-square w-4/12 md:w-full md:h-16 border border-gray-400 rounded m-1 overflow-hidden ">
                         {loading ? (
-                          <BoxLoader variant="item" />
+                          <BoxLoader size="item" />
                         ) : (
                           <Image
                             src={main}
@@ -99,7 +99,7 @@ const ProductGalleries = ({ main, loading }) => {
               {Images.map((image, index) => (
                 <SwiperSlide key={index} style={{ alignContent: 'center' }}>
                   {loading ? (
-                    <BoxLoader variant="item" />
+                    <BoxLoader size="item" />
                   ) : (
                     <div className="flex flex-row w-12/12 justify-center md:w-full bg-black ">
                       <Image

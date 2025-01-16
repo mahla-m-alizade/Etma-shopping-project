@@ -15,30 +15,17 @@ const ProductList = ({ productsFilter, isFilterOpen, filters }) => {
     ...productsFilter,
     businessId
   });
+  console.log(productList);
 
-  // const [listItems, setListItems] = useState([]);
 
-  // useEffect(() => {
-  //   if (productList) {
-  //     setListItems(productList)
-  //   }
 
-  //   window.addEventListener('scroll', handleScroll);
-  //   return () => window.removeEventListener('scroll', handleScroll);
-
-  //   function handleScroll() {
-  //     if (window.innerHeight + document.documentElement.scrollTop !== document.documentElement.offsetHeight) return;
-  //   }
-
-  // }, [productList]);
 
   return (
     <div
-      className={` mt-6 md:mt-0 grid gap-0 flex-grow ${
-        isFilterOpen
-          ? 'grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-3 xl:grid-cols-3'
-          : 'grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-4'
-      }`}
+      className={` mt-6 md:mt-0 grid gap-0 flex-grow ${isFilterOpen
+        ? 'grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-3 xl:grid-cols-3'
+        : 'grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-4'
+        }`}
     >
       {loading ? (
         <CardLoader length={25} />
@@ -47,14 +34,14 @@ const ProductList = ({ productsFilter, isFilterOpen, filters }) => {
           ?.sort((a, b) =>
             filters.byPrice ? a.price - b.price : b.price - a.price
           )
-          ?.map(({ id, name, price, mainPhoto }, index) => (
+          ?.map(({ id, name, price, mainPhoto, discount }, index) => (
             <ProductItem
               id={id}
               key={id}
               name={name}
               price={price}
               mainPhoto={mainPhoto}
-              loading={loading}
+              discount={discount}
             />
           ))
       )}

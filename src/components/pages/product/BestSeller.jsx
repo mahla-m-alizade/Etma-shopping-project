@@ -5,7 +5,7 @@ const BestSeller = ({ main, bestSeller, loading }) => {
   return (
     <div className="w-full md:w-3/12 mt-10">
       {loading ? (
-        <BoxLoader variant="item" />
+        <BoxLoader size="item" />
       ) : (
         bestSeller && (
           <div className="hidden md:block fix top-5">

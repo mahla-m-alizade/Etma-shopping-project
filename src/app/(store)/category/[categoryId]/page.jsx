@@ -43,7 +43,7 @@ export default function Products() {
   }, []);
 
   return (
-    <div>
+    <div className='w-full'>
       <div className="flex flex-col justify-center mx-4 md:mx-6">
         <div className="w-full">
           <div className="flex items-baseline justify-between border-b border-gray-300 md:pb-6 md:pt-12 pt-8 pb-2">
@@ -56,9 +56,8 @@ export default function Products() {
                 className="p-2 text-sm text-primary inline-flex items-center md:border-2 md:border-primary gap-2"
                 onClick={() => setFilterProductDialogOpen((prev) => !prev)}
               >
-                <span className="hidden md:block">{` ${
-                  isFilterOpen ? 'عدم' : ''
-                } نمایش فیلتر`}</span>
+                <span className="hidden md:block">{` ${isFilterOpen ? 'عدم' : ''
+                  } نمایش فیلتر`}</span>
                 <FaFilter />
               </button>
             </div>

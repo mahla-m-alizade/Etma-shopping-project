@@ -20,7 +20,7 @@ const ProductTabs = ({
   return (
     <div className="text-sm font-medium text-center mb-6">
       {loading ? (
-        <BoxLoader variant="text" />
+        <BoxLoader size="text" />
       ) : (
         <ul className="flex flex-wrap -mb-px">
           {tabs.map((item) => (
@@ -42,7 +42,7 @@ const ProductTabs = ({
         <div className="mt-8">
           <div className="text-right cursor-pointer">
             <h3 className="font-semibold text-sm text-gray-700 dark:text-gray-300">
-              {loading ? <BoxLoader variant="smTitle" /> : tabs[0]}
+              {loading ? <BoxLoader size="smTitle" /> : tabs[0]}
             </h3>
           </div>
           <div className="overflow-x-auto mt-4">
@@ -58,7 +58,7 @@ const ProductTabs = ({
         <div className="mt-8 w-12/12">
           <div className="text-right cursor-pointer">
             <h3 className="font-semibold text-sm text-gray-700 dark:text-gray-300">
-              {loading ? <BoxLoader variant="smTitle" /> : tabs[1]}
+              {loading ? <BoxLoader size="smTitle" /> : tabs[1]}
             </h3>
           </div>
           <div>
@@ -71,7 +71,7 @@ const ProductTabs = ({
         <div className="mt-8 w-12/12">
           <div className="text-right cursor-pointer">
             <h3 className="font-semibold text-sm text-gray-700 dark:text-gray-300">
-              {loading ? <BoxLoader variant="smTitle" /> : tabs[2]}
+              {loading ? <BoxLoader size="smTitle" /> : tabs[2]}
             </h3>
           </div>
           <div>
@@ -86,7 +86,7 @@ const ProductTabs = ({
         <div className="mt-8 w-12/12">
           <div className="text-right cursor-pointer">
             <h3 className="font-semibold text-sm text-gray-700 dark:text-gray-300">
-              {loading ? <BoxLoader variant="smTitle" /> : tabs[3]}
+              {loading ? <BoxLoader size="smTitle" /> : tabs[3]}
             </h3>
           </div>
           <div>

@@ -12,7 +12,7 @@ const ProductDetailGrid = ({ noneEffectiveParameter, loading }) => {
         <div className="break-words py-3">
           <div className="flex justify-between items-center">
             {loading ? (
-              <BoxLoader variant="smTitle" />
+              <BoxLoader size="smTitle" />
             ) : (
               <>
                 <p className="flex  text-sm lg:text-base text-gray-900">
@@ -30,7 +30,7 @@ const ProductDetailGrid = ({ noneEffectiveParameter, loading }) => {
       {/* Product Details Grid */}
       <div className="overflow-hidden hide-scrollbar">
         {loading ? (
-          <BoxLoader variant="list"/>
+          <BoxLoader size="list" />
         ) : (
           <ul className="flex gap-1 w-12/12 lg:w-auto lg:gap-2 mt-2 lg:grid grid-cols-3 lg:overflow-hidden">
             {lessDetails

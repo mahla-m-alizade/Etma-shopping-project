@@ -10,7 +10,7 @@ const ProductFilter = ({ product, productsFilter, handleFilter, loading }) => {
   return (
     <div className="flex items-center justify-start py-5 border-y-2 border-gray-100 gap-5 flex-col md:flex-row">
       {loading ? (
-        <BoxLoader variant="text" />
+        <BoxLoader size="text" />
       ) : (
         <>
           <span className="font-bold text-sm text-gray-700 dark:text-gray-300">

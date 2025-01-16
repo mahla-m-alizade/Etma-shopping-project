@@ -4,7 +4,7 @@ const ProductDetail = ({ noneEffectiveParameter, loading }) => {
   return (
     <div className="min-h-64">
       {loading ? (
-        <BoxLoader variant="item" />
+        <BoxLoader size="item" />
       ) : (
         <table className="w-full text-sm text-left rtl:text-right text-gray-500 ">
           <thead className="text-sm text-gray-700 bg-gray-50 border border-1 border-gray-300 rounded-lg shadow">

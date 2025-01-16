@@ -21,7 +21,7 @@ const ProductSlider = ({ title, productGroup, loading }) => {
   }, [swiperRef]);
 
   return loading ? (
-    <BoxLoader variant="item" />
+    <BoxLoader size="item" />
   ) : (
     <div className="relative my-8 px-8 pt-8 ext-xs text-gray-700 border border-1 border-gray-300 rounded-lg shadow w-11/12">
       <div className="w-full">
