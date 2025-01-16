@@ -31,12 +31,6 @@ const LoginModal = ({ open, setOpen }) => {
 
   const handleSubmit = async () => {
     if (step === 1) {
-      // if (!validatePhoneNumber(PhoneNumber)) {
-      //   return (
-      //     setOpen(true),
-      //     setError(true)
-      //   )
-      // }
 
       const { result, status } = await handleLogin({ PhoneNumber });
       if (status === 'DONE') {
@@ -44,6 +38,12 @@ const LoginModal = ({ open, setOpen }) => {
         setId(ID)
         setOpen(true)
         setStep(2)
+      }
+      if (!validatePhoneNumber(PhoneNumber)) {
+        return (
+          setOpen(true),
+          setError(true)
+        )
       }
 
 
