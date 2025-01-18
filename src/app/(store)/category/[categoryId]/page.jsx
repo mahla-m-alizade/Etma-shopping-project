@@ -25,6 +25,9 @@ export default function Products() {
     businessID: 1
   });
 
+
+
+
   useEffect(() => {
     const handleResize = () => {
       if (window.innerWidth < 640) {
@@ -46,21 +49,26 @@ export default function Products() {
     <div className='w-full'>
       <div className="flex flex-col justify-center mx-4 md:mx-6">
         <div className="w-full">
-          <div className="flex items-baseline justify-between border-b border-gray-300 md:pb-6 md:pt-12 pt-8 pb-2">
+          <div className="flex items-baseline justify-between  md:pb-6 md:pt-12 pt-8 pb-2">
             <h1 className="text-lg md:text-2xl font-bold tracking-tight text-primary mt-0">
               پوشاک
             </h1>
-            <div className="  flex items-right lg:hidden ">
-              <button
-                type="button"
-                className="p-2 text-sm text-primary inline-flex items-center md:border-2 md:border-primary gap-2"
-                onClick={() => setFilterProductDialogOpen((prev) => !prev)}
-              >
-                {/* <span className="hidden md:block">{` ${isFilterOpen ? 'عدم' : ''
-                  } نمایش فیلتر`}</span> */}
-                <FaFilter />
-              </button>
-            </div>
+            {/* <div className="flex justify-between gap-2">
+              <div className="flex items-end text-gray-500">
+                <span> 100 کالا  </span>
+              </div>
+              <div className="flex items-right lg:hidden">
+                <button
+                  type="button"
+                  className="p-2 text-sm text-primary inline-flex items-center md:border-2 md:border-primary gap-2"
+                  onClick={() => setFilterProductDialogOpen((prev) => !prev)}
+                >
+                  <span className="hidden md:block">{` ${isFilterOpen ? 'عدم' : ''
+                  } نمایش فیلتر`}</span>
+                  <FaFilter />
+                </button>
+              </div>
+            </div> */}
           </div>
           <section aria-labelledby="products-heading" className="md:pt-6 pt-1">
             <div className="flex flex-row gap-4">
@@ -85,6 +93,7 @@ export default function Products() {
                       productsFilter={productsFilter}
                       filters={filters}
                       isFilterOpen={isFilterOpen}
+                      setFilterProductDialogOpen={setFilterProductDialogOpen}
                     />
                   </div>
                 </div>

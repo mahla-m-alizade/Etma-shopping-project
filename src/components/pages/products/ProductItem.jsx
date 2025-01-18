@@ -93,7 +93,7 @@ const ProductItem = ({ id, name, price, mainPhoto, discount }) => {
 
   return (
     <Link href={`/category/product/${id}`}>
-      <div className="group w-full sm:h-80 border-b border-r border-gray-200 p-2 relative flex flex-col items-center hover:shadow-2xl">
+      <div className="group w-full sm:h-80 border-b border-r border-gray-200 p-2 relative flex flex-col items-center hover:shadow-xl">
         {discount > "0" && (
           <div className="text-red-500 font-bold absolute top-2 right-2">
             <h1 className="text-xs">فروش ویژه</h1>
