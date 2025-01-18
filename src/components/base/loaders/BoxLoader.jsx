@@ -9,13 +9,12 @@ const BoxLoader = ({ size, className }) => {
     smimgListitem: 'h-36 w-36',
     baseText: 'h-6 w-44',
     smTitle: 'h-6 w-24',
-    xsTitle: 'h-6 w-12',
-    // default: 'h-14'
+    xsTitle: 'h-6 w-12'
   };
 
   return (
     <div
-      className={`animate-pulse bg-gray-200 rounded ${sizes[size]} ${className || ''} `}
+      className={`animate-pulse bg-gray-200 rounded ${size ? sizes[size] : ''} ${className || ''} `}
     ></div>
   );
 };

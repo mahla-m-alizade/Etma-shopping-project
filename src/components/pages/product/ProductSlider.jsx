@@ -1,5 +1,4 @@
 'use client';
-import BoxLoader from '@/components/base/loaders/BoxLoader';
 import ProductSliderItem from '@/components/pages/product/ProductSliderItem';
 import { useEffect, useState } from 'react';
 import { IoIosArrowBack } from "react-icons/io";
@@ -10,7 +9,7 @@ import {
 import { Navigation, Pagination } from 'swiper/modules';
 import { Swiper, SwiperSlide } from 'swiper/react';
 
-const ProductSlider = ({ title, productGroup, loading }) => {
+const ProductSlider = ({ title, productGroup }) => {
   const [swiperRef, setSwiperRef] = useState(null);
 
   useEffect(() => {
@@ -20,19 +19,17 @@ const ProductSlider = ({ title, productGroup, loading }) => {
     }
   }, [swiperRef]);
 
-  return loading ? (
-    <BoxLoader size="item" />
-  ) : (
+  return (
     <div className="relative my-8 px-8 pt-8 ext-xs text-gray-700 border border-1 border-gray-300 rounded-lg shadow w-11/12">
       <div className="w-full">
         <div className='flex flex-row mb-4 justify-between'>
           <div className="flex w-1/12 justify-between">
             <h2 className="text-black text-base font-bold md:text-lg pb-2 border-primary border-b-2">{title}</h2>
           </div>
-          <div className='flex align-middle'>
+          {/* <div className='flex align-middle'>
             <h2 className="text-base font-bold md:text-sm pb-2">نمایش همه</h2>
             <IoIosArrowBack size={20} className="text-primary" />
-          </div>
+          </div> */}
         </div>
         <div className="custom-prev text-primary hover:text-white bg-white hover:bg-primary border rounded-full w-8 h-8 md:w-12 md:h-12 flex justify-center items-center absolute left-2 top-1/2 transform -translate-y-1/2 z-10 cursor-pointer">
           <MdOutlineKeyboardArrowLeft size={32} />
@@ -83,7 +80,7 @@ const ProductSlider = ({ title, productGroup, loading }) => {
         </Swiper>
       </div>
     </div>
-  );
+  )
 };
 
 export default ProductSlider;
