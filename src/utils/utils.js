@@ -67,7 +67,7 @@ export const toggleValueByTypeInput = (value, currentValues, typeInput) => {
 };
 
 export function amountFormatter(number) {
-  const numberString = number.toString();
+  const numberString = number + '';
   return numberString.replace(/\B(?=(\d{3})+(?!\d))/g, ',');
 }
 

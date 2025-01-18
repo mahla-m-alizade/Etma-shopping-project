@@ -5,6 +5,7 @@ import {
   getFiltersBff,
   getGeoBff,
   getGroupsBff,
+  getProductBff,
   getProductPricingBff,
   getProductsBff,
   getSupplyRangeBff,
@@ -191,7 +192,7 @@ export const getProduct = async ({ businessId, productId }) => {
     { Authorization: `${process.env.NEXT_PUBLIC_API_AUTH_TOKEN}` }
   );
 
-  return getProductsBff(result);
+  return getProductBff(result);
 };
 
 export const handleProduct = async (data = {}) => {

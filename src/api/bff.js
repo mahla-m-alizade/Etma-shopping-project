@@ -118,6 +118,19 @@ export const getProductsBff = async (data) => {
   );
 };
 
+export const getProductBff = async (data) => {
+  return data?.map(
+    ({ ProductMaster, ProductParametr, SallerDetail, GroupDetail }) => {
+      return {
+        productMaster: JSON.parse(ProductMaster)[0],
+        productParameter: JSON.parse(ProductParametr) || [],
+        sellerDetail: JSON.parse(SallerDetail),
+        groupDetail: JSON.parse(GroupDetail)
+      };
+    }
+  )[0];
+};
+
 export const handleProductBff = async (data) => {
   return data;
 };

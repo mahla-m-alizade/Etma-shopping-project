@@ -46,7 +46,6 @@ const Sellers = ({
                 seller={seller}
                 key={index}
                 index={index}
-                loading={loading}
               />
             ))
           )}

@@ -5,7 +5,6 @@ import CardLoader from '@/components/base/loaders/CardLoader';
 import useFetch from '@/hooks/useFetch';
 import { usePersistentState } from '@/hooks/usePersistentState';
 import { useParams } from 'next/navigation';
-import { useEffect, useState } from 'react';
 import ProductItem from './ProductItem';
 
 const ProductList = ({ productsFilter, isFilterOpen, filters }) => {
@@ -15,9 +14,6 @@ const ProductList = ({ productsFilter, isFilterOpen, filters }) => {
     ...productsFilter,
     businessId
   });
-  console.log(productList);
-
-
 
 
   return (

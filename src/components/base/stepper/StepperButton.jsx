@@ -1,6 +1,6 @@
 import { IoIosWarning } from 'react-icons/io';
 
-const StepperButton = ({ label, onClick, disabled, loading, helperText }) => (
+const StepperButton = ({ label, onClick, disabled, helperText }) => (
   <div className="flex flex-col justify-center text-center">
     {helperText && (
       <div className="flex flex-row gap-2 mb-2">
@@ -13,9 +13,8 @@ const StepperButton = ({ label, onClick, disabled, loading, helperText }) => (
         className="rounded-lg w-36 justify-center bg-white-900 py-3 px-4 uppercase border-2 bg-primary text-white shadow-md shadow-gray-900/10 transition-all hover:shadow-lg hover:bg-gray-900 focus:opacity-[0.85] focus:shadow-none active:opacity-[0.85] active:shadow-none disabled:pointer-events-none disabled:opacity-50 disabled:shadow-none"
         onClick={onClick}
         disabled={disabled}
-        loading={loading}
       >
-        {!loading && label}
+        {label}
       </button>
     </div>
   </div>

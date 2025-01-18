@@ -48,7 +48,6 @@ const ProductTabs = ({
           <div className="overflow-x-auto mt-4">
             <ProductDetail
               noneEffectiveParameter={noneEffectiveParameter}
-              loading={loading}
             />
           </div>
         </div>

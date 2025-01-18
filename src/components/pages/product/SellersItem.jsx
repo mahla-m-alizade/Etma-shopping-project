@@ -1,7 +1,7 @@
 import SingleCardSeller from './SingleCardSeller';
 import SingleTableSeller from './SingleTableSeller';
 
-const SellersItem = ({ main, seller, index, loading }) => {
+const SellersItem = ({ main, seller, index }) => {
   return (
     <div>
       <div className="md:hidden">
