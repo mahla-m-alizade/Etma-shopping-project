@@ -6,7 +6,7 @@ const ProductStatus = ({ isAvailable }) => {
         وضعیت :
       </p>
       <p
-        className={` text-sm text-center md:text-right ${isAvailable ? 'text-green-600' : 'text-red-600'}`}
+        className={` text-sm font-semibold text-center md:text-right ${isAvailable ? 'text-green-600' : 'text-red-600'}`}
       >
         {isAvailable ? 'موجود' : 'ناموجود'}
       </p>

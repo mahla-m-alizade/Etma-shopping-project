@@ -2,7 +2,6 @@
 
 import BoxLoader from '@/components/base/loaders/BoxLoader';
 import { useState } from 'react';
-import ProductComment from './ProductComment';
 import ProductDescription from './ProductDescription';
 import ProductDetail from './ProductDetail';
 import ProductReview from './ProductReview';
@@ -15,7 +14,7 @@ const ProductTabs = ({
 }) => {
   const [activeTab, setActiveTab] = useState('مشخصات');
 
-  const tabs = ['مشخصات', 'نقد و بررسی', 'دیدگاه ها', ' توضیحات تکمیلی '];
+  const tabs = ['مشخصات', 'نقد و بررسی', ' توضیحات تکمیلی '];
 
   return (
     <div className="text-sm font-medium text-center mb-6">
@@ -66,7 +65,7 @@ const ProductTabs = ({
         </div>
       )}
       {/* comment */}
-      {activeTab === tabs[2] && (
+      {/* {activeTab === tabs[2] && (
         <div className="mt-8 w-12/12">
           <div className="text-right cursor-pointer">
             <h3 className="font-semibold text-sm text-gray-700 dark:text-gray-300">
@@ -79,7 +78,7 @@ const ProductTabs = ({
             </span>
           </div>
         </div>
-      )}
+      )} */}
       {/*  ProductDescription */}
       {activeTab === tabs[3] && (
         <div className="mt-8 w-12/12">

@@ -9,7 +9,6 @@ import ProductFilter from '@/components/pages/product/ProductFilter';
 import ProductGalleries from '@/components/pages/product/ProductGalleries';
 import ProductInfo from '@/components/pages/product/ProductInfo';
 import ProductRelated from '@/components/pages/product/ProductRelated';
-import ProductStatus from '@/components/pages/product/ProductStatus';
 import ProductTabs from '@/components/pages/product/ProductTabs';
 import Sellers from '@/components/pages/product/Sellers';
 import ShoppingFacilities from '@/components/pages/product/ShoppingFacilities';
@@ -68,9 +67,8 @@ export default function Store() {
                     <ProductInfo
                       name={product?.productMaster?.Name}
                       id={product?.productMaster?.ID}
-                      isAvailable={product?.sellerDetail?.length}
+                      isAvailable={product?.sellerDetail?.length && sellers?.length > 0}
                     />
-                    <ProductStatus isAvailable={product?.sellerDetail?.length} />
                     <ProductFilter
                       product={product}
                       productsFilter={productsFilter}
