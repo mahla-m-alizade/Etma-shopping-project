@@ -48,7 +48,7 @@ export default function Page() {
     <button
       key="add-address"
       className="bg-primary text-white px-3 py-2 shadow-lg"
-      onClick={() => setEditId('new')}
+      onClick={() => handleEdit('new')}
     >
       آدرس جدید
     </button>

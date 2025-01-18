@@ -1,4 +1,3 @@
-import { Input } from '@material-tailwind/react';
 
 const TextInput = ({ label, required, error, value, onChange, className }) => {
   return (
@@ -6,17 +5,17 @@ const TextInput = ({ label, required, error, value, onChange, className }) => {
       <div className="flex flex-row justify-between">
         <label
           htmlFor="business"
-          className="text-sm font-semibold text-gray-900 flex flex-row gap-1"
+          className="text-sm font-semibold flex flex-row gap-1"
         >
           <span>{label}</span>
           <span className="text-primary">{required && '*'}</span>
         </label>
         <p className="text-primary text-xs">{error}</p>
       </div>
-      <Input
-        className="my-2 text-black"
+      <input
+        className="bg-gray-50 text-gray-900 w-full rounded-md border-gray-300 border-2 active:border-none hover:border-none"
         value={!isNaN(value) ? value?.toLocaleString('en-US') : value}
-        onChange={(e) => handleChangeValue(e.target.value)}
+        onChange={onChange}
       />
     </div>
   );

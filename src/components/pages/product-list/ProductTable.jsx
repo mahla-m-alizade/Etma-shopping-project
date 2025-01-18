@@ -34,8 +34,8 @@ export default function ProductTable({ tableBody, tableHeader }) {
                 statusApprovalName,
                 dateTime,
                 statusSeller
-              }) => (
-                <tr key={id}>
+              }, index) => (
+                <tr key={index}>
                   <td className="py-2 px-3 text-sm">
                     <div className="flex items-center gap-4">
                       <Image

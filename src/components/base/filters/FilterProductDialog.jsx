@@ -1,8 +1,8 @@
 import FilterContainerProductList from '@/components/pages/product-list/FilterContainerProductList';
 import { IoMdClose } from 'react-icons/io';
 import ColorFilterProducts from './ColorFilterProducts';
-import GeoFilter from './GeoFilter';
 import MultiSelectFilter from './MultiSelectFilter';
+import MultiSelectGeoFilter from './MultiSelectGeoFilter';
 import PriceFilter from './PriceFilter';
 import SortFilterProduct from './SortFilter';
 import ToggleFilter from './ToggleFilter';
@@ -41,7 +41,7 @@ const FilterProductDialog = ({
               productsFilter={productsFilter}
               handleProductsFilter={handleProductsFilter}
             >
-              <GeoFilter />
+              <MultiSelectGeoFilter />
             </FilterContainerProductList>
             <PriceFilter
               mainTitle="قیمت"

@@ -3,8 +3,7 @@
 import {
   Dialog,
   DialogBackdrop,
-  DialogPanel,
-  DialogTitle
+  DialogPanel
 } from '@headlessui/react';
 import { HiOutlineX } from 'react-icons/hi';
 
@@ -14,7 +13,6 @@ export default function Modal({
   open,
   setOpen,
   handleSubmit,
-  handleCancel,
   error,
   cancleStyle
 }) {
@@ -70,16 +68,6 @@ export default function Modal({
                   className={`inline-flex w-full justify-center rounded-md bg-primary text-sm font-semibold text-white shadow-sm hover:bg-primary ${cancleStyle === 'hidden' ? 'py-4' : 'sm:w-auto px-8 py-2'}`}
                 >
                   تایید
-                </button>
-                <button
-                  type="button"
-                  onClick={() => {
-                    handleSubmit();
-                    setOpen(false);
-                  }}
-                  className={`${cancleStyle} w-full justify-center rounded-md bg-white px-8 py-2 text-sm font-semibold text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 hover:bg-gray-50 sm:mt-0 sm:w-auto`}
-                >
-                  لغو
                 </button>
               </div>
             </div>
