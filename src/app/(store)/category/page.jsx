@@ -9,8 +9,6 @@ export default function Store() {
   const { value: businessId } = usePersistentState('businessId');
   const { data: groups, loading } = useFetch(getGroups, { businessId });
 
-  console.log(groups);
-
   return (
     <div className="flex flex-col justify-center md:mx-44 w-full">
       <div className="mx-auto w-11/12">
