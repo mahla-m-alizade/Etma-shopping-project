@@ -50,21 +50,21 @@ export default function Products() {
             <h1 className="text-lg md:text-2xl font-bold tracking-tight text-primary mt-0">
               پوشاک
             </h1>
-            <div className="flex items-right">
+            <div className="  flex items-right lg:hidden ">
               <button
                 type="button"
                 className="p-2 text-sm text-primary inline-flex items-center md:border-2 md:border-primary gap-2"
                 onClick={() => setFilterProductDialogOpen((prev) => !prev)}
               >
-                <span className="hidden md:block">{` ${isFilterOpen ? 'عدم' : ''
-                  } نمایش فیلتر`}</span>
+                {/* <span className="hidden md:block">{` ${isFilterOpen ? 'عدم' : ''
+                  } نمایش فیلتر`}</span> */}
                 <FaFilter />
               </button>
             </div>
           </div>
           <section aria-labelledby="products-heading" className="md:pt-6 pt-1">
-            <div className="flex flex-row gap-8">
-              <div className={`w-3/12 ${!isFilterOpen && 'hidden'}`}>
+            <div className="flex flex-row gap-4">
+              <div className={`hidden lg:block w-56`}>
                 {isFilterOpen && (
                   <FilterProductSection
                     productsFilter={productsFilter}

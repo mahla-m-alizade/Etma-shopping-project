@@ -111,7 +111,7 @@ const ProductItem = ({ id, name, price, mainPhoto, discount }) => {
         </div>
         <div className="w-full flex flex-col justify-between ">
           <div className="mt-4 text-right w-full min-h-[40px] flex items-center">
-            <h3 className="text-xs sm:text-sm text-gray-600 line-clamp-2">
+            <h3 className="text-xs sm:text-sm sm:font-light text-gray-600 line-clamp-2">
               {textShortener(name, 55)}
             </h3>
           </div>

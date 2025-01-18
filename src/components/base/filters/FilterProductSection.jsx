@@ -10,7 +10,7 @@ import ToggleFilter from './ToggleFilter';
 const FilterProductSection = memo(
   ({ productsFilter, handleProductsFilter, filters }) => {
     return (
-      <form className="hidden md:block border rounded-lg border-gray-300 py-8 px-4">
+      <form className="hidden lg:block border rounded-lg border-gray-300 py-8 px-4">
         {/* <SortFilterProduct
           mainTitle="مرتب سازی"
           productsFilter={productsFilter}
