@@ -8,7 +8,8 @@ import { useParams } from 'next/navigation';
 import { useEffect, useRef, useState } from 'react';
 import ProductItem from './ProductItem';
 import { FaFilter } from 'react-icons/fa';
-import { PiSortAscendingBold } from "react-icons/pi";
+import { PiSortAscending } from "react-icons/pi";
+
 
 
 const ProductList = ({ productsFilter, isFilterOpen, filters, setFilterProductDialogOpen }) => {
@@ -22,7 +23,6 @@ const ProductList = ({ productsFilter, isFilterOpen, filters, setFilterProductDi
   const [isDropdownOpen, setIsDropdownOpen] = useState(false);
   const dropdownRef = useRef();
 
-  // بستن سلکتور در صورت کلیک خارج از آن
   const handleOutsideClick = (e) => {
     if (dropdownRef.current && !dropdownRef.current.contains(e.target)) {
       setIsDropdownOpen(false);
@@ -43,8 +43,8 @@ const ProductList = ({ productsFilter, isFilterOpen, filters, setFilterProductDi
       <div className="w-full flex items-baseline border-b border-gray-300 md:pb-6 md:pt-12 pt-8 pb-2">
         <div className="w-full flex justify-between">
           <div className="w-full flex text-sm items-center gap-3">
-            <PiSortAscendingBold
-              className="text-gray-600 cursor-pointer h-5 w-5"
+            <PiSortAscending
+              className="text-gray-600 cursor-pointer h-7 w-7 lg:h-5 lg:w-5"
               onClick={() => setIsDropdownOpen((prev) => !prev)}
             />
             <span className="text-gray-600 font-bold text-xs hidden lg:block">
@@ -76,7 +76,7 @@ const ProductList = ({ productsFilter, isFilterOpen, filters, setFilterProductDi
             </a>
           </div>
           <div>
-            <div className="w-full flex justify-between">
+            <div className="w-full flex justify-between gap-2 ">
               <div className="flex gap-1 items-center text-gray-500 text-xs">
                 <span className="text-xs">{productList?.length}</span>
                 <span className="text-xs">کالا</span>
@@ -89,75 +89,70 @@ const ProductList = ({ productsFilter, isFilterOpen, filters, setFilterProductDi
                 >
                   <FaFilter />
                 </button>
-                {/* سلکتور مرتب‌سازی */}
-                {isDropdownOpen && (
-                  <div
-                    ref={dropdownRef}
-                    className="absolute top-20 right-4 bg-white shadow-md border border-gray-300 rounded-md w-48 z-10"
-                  >
-                    <ul className="flex flex-col text-right">
-                      <li
-                        className="px-4 py-2 text-gray-600 hover:bg-gray-100 cursor-pointer"
-                        onClick={() => setIsDropdownOpen(false)}
-                      >
-                        مرتبط‌ترین
-                      </li>
-                      <li
-                        className="px-4 py-2 text-gray-600 hover:bg-gray-100 cursor-pointer"
-                        onClick={() => setIsDropdownOpen(false)}
-                      >
-                        پربازدیدترین
-                      </li>
-                      <li
-                        className="px-4 py-2 text-gray-600 hover:bg-gray-100 cursor-pointer"
-                        onClick={() => setIsDropdownOpen(false)}
-                      >
-                        جدیدترین
-                      </li>
-                      <li
-                        className="px-4 py-2 text-gray-600 hover:bg-gray-100 cursor-pointer"
-                        onClick={() => setIsDropdownOpen(false)}
-                      >
-                        پرفروش‌ترین
-                      </li>
-                      <li
-                        className="px-4 py-2 text-gray-600 hover:bg-gray-100 cursor-pointer"
-                        onClick={() => setIsDropdownOpen(false)}
-                      >
-                        گران‌ترین
-                      </li>
-                      <li
-                        className="px-4 py-2 text-gray-600 hover:bg-gray-100 cursor-pointer"
-                        onClick={() => setIsDropdownOpen(false)}
-                      >
-                        ارزان‌ترین
-                      </li>
-                      <li
-                        className="px-4 py-2 text-gray-600 hover:bg-gray-100 cursor-pointer"
-                        onClick={() => setIsDropdownOpen(false)}
-                      >
-                        پیشنهاد خریداران
-                      </li>
-                      <li
-                        className="px-4 py-2 text-gray-600 hover:bg-gray-100 cursor-pointer"
-                        onClick={() => setIsDropdownOpen(false)}
-                      >
-                        سریع‌ترین ارسال
-                      </li>
-                    </ul>
-                  </div>
-                )}
               </div>
             </div>
+            {isDropdownOpen && (
+              <div
+                ref={dropdownRef}
+                className="absolute top-28 right-4 bg-white shadow-md border border-gray-300 rounded-md w-48 z-10"
+              >
+                <ul className="flex flex-col text-right">
+                  <li
+                    className="px-4 py-2 text-gray-600 hover:bg-gray-100 cursor-pointer"
+                    onClick={() => setIsDropdownOpen(false)}
+                  >
+                    مرتبط‌ترین
+                  </li>
+                  <li
+                    className="px-4 py-2 text-gray-600 hover:bg-gray-100 cursor-pointer"
+                    onClick={() => setIsDropdownOpen(false)}
+                  >
+                    پربازدیدترین
+                  </li>
+                  <li
+                    className="px-4 py-2 text-gray-600 hover:bg-gray-100 cursor-pointer"
+                    onClick={() => setIsDropdownOpen(false)}
+                  >
+                    جدیدترین
+                  </li>
+                  <li
+                    className="px-4 py-2 text-gray-600 hover:bg-gray-100 cursor-pointer"
+                    onClick={() => setIsDropdownOpen(false)}
+                  >
+                    پرفروش‌ترین
+                  </li>
+                  <li
+                    className="px-4 py-2 text-gray-600 hover:bg-gray-100 cursor-pointer"
+                    onClick={() => setIsDropdownOpen(false)}
+                  >
+                    گران‌ترین
+                  </li>
+                  <li
+                    className="px-4 py-2 text-gray-600 hover:bg-gray-100 cursor-pointer"
+                    onClick={() => setIsDropdownOpen(false)}
+                  >
+                    ارزان‌ترین
+                  </li>
+                  <li
+                    className="px-4 py-2 text-gray-600 hover:bg-gray-100 cursor-pointer"
+                    onClick={() => setIsDropdownOpen(false)}
+                  >
+                    پیشنهاد خریداران
+                  </li>
+                  <li
+                    className="px-4 py-2 text-gray-600 hover:bg-gray-100 cursor-pointer"
+                    onClick={() => setIsDropdownOpen(false)}
+                  >
+                    سریع‌ترین ارسال
+                  </li>
+                </ul>
+              </div>
+            )}
           </div>
         </div>
       </div>
       <div
-        className='mt-6 md:mt-0 grid gap-0 flex-grow grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-4'
-      // className={` mt-6 md:mt-0 grid gap-0 flex-grow ${isFilterOpen
-      //   ? 'grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-3 xl:grid-cols-3'
-      //   : 'grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-4'
-      //   }`}
+        className='mt-6 md:mt-0 grid gap-0 flex-grow grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 2xl:grid-cols-5 '
       >
         {loading ? (
           <CardLoader length={25} />
@@ -183,3 +178,5 @@ const ProductList = ({ productsFilter, isFilterOpen, filters, setFilterProductDi
 };
 
 export default ProductList;
+
+

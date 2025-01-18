@@ -4,6 +4,7 @@ const BoxLoader = ({ size, className }) => {
     item: 'h-72 w-full',
     list: 'h-32 w-52',
     text: 'h-6 w-52',
+    slider: 'h-28 w-full',
     imgList: 'h-52 w-full',
     imgListitem: 'h-44 w-full',
     smimgListitem: 'h-36 w-36',
@@ -15,7 +16,7 @@ const BoxLoader = ({ size, className }) => {
 
   return (
     <div
-      className={`animate-pulse bg-gray-200 rounded ${sizes[size]} ${className || ''} `}
+      className={`animate-pulse h bg-gray-200 rounded ${sizes[size]} ${className || ''} `}
     ></div>
   );
 };
