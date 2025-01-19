@@ -347,13 +347,32 @@ export const getAddress = async ({ idSelected }) => {
   return getAddressBff(result);
 };
 
-export const handleAddress = async ({ }) => {
+export const handleAddress = async ({
+  name,
+  countryID = 1,
+  provinceID,
+  cityID,
+  placeID,
+  address,
+  additionalAddress,
+  zipCode,
+  id
+}) => {
   const { result } = await post(
     `${process.env.NEXT_PUBLIC_API_URL}${handleAddressUrl}`,
     {
       ...commonKeys,
       ProductID: null,
-      IdSelected: null
+      IdSelected: null,
+      name,
+      countryID,
+      provinceID,
+      cityID,
+      placeID,
+      address,
+      additionalAddress,
+      zipCode,
+      id
     },
     {
       headers: {

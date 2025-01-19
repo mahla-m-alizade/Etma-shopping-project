@@ -126,8 +126,8 @@ const SingleSelectGeoFilter = ({
                         handleCityId(null);
                         handlePlaceId(null);
                         setSearch('');
-                        handleProvincesId((prev) =>
-                          prev === provinceIdItem ? '' : provinceIdItem
+                        handleProvincesId(
+                          provincesId === provinceIdItem ? '' : provinceIdItem
                         );
                       }}
                       className="w-4 h-4 bg-gray-100 border-gray-300 rounded"
@@ -137,8 +137,9 @@ const SingleSelectGeoFilter = ({
                         setSearchPlaceHolder(
                           provincesId ? '' : `استان ${provinceNameItem}`
                         );
-                        handleProvincesId((prev) =>
-                          prev === provinceIdItem ? '' : provinceIdItem
+                        handleProvincesId(
+                          provincesId === provinceIdItem ? '' : provinceIdItem
+
                         );
                       }}
                     >
@@ -165,8 +166,8 @@ const SingleSelectGeoFilter = ({
                               onChange={(e) => {
                                 handlePlaceId(null);
                                 setSearch('');
-                                handleCityId((prev) =>
-                                  prev === cityIdItem ? '' : cityIdItem
+                                handleCityId(
+                                  cityId === cityIdItem ? '' : cityIdItem
                                 );
                               }}
                               className="w-4 h-4 bg-gray-100 border-gray-300 rounded"
@@ -176,8 +177,8 @@ const SingleSelectGeoFilter = ({
                                 setSearchPlaceHolder(
                                   cityId ? '' : `شهر ${cityNameItem}`
                                 );
-                                handleCityId((prev) =>
-                                  prev === cityIdItem ? '' : cityIdItem
+                                handleCityId(
+                                  cityId === cityIdItem ? '' : cityIdItem
                                 );
                               }}
                             >
@@ -203,8 +204,8 @@ const SingleSelectGeoFilter = ({
                                         type="checkbox"
                                         checked={placeId === placeIdItem}
                                         onChange={() =>
-                                          handlePlaceId((prev) =>
-                                            prev === placeIdItem
+                                          handlePlaceId(
+                                            placeId === placeIdItem
                                               ? ''
                                               : placeIdItem
                                           )
@@ -213,8 +214,8 @@ const SingleSelectGeoFilter = ({
                                       />
                                       <p
                                         onClick={() =>
-                                          handlePlaceId((prev) =>
-                                            prev === placeIdItem
+                                          handlePlaceId(
+                                            placeId === placeIdItem
                                               ? ''
                                               : placeIdItem
                                           )

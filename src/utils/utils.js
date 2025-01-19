@@ -80,7 +80,7 @@ export function textShortener(str, num) {
 
 export function textFilterArray(arr, num) {
   if (arr) {
-    return arr?.filter((item) => item.SelectedValues.split(/\s+/).length < num);
+    return arr?.filter((item) => item.SelectedValues?.split(/\s+/).length < num);
   }
   return arr;
 }
