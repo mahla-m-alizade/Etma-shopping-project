@@ -30,7 +30,7 @@ const ProductSliderItem = ({ imageUrl, title, url, PriceMemu }) => {
           </div>
           <div className="ml-6 lg:text-sm flex justify-end mt-auto text-gray-600">
             <h3 className="ml-1 font-medium text-base">
-              {amountFormatter(PriceMemu)}{' '}
+              {amountFormatter(PriceMemu)}
             </h3>
             <h5 className="size-1 font-medium text-base">تومان</h5>
           </div>

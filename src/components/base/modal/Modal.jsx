@@ -3,8 +3,7 @@
 import {
   Dialog,
   DialogBackdrop,
-  DialogPanel,
-  DialogTitle
+  DialogPanel
 } from '@headlessui/react';
 import { HiOutlineX } from 'react-icons/hi';
 
@@ -15,8 +14,7 @@ export default function Modal({
   setOpen,
   handleSubmit,
   handleCancel,
-  error,
-  cancleStyle
+  error
 }) {
   return (
     <Dialog open={open} onClose={setOpen} className="relative z-50">
@@ -58,30 +56,7 @@ export default function Modal({
               </div>
             </div>
             <div className="pt-10">
-
-              <div className="flex justify-center">{children}</div>
-              <div className={`mt-8 sm:mt-6 ${cancleStyle === 'hidden' ? 'w-full' : 'sm:flex sm:flex-row-reverse gap-4'}`}>
-                <button
-                  type="button"
-                  onClick={() => {
-                    setOpen(error ? true : false);
-                    handleSubmit();
-                  }}
-                  className={`inline-flex w-full justify-center rounded-md bg-primary text-sm font-semibold text-white shadow-sm hover:bg-primary ${cancleStyle === 'hidden' ? 'py-4' : 'sm:w-auto px-8 py-2'}`}
-                >
-                  تایید
-                </button>
-                <button
-                  type="button"
-                  onClick={() => {
-                    handleSubmit();
-                    setOpen(false);
-                  }}
-                  className={`${cancleStyle} w-full justify-center rounded-md bg-white px-8 py-2 text-sm font-semibold text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 hover:bg-gray-50 sm:mt-0 sm:w-auto`}
-                >
-                  لغو
-                </button>
-              </div>
+              <div className="w-full flex justify-center">{children}</div>
             </div>
           </DialogPanel>
         </div>
