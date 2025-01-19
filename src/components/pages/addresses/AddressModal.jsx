@@ -2,40 +2,54 @@ import { handleAddress } from '@/api/apis';
 import SingleSelectGeoFilter from '@/components/base/filters/SingleSelectGeoFilter';
 import TextInput from '@/components/base/input/TextInput';
 import Modal from '@/components/base/modal/Modal';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 
-const RegisterAddressModal = ({ open, setOpen, id }) => {
+const AddressModal = ({ prevData, open, setOpen, id }) => {
   const [error, setError] = useState('');
-  const [data, setDate] = useState({
+  const [data, setData] = useState({
     name: '',
     provincesId: '',
     cityId: '',
-    placeID: '',
+    placeId: '',
     address: '',
     additionalAddress: '',
     zipCode: ''
   });
 
-  console.log(data)
+
+  useEffect(() => {
+    if (prevData) {
+      setData({
+        name: prevData?.title,
+        provincesId: prevData?.provinceId,
+        cityId: prevData?.cityId,
+        placeId: prevData?.placeId,
+        address: prevData?.address,
+        additionalAddress: prevData?.additionalAddress,
+        zipCode: prevData?.zipCode
+      })
+    }
+  }, [prevData])
+
 
   const handleChange = (key, value) => {
-    setDate((prev) => ({
+    setData((prev) => ({
       ...prev,
       [key]: value
     }));
   };
 
   const handleSubmit = async () => {
-    const { provincesId, cityId, placeId, value } = data;
     await handleAddress({
-      name: value,
-      provinceID: provincesId,
-      cityID: cityId,
-      placeID: placeId,
-      address: '',
-      additionalAddress: '',
-      zipCode: '',
-      id
+      name: data.name,
+      countryID: 1,
+      provinceID: data.provincesId,
+      cityID: data.cityId,
+      placeID: data.placeId,
+      address: data.address,
+      additionalAddress: data.additionalAddress,
+      zipCode: data.zipCode,
+      selectedID: id
     });
   };
 
@@ -44,7 +58,7 @@ const RegisterAddressModal = ({ open, setOpen, id }) => {
       <div className="flex flex-col w-full gap-4">
         <TextInput
           label="نام"
-          value={data.value}
+          value={data.name}
           onChange={(e) => handleChange('name', e.target.value)}
           required
         />
@@ -60,19 +74,19 @@ const RegisterAddressModal = ({ open, setOpen, id }) => {
         />
         <TextInput
           label="آدرس"
-          value={data.value}
+          value={data.address}
           onChange={(e) => handleChange('address', e.target.value)}
           required
         />
         <TextInput
           label="آدرس اضافی"
-          value={data.value}
+          value={data.additionalAddress}
           onChange={(e) => handleChange('additionalAddress', e.target.value)}
           required
         />
         <TextInput
           label="کد پستی"
-          value={data.value}
+          value={data.zipCode}
           onChange={(e) => handleChange('zipCode', e.target.value)}
           required
         />
@@ -90,4 +104,4 @@ const RegisterAddressModal = ({ open, setOpen, id }) => {
   );
 };
 
-export default RegisterAddressModal;
+export default AddressModal;

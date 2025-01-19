@@ -269,7 +269,7 @@ export const handleProductSendingMethod = async ({
     {
       headers: {
         'Content-Type': 'application/json',
-        Authorization: `Basic ${process.env.NEXT_PUBLIC_API_AUTH_TOKEN}`
+        Authorization: `${process.env.NEXT_PUBLIC_API_AUTH_TOKEN}`
       }
     }
   );
@@ -310,7 +310,7 @@ export const handleProductSupplyRange = async ({
     {
       headers: {
         'Content-Type': 'application/json',
-        Authorization: `Basic ${process.env.NEXT_PUBLIC_API_AUTH_TOKEN}`
+        Authorization: `${process.env.NEXT_PUBLIC_API_AUTH_TOKEN}`
       }
     }
   );
@@ -349,7 +349,7 @@ export const getAddress = async ({ idSelected }) => {
 
 export const handleAddress = async ({
   name,
-  countryID = 1,
+  countryID,
   provinceID,
   cityID,
   placeID,
@@ -375,10 +375,7 @@ export const handleAddress = async ({
       id
     },
     {
-      headers: {
-        'Content-Type': 'application/json',
-        Authorization: `Basic ${process.env.NEXT_PUBLIC_API_AUTH_TOKEN}`
-      }
+      Authorization: `${process.env.NEXT_PUBLIC_API_AUTH_TOKEN}`
     }
   );
   return result;

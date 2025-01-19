@@ -1,5 +1,5 @@
 'use client';
-import { getAddress } from '@/api/apis';
+import { getAddress, handleAddress } from '@/api/apis';
 import Container from '@/components/pages/layout/container/Container';
 import useFetch from '@/hooks/useFetch';
 import { usePersistentState } from '@/hooks/usePersistentState';
@@ -9,20 +9,22 @@ const AddressTable = lazy(
   () => import('@/components/pages/addresses/AddressTable')
 );
 const RegisterAddressModal = lazy(
-  () => import('@/components/pages/addresses/RegisterAddressModal')
+  () => import('@/components/pages/addresses/AddressModal')
 );
 const DeleteModal = lazy(() => import('@/components/base/modal/DeleteModal'));
 
 export default function Page() {
   const [editOpen, setEditOpen] = useState(false);
   const [deleteOpen, setDeleteOpen] = useState(false);
-  const [id, setId] = useState('');
+  const [id, setId] = useState(null);
+  const [selectedData, setSelectedData] = useState(null);
   const { value: businessId } = usePersistentState('businessId');
   const {
     data: tableBody,
     error,
     isLoading
   } = useFetch(getAddress, { idSelected: null });
+
 
   const tableHeader = [
     { id: 1, name: 'عنوان', align: 'text-right' },
@@ -38,10 +40,12 @@ export default function Page() {
   const handleEdit = (id) => {
     setEditOpen(true);
     setId(id);
+    setSelectedData(tableBody.filter(({ id: itemId }) => itemId === id)[0]);
   };
-  const handleDelete = (id) => {
-    setDeleteOpen(true);
-    setId(id);
+  const handleDelete = async (id) => {
+    await handleAddress({
+      selectedID: id
+    });
   };
 
   const headerActions = [
@@ -61,14 +65,17 @@ export default function Page() {
           tableBody={tableBody}
           tableHeader={tableHeader}
           handleEdit={handleEdit}
-          handleDelete={handleDelete}
+          handleDelete={(id) => {
+            setDeleteOpen(true);
+            setId(id);
+          }}
         />
       </Suspense>
       <Suspense fallback={<div>Loading modal...</div>}>
-        <RegisterAddressModal open={editOpen} setOpen={setEditOpen} id={id} />
+        <RegisterAddressModal prevData={selectedData} open={editOpen} setOpen={setEditOpen} id={id} />
       </Suspense>
       <Suspense fallback={<div>Loading modal...</div>}>
-        <DeleteModal open={deleteOpen} setOpen={setDeleteOpen} title="آدرس" />
+        <DeleteModal open={deleteOpen} setOpen={setDeleteOpen} title="آدرس" onConfirm={handleDelete} />
       </Suspense>
     </Container>
   );

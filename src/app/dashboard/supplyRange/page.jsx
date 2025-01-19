@@ -8,11 +8,11 @@ import { useRouter } from 'next/navigation';
 import { Suspense, lazy, useState } from 'react';
 
 // Lazy import components
-const RegisterAddressModal = lazy(
-  () => import('@/components/pages/addresses/RegisterAddressModal')
+const AddressModal = lazy(
+  () => import('@/components/pages/addresses/AddressModal')
 );
 const SupplyRangeTable = lazy(
-  () => import('@/components/pages/supplyRange/supplyRangeTable')
+  () => import('@/components/pages/supplyRange/SupplyRangeTable')
 );
 const DeleteModal = lazy(() => import('@/components/base/modal/DeleteModal'));
 
@@ -67,7 +67,7 @@ export default function Page() {
         <SupplyRangeTable tableBody={tableBody} tableHeader={tableHeader} />
       </Suspense>
       <Suspense fallback={<div>Loading modal...</div>}>
-        <RegisterAddressModal open={open} setOpen={handleEdit} />
+        <AddressModal open={open} setOpen={handleEdit} />
       </Suspense>
       <Suspense fallback={<div>Loading delete modal...</div>}>
         <DeleteModal open={deleteOpen} setOpen={handleDelete} />

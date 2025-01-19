@@ -7,7 +7,7 @@ export default function RootLayout({ children }) {
   return (
     <AuthProvider>
       <html className="h-full bg-white">
-        <body className="h-full bg-white">{children}</body>
+        <body className="h-full bg-white overflow-scroll">{children}</body>
       </html>
     </AuthProvider>
   );
