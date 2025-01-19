@@ -4,7 +4,7 @@ import Modal from '@/components/base/modal/Modal';
 
 const RegisterSupplyRangeModal = ({ open, setOpen }) => {
   return (
-    <Modal open={open} setOpen={setOpen} title="ثبت آدرس">
+    <Modal open={open} setOpen={setOpen} title="ثبت محل عرضه">
       <div className="flex flex-col w-full gap-4">
         <InputTypeBase type="1" label="عنوان" required />
         <MultiSelectGeoFilter label="موقعیت" required />

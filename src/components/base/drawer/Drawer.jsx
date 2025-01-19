@@ -3,18 +3,19 @@
 import { Dialog, DialogPanel, DialogTitle } from '@headlessui/react';
 import { HiOutlineX } from 'react-icons/hi';
 
-import { useState } from 'react';
-
-export default function Drawer({ title, open, handleOpen, children }) {
+export default function Drawer({ title, open, handleClose, children }) {
   return (
-    <Dialog open={open} onClose={handleOpen} className="relative z-10">
-      <div className="fixed inset-0" />
+    <Dialog open={open} onClose={handleClose} className="relative z-10 md:hidden">
+      {/* Backdrop */}
+      <div className="fixed inset-0 bg-black bg-opacity-50" />
       <div className="fixed inset-0 overflow-hidden">
         <div className="absolute inset-0 overflow-hidden">
-          <div className="pointer-events-none fixed inset-y-auto ease-in-out md:bottom-0 bottom-20 flex max-w-full">
+          <div
+            className="pointer-events-none fixed inset-y-auto ease-in-out md:hidden bottom-20 flex max-w-full"
+          >
             <DialogPanel
               transition
-              className="pointer-events-auto w-screen max-w-md transform transition duration-500 ease-in-out data-[closed]:translate-y-30 sm:duration-700"
+              className="pointer-events-auto w-screen transform transition duration-500 ease-in-out data-[closed]:translate-y-30 sm:duration-700"
             >
               <div className="flex h-full flex-col divide-y divide-gray-200 bg-white shadow-xl rounded-lg">
                 <div className="flex min-h-0 flex-1 flex-col overflow-y-scroll py-6">
@@ -26,7 +27,7 @@ export default function Drawer({ title, open, handleOpen, children }) {
                       <div className="ml-3 flex h-7 items-center">
                         <button
                           type="button"
-                          onClick={() => setOpen(false)}
+                          onClick={handleClose}
                           className="relative rounded-md bg-white text-gray-400 hover:text-gray-500 focus:outline-none focus:ring-2 focus:ring-indigo-500"
                         >
                           <span className="absolute -inset-2.5" />
@@ -39,14 +40,6 @@ export default function Drawer({ title, open, handleOpen, children }) {
                   <div className="relative mt-6 flex-1 px-4 sm:px-6">
                     {children}
                   </div>
-                </div>
-                <div className="flex flex-shrink-0 justify-end px-4 py-4">
-                  <button
-                    type="submit"
-                    className="ml-4 inline-flex justify-center rounded-md bg-indigo-600 w-full py-2 text-sm font-semibold text-white shadow-sm hover:bg-indigo-500 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-500"
-                  >
-                    Save
-                  </button>
                 </div>
               </div>
             </DialogPanel>
