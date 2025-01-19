@@ -36,6 +36,11 @@ const ProductList = ({ productsFilter, isFilterOpen, filters, setFilterProductDi
     };
   }, []);
 
+  const DropdownOpenHandler = () => {
+    if (window.innerWidth < 1024) {
+      setIsDropdownOpen((prev) => !prev)
+    }
+  }
 
 
   return (
@@ -45,7 +50,7 @@ const ProductList = ({ productsFilter, isFilterOpen, filters, setFilterProductDi
           <div className="w-full flex text-sm items-center gap-3">
             <PiSortAscending
               className="text-gray-600 cursor-pointer h-7 w-7 lg:h-5 lg:w-5"
-              onClick={() => setIsDropdownOpen((prev) => !prev)}
+              onClick={DropdownOpenHandler}
             />
             <span className="text-gray-600 font-bold text-xs hidden lg:block">
               مرتب سازی:

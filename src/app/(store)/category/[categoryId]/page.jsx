@@ -57,7 +57,7 @@ export default function Products() {
           </div>
           <section aria-labelledby="products-heading" className="md:pt-6 pt-1">
             <div className="flex flex-row gap-4">
-              <div className={`hidden lg:block w-56`}>
+              <div className={`hidden lg:block w-64`}>
                 <FiltersComponent />
                 {/* {isFilterOpen && (
                   <FilterProductSection
@@ -68,7 +68,8 @@ export default function Products() {
                         [key]: value
                       }))
                     }
-                    filters={filters}
+                    filters={filter
+                    s}
                   />
                 )} */}
               </div>
