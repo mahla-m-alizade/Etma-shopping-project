@@ -8,14 +8,14 @@ const ProductItem = ({ id, name, price, mainPhoto, discount }) => {
 
   return (
     <Link href={`/category/product/${id}`}>
-      <div className="group w-full sm:h-80 border-b border-r border-gray-200 p-2 relative flex flex-col items-center hover:shadow-xl">
+      <div className="group w-full sm:h-80 border-b border-r border-gray-200 p-4 sm:p-2 relative flex flex-row sm:flex-col items-center hover:shadow-xl">
         {/* {discount > "0" && (
           <div className="text-red-500 font-bold absolute top-2 right-2">
             <h1 className="text-xs">فروش ویژه</h1>
           </div>
         )} */}
 
-        <div className="aspect-w-1 aspect-h-1 w-24 h-24 overflow-hidden rounded-sm md:w-32 md:h-32">
+        <div className="aspect-w-1 aspect-h-1 w-28 h-28 overflow-hidden rounded-sm md:w-32 md:h-32">
           <Image
             src={mainPhoto}
             alt={name}
@@ -24,7 +24,7 @@ const ProductItem = ({ id, name, price, mainPhoto, discount }) => {
             className="object-cover object-center w-full h-full"
           />
         </div>
-        <div className="w-full flex flex-col justify-between ">
+        <div className="w-full flex flex-col justify-between gap-y-4">
           <div className="mt-4 text-right w-full min-h-[40px] flex items-center">
             <h3 className="text-xs sm:text-sm sm:font-light text-gray-600 line-clamp-2">
               {textShortener(name, 65)}

@@ -9,6 +9,7 @@ import { useEffect, useRef, useState } from 'react';
 import ProductItem from './ProductItem';
 import { FaFilter } from 'react-icons/fa';
 import { PiSortAscending } from "react-icons/pi";
+import BoxLoader from '@/components/base/loaders/BoxLoader';
 
 
 
@@ -82,10 +83,13 @@ const ProductList = ({ productsFilter, isFilterOpen, filters, setFilterProductDi
           </div>
           <div>
             <div className="w-full flex justify-between gap-2 ">
-              <div className="flex gap-1 items-center text-gray-500 text-xs">
-                <span className="text-xs">{productList?.length}</span>
-                <span className="text-xs">کالا</span>
-              </div>
+              {
+                loading ? <BoxLoader size='smTitle' /> :
+                  <div className="flex gap-1 items-center text-gray-500 text-xs">
+                    <span className="text-xs">{productList?.length}</span>
+                    <span className="text-xs">کالا</span>
+                  </div>
+              }
               <div className="flex items-right lg:hidden">
                 <button
                   type="button"

@@ -2,6 +2,7 @@
 import { getFilters } from '@/api/apis';
 import FilterProductDialog from '@/components/base/filters/FilterProductDialog';
 import FilterProductSection from '@/components/base/filters/FilterProductSection';
+import BoxLoader from '@/components/base/loaders/BoxLoader';
 import FiltersComponent from '@/components/pages/product-list/FiltersComponent';
 import ProductList from '@/components/pages/products/ProductList';
 import useFetch from '@/hooks/useFetch';
@@ -9,8 +10,10 @@ import { useEffect, useState } from 'react';
 import { FaFilter } from 'react-icons/fa';
 
 export default function Products() {
+
+
   const [isFilterOpen, setFilterProductDialogOpen] = useState(true);
-  const { data: filters } = useFetch(getFilters);
+  const { data: filters, loading } = useFetch(getFilters);
   const [productsFilter, setProductsFilter] = useState({
     selectedItems: [],
     minPrice: null,
@@ -46,6 +49,7 @@ export default function Products() {
     };
   }, []);
 
+
   return (
     <div className='w-full'>
       <div className="flex flex-col justify-center mx-4 md:mx-6">
@@ -58,7 +62,10 @@ export default function Products() {
           <section aria-labelledby="products-heading" className="md:pt-6 pt-1">
             <div className="flex flex-row gap-4">
               <div className={`hidden lg:block w-64`}>
-                <FiltersComponent />
+                {
+                  loading ? <BoxLoader size='filterList' /> : <FiltersComponent />
+                }
+
                 {/* {isFilterOpen && (
                   <FilterProductSection
                     productsFilter={productsFilter}
