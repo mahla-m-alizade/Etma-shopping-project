@@ -271,6 +271,15 @@ textarea:focus {
   width: 4px;
 }
 
+.otp-container {
+  direction: ltr; /* Ensures inputs align left-to-right */
+}
+
+.otp-input {
+  direction: ltr !important; /* Forces left-to-right for inputs */
+  text-align: center; /* Centers the text inside inputs */
+}
+
 @media (prefers-color-scheme: dark) {
   :root {
     --foreground-rgb: 255, 255, 255;
@@ -305,4 +314,8 @@ textarea:focus {
     opacity: 1;
     z-index: 5;
   }
+}
+
+#otp-container {
+  direction: rtl !important;
 }
