@@ -22,17 +22,17 @@ import {
   getFiltersUrl,
   getGeoUrl,
   getGroupsUrl,
-  getProductPricingUrl,
-  getProductSupplyRangeUrl,
+  getPricingUrl,
   getProductsUrl,
   getProductUrl,
   getSupplyRangeUrl,
   handleAddressUrl,
   handleFormUrl,
-  handleProductPricingUrl,
-  handleProductSendingMethodUrl,
+  handlePricingUrl,
   handleProductUrl,
-  handleSendMessageUrl
+  handleSendingMethodUrl,
+  handleSendMessageUrl,
+  handleSupplyRangeUrl
 } from './urls';
 
 const AppToken = 'FC7501D5-23CC-4BC7-BB6B-93F3A00076D0';
@@ -212,7 +212,7 @@ export const handleProduct = async (data = {}) => {
 
 export const getProductPricing = async () => {
   const { result } = await post(
-    `${process.env.NEXT_PUBLIC_API_URL}${getProductPricingUrl}`,
+    `${process.env.NEXT_PUBLIC_API_URL}${getPricingUrl}`,
     {
       ...commonKeys,
       IsDeleted: 0,
@@ -228,7 +228,7 @@ export const getProductPricing = async () => {
 
 export const handleProductPricing = async () => {
   const result = await post(
-    `${process.env.NEXT_PUBLIC_API_URL}${handleProductPricingUrl}`,
+    `${process.env.NEXT_PUBLIC_API_URL}${handlePricingUrl}`,
     {
       ...commonKeys,
       Actcode: 1,
@@ -254,7 +254,7 @@ export const handleProductSendingMethod = async ({
   formData
 }) => {
   const { result } = await post(
-    `${process.env.NEXT_PUBLIC_API_URL}${handleProductSendingMethodUrl}`,
+    `${process.env.NEXT_PUBLIC_API_URL}${handleSendingMethodUrl}`,
     {
       ...commonKeys,
       BusinessID: businessId,
@@ -287,32 +287,30 @@ export const getSupplyRange = async ({ idSelected }) => {
     { Authorization: `${process.env.NEXT_PUBLIC_API_AUTH_TOKEN}` }
   );
   return getSupplyRangeBff(result);
-};
+}
 
-export const handleProductSupplyRange = async ({
-  isDeleted,
-  idSelected,
+export const handleSupplyRange = async ({
   name,
-  provincesArray,
-  cityArray,
-  placeArray
+  provincesIds,
+  cityIds,
+  placeIds,
+  id,
+  isDeleted
 }) => {
   const { result } = await post(
-    `${process.env.NEXT_PUBLIC_API_URL}${getProductSupplyRangeUrl}`,
+    `${process.env.NEXT_PUBLIC_API_URL}${handleSupplyRangeUrl}`,
     {
       ...commonKeys,
       Name: name,
-      ProvinesArray: provincesArray,
-      CityArray: cityArray,
-      PlaceArray: placeArray,
-      IsDeleted: isDeleted,
-      IdSelected: idSelected
+      CountryArray: [1],
+      ProvinesArray: provincesIds,
+      CityArray: cityIds,
+      PlaceArray: placeIds,
+      isDeleted,
+      IdSelected: id
     },
     {
-      headers: {
-        'Content-Type': 'application/json',
-        Authorization: `${process.env.NEXT_PUBLIC_API_AUTH_TOKEN}`
-      }
+      Authorization: `${process.env.NEXT_PUBLIC_API_AUTH_TOKEN}`
     }
   );
   return result;

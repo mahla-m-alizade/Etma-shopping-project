@@ -3,6 +3,12 @@ import { useEffect, useState } from 'react';
 
 const MultiSelectGeoFilter = ({
   label,
+  cityIds,
+  provincesIds,
+  placeIds,
+  handleCityIds,
+  handleProvincesIds,
+  handlePlaceIds,
   required,
   error,
   mainTitle = 'مرتب بر اساس'
@@ -13,6 +19,7 @@ const MultiSelectGeoFilter = ({
   const [cities, setCities] = useState([]);
   const [places, setPlaces] = useState([]);
   const [cityId, setCityId] = useState(null);
+  const [provincesId, setProvincesId] = useState(null);
   const [placeId, setPlaceId] = useState(null);
 
   useEffect(() => {
@@ -59,14 +66,12 @@ const MultiSelectGeoFilter = ({
     }
   }, [cityId, search]);
 
-  const toggleItem = (setState, list, id) => {
-    setState((prev) => {
-      if (prev.includes(id)) {
-        return prev.filter((item) => item !== id);
-      } else {
-        return [...prev, id];
-      }
-    });
+  const toggleItem = (handleFunction, list, id) => {
+    if (list.includes(id)) {
+      handleFunction(list.filter((item) => item !== id));
+    } else {
+      handleFunction([...list, id]);
+    }
   };
 
   const fuzzySearch = (searchItems = [], searchValue = '', enabled, id) => {
@@ -127,10 +132,10 @@ const MultiSelectGeoFilter = ({
                         setPlaceId(null);
                         setSearch('');
                         toggleItem(
-                          setProvincesIds,
+                          handleProvincesIds,
                           provincesIds,
                           provinceIdItem
-                        )
+                        );
                       }}
                       className="w-4 h-4 bg-gray-100 border-gray-300 rounded"
                     />
@@ -167,7 +172,7 @@ const MultiSelectGeoFilter = ({
                               onChange={(e) => {
                                 setPlaceId(null);
                                 setSearch('');
-                                toggleItem(setCityIds, cityIds, cityIdItem)
+                                toggleItem(handleCityIds, cityIds, cityIdItem);
                               }}
                               className="w-4 h-4 bg-gray-100 border-gray-300 rounded"
                             />
@@ -204,7 +209,7 @@ const MultiSelectGeoFilter = ({
                                         checked={placeIds.includes(placeIdItem)}
                                         onChange={() =>
                                           toggleItem(
-                                            setPlaceIds,
+                                            handlePlaceIds,
                                             placeIds,
                                             placeIdItem
                                           )

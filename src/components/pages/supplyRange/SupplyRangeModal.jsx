@@ -1,6 +1,5 @@
-import { handleAddress } from '@/api/apis';
+import { handleSupplyRange } from '@/api/apis';
 import MultiSelectGeoFilter from '@/components/base/filters/MultiSelectGeoFilter';
-import SingleSelectGeoFilter from '@/components/base/filters/SingleSelectGeoFilter';
 import TextInput from '@/components/base/input/TextInput';
 import ButtonLoader from '@/components/base/loaders/ButtonLoader';
 import Modal from '@/components/base/modal/Modal';
@@ -9,7 +8,6 @@ import { useEffect, useState } from 'react';
 const SupplyRangeModal = ({ prevData, open, setOpen, id, refetch }) => {
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
-  // const [provincesIds, setProvincesIds] = useState([]);
   // const [cityIds, setCityIds] = useState([]);
   // const [placeIds, setPlaceIds] = useState([]);
   // const [provincesId, setProvincesId] = useState(null);
@@ -30,34 +28,26 @@ const SupplyRangeModal = ({ prevData, open, setOpen, id, refetch }) => {
   //                           "accountToken": "FC7501D5-23CC-4BC7-BB6B-93F3A00076D0"
   // }
   const [data, setData] = useState({
-    name: [],
-    countryArray: [1],
-    provinceArray: [],
-    cityArray: [],
-    placeArray: []
+    name: '',
+    provincesIds: [],
+    cityIds: [],
+    placeIds: []
   });
-
 
   useEffect(() => {
     if (prevData) {
       setData({
-        name: prevData?.title,
-        provincesId: prevData?.provinceId,
-        cityId: prevData?.cityId,
-        placeId: prevData?.placeId,
-        address: prevData?.address,
-        additionalAddress: prevData?.additionalAddress,
-        zipCode: prevData?.zipCode
+        name: prevData?.name,
+        provincesIds: prevData?.provinceArray,
+        cityIds: prevData?.cityArray,
+        placeIds: prevData?.placeArray
       })
     } else {
       setData({
         name: '',
-        provincesId: '',
-        cityId: '',
-        placeId: '',
-        address: '',
-        additionalAddress: '',
-        zipCode: ''
+        provincesIds: [],
+        cityIds: [],
+        placeIds: []
       })
     }
   }, [prevData])
@@ -72,18 +62,21 @@ const SupplyRangeModal = ({ prevData, open, setOpen, id, refetch }) => {
 
   const handleSubmit = async () => {
     setLoading(true);
-    const res = await handleAddress({
-      title: data.name,
-      countryArray: [1],
-      provinceId: data.provincesId,
-      cityId: data.cityId,
-      placeId: data.placeId,
-      address: data.address,
-      additionalAddress: data.additionalAddress,
-      zipCode: data.zipCode,
-      id
-    });
-    if (res[0].Status === 1) {
+    if (!data.provincesIds) {
+      setError('یک استان انتخاب کنید.');
+      return;
+    } 0
+    if (!data.cityIds) {
+      setError('یک شهر انتخاب کنید.');
+      return;
+    }
+    if (!data.placeIds) {
+      setError('یک محله انتخاب کنید.');
+      return;
+    }
+    const res = await handleSupplyRange({ ...data, id });
+    console.log(res)
+    if (res[0]?.Status === 1) {
       setOpen(false);
       refetch();
       setLoading(false)
@@ -91,7 +84,7 @@ const SupplyRangeModal = ({ prevData, open, setOpen, id, refetch }) => {
   };
 
   return (
-    <Modal open={open} setOpen={setOpen} title="ثبت آدرس">
+    <Modal open={open} setOpen={setOpen} title={`${id ? 'ثبت' : 'ویرایش'} محدوده عرضه`}>
       <div className="flex flex-col w-full gap-4">
         <TextInput
           label="نام"
@@ -101,12 +94,13 @@ const SupplyRangeModal = ({ prevData, open, setOpen, id, refetch }) => {
         />
         <MultiSelectGeoFilter
           label="موقعیت"
-          provincesId={data.provincesId}
-          cityId={data.cityId}
-          placeId={data.placeId}
-          handleProvincesId={(id) => handleChange('provincesId', id)}
-          handleCityId={(id) => handleChange('cityId', id)}
-          handlePlaceId={(id) => handleChange('placeId', id)}
+          cityIds={data.cityIds}
+          provincesIds={data.provincesIds}
+          placeIds={data.placeIds}
+          handleCityIds={(ids) => handleChange('cityIds', ids)}
+          handleProvincesIds={(ids) => handleChange('provincesIds', ids)}
+          handlePlaceIds={(ids) => handleChange('placeIds', ids)}
+          error={error}
           required
         />
         <div className={`mt-8 sm:mt-6 w-full`}>
@@ -116,7 +110,7 @@ const SupplyRangeModal = ({ prevData, open, setOpen, id, refetch }) => {
             className="inline-flex w-full justify-center rounded-md bg-primary text-sm font-semibold text-white shadow-sm hover:bg-primary"
           >
             {
-              loading ? <ButtonLoader /> : 'ثبت آدرس'
+              loading ? <ButtonLoader /> : `${id ? 'ثبت' : 'ویرایش'}`
             }
           </button>
         </div>
