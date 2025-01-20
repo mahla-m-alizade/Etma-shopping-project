@@ -1,27 +1,20 @@
 const Stepper = ({ stepperConfig, step: activeStep }) => {
   return (
-    <div className="relative flex items-center justify-between w-full min-h-28">
-      {stepperConfig.map(({ title, step, icon }) => (
-        <div key={title}>
-          <div className="absolute left-0 top-2/4 h-0.5 w-full -translate-y-2/4 bg-primary"></div>
-          <div
-            className={`absolute left-0 top-2/4 h-0.5 w-full -translate-y-2/4 transition-all duration-500 ${step < activeStep + 1 ? 'bg-primary' : 'bg-gray-400'}`}
-          ></div>
-          <div
-            className={`relative z-10 grid w-10 h-10 font-bold text-white transition-all duration-300 rounded-full place-items-center  ${step < activeStep + 1 ? 'bg-primary' : 'bg-gray-400'}`}
-          >
-            {icon}
-            <div className="absolute -bottom-[2rem] w-max text-center">
-              <h6
-                className={`block text-base antialiased font-semibold leading-relaxed tracking-normal  ${step < activeStep + 1 ? 'text-primary' : 'text-gray-400'}`}
-              >
-                {title}
-              </h6>
+    <ol className="space-y-4 w-72">
+      {stepperConfig.map(({ title, step, icon }, index) => (
+        <li>
+          <div className="w-full p-4 text-green-700 border border-green-300 rounded-lg bg-green-50 dark:bg-gray-800 dark:border-green-800 dark:text-green-400" role="alert">
+            <div className="flex items-center justify-between">
+              <span className="sr-only">User info</span>
+              <h3 className="font-medium">{`${index}${title}`}</h3>
+              <svg className="w-4 h-4" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 16 12">
+                <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M1 5.917 5.724 10.5 15 1.5" />
+              </svg>
             </div>
           </div>
-        </div>
+        </li>
       ))}
-    </div>
+    </ol>
   );
 };
 
