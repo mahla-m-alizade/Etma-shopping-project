@@ -99,9 +99,9 @@ const MultiSelectGeoFilter = ({
           className="text-sm font-semibold text-gray-900 flex flex-row gap-1"
         >
           <span>{label}</span>
-          <span className="text-primary">{required && '*'}</span>
+          <span className="text-red-600">{required && '*'}</span>
         </label>
-        <p className="text-primary text-xs">{error}</p>
+        <p className="text-red= text-xs">{error}</p>
       </div>
       <div className="pt-2 p-2 rounded-md border border-gray-300">
         <div className="flex flex-row w-full rounded-md border-gray-300 border-2">

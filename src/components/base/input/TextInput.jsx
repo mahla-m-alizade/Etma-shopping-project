@@ -8,9 +8,9 @@ const TextInput = ({ label, required, error, value, onChange, className }) => {
           className="text-sm font-semibold flex flex-row gap-1"
         >
           <span>{label}</span>
-          <span className="text-primary">{required && '*'}</span>
+          <span className="text-red-600">{required && '*'}</span>
         </label>
-        <p className="text-primary text-xs">{error}</p>
+        <p className="text-red-600 text-xs">{error}</p>
       </div>
       <input
         className="bg-gray-50 text-gray-900 w-full rounded-md border-2 active:border-gray-300 hover:border-gray-300"

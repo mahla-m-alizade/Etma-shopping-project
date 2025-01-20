@@ -3,7 +3,7 @@ import FromCreator from '@/components/base/form/FromCreator';
 import useFetch from '@/hooks/useFetch';
 import { forwardRef, useImperativeHandle, useState } from 'react';
 
-const FeatureProductStep = forwardRef(
+const FeatureStep = forwardRef(
   ({ handleLoading, productId, businessID: businessId, handleStep }, ref) => {
     const [error, setError] = useState('');
     const { data: filters } = useFetch(getFilters, {
@@ -88,4 +88,4 @@ const FeatureProductStep = forwardRef(
   }
 );
 
-export default FeatureProductStep;
+export default FeatureStep;

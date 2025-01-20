@@ -1,19 +1,22 @@
 import { getSupplyRange } from '@/api/apis';
 import DeliveryCard from '@/components/base/card/DeliveryCard';
-import ProductDeliveringModal from '@/components/pages/addProduct/deliveringStep/ProductDeliveringModal';
+import DeliveringModal from '@/components/pages/addProduct/deliveringStep/DeliveringModal';
 import useFetch from '@/hooks/useFetch';
 import { Button, Spinner } from '@material-tailwind/react';
 import { forwardRef, useImperativeHandle, useState } from 'react';
 
-const ProductDeliveringStep = forwardRef(
-  ({ handleLoading, productId, categoryID, businessId, handleStep }, ref) => {
+const DeliveringStep = forwardRef(
+  ({ handleLoading, productId, businessId, handleStep }, ref) => {
     const [open, setOpen] = useState(false);
-    const [deliveryId, setDeliveryId] = useState(null);
+    const [id, setId] = useState(null);
     const {
       data: ProductDelivering,
       loading,
       refetch
-    } = useFetch(getSupplyRange);
+    } = useFetch(getSupplyRange, {
+      productId,
+      businessId
+    });
 
     const handleProductDelivery = async () => {
       refetch();
@@ -25,10 +28,6 @@ const ProductDeliveringStep = forwardRef(
         handleLoading(true);
       }
     }));
-
-    const handleOpen = (value) => {
-      setOpen(value);
-    };
 
     const handleRefetch = () => {
       handleOpen(false);
@@ -64,8 +63,8 @@ const ProductDeliveringStep = forwardRef(
                       name={Name}
                       Name={ID}
                       key={index}
-                      handleOpen={() => handleOpen(true)}
-                      handleDeliveryId={() => setDeliveryId(ID)}
+                      handleOpen={() => setOpen(true)}
+                      handleDeliveryId={() => setId(ID)}
                     />
                   ))}
                 </div>
@@ -89,20 +88,18 @@ const ProductDeliveringStep = forwardRef(
             </div>
           </div>
         )}
-        <ProductDeliveringModal
+        <DeliveringModal
+          id={id}
           open={open}
-          handleRefetch={handleRefetch}
+          setOpen={setOpen}
           productId={productId}
           businessId={businessId}
-          categoryID={categoryID}
-          productDelivering={
-            ProductDelivering?.filter(({ ID }) => ID === deliveryId)[0]
-          }
-          handleOpen={(value) => handleOpen(value)}
+          prevData={ProductDelivering?.filter(({ ID }) => ID === id)[0]}
+          refetch={refetch}
         />
       </>
     );
   }
 );
 
-export default ProductDeliveringStep;
+export default DeliveringStep;

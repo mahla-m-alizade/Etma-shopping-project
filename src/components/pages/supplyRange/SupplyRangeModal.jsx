@@ -62,24 +62,26 @@ const SupplyRangeModal = ({ prevData, open, setOpen, id, refetch }) => {
 
   const handleSubmit = async () => {
     setLoading(true);
-    if (!data.provincesIds) {
-      setError('یک استان انتخاب کنید.');
+    console.log(data)
+    if (data.provincesIds) {
+      setError('حداقل یک استان انتخاب کنید.');
       return;
     } 0
-    if (!data.cityIds) {
-      setError('یک شهر انتخاب کنید.');
+    if (data.cityIds) {
+      setError('حداقل یک شهر انتخاب کنید.');
       return;
     }
-    if (!data.placeIds) {
-      setError('یک محله انتخاب کنید.');
+    if (data.placeIds) {
+      setError('حداقل یک محله انتخاب کنید.');
       return;
     }
-    const res = await handleSupplyRange({ ...data, id });
-    console.log(res)
-    if (res[0]?.Status === 1) {
-      setOpen(false);
-      refetch();
-      setLoading(false)
+    if (!data.provincesIds && !data.cityIds && !data.placeIds) {
+      const res = await handleSupplyRange({ ...data, id });
+      if (res[0]?.Status === 1) {
+        setOpen(false);
+        refetch();
+        setLoading(false)
+      }
     }
   };
 

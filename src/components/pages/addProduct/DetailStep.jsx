@@ -9,7 +9,7 @@ import { useFormik } from 'formik';
 import { forwardRef, useEffect, useImperativeHandle } from 'react';
 import * as Yup from 'yup';
 
-const ProductDetailStep = forwardRef(
+const DetailStep = forwardRef(
   (
     { handleLoading, productId, handleProductId, handleBusinessId, handleStep },
     ref
@@ -136,4 +136,4 @@ const ProductDetailStep = forwardRef(
   }
 );
 
-export default ProductDetailStep;
+export default DetailStep;
