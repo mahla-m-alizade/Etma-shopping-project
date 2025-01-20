@@ -1,21 +1,40 @@
 import { handleAddress } from '@/api/apis';
+import MultiSelectGeoFilter from '@/components/base/filters/MultiSelectGeoFilter';
 import SingleSelectGeoFilter from '@/components/base/filters/SingleSelectGeoFilter';
 import TextInput from '@/components/base/input/TextInput';
 import ButtonLoader from '@/components/base/loaders/ButtonLoader';
 import Modal from '@/components/base/modal/Modal';
 import { useEffect, useState } from 'react';
 
-const AddressModal = ({ prevData, open, setOpen, id, refetch }) => {
+const SupplyRangeModal = ({ prevData, open, setOpen, id, refetch }) => {
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
+  // const [provincesIds, setProvincesIds] = useState([]);
+  // const [cityIds, setCityIds] = useState([]);
+  // const [placeIds, setPlaceIds] = useState([]);
+  // const [provincesId, setProvincesId] = useState(null);
+
+  // {
+  //   "id": 1,
+  //     "dateTime": "2024-11-30T14:05:33.68",
+  //       "name": "کل کشور",
+  //         "isDeleted": 0,
+  //           "countryArray": "[1]",
+  //             "countryArrayName": "ایران",
+  //               "provinceArray": "[0]",
+  //                 "provinceArrayName": "همه",
+  //                   "cityArray": "[0]",
+  //                     "cityArrayName": "همه",
+  //                       "placeArray": "[0]",
+  //                         "placeArrayName": "همه",
+  //                           "accountToken": "FC7501D5-23CC-4BC7-BB6B-93F3A00076D0"
+  // }
   const [data, setData] = useState({
-    name: '',
-    provincesId: '',
-    cityId: '',
-    placeId: '',
-    address: '',
-    additionalAddress: '',
-    zipCode: ''
+    name: [],
+    countryArray: [1],
+    provinceArray: [],
+    cityArray: [],
+    placeArray: []
   });
 
 
@@ -55,7 +74,7 @@ const AddressModal = ({ prevData, open, setOpen, id, refetch }) => {
     setLoading(true);
     const res = await handleAddress({
       title: data.name,
-      countryId: 1,
+      countryArray: [1],
       provinceId: data.provincesId,
       cityId: data.cityId,
       placeId: data.placeId,
@@ -80,7 +99,7 @@ const AddressModal = ({ prevData, open, setOpen, id, refetch }) => {
           onChange={(e) => handleChange('name', e.target.value)}
           required
         />
-        <SingleSelectGeoFilter
+        <MultiSelectGeoFilter
           label="موقعیت"
           provincesId={data.provincesId}
           cityId={data.cityId}
@@ -88,24 +107,6 @@ const AddressModal = ({ prevData, open, setOpen, id, refetch }) => {
           handleProvincesId={(id) => handleChange('provincesId', id)}
           handleCityId={(id) => handleChange('cityId', id)}
           handlePlaceId={(id) => handleChange('placeId', id)}
-          required
-        />
-        <TextInput
-          label="آدرس"
-          value={data.address}
-          onChange={(e) => handleChange('address', e.target.value)}
-          required
-        />
-        <TextInput
-          label="آدرس اضافی"
-          value={data.additionalAddress}
-          onChange={(e) => handleChange('additionalAddress', e.target.value)}
-          required
-        />
-        <TextInput
-          label="کد پستی"
-          value={data.zipCode}
-          onChange={(e) => handleChange('zipCode', e.target.value)}
           required
         />
         <div className={`mt-8 sm:mt-6 w-full`}>
@@ -124,4 +125,4 @@ const AddressModal = ({ prevData, open, setOpen, id, refetch }) => {
   );
 };
 
-export default AddressModal;
+export default SupplyRangeModal;

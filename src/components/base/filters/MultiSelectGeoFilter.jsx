@@ -12,10 +12,6 @@ const MultiSelectGeoFilter = ({
   const [provinces, setProvinces] = useState([]);
   const [cities, setCities] = useState([]);
   const [places, setPlaces] = useState([]);
-  const [provincesIds, setProvincesIds] = useState([]);
-  const [cityIds, setCityIds] = useState([]);
-  const [placeIds, setPlaceIds] = useState([]);
-  const [provincesId, setProvincesId] = useState(null);
   const [cityId, setCityId] = useState(null);
   const [placeId, setPlaceId] = useState(null);
 

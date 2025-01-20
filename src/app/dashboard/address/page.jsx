@@ -18,7 +18,6 @@ export default function Page() {
   const [deleteOpen, setDeleteOpen] = useState(false);
   const [id, setId] = useState(null);
   const [selectedData, setSelectedData] = useState(null);
-  const { value: businessId } = usePersistentState('businessId');
   const {
     data: tableBody,
     error,
@@ -52,7 +51,6 @@ export default function Page() {
   const onDeleteConfirm = async () => {
     const res = await handleAddress({
       ...selectedData,
-      countryID: 1,
       selectedID: id,
       isDeleted: 1
     });

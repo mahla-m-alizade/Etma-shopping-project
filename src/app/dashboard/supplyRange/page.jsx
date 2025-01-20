@@ -1,6 +1,7 @@
 'use client';
 import { getSupplyRange, handleAddress } from '@/api/apis';
 import Container from '@/components/pages/layout/container/Container';
+import SupplyRangeModal from '@/components/pages/supplyRange/SupplyRangeModal';
 import SupplyRangeTable from '@/components/pages/supplyRange/supplyRangeTable';
 import useFetch from '@/hooks/useFetch';
 import { usePersistentState } from '@/hooks/usePersistentState';
@@ -19,14 +20,11 @@ export default function Page() {
   const [deleteOpen, setDeleteOpen] = useState(false);
   const [id, setId] = useState(null);
   const [selectedData, setSelectedData] = useState(null);
-  const { value: businessId } = usePersistentState('businessId');
   const {
     data: tableBody,
     error,
     refetch
   } = useFetch(getSupplyRange, { idSelected: null });
-
-  console.log({ tableBody })
 
 
   const tableHeader = [
@@ -53,7 +51,6 @@ export default function Page() {
   const onDeleteConfirm = async () => {
     const res = await handleAddress({
       ...selectedData,
-      countryID: 1,
       selectedID: id,
       isDeleted: 1
     });
@@ -88,7 +85,7 @@ export default function Page() {
         />
       </Suspense>
       <Suspense fallback={<div>Loading modal...</div>}>
-        <RegisterAddressModal prevData={selectedData} open={editOpen} setOpen={setEditOpen} id={id} refetch={refetch} />
+        <SupplyRangeModal prevData={selectedData} open={editOpen} setOpen={setEditOpen} id={id} refetch={refetch} />
       </Suspense>
       <Suspense fallback={<div>Loading modal...</div>}>
         <DeleteModal open={deleteOpen} setOpen={setDeleteOpen} title="آدرس" onConfirm={onDeleteConfirm} />
