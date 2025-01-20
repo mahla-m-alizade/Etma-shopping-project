@@ -1,4 +1,4 @@
-import { getProductSupplyRange } from '@/api/apis';
+import { getSupplyRange } from '@/api/apis';
 import DeliveryCard from '@/components/base/card/DeliveryCard';
 import ProductDeliveringModal from '@/components/pages/addProduct/deliveringStep/ProductDeliveringModal';
 import useFetch from '@/hooks/useFetch';
@@ -13,7 +13,7 @@ const ProductDeliveringStep = forwardRef(
       data: ProductDelivering,
       loading,
       refetch
-    } = useFetch(getProductSupplyRange);
+    } = useFetch(getSupplyRange);
 
     const handleProductDelivery = async () => {
       refetch();

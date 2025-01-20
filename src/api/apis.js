@@ -26,6 +26,7 @@ import {
   getProductSupplyRangeUrl,
   getProductsUrl,
   getProductUrl,
+  getSupplyRangeUrl,
   handleAddressUrl,
   handleFormUrl,
   handleProductPricingUrl,
@@ -276,9 +277,9 @@ export const handleProductSendingMethod = async ({
   return result;
 };
 
-export const getProductSupplyRange = async ({ idSelected }) => {
+export const getSupplyRange = async ({ idSelected }) => {
   const { result } = await post(
-    `${process.env.NEXT_PUBLIC_API_URL}${getProductSupplyRangeUrl}`,
+    `${process.env.NEXT_PUBLIC_API_URL}${getSupplyRangeUrl}`,
     {
       ...commonKeys,
       IdSelected: idSelected
@@ -348,15 +349,16 @@ export const getAddress = async ({ idSelected }) => {
 };
 
 export const handleAddress = async ({
-  name,
-  countryID,
-  provinceID,
-  cityID,
-  placeID,
+  title,
+  countryId,
+  provinceId,
+  cityId,
+  placeId,
   address,
   additionalAddress,
   zipCode,
-  id
+  id,
+  isDeleted
 }) => {
   const { result } = await post(
     `${process.env.NEXT_PUBLIC_API_URL}${handleAddressUrl}`,
@@ -364,15 +366,16 @@ export const handleAddress = async ({
       ...commonKeys,
       ProductID: null,
       IdSelected: null,
-      name,
-      countryID,
-      provinceID,
-      cityID,
-      placeID,
+      name: title,
+      countryID: countryId,
+      provinceID: provinceId,
+      cityID: cityId,
+      placeID: placeId,
       address,
       additionalAddress,
       zipCode,
-      id
+      idSelected: id,
+      isDeleted
     },
     {
       Authorization: `${process.env.NEXT_PUBLIC_API_AUTH_TOKEN}`

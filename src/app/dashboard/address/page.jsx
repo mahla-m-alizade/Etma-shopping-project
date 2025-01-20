@@ -22,7 +22,7 @@ export default function Page() {
   const {
     data: tableBody,
     error,
-    isLoading
+    refetch
   } = useFetch(getAddress, { idSelected: null });
 
 
@@ -42,17 +42,35 @@ export default function Page() {
     setId(id);
     setSelectedData(tableBody.filter(({ id: itemId }) => itemId === id)[0]);
   };
-  const handleDelete = async (id) => {
-    await handleAddress({
-      selectedID: id
+
+  const handleDelete = (id) => {
+    setId(id);
+    setSelectedData(tableBody.filter(({ id: itemId }) => itemId === id)[0]);
+    setDeleteOpen(true);
+  };
+
+  const onDeleteConfirm = async () => {
+    const res = await handleAddress({
+      ...selectedData,
+      countryID: 1,
+      selectedID: id,
+      isDeleted: 1
     });
+    if (res[0].Status === 1) {
+      refetch();
+      setDeleteOpen(false);
+    }
   };
 
   const headerActions = [
     <button
       key="add-address"
       className="bg-primary text-white px-3 py-2 shadow-lg"
-      onClick={() => setEditOpen(true)}
+      onClick={() => {
+        setId(null);
+        setEditOpen(true);
+        setSelectedData(null);
+      }}
     >
       آدرس جدید
     </button>
@@ -65,17 +83,14 @@ export default function Page() {
           tableBody={tableBody}
           tableHeader={tableHeader}
           handleEdit={handleEdit}
-          handleDelete={(id) => {
-            setDeleteOpen(true);
-            setId(id);
-          }}
+          handleDelete={handleDelete}
         />
       </Suspense>
       <Suspense fallback={<div>Loading modal...</div>}>
-        <RegisterAddressModal prevData={selectedData} open={editOpen} setOpen={setEditOpen} id={id} />
+        <RegisterAddressModal prevData={selectedData} open={editOpen} setOpen={setEditOpen} id={id} refetch={refetch} />
       </Suspense>
       <Suspense fallback={<div>Loading modal...</div>}>
-        <DeleteModal open={deleteOpen} setOpen={setDeleteOpen} title="آدرس" onConfirm={handleDelete} />
+        <DeleteModal open={deleteOpen} setOpen={setDeleteOpen} title="آدرس" onConfirm={onDeleteConfirm} />
       </Suspense>
     </Container>
   );

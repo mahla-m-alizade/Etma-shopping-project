@@ -1,76 +1,97 @@
 'use client';
-
-import { getProductSupplyRange } from '@/api/apis';
+import { getSupplyRange, handleAddress } from '@/api/apis';
 import Container from '@/components/pages/layout/container/Container';
+import SupplyRangeTable from '@/components/pages/supplyRange/supplyRangeTable';
 import useFetch from '@/hooks/useFetch';
 import { usePersistentState } from '@/hooks/usePersistentState';
-import { useRouter } from 'next/navigation';
 import { Suspense, lazy, useState } from 'react';
 
-// Lazy import components
-const AddressModal = lazy(
-  () => import('@/components/pages/addresses/AddressModal')
+const AddressTable = lazy(
+  () => import('@/components/pages/addresses/AddressTable')
 );
-const SupplyRangeTable = lazy(
-  () => import('@/components/pages/supplyRange/SupplyRangeTable')
+const RegisterAddressModal = lazy(
+  () => import('@/components/pages/addresses/AddressModal')
 );
 const DeleteModal = lazy(() => import('@/components/base/modal/DeleteModal'));
 
 export default function Page() {
-  const router = useRouter();
-  const [open, setOpen] = useState(false);
+  const [editOpen, setEditOpen] = useState(false);
   const [deleteOpen, setDeleteOpen] = useState(false);
+  const [id, setId] = useState(null);
+  const [selectedData, setSelectedData] = useState(null);
   const { value: businessId } = usePersistentState('businessId');
   const {
     data: tableBody,
     error,
-    isLoading
-  } = useFetch(getProductSupplyRange, { idSelected: null });
+    refetch
+  } = useFetch(getSupplyRange, { idSelected: null });
+
+  console.log({ tableBody })
+
 
   const tableHeader = [
     { id: 1, name: 'عنوان', align: 'text-right' },
-    { id: 2, name: 'کشور', align: 'text-center' },
-    { id: 3, name: 'استان', align: 'text-center' },
-    { id: 4, name: 'شهر', align: 'text-center' },
-    { id: 5, name: 'محله', align: 'text-center' },
-    { id: 6, name: 'عملیات', align: 'pl-8 text-left' }
+    { id: 2, name: 'کشور ها', align: 'text-center' },
+    { id: 3, name: 'استان ها', align: 'text-center' },
+    { id: 4, name: 'شهر ها', align: 'text-center' },
+    { id: 5, name: 'محله ها', align: 'text-center' },
+    { id: 8, name: 'عملیات', align: 'pl-8 text-left' }
   ];
+
+  const handleEdit = (id) => {
+    setEditOpen(true);
+    setId(id);
+    setSelectedData(tableBody.filter(({ id: itemId }) => itemId === id)[0]);
+  };
+
+  const handleDelete = (id) => {
+    setId(id);
+    setSelectedData(tableBody.filter(({ id: itemId }) => itemId === id)[0]);
+    setDeleteOpen(true);
+  };
+
+  const onDeleteConfirm = async () => {
+    const res = await handleAddress({
+      ...selectedData,
+      countryID: 1,
+      selectedID: id,
+      isDeleted: 1
+    });
+    if (res[0].Status === 1) {
+      refetch();
+      setDeleteOpen(false);
+    }
+  };
 
   const headerActions = [
     <button
-      key="add-product"
+      key="add-address"
       className="bg-primary text-white px-3 py-2 shadow-lg"
-      onClick={() => router.push('/dashboard/products/add-product')}
+      onClick={() => {
+        setId(null);
+        setEditOpen(true);
+        setSelectedData(null);
+      }}
     >
-      آدرس جدید
+      محدوده جدید
     </button>
   ];
-
-  if (isLoading) {
-    return <div>Loading...</div>; // Replace with a proper loader if needed
-  }
-
-  if (error) {
-    return <div>Error fetching supply ranges: {error.message}</div>; // Error handling
-  }
-
-  const handleEdit = (id) => {
-    setDeleteOpen(true);
-  };
-  const handleDelete = (id) => {
-    setDeleteOpen(true);
-  };
 
   return (
     <Container title="محدوده های عرضه" headerActions={headerActions}>
       <Suspense fallback={<div>Loading table...</div>}>
-        <SupplyRangeTable tableBody={tableBody} tableHeader={tableHeader} />
+        <SupplyRangeTable
+          tableBody={tableBody}
+          tableHeader={tableHeader}
+          handleEdit={handleEdit}
+          handleDelete={handleDelete}
+        />
       </Suspense>
       <Suspense fallback={<div>Loading modal...</div>}>
-        <AddressModal open={open} setOpen={handleEdit} />
+        <RegisterAddressModal prevData={selectedData} open={editOpen} setOpen={setEditOpen} id={id} refetch={refetch} />
       </Suspense>
-      <Suspense fallback={<div>Loading delete modal...</div>}>
-        <DeleteModal open={deleteOpen} setOpen={handleDelete} />
+      <Suspense fallback={<div>Loading modal...</div>}>
+        <DeleteModal open={deleteOpen} setOpen={setDeleteOpen} title="آدرس" onConfirm={onDeleteConfirm} />
       </Suspense>
     </Container>
   );

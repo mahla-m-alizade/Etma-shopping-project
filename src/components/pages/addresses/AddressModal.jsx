@@ -1,11 +1,13 @@
 import { handleAddress } from '@/api/apis';
 import SingleSelectGeoFilter from '@/components/base/filters/SingleSelectGeoFilter';
 import TextInput from '@/components/base/input/TextInput';
+import ButtonLoader from '@/components/base/loaders/ButtonLoader';
 import Modal from '@/components/base/modal/Modal';
 import { useEffect, useState } from 'react';
 
-const AddressModal = ({ prevData, open, setOpen, id }) => {
+const AddressModal = ({ prevData, open, setOpen, id, refetch }) => {
   const [error, setError] = useState('');
+  const [loading, setLoading] = useState(false);
   const [data, setData] = useState({
     name: '',
     provincesId: '',
@@ -28,6 +30,16 @@ const AddressModal = ({ prevData, open, setOpen, id }) => {
         additionalAddress: prevData?.additionalAddress,
         zipCode: prevData?.zipCode
       })
+    } else {
+      setData({
+        name: '',
+        provincesId: '',
+        cityId: '',
+        placeId: '',
+        address: '',
+        additionalAddress: '',
+        zipCode: ''
+      })
     }
   }, [prevData])
 
@@ -40,21 +52,27 @@ const AddressModal = ({ prevData, open, setOpen, id }) => {
   };
 
   const handleSubmit = async () => {
-    await handleAddress({
-      name: data.name,
-      countryID: 1,
-      provinceID: data.provincesId,
-      cityID: data.cityId,
-      placeID: data.placeId,
+    setLoading(true);
+    const res = await handleAddress({
+      title: data.name,
+      countryId: 1,
+      provinceId: data.provincesId,
+      cityId: data.cityId,
+      placeId: data.placeId,
       address: data.address,
       additionalAddress: data.additionalAddress,
       zipCode: data.zipCode,
-      selectedID: id
+      id
     });
+    if (res[0].Status === 1) {
+      setOpen(false);
+      refetch();
+      setLoading(false)
+    }
   };
 
   return (
-    <Modal open={open} setOpen={setOpen} title="ثبت آدرس">
+    <Modal open={open} setOpen={setOpen} title={`${id ? 'ویرایش' : 'ثبت'} آدرس`}>
       <div className="flex flex-col w-full gap-4">
         <TextInput
           label="نام"
@@ -96,7 +114,9 @@ const AddressModal = ({ prevData, open, setOpen, id }) => {
             onClick={handleSubmit}
             className="inline-flex w-full justify-center rounded-md bg-primary text-sm font-semibold text-white shadow-sm hover:bg-primary"
           >
-            ثبت آدرس
+            {
+              loading ? <ButtonLoader /> : 'ثبت آدرس'
+            }
           </button>
         </div>
       </div>

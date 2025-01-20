@@ -14,7 +14,8 @@ export default function DeleteModal({
   open,
   setOpen,
   onConfirm,
-  onCancel
+  onCancel,
+  loading
 }) {
   return (
     <Dialog open={open} onClose={setOpen} className="relative z-50">
@@ -60,7 +61,7 @@ export default function DeleteModal({
                 onClick={onConfirm}
                 className="inline-flex w-full justify-center rounded-md bg-red-600 py-2 text-sm font-semibold text-white shadow-sm hover:bg-red-500 sm:w-auto px-4"
               >
-                حذف
+                {loading ? <ButtonLoader /> : 'حذف'}
               </button>
               <button
                 type="button"

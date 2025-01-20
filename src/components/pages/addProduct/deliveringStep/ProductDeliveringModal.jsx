@@ -1,4 +1,4 @@
-import { getProductSupplyRange, handleProductSupplyRange } from '@/api/apis';
+import { getSupplyRange, handleProductSupplyRange } from '@/api/apis';
 import InputTypeBase from '@/components/base/input/InputTypeBase';
 import {
   Button,
@@ -46,7 +46,7 @@ const ProductDelivering = ({
     onSubmit: async (values, { setSubmitting, setFieldError }) => {
       setLoading(true);
       try {
-        const res = await getProductSupplyRange({
+        const res = await getSupplyRange({
           ...values,
           IsDeleted: 0
         });
