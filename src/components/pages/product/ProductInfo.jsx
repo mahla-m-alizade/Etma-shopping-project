@@ -3,7 +3,7 @@ import ProductStatus from './ProductStatus';
 const ProductInfo = ({ name, id, isAvailable }) => {
   return (
     <div className="gap-4  sm:justify-start text-base">
-      <h1 className=" text-gray-800 text-center text-sm md:text-base md:text-right">
+      <h1 className=" text-gray-800 text-right sm:text-center text-sm md:text-base md:text-right">
         {name}
       </h1>
       <hr className="mt-4" />

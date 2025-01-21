@@ -1,8 +1,9 @@
 import ProductSlider from './ProductSlider';
 
-const ProductRelated = ({ product }) => {
+const ProductRelatedDesktop = ({ product }) => {
+
   return (
-    <div>
+    <div className='hidden sm:block'>
       {product?.groupDetail?.map(({ ProductGroup, Name, ID }) => (
         <ProductSlider title={Name} key={ID} productGroup={ProductGroup} />
       ))}
@@ -10,4 +11,4 @@ const ProductRelated = ({ product }) => {
   );
 };
 
-export default ProductRelated;
+export default ProductRelatedDesktop;

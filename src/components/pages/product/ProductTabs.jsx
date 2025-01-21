@@ -17,15 +17,15 @@ const ProductTabs = ({
   const tabs = ['مشخصات', 'نقد و بررسی', ' توضیحات تکمیلی '];
 
   return (
-    <div className="text-sm font-medium text-center mb-6">
+    <div className="w-full text-xs font-medium text-center mb-6">
       {loading ? (
         <BoxLoader size="text" />
       ) : (
-        <ul className="flex flex-wrap -mb-px">
+        <ul className="w-full  flex justify-between border-b-4 z-0 ">
           {tabs.map((item) => (
             <li
-              className={`inline-block p-2 md:p-4 rounded-t-lg border-b-2 font-semibold md:font-bold text-xs md:text-base ${activeTab === item
-                ? 'text-primary border-primary'
+              className={`inline-block p-1 sm:p-2 md:p-4 rounded-t-lg border-b-2 font-semibold md:font-bold text-xs md:text-base ${activeTab === item
+                ? 'text-primary border-primary '
                 : ' text-gray-600'
                 }`}
               onClick={() => setActiveTab(item)}
@@ -80,7 +80,7 @@ const ProductTabs = ({
         </div>
       )} */}
       {/*  ProductDescription */}
-      {activeTab === tabs[3] && (
+      {activeTab === tabs[2] && (
         <div className="mt-8 w-12/12">
           <div className="text-right cursor-pointer">
             <h3 className="font-semibold text-sm text-gray-700 dark:text-gray-300">

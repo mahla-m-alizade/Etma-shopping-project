@@ -8,7 +8,9 @@ import ProductDetailGrid from '@/components/pages/product/ProductDetailGrid';
 import ProductFilter from '@/components/pages/product/ProductFilter';
 import ProductGalleries from '@/components/pages/product/ProductGalleries';
 import ProductInfo from '@/components/pages/product/ProductInfo';
-import ProductRelated from '@/components/pages/product/ProductRelated';
+import ProductRelatedDesktop from '@/components/pages/product/ProductRelatedDesktop';
+import ProductRelated from '@/components/pages/product/ProductRelatedDesktop';
+import ProductRelatedMobile from '@/components/pages/product/ProductRelatedMobile';
 import ProductTabs from '@/components/pages/product/ProductTabs';
 import Sellers from '@/components/pages/product/Sellers';
 import ShoppingFacilities from '@/components/pages/product/ShoppingFacilities';
@@ -52,7 +54,7 @@ export default function Store() {
     <>
       {
         loading ? <ProductLoading /> : (
-          <div className="w-12/12  mx-2 flex flex-col justify-center  mt-5 md:mt-6 min-h-96">
+          <div className="w-12/12  mx-2 flex flex-col justify-center  mt-5 md:mt-6 min-h-96 mb-20">
             <RoutesMain />
             <div className="flex flex-col lg:flex-row gap-4 mt-8 mx-6">
               <div className="w-12/12 lg:w-9/12">
@@ -106,7 +108,8 @@ export default function Store() {
               )}
             </div>
             <ShoppingFacilities />
-            <ProductRelated product={product} />
+            {/* <ProductRelatedDesktop product={product} /> */}
+            <ProductRelatedMobile product={product} />
           </div>
         )
       }

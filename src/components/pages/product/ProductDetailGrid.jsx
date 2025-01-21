@@ -53,7 +53,7 @@ const ProductDetailGrid = ({ noneEffectiveParameter }) => {
         <button className="relative flex items-center user-select-none text-button-2 rounded-md border border-black  hover:bg-black hover:text-white">
           <div className="flex items-center justify-center relative grow">
             <div className="flex flex-row p-1">
-              <div className="text-xs">مشاهده همه ویژگی‌ها</div>
+              <div className="text-center" style={{ fontSize: '0.5rem' }}>مشاهده همه ویژگی‌ها</div>
               <Link
                 href="/"
                 style={{
