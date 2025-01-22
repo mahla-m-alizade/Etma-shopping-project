@@ -25,10 +25,6 @@ const ProductSlider = ({ title, productGroup }) => {
           <div className="flex w-1/12 justify-between">
             <h2 className="text-black text-base font-bold md:text-lg pb-2 border-primary border-b-2">{title}</h2>
           </div>
-          {/* <div className='flex align-middle'>
-            <h2 className="text-base font-bold md:text-sm pb-2">نمایش همه</h2>
-            <IoIosArrowBack size={20} className="text-primary" />
-          </div> */}
         </div>
         <div className="custom-prev text-primary hover:text-white bg-white hover:bg-primary border rounded-full w-8 h-8 md:w-12 md:h-12 flex justify-center items-center absolute left-2 top-1/2 transform -translate-y-1/2 z-10 cursor-pointer">
           <MdOutlineKeyboardArrowLeft size={32} />
@@ -39,20 +35,20 @@ const ProductSlider = ({ title, productGroup }) => {
         <Swiper
           onSwiper={setSwiperRef}
           centeredSlides={true}
-          loop={true}
+          // loop={true}
           navigation={{
             prevEl: '.custom-prev',
             nextEl: '.custom-next'
           }}
           modules={[Pagination, Navigation]}
-          className="mySwiper h-40 my-0"
+          className="mySwiper h-40 my-2 divide-x divide-gray-500"
           breakpoints={{
             320: {
               slidesPerView: 2.5,
               spaceBetween: 2
             },
             640: {
-              slidesPerView: 3.5,
+              slidesPerView: 3,
               spaceBetween: 5
             },
             768: {
@@ -60,13 +56,13 @@ const ProductSlider = ({ title, productGroup }) => {
               spaceBetween: 10
             },
             1024: {
-              slidesPerView: 5.5,
+              slidesPerView: 5,
               spaceBetween: 10
             }
           }}
         >
           {productGroup?.map(({ MainPhotoLink, Name, ID, PriceMemu }) => (
-            <SwiperSlide className="w-full h-full " key={ID}>
+            <SwiperSlide className="w-full h-full border-r border-gray-300 last:border-none" key={ID}>
               <ProductSliderItem
                 imageUrl={MainPhotoLink}
                 title={Name}

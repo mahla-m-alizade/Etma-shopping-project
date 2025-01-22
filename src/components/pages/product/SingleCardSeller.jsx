@@ -18,7 +18,7 @@ const SingleCardSeller = ({ main, seller, title }) => {
               width={100}
               height={100}
               className="h-full w-full object-cover object-center group-hover:opacity-75 rounded-lg"
-              alt=""
+              alt={`${title}`}
             />
           </div>
           <div className="flex flex-col w-11/12">

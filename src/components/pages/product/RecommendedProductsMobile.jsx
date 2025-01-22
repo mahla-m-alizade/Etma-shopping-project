@@ -14,7 +14,7 @@ const RecommendedProductsMobile = ({ product }) => {
             <img
                 src={product.MainPhotoLink}
                 alt={product.Name}
-                className="w-full h-32 object-cover rounded-md mb-2"
+                className="w-32 h-32 sm:w-44 sm:h-44 object-cover rounded-md mb-2"
             />
             <div className="flex flex-col gap-y-2">
                 <h5 className="text-xs font-normal mb-1">{textShortener(product.Name, 60)}</h5>
