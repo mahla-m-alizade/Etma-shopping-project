@@ -108,7 +108,7 @@ export default function Store() {
               )}
             </div>
             <ShoppingFacilities />
-            {/* <ProductRelatedDesktop product={product} /> */}
+            <ProductRelatedDesktop product={product} />
             <ProductRelatedMobile product={product} />
           </div>
         )
