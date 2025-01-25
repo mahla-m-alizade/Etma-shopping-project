@@ -50,6 +50,8 @@ export default function Store() {
     setSellers(filteredSellers);
   }, [productsFilter, product, hasFilterSeller]);
 
+
+
   return (
     <>
       {
@@ -59,7 +61,7 @@ export default function Store() {
             <div className="flex flex-col lg:flex-row gap-4 mt-8 mx-6">
               <div className="w-12/12 lg:w-9/12">
                 <div className="w-12/12 flex flex-col lg:flex-row gap-4">
-                  <div className="w-full lg:w-4/12 flex flex-col h-auto text-center">
+                  <div className="w-full lg:w-4/12 flex flex-col items-center h-auto text-center">
                     <ProductGalleries
                       main={product?.productMaster?.MainPhotoLink}
                     />
@@ -82,7 +84,7 @@ export default function Store() {
                         false
                       )}
                     />
-                    <ProductDescription description={product?.productMaster?.Memo} />
+                    {/* <ProductDescription description={product?.productMaster?.Memo} /> */}
                   </div>
                 </div>
                 <Sellers

@@ -21,10 +21,10 @@ const ProductTabs = ({
       {loading ? (
         <BoxLoader size="text" />
       ) : (
-        <ul className="w-full  flex justify-between border-b-4 z-0 ">
+        <ul className="w-full  flex justify-between sm:justify-start  z-0 ">
           {tabs.map((item) => (
             <li
-              className={`inline-block p-1 sm:p-2 md:p-4 rounded-t-lg border-b-2 font-semibold md:font-bold text-xs md:text-base ${activeTab === item
+              className={`inline-block p-1 sm:p-2 md:p-4 rounded-t-lg border-b-4 font-semibold md:font-bold text-xs md:text-base ${activeTab === item
                 ? 'text-primary border-primary '
                 : ' text-gray-600'
                 }`}

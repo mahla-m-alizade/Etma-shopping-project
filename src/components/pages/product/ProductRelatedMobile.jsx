@@ -28,8 +28,8 @@ const ProductRelatedMobile = ({ product }) => {
             </div>
 
             <div className="mt-6 grid gap-4 grid-cols-2">
-                {groupDetails[activeGroupIndex]?.ProductGroup.map((product) => (
-                    <RecommendedProductsMobile product={product} />
+                {groupDetails[activeGroupIndex]?.ProductGroup.map((product, index) => (
+                    <RecommendedProductsMobile key={index} product={product} />
                 ))}
             </div>
         </div>
