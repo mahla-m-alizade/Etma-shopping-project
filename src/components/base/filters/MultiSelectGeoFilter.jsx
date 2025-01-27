@@ -21,15 +21,16 @@ const MultiSelectGeoFilter = ({
   const [cityId, setCityId] = useState(null);
   const [provincesId, setProvincesId] = useState(null);
   const [placeId, setPlaceId] = useState(null);
+  const [locationString, setLocationString] = useState(['', '', ''])
 
   useEffect(() => {
     const fetchCities = async () => {
-      const citiesData = await getGeo({
+      const provincesData = await getGeo({
         actCode: '2',
         parentId: null,
         IdSelected: search && provincesId ? provincesId : null
       });
-      setProvinces(citiesData || []);
+      setProvinces(provincesData || []);
     };
     fetchCities();
   }, [provincesId, search]);
@@ -91,6 +92,22 @@ const MultiSelectGeoFilter = ({
     });
   };
 
+  function isSubset(array1, array2) {
+    const set2 = new Set(array2);
+    return array1.some(element => set2.has(element));
+  }
+
+  function countCommonElements(array1, array2) {
+    const commonElements = array2.filter(item => array1.includes(item));
+    return commonElements.length; // Returns the count of common elements
+  }
+
+  function idsExtractor(array) {
+    const arrayIds = array?.map(({ id }) => id);
+    return arrayIds;
+  }
+
+
   return (
     <div className="text-right">
       <div className="flex flex-row justify-between mb-2">
@@ -124,21 +141,6 @@ const MultiSelectGeoFilter = ({
                   className="cursor-pointer mt-1 font-medium"
                 >
                   <div className="flex items-center mb-4 gap-2">
-                    <input
-                      type="checkbox"
-                      checked={provincesIds.includes(provinceIdItem)}
-                      onChange={() => {
-                        setCityId(null);
-                        setPlaceId(null);
-                        setSearch('');
-                        toggleItem(
-                          handleProvincesIds,
-                          provincesIds,
-                          provinceIdItem
-                        );
-                      }}
-                      className="w-4 h-4 bg-gray-100 border-gray-300 rounded"
-                    />
                     <p
                       onClick={() => {
                         setSearchPlaceHolder(
@@ -156,6 +158,42 @@ const MultiSelectGeoFilter = ({
                   </div>
                   {provincesId && provincesId === provinceIdItem && (
                     <ul className="mr-4">
+                      <div className="flex items-center mb-4 gap-2">
+                        <input
+                          type="checkbox"
+                          checked={
+                            cities.length > 0 &&
+                            cities.every((city) => cityIds.includes(city.id))
+                          }
+                          onChange={(e) => {
+                            const { checked } = e.target;
+                            const currentCityIds = cities.map(
+                              (city) => city.id
+                            );
+                            handleCityIds(
+                              checked
+                                ? [...new Set([...cityIds, ...currentCityIds])]
+                                : cityIds.filter(
+                                  (id) => !currentCityIds.includes(id)
+                                )
+                            );
+                            const commonCount = countCommonElements(idsExtractor(cities), cityIds)
+                            if ((commonCount === 0 && e.target.checked === true) || (commonCount === 1 && e.target.checked === false)) {
+                              toggleItem(
+                                handleProvincesIds,
+                                provincesIds,
+                                provinceIdItem
+                              );
+                            }
+                          }}
+                          className="w-4 h-4 bg-gray-100 border-gray-300 rounded"
+                        />
+                        <p>
+                          {typeof provinceNameItem === 'string'
+                            ? `انتخاب کل استان`
+                            : 'Invalid name'}
+                        </p>
+                      </div>
                       {fuzzySearch(
                         cities,
                         search,
@@ -169,10 +207,19 @@ const MultiSelectGeoFilter = ({
                             <input
                               type="checkbox"
                               checked={cityIds.includes(cityIdItem)}
+                              value={cityIdItem}
                               onChange={(e) => {
+                                toggleItem(handleCityIds, cityIds, +e.target.value);
                                 setPlaceId(null);
                                 setSearch('');
-                                toggleItem(handleCityIds, cityIds, cityIdItem);
+                                const commonCount = countCommonElements(idsExtractor(cities), cityIds)
+                                if ((commonCount === 0 && e.target.checked === true) || (commonCount === 1 && e.target.checked === false)) {
+                                  toggleItem(
+                                    handleProvincesIds,
+                                    provincesIds,
+                                    provinceIdItem
+                                  );
+                                }
                               }}
                               className="w-4 h-4 bg-gray-100 border-gray-300 rounded"
                             />

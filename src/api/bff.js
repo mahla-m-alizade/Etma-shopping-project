@@ -216,11 +216,7 @@ export const getGeoBff = async (data) => {
     ({ ID, Datetime, IsDeleted, CountryID, Name, Tel_prefix }) => {
       return {
         id: ID,
-        dateTime: Datetime,
-        isDeleted: IsDeleted,
-        name: Name,
-        countryID: CountryID,
-        telPrefix: Tel_prefix
+        name: Name
       };
     }
   );

@@ -1,4 +1,3 @@
-import { handleSupplyRange } from '@/api/apis';
 import MultiSelectGeoFilter from '@/components/base/filters/MultiSelectGeoFilter';
 import TextInput from '@/components/base/input/TextInput';
 import ButtonLoader from '@/components/base/loaders/ButtonLoader';
@@ -8,31 +7,21 @@ import { useEffect, useState } from 'react';
 const SupplyRangeModal = ({ prevData, open, setOpen, id, refetch }) => {
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
-  // const [cityIds, setCityIds] = useState([]);
-  // const [placeIds, setPlaceIds] = useState([]);
-  // const [provincesId, setProvincesId] = useState(null);
-
-  // {
-  //   "id": 1,
-  //     "dateTime": "2024-11-30T14:05:33.68",
-  //       "name": "کل کشور",
-  //         "isDeleted": 0,
-  //           "countryArray": "[1]",
-  //             "countryArrayName": "ایران",
-  //               "provinceArray": "[0]",
-  //                 "provinceArrayName": "همه",
-  //                   "cityArray": "[0]",
-  //                     "cityArrayName": "همه",
-  //                       "placeArray": "[0]",
-  //                         "placeArrayName": "همه",
-  //                           "accountToken": "FC7501D5-23CC-4BC7-BB6B-93F3A00076D0"
-  // }
   const [data, setData] = useState({
     name: '',
     provincesIds: [],
     cityIds: [],
     placeIds: []
   });
+
+  useEffect(() => {
+    console.log({
+      provincesIds: data.provincesIds,
+      cityIds: data.cityIds,
+      placeIds: data.placeIds
+    })
+  }, [])
+
 
   useEffect(() => {
     if (prevData) {
@@ -61,28 +50,28 @@ const SupplyRangeModal = ({ prevData, open, setOpen, id, refetch }) => {
   };
 
   const handleSubmit = async () => {
-    setLoading(true);
-    console.log(data)
-    if (data.provincesIds) {
-      setError('حداقل یک استان انتخاب کنید.');
-      return;
-    } 0
-    if (data.cityIds) {
-      setError('حداقل یک شهر انتخاب کنید.');
-      return;
-    }
-    if (data.placeIds) {
-      setError('حداقل یک محله انتخاب کنید.');
-      return;
-    }
-    if (!data.provincesIds && !data.cityIds && !data.placeIds) {
-      const res = await handleSupplyRange({ ...data, id });
-      if (res[0]?.Status === 1) {
-        setOpen(false);
-        refetch();
-        setLoading(false)
-      }
-    }
+    // setLoading(true);
+    console.log(data);
+    // if (data.provincesIds) {
+    //   setError('حداقل یک استان انتخاب کنید.');
+    //   return;
+    // } 0
+    // if (data.cityIds) {
+    //   setError('حداقل یک شهر انتخاب کنید.');
+    //   return;
+    // }
+    // if (data.placeIds) {
+    //   setError('حداقل یک محله انتخاب کنید.');
+    //   return;
+    // }
+    // if (!data.provincesIds && !data.cityIds && !data.placeIds) {
+    //   const res = await handleSupplyRange({ ...data, id });
+    //   if (res[0]?.Status === 1) {
+    //     setOpen(false);
+    //     refetch();
+    //     setLoading(false)
+    //   }
+    // }
   };
 
   return (
