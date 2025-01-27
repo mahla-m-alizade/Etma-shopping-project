@@ -1,5 +1,6 @@
 import { getGeo } from '@/api/apis';
 import { useEffect, useState } from 'react';
+import { TiMinus, TiPlus } from "react-icons/ti";
 
 const MultiSelectGeoFilter = ({
   label,
@@ -21,7 +22,8 @@ const MultiSelectGeoFilter = ({
   const [cityId, setCityId] = useState(null);
   const [provincesId, setProvincesId] = useState(null);
   const [placeId, setPlaceId] = useState(null);
-  const [locationString, setLocationString] = useState(['', '', ''])
+
+  console.log({ placeIds })
 
   useEffect(() => {
     const fetchCities = async () => {
@@ -121,6 +123,9 @@ const MultiSelectGeoFilter = ({
         <p className="text-red= text-xs">{error}</p>
       </div>
       <div className="pt-2 p-2 rounded-md border border-gray-300">
+        <div>
+          <button type="button" className="inline-flex items-center p-1 ms-2 text-sm text-blue-400 bg-transparent rounded-xs hover:bg-blue-200 hover:text-blue-900 dark:hover:bg-blue-800 dark:hover:text-blue-300" data-dismiss-target="#badge-dismiss-default" aria-label="Remove" />
+        </div>
         <div className="flex flex-row w-full rounded-md border-gray-300 border-2">
           <input
             type="text"
@@ -141,6 +146,13 @@ const MultiSelectGeoFilter = ({
                   className="cursor-pointer mt-1 font-medium"
                 >
                   <div className="flex items-center mb-4 gap-2">
+                    <div>
+                      {provincesId && provinceIdItem === provincesId ?
+                        <TiMinus />
+                        :
+                        <TiPlus />
+                      }
+                    </div>
                     <p
                       onClick={() => {
                         setSearchPlaceHolder(
@@ -162,7 +174,7 @@ const MultiSelectGeoFilter = ({
                         <input
                           type="checkbox"
                           checked={
-                            cities.length > 0 &&
+                            cityIds.length > 0 &&
                             cities.every((city) => cityIds.includes(city.id))
                           }
                           onChange={(e) => {
@@ -190,7 +202,7 @@ const MultiSelectGeoFilter = ({
                         />
                         <p>
                           {typeof provinceNameItem === 'string'
-                            ? `انتخاب کل استان`
+                            ? `انتخاب کل ${provinceNameItem}`
                             : 'Invalid name'}
                         </p>
                       </div>
@@ -204,25 +216,13 @@ const MultiSelectGeoFilter = ({
                           key={`${provinceIdItem}${cityIdItem}`}
                         >
                           <div className="flex items-center mb-4 gap-2">
-                            <input
-                              type="checkbox"
-                              checked={cityIds.includes(cityIdItem)}
-                              value={cityIdItem}
-                              onChange={(e) => {
-                                toggleItem(handleCityIds, cityIds, +e.target.value);
-                                setPlaceId(null);
-                                setSearch('');
-                                const commonCount = countCommonElements(idsExtractor(cities), placeIds)
-                                if ((commonCount === 0 && e.target.checked === true) || (commonCount === 1 && e.target.checked === false)) {
-                                  toggleItem(
-                                    handleProvincesIds,
-                                    provincesIds,
-                                    provinceIdItem
-                                  );
-                                }
-                              }}
-                              className="w-4 h-4 bg-gray-100 border-gray-300 rounded"
-                            />
+                            <div>
+                              {cityId ?
+                                <TiMinus />
+                                :
+                                <TiPlus />
+                              }
+                            </div>
                             <p
                               onClick={() => {
                                 setSearchPlaceHolder(
@@ -238,26 +238,28 @@ const MultiSelectGeoFilter = ({
                                 : 'Invalid name'}
                             </p>
                           </div>
-                          {places.length > 0 && cityId && cityId === cityIdItem && (
+                          {cityId && cityId === cityIdItem && (
                             <ul className="mr-4">
                               <div className="flex items-center mb-4 gap-2">
                                 <input
                                   type="checkbox"
                                   checked={
-                                    cities.length > 0 &&
-                                    cities.every((city) => cityIds.includes(city.id))
+                                    placeIds.length > 0 &&
+                                    places.every((place) => placeIds.includes(place.id))
                                   }
                                   onChange={(e) => {
                                     const { checked } = e.target;
-                                    const currentCityIds = cities.map(
-                                      (city) => city.id
+                                    const currentPlacesIds = places.map(
+                                      (place) => place.id
                                     );
-                                    handleCityIds(
-                                      checked
-                                        ? [...new Set([...cityIds, ...currentCityIds])]
-                                        : cityIds.filter(
-                                          (id) => !currentCityIds.includes(id)
-                                        )
+                                    const finalIds = checked
+                                      ? [...new Set([...placeIds, ...currentPlacesIds])]
+                                      : placeIds.filter(
+                                        (id) => !currentPlacesIds.includes(id)
+                                      )
+                                    console.log(finalIds)
+                                    handlePlaceIds(
+                                      finalIds
                                     );
                                     const commonCount = countCommonElements(idsExtractor(places), placeIds)
                                     if ((commonCount === 0 && e.target.checked === true) || (commonCount === 1 && e.target.checked === false)) {
@@ -266,14 +268,14 @@ const MultiSelectGeoFilter = ({
                                         provincesIds,
                                         provinceIdItem
                                       );
-                                      toggleItem(handleCityIds, cityIds, +e.target.value);
+                                      toggleItem(handleCityIds, cityIds, cityIdItem);
                                     }
                                   }}
                                   className="w-4 h-4 bg-gray-100 border-gray-300 rounded"
                                 />
                                 <p>
                                   {typeof provinceNameItem === 'string'
-                                    ? `انتخاب کل شهر`
+                                    ? `انتخاب کل ${cityNameItem}`
                                     : 'Invalid name'}
                                 </p>
                               </div>
