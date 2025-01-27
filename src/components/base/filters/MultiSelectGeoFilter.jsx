@@ -212,7 +212,7 @@ const MultiSelectGeoFilter = ({
                                 toggleItem(handleCityIds, cityIds, +e.target.value);
                                 setPlaceId(null);
                                 setSearch('');
-                                const commonCount = countCommonElements(idsExtractor(cities), cityIds)
+                                const commonCount = countCommonElements(idsExtractor(cities), placeIds)
                                 if ((commonCount === 0 && e.target.checked === true) || (commonCount === 1 && e.target.checked === false)) {
                                   toggleItem(
                                     handleProvincesIds,
@@ -238,8 +238,45 @@ const MultiSelectGeoFilter = ({
                                 : 'Invalid name'}
                             </p>
                           </div>
-                          {cityId && cityId === cityIdItem && (
+                          {places.length > 0 && cityId && cityId === cityIdItem && (
                             <ul className="mr-4">
+                              <div className="flex items-center mb-4 gap-2">
+                                <input
+                                  type="checkbox"
+                                  checked={
+                                    cities.length > 0 &&
+                                    cities.every((city) => cityIds.includes(city.id))
+                                  }
+                                  onChange={(e) => {
+                                    const { checked } = e.target;
+                                    const currentCityIds = cities.map(
+                                      (city) => city.id
+                                    );
+                                    handleCityIds(
+                                      checked
+                                        ? [...new Set([...cityIds, ...currentCityIds])]
+                                        : cityIds.filter(
+                                          (id) => !currentCityIds.includes(id)
+                                        )
+                                    );
+                                    const commonCount = countCommonElements(idsExtractor(places), placeIds)
+                                    if ((commonCount === 0 && e.target.checked === true) || (commonCount === 1 && e.target.checked === false)) {
+                                      toggleItem(
+                                        handleProvincesIds,
+                                        provincesIds,
+                                        provinceIdItem
+                                      );
+                                      toggleItem(handleCityIds, cityIds, +e.target.value);
+                                    }
+                                  }}
+                                  className="w-4 h-4 bg-gray-100 border-gray-300 rounded"
+                                />
+                                <p>
+                                  {typeof provinceNameItem === 'string'
+                                    ? `انتخاب کل شهر`
+                                    : 'Invalid name'}
+                                </p>
+                              </div>
                               {fuzzySearch(
                                 places,
                                 search,
@@ -254,13 +291,22 @@ const MultiSelectGeoFilter = ({
                                       <input
                                         type="checkbox"
                                         checked={placeIds.includes(placeIdItem)}
-                                        onChange={() =>
+                                        onChange={(e) => {
                                           toggleItem(
                                             handlePlaceIds,
                                             placeIds,
                                             placeIdItem
                                           )
-                                        }
+                                          const commonCount = countCommonElements(idsExtractor(places), placeIds)
+                                          if ((commonCount === 0 && e.target.checked === true) || (commonCount === 1 && e.target.checked === false)) {
+                                            toggleItem(
+                                              handleProvincesIds,
+                                              provincesIds,
+                                              provinceIdItem
+                                            );
+                                            toggleItem(handleCityIds, cityIds, cityIdItem);
+                                          }
+                                        }}
                                         className="w-4 h-4 bg-gray-100 border-gray-300 rounded"
                                       />
                                       <p
