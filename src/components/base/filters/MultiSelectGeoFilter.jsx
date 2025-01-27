@@ -244,7 +244,7 @@ const MultiSelectGeoFilter = ({
                                 <input
                                   type="checkbox"
                                   checked={
-                                    placeIds.length > 0 &&
+                                    (places.length === 0 && cityIds.includes(cityIdItem)) || placeIds.length > 0 &&
                                     places.every((place) => placeIds.includes(place.id))
                                   }
                                   onChange={(e) => {
@@ -257,12 +257,11 @@ const MultiSelectGeoFilter = ({
                                       : placeIds.filter(
                                         (id) => !currentPlacesIds.includes(id)
                                       )
-                                    console.log(finalIds)
                                     handlePlaceIds(
                                       finalIds
                                     );
                                     const commonCount = countCommonElements(idsExtractor(places), placeIds)
-                                    if ((commonCount === 0 && e.target.checked === true) || (commonCount === 1 && e.target.checked === false)) {
+                                    if (places.length === 0 || (commonCount === 0 && e.target.checked === true) || (commonCount === 1 && e.target.checked === false)) {
                                       toggleItem(
                                         handleProvincesIds,
                                         provincesIds,
