@@ -10,8 +10,8 @@ const SellersItem = ({ main, seller, index }) => {
           title={index === 0 ? 'فروشنده برتر' : 'فروشنده'}
         />
       </div>
-      <div className="hidden md:block">
-        <SingleTableSeller main={main} seller={seller} />
+      <div className="divide-y divide-gray-300 hidden md:block">
+        <SingleTableSeller main={main} seller={seller} index={index} />
       </div>
     </div>
   );

@@ -19,7 +19,7 @@ const ProductSlider = ({ title, productGroup }) => {
   }, [swiperRef]);
 
   return (
-    <div className="relative my-8 px-8 pt-8 ext-xs text-gray-700 border border-1 border-gray-300 rounded-lg shadow w-full">
+    <div className="relative my-8 px-8 pt-8 text-xs text-gray-700 border border-1 border-gray-300 rounded-lg shadow w-full">
       <div className="w-full">
         <div className='flex flex-row mb-4 justify-between'>
           <div className="flex w-1/12 justify-between">
@@ -35,29 +35,37 @@ const ProductSlider = ({ title, productGroup }) => {
         <Swiper
           onSwiper={setSwiperRef}
           centeredSlides={true}
-          // loop={true}
+          loop={true}
           navigation={{
             prevEl: '.custom-prev',
             nextEl: '.custom-next'
           }}
           modules={[Pagination, Navigation]}
-          className="mySwiper h-40 my-2 divide-x divide-gray-500"
+          className="mySwiper h-36 my-2 divide-x divide-gray-500"
           breakpoints={{
             320: {
-              slidesPerView: 2.5,
-              spaceBetween: 2
+              slidesPerView: 1,
+              spaceBetween: 5,
+            },
+            480: {
+              slidesPerView: 1.5,
+              spaceBetween: 10,
             },
             640: {
-              slidesPerView: 3,
-              spaceBetween: 5
+              slidesPerView: 2,
+              spaceBetween: 15,
             },
             768: {
-              slidesPerView: 4,
-              spaceBetween: 10
+              slidesPerView: 3,
+              spaceBetween: 20,
             },
             1024: {
+              slidesPerView: 4,
+              spaceBetween: 25,
+            },
+            1440: {
               slidesPerView: 5,
-              spaceBetween: 10
+              spaceBetween: 30,
             }
           }}
         >

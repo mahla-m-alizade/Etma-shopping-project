@@ -89,7 +89,7 @@ const ProductGalleries = ({ main }) => {
           >
             {Images.map((image, index) => (
               <SwiperSlide key={index}>
-                <div className="flex justify-center items-center w-24 h-24 border border-gray-200 rounded overflow-hidden" onClick={handlerGalleries}>
+                <div className="flex justify-center items-center w-20 h-20 xl:w-24 xl:h-24 border border-gray-200 rounded overflow-hidden" onClick={handlerGalleries}>
                   <Image
                     src={image.src}
                     objectFit="contain"
@@ -104,7 +104,7 @@ const ProductGalleries = ({ main }) => {
           </Swiper>
 
           {Images.length > 3 && Images[3] && (
-            <div className="flex justify-center items-center w-32 h-24 border border-gray-200 rounded text-white relative" onClick={handlerGalleries} >
+            <div className="flex justify-center items-center w-20 h-20 xl:w-24 xl:h-24 border border-gray-200 rounded text-white relative" onClick={handlerGalleries} >
               <Image
                 src={Images[3].src}
                 objectFit="contain"
@@ -123,10 +123,9 @@ const ProductGalleries = ({ main }) => {
     </div>
   );
 
-  // Mobile version
+  // Mobile & Tablet version
   const mobileVersion = (
     <Swiper
-      pagination={true}
       style={{
         '--swiper-navigation-color': '#fff',
         '--swiper-pagination-color': '#fff',
@@ -136,27 +135,31 @@ const ProductGalleries = ({ main }) => {
       modules={[Pagination]}
       className="mySwiper"
     >
-      {Images.map((image, index) => (
-        <SwiperSlide key={index} style={{ alignContent: 'center' }}>
-          <div className="flex flex-row w-12/12 justify-center md:w-full bg-black" onClick={handlerGalleries}>
-            <Image
-              src={main}
-              objectFit="cover"
-              width={100}
-              height={100}
-              className="object-contain object-center group-hover:opacity-75"
-              alt={image.name}
-            />
-            <div className="swiper-lazy-preloader swiper-lazy-preloader-white"></div>
-          </div>
-        </SwiperSlide>
-      ))}
-    </Swiper>
+      {
+        Images.map((image, index) => (
+          <SwiperSlide key={index} style={{ alignContent: 'center' }}>
+            <div
+              className="flex flex-row w-12/12 justify-center  bg-white"
+              onClick={handlerGalleries}>
+              <Image
+                src={main}
+                objectFit="cover"
+                width={200}
+                height={200}
+                className=" w-[250px] h-[250px] object-contain object-center "
+                alt={image.name}
+              />
+              <div className="swiper-lazy-preloader swiper-lazy-preloader-white "></div>
+            </div>
+          </SwiperSlide>
+        ))
+      }
+    </Swiper >
   );
 
   return (
     <div className="w-full text-center">
-      {typeof window !== 'undefined' && window.innerWidth > 1024 ? desktopVersion : mobileVersion}
+      {typeof window !== 'undefined' && window.innerWidth > 1027 ? desktopVersion : mobileVersion}
       <ModalGalleries open={open} setOpen={setOpen} Images={Images} />
     </div>
   );
