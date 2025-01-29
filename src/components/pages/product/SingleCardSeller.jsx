@@ -11,11 +11,15 @@ import { useState } from 'react';
 import { CgSpinner } from "react-icons/cg";
 import { RiDeleteBin6Line } from "react-icons/ri";
 import { GoPlus } from "react-icons/go";
+import { useBasket } from '@/context/basketContext';
 
 
 
 
 const SingleCardSeller = ({ main, seller, title, sellers }) => {
+
+
+  // const {basket, updateBasket, handleClearBasket} = useBasket()
 
 
   const SatisfactionPercentage = 98.5
@@ -166,7 +170,7 @@ const SingleCardSeller = ({ main, seller, title, sellers }) => {
               <AiOutlineCheckCircle size={20} />
             </div>
             <div className='flex items-center'>
-              <p className="text-sm">{seller?.ArrayParametrName}</p>
+              <p className="text-xs">{seller?.ArrayParametrName}</p>
             </div>
           </div>
 
@@ -178,3 +182,11 @@ const SingleCardSeller = ({ main, seller, title, sellers }) => {
 
 export default SingleCardSeller;
 
+
+// [
+//   {
+//     productID : 1,
+//     businessID : 2 ,
+//     count : 4
+//   }
+// ]

@@ -20,7 +20,7 @@ import { usePersistentState } from '@/hooks/usePersistentState';
 import { isEffectiveInPriceProductParameter } from '@/utils/utils';
 import { useParams } from 'next/navigation';
 import { useMemo, useState } from 'react';
-import ShoppingImage from '../../../../../../public/images/brand/images.jpg'
+
 
 
 
@@ -92,7 +92,7 @@ export default function Store() {
                 </div>
                 <Sellers
                   // main={product?.productMaster?.MainPhotoLink}
-                  main={ShoppingImage}
+                  main={`/images/brand/images.jpg`}
                   sellers={sellers}
                   hasFilterSeller={hasFilterSeller}
                   handleFilterSeller={() => setHasFilterSeller((prev) => !prev)}
@@ -109,7 +109,7 @@ export default function Store() {
               {sellers?.length > 0 && (
                 <BestSeller
                   // main={product?.productMaster?.MainPhotoLink}  need data from back for shopping
-                  main={ShoppingImage}
+                  main={`/images/brand/images.jpg`}
                   bestSeller={sellers?.[0]}
                   sellers={sellers}
 

@@ -81,21 +81,20 @@ const SingleTableSeller = ({ main, seller, index }) => {
       <div className="w-5/12 flex flex-row justify-between items-center gap-2">
         <div className="w-auto flex justify-center items-center gap-1 text-primary">
           <div className="aspect-square w-6 h-6 rounded-lg">
-            <RiShoppingBag3Line size={24} />
+            <RiShoppingBag3Line size={window.innerWidth < 1024 ? 16 : 24} />
           </div>
           <div className='flex  items-center'>
-            <p className="text-xs  text-primary flex justify-center items-center">{` ${seller?.Count}     عدد باقی مانده در انبار `}</p>
+            <p className="text-xs md:text-[10px] lg:text-xs  text-primary flex justify-center items-center">{` ${seller?.Count}     عدد باقی مانده در انبار `}</p>
           </div>
         </div>
         <div className="w-auto flex justify-start items-center gap-1 text-green-600">
           <div className="aspect-square w-6 h-6 rounded-lg">
-            <AiOutlineCheckCircle size={24} />
+            <AiOutlineCheckCircle size={window.innerWidth < 1024 ? 16 : 20} />
           </div>
           <div className='flex items-center'>
-            <p className="text-sm">{seller?.ArrayParametrName}</p>
+            <p className="text-xs md:text-[10px] lg:text-xs ">{seller?.ArrayParametrName}</p>
           </div>
         </div>
-
       </div>
       {/* ---------- Price number & cartIcon -------- */}
       <div className="flex w-auto justify-end gap-2">

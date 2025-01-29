@@ -60,7 +60,7 @@ const ProductGalleries = ({ main }) => {
         {Images.map((image, index) => (
           <SwiperSlide
             key={index}
-            className="aspect-square bg-black flex justify-center items-center pt-4"
+            className="aspect-square  flex justify-center items-center pt-4"
             onClick={handlerGalleries}
           >
             <Image
@@ -68,7 +68,7 @@ const ProductGalleries = ({ main }) => {
               width={100}
               height={100}
               objectFit="cover"
-              className="h-60 w-60  flex justify-center items-center object-contain object-center group-hover:opacity-75 rounded-lg bg-red-600 m-auto "
+              className="h-60 w-60  flex justify-center items-center object-contain object-center group-hover:opacity-75 rounded-lg  m-auto "
               alt={image.name}
             />
           </SwiperSlide>
@@ -76,7 +76,7 @@ const ProductGalleries = ({ main }) => {
       </Swiper>
 
       {/* Bottom slider */}
-      <div className="flex flex-row w-full items-center mt-4">
+      <div className="flex flex-row gap-2 w-full items-center mt-4">
         <div className="flex flex-row h-30 w-full">
           <Swiper
             onSwiper={setThumbsSwiper}
@@ -104,7 +104,7 @@ const ProductGalleries = ({ main }) => {
           </Swiper>
 
           {Images.length > 3 && Images[3] && (
-            <div className="flex justify-center items-center w-20 h-20 xl:w-24 xl:h-24 border border-gray-200 rounded text-white relative" onClick={handlerGalleries} >
+            <div className="flex justify-center items-center w-20 h-20 xl:w-24 xl:h-24 border border-gray-200 rounded text-white relative mr-2 " onClick={handlerGalleries} >
               <Image
                 src={Images[3].src}
                 objectFit="contain"
