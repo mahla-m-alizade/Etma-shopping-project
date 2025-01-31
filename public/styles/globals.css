@@ -3,11 +3,16 @@
 @tailwind utilities;
 
 :root {
+  --font-iranSansX: 'IRANSansX', sans-serif;
   --foreground-rgb: 0, 0, 0;
   --background-start-rgb: 214, 219, 220;
   --background-end-rgb: 255, 255, 255;
+    --custom-bg-color: rgba(0, 0, 0, 0.6);
+    --custom-border-color: rgba(255, 255, 255, 0.2);
+    --custom-active-color: #fff;
+    --custom-inactive-color: rgba(255, 255, 255, 0.3);
 }
-
+/* 
 @font-face {
   font-family: 'IRANSansX';
   src:
@@ -60,21 +65,26 @@
     url('/fonts/woff/IRANSansX-Light.woff') format('woff');
   font-weight: 300;
   font-style: normal;
-}
+} */
 
 * {
-  font-family: 'IRANSansX';
+  font-family: var(--font-iranSansX);
   box-sizing: border-box;
+  font-feature-settings: 'ss01' on;
+  font-variant-numeric: proportional-nums !important;
   direction: rtl;
+
 }
 
 html,
 body {
   margin: 0;
   padding: 0;
-  font-family: 'IRANSansX', Arial, sans-serif;
+  font-family: var(--font-iranSansX);
   font-size: 1rem;
   color: #333;
+  font-feature-settings: 'ss01' on; 
+  font-variant-numeric: proportional-nums !important;
 }
 
 h1 {
@@ -137,7 +147,6 @@ button:disabled {
 a {
   font-size: 1rem;
   font-weight: 400;
-
   color: #0070f3;
   text-decoration: none;
 }
@@ -219,15 +228,26 @@ textarea:focus {
   object-fit: cover;
 }
 
+/* ------------ slider  --------------*/
+
+
 .swiper {
   width: 100%;
-  height: 290px;
+  height: 300px;
   z-index: 0;
+  overflow: hidden;
 }
 
 .swiper-pagination {
   display: flex;
-  justify-content: end;
+  justify-content: center;
+  background-color: #333333be;
+  height: 1.25rem;
+  overflow: hidden;
+  border-radius: 50px;
+  align-items: center;
+  width: 1.5rem;
+  
 }
 
 .scrollbar-track {

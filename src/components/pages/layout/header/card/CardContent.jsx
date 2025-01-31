@@ -3,7 +3,7 @@ import NavbarCardItem from './CardItem';
 
 const CardContent = () => {
   return (
-    <div className={`flex flex-col items-start h-auto min-w-full gap-y-10`}>
+    <div className={`flex flex-col items-start h-auto min-w-full   gap-y-10`}>
       <div className="w-full">
         <NavbarCardItem />
         <NavbarCardItem />

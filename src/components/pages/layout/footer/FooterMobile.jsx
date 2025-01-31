@@ -56,8 +56,19 @@ const FooterMobile = () => {
     };
   }, []);
 
+  // useEffect(() => {
+  //   if (open !== '') {
+  //     document.body.classList.add('overflow-hidden');
+  //   } else {
+  //     document.body.classList.remove('overflow-hidden');
+  //   }
+  //   return () => {
+  //     document.body.classList.remove('overflow-hidden');
+  //   };
+  // }, [open]);
+
   useEffect(() => {
-    if (open !== '') {
+    if (loginOpen !== '') {
       document.body.classList.add('overflow-hidden');
     } else {
       document.body.classList.remove('overflow-hidden');
@@ -65,7 +76,7 @@ const FooterMobile = () => {
     return () => {
       document.body.classList.remove('overflow-hidden');
     };
-  }, [open]);
+  }, [loginOpen]);
 
   return (
     <div className="sm:hidden fixed z-50 w-screen">
