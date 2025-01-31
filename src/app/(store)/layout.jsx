@@ -12,7 +12,7 @@ export default function Layout({ children }) {
     <div className="flex flex-col min-h-screen justify-start">
       <Header />
       <div className='flex justify-center'>
-        <div className="min-h-[600px] w-11/12">
+        <div className="min-h-[600px] sm:mx-2 w-full sm:w-11/12">
           {children}
         </div>
       </div>

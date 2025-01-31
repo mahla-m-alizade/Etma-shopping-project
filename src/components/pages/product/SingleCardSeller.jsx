@@ -22,7 +22,6 @@ const SingleCardSeller = ({ main, seller, title, sellers }) => {
   // const {basket, updateBasket, handleClearBasket} = useBasket()
 
 
-  const SatisfactionPercentage = 98.5
 
   const [isLoading, setIsLoading] = useState(false);
   const [isDeleting, setIsDeleting] = useState(false);
@@ -48,7 +47,7 @@ const SingleCardSeller = ({ main, seller, title, sellers }) => {
 
   return (
     <div className="justify-center flex mb-4 h-auto">
-      <div className="flex flex-col w-full bg-gray-100 rounded-lg border border-gray-300 text-gray-800 h-[450px] px-4 py-8  content-between justify-between sticky top-7">
+      <div className="flex flex-col w-full bg-gray-100 rounded-lg border border-gray-200 text-gray-800 h-[450px] px-4 py-8  content-between justify-between sticky top-7">
         <div className=" w- full flex justify-between">
 
           <p className="text-sm font-semibold md:font-bold mb-2">
@@ -81,7 +80,7 @@ const SingleCardSeller = ({ main, seller, title, sellers }) => {
           <div className="w-full flex justify-start gap-2">
             <div className="w flex justify-between text-right gap-1 border-l border-gray-300 pl-2 ">
               <p className='text-green-600 text-xs'>
-                {SatisfactionPercentage}%
+                98%
               </p>
               <p className='text-xs  text-gray-500  font-medium'>
                 رضایت از کالا

@@ -1,6 +1,8 @@
 import { FiChevronDown } from 'react-icons/fi';
 
 const SelectFilter = ({ title, items, handleItems, className }) => {
+
+
   return (
     <div className={`flex items-center gap-y-4  ${className}`}>
       <span className="text-gray-600 font-medium text-sm ml-2">{title} </span>

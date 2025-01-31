@@ -45,27 +45,27 @@ const ProductSlider = ({ title, productGroup }) => {
           breakpoints={{
             320: {
               slidesPerView: 1,
-              spaceBetween: 5,
+              spaceBetween: 5
             },
             480: {
               slidesPerView: 1.5,
-              spaceBetween: 10,
+              spaceBetween: 10
             },
             640: {
               slidesPerView: 2,
-              spaceBetween: 15,
+              spaceBetween: 15
             },
             768: {
               slidesPerView: 3,
-              spaceBetween: 20,
+              spaceBetween: 20
             },
             1024: {
               slidesPerView: 4,
-              spaceBetween: 25,
+              spaceBetween: 25
             },
             1440: {
               slidesPerView: 5,
-              spaceBetween: 30,
+              spaceBetween: 30
             }
           }}
         >

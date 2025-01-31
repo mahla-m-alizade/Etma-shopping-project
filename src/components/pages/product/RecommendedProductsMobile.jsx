@@ -1,5 +1,7 @@
 
 'use client';
+
+import Image from 'next/image';
 import ProductSliderItem from '@/components/pages/product/ProductSliderItem';
 import { amountFormatter, textShortener } from '@/utils/utils';
 import { useEffect, useState } from 'react';
@@ -11,8 +13,10 @@ import {
 const RecommendedProductsMobile = ({ product }) => {
     return (
         <div className="w-full h-full items-center border p-2 rounded-md flex flex-col gap-y-2" key={product.ID}>
-            <img
-                src={product.MainPhotoLink}
+            <Image
+                height={100}
+                width={100}
+                src={`${product.MainPhotoLink}`}
                 alt={product.Name}
                 className="w-32 h-32 sm:w-44 sm:h-44 object-cover rounded-md mb-2"
             />

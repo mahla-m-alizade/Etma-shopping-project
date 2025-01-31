@@ -3,6 +3,7 @@
 @tailwind utilities;
 
 :root {
+  --font-iranSansX: 'IRANSansX', sans-serif;
   --foreground-rgb: 0, 0, 0;
   --background-start-rgb: 214, 219, 220;
   --background-end-rgb: 255, 255, 255;
@@ -11,7 +12,7 @@
     --custom-active-color: #fff;
     --custom-inactive-color: rgba(255, 255, 255, 0.3);
 }
-
+/* 
 @font-face {
   font-family: 'IRANSansX';
   src:
@@ -64,21 +65,26 @@
     url('/fonts/woff/IRANSansX-Light.woff') format('woff');
   font-weight: 300;
   font-style: normal;
-}
+} */
 
 * {
-  font-family: 'IRANSansX';
+  font-family: var(--font-iranSansX);
   box-sizing: border-box;
+  font-feature-settings: 'ss01' on;
+  font-variant-numeric: proportional-nums !important;
   direction: rtl;
+
 }
 
 html,
 body {
   margin: 0;
   padding: 0;
-  font-family: 'IRANSansX', Arial, sans-serif;
+  font-family: var(--font-iranSansX);
   font-size: 1rem;
   color: #333;
+  font-feature-settings: 'ss01' on; 
+  font-variant-numeric: proportional-nums !important;
 }
 
 h1 {

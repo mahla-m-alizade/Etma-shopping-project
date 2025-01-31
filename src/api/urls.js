@@ -16,3 +16,4 @@ export const handleProductSupplyRangeUrl = 'SpInsertEditProductSupplyRange';
 export const getGeoUrl = 'SpGetLocationParam';
 export const getAddressUrl = 'SpGetAddress';
 export const handleAddressUrl = 'SpInsertEditAddress';
+export const getProductSupplyRangeUrl = 'SpGetProductSupplyRangeUrl'

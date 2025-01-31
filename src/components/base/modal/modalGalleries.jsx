@@ -63,7 +63,7 @@ export default function ModalGalleries({
                                     spaceBetween={10}
                                     navigation={{
                                         nextEl: '.custom-next',
-                                        prevEl: '.custom-prev',
+                                        prevEl: '.custom-prev'
                                     }}
                                     thumbs={{ swiper: thumbsSwiper }}
                                     onSlideChange={(swiper) => setActiveIndex(swiper.activeIndex)}

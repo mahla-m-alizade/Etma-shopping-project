@@ -14,7 +14,7 @@ const Facilities = [
 
 const ShoppingFacilities = () => {
   return (
-    <div className="hidden sm:flex xs:block w-full mx-auto  border-y shadow px-4 items-center  pt-7 pb-7 lg:mt-3">
+    <div className="hidden sm:flex bg-gray-50 xs:block w-full mx-auto  px-4 items-center  pt-7 pb-7 lg:mt-3 shadow-lg">
       <div className="w-full flex  justify-between items-center">
         {Facilities?.map((Facilitie, index) => {
           return (
@@ -23,7 +23,7 @@ const ShoppingFacilities = () => {
               className="flex flex-col md:flex-row items-center justify-center gap-2"
             >
               <div className="text-gray-400">{Facilitie.icon}</div>
-              <p className="text-center text-xs font-semibold text-gray-400">
+              <p className="text-center text-[10px] font-semibold text-gray-400">
                 {Facilitie.title}
               </p>
             </div>

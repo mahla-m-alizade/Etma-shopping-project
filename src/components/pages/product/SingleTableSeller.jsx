@@ -15,28 +15,28 @@ import { GoPlus } from "react-icons/go";
 
 
 
+
 const SingleTableSeller = ({ main, seller, index }) => {
 
-  const SatisfactionPercentage = 98.5
 
 
-  const [isLoading, setIsLoading] = useState(false);
-  const [isDeleting, setIsDeleting] = useState(false);
-  const [number, setNumber] = useState(null);
+  const [isLoading, setIsLoading] = useState(false)
+  const [isDeleting, setIsDeleting] = useState(false)
+  const [number, setNumber] = useState(null)
 
   const handleAddCard = () => {
-    setIsLoading(true);
+    setIsLoading(true)
     setTimeout(() => {
-      setIsLoading(false);
-      setNumber(1);
+      setIsLoading(false)
+      setNumber(1)
     }, 2000);
   };
 
   const handleDeleteCard = () => {
-    setIsDeleting(true);
+    setIsDeleting(true)
     setTimeout(() => {
-      setIsDeleting(false);
-      setNumber(null);
+      setIsDeleting(false)
+      setNumber(null)
     }, 2000);
   };
 
@@ -60,7 +60,7 @@ const SingleTableSeller = ({ main, seller, index }) => {
           <div className="w-full flex justify-start gap-2">
             <div className="flex justify-between text-right gap-1 border-l border-gray-300 pl-2 ">
               <p className='text-green-600 text-xs'>
-                {SatisfactionPercentage}%
+                99.5%
               </p>
               <p className='text-xs  text-gray-500  font-medium'>
                 رضایت از کالا
@@ -84,7 +84,7 @@ const SingleTableSeller = ({ main, seller, index }) => {
             <RiShoppingBag3Line size={window.innerWidth < 1024 ? 16 : 24} />
           </div>
           <div className='flex  items-center'>
-            <p className="text-xs md:text-[10px] lg:text-xs  text-primary flex justify-center items-center">{` ${seller?.Count}     عدد باقی مانده در انبار `}</p>
+            <p className="text-xs md:text-[10px] lg:text-xs  text-primary flex justify-center items-center">{`${seller?.Count}     عدد باقی مانده در انبار `}</p>
           </div>
         </div>
         <div className="w-auto flex justify-start items-center gap-1 text-green-600">

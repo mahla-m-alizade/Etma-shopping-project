@@ -35,6 +35,7 @@ import {
   handleSendMessageUrl
 } from './urls';
 
+
 const AppToken = 'FC7501D5-23CC-4BC7-BB6B-93F3A00076D0';
 const AccountToken = 'B81273F4-026B-4AEC-A876-BE8FB8013718';
 const LnID = 1;

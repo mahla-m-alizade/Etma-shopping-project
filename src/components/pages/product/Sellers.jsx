@@ -3,6 +3,7 @@ import { useState } from 'react';
 import ToggleFilter from '../../base/filters/ToggleFilter';
 import SellersItem from './SellersItem';
 
+
 const Sellers = ({
   main,
   sellers,
@@ -12,6 +13,7 @@ const Sellers = ({
 }) => {
   const [showAll, setShowAll] = useState();
   const sellersItems = showAll ? sellers : sellers?.slice(0, 1);
+
 
 
   return (
