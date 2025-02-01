@@ -152,6 +152,11 @@ export const handleProductSendingMethodBff = async (data) => {
 };
 
 export const getSupplyRangeBff = (data) => {
+  const cleanArrayName = (value) => {
+    if (typeof value !== 'string' || !value.startsWith('[')) return value;
+    return value.replace(/^\[|\]$/g, '').replace(/"/g, '').split(',').join(', ');
+  };
+
   return data?.map(
     ({
       ID,
@@ -167,45 +172,24 @@ export const getSupplyRangeBff = (data) => {
       PlaceArray,
       PlaceArrayName,
       AccountToken
-    }) => {
-      return {
-        id: ID,
-        dateTime: Datetime,
-        name: Name,
-        isDeleted: IsDeleted,
-        countryArray: CountryArray,
-        countryArrayName: CountryArrayName.startsWith('[')
-          ? CountryArrayName.replace(/^\[|\]$/g, '')
-            .replace(/"/g, '')
-            .split(',')
-            .join(', ')
-          : CountryArrayName,
-        provinceArray: ProvinceArray,
-        provinceArrayName: ProvinceArrayName.startsWith('[')
-          ? ProvinceArrayName.replace(/^\[|\]$/g, '')
-            .replace(/"/g, '')
-            .split(',')
-            .join(', ')
-          : ProvinceArrayName,
-        cityArray: CityArray,
-        cityArrayName: CityArrayName.startsWith('[')
-          ? CityArrayName.replace(/^\[|\]$/g, '')
-            .replace(/"/g, '')
-            .split(',')
-            .join(', ')
-          : CityArrayName,
-        placeArray: PlaceArray,
-        placeArrayName: PlaceArrayName.startsWith('[')
-          ? PlaceArrayName.replace(/^\[|\]$/g, '')
-            .replace(/"/g, '')
-            .split(',')
-            .join(', ')
-          : PlaceArrayName,
-        accountToken: AccountToken
-      };
-    }
+    }) => ({
+      id: ID,
+      dateTime: Datetime,
+      name: Name,
+      isDeleted: IsDeleted,
+      countryArray: CountryArray,
+      countryArrayName: cleanArrayName(CountryArrayName),
+      provinceArray: ProvinceArray,
+      provinceArrayName: cleanArrayName(ProvinceArrayName),
+      cityArray: CityArray,
+      cityArrayName: cleanArrayName(CityArrayName),
+      placeArray: PlaceArray,
+      placeArrayName: cleanArrayName(PlaceArrayName),
+      accountToken: AccountToken
+    })
   );
 };
+
 
 export const handleProductSupplyRangeBff = async (data) => {
   return data;

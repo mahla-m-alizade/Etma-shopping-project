@@ -1,10 +1,9 @@
 'use client';
-import { getSupplyRange, handleAddress } from '@/api/apis';
+import { deleteSupplyRange, getSupplyRange } from '@/api/apis';
 import Container from '@/components/pages/layout/container/Container';
 import SupplyRangeModal from '@/components/pages/supplyRange/SupplyRangeModal';
 import SupplyRangeTable from '@/components/pages/supplyRange/supplyRangeTable';
 import useFetch from '@/hooks/useFetch';
-import { usePersistentState } from '@/hooks/usePersistentState';
 import { Suspense, lazy, useState } from 'react';
 
 const AddressTable = lazy(
@@ -26,10 +25,8 @@ export default function Page() {
     refetch
   } = useFetch(getSupplyRange, { idSelected: null });
 
-
   const tableHeader = [
     { id: 1, name: 'عنوان', align: 'text-right' },
-    { id: 2, name: 'کشور ها', align: 'text-center' },
     { id: 3, name: 'استان ها', align: 'text-center' },
     { id: 4, name: 'شهر ها', align: 'text-center' },
     { id: 5, name: 'محله ها', align: 'text-center' },
@@ -49,14 +46,10 @@ export default function Page() {
   };
 
   const onDeleteConfirm = async () => {
-    const res = await handleAddress({
-      ...selectedData,
-      selectedID: id,
-      isDeleted: 1
-    });
-    if (res[0].Status === 1) {
-      refetch();
+    const res = await deleteSupplyRange({ id, isDeleted: 1 });
+    if (res?.Status === 1) {
       setDeleteOpen(false);
+      refetch();
     }
   };
 
@@ -85,10 +78,21 @@ export default function Page() {
         />
       </Suspense>
       <Suspense fallback={<div>Loading modal...</div>}>
-        <SupplyRangeModal prevData={selectedData} open={editOpen} setOpen={setEditOpen} id={id} refetch={refetch} />
+        <SupplyRangeModal
+          prevData={selectedData}
+          open={editOpen}
+          setOpen={setEditOpen}
+          id={id}
+          refetch={refetch}
+        />
       </Suspense>
       <Suspense fallback={<div>Loading modal...</div>}>
-        <DeleteModal open={deleteOpen} setOpen={setDeleteOpen} title="آدرس" onConfirm={onDeleteConfirm} />
+        <DeleteModal
+          open={deleteOpen}
+          setOpen={setDeleteOpen}
+          title="آدرس"
+          onConfirm={onDeleteConfirm}
+        />
       </Suspense>
     </Container>
   );

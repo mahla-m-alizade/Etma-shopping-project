@@ -1,6 +1,6 @@
 import { getGeo } from '@/api/apis';
 import { useEffect, useState } from 'react';
-import { TiMinus, TiPlus } from "react-icons/ti";
+import { TiMinus, TiPlus } from 'react-icons/ti';
 
 const MultiSelectGeoFilter = ({
   label,
@@ -94,11 +94,11 @@ const MultiSelectGeoFilter = ({
 
   function isSubset(array1, array2) {
     const set2 = new Set(array2);
-    return array1.some(element => set2.has(element));
+    return array1.some((element) => set2.has(element));
   }
 
   function countCommonElements(array1, array2) {
-    const commonElements = array2.filter(item => array1.includes(item));
+    const commonElements = array2.filter((item) => array1.includes(item));
     return commonElements.length; // Returns the count of common elements
   }
 
@@ -106,7 +106,6 @@ const MultiSelectGeoFilter = ({
     const arrayIds = array?.map(({ id }) => id);
     return arrayIds;
   }
-
 
   return (
     <div className="text-right">
@@ -121,9 +120,6 @@ const MultiSelectGeoFilter = ({
         <p className="text-red= text-xs">{error}</p>
       </div>
       <div className="pt-2 p-2 rounded-md border border-gray-300">
-        <div>
-          <button type="button" className="inline-flex items-center p-1 ms-2 text-sm text-blue-400 bg-transparent rounded-xs hover:bg-blue-200 hover:text-blue-900 dark:hover:bg-blue-800 dark:hover:text-blue-300" data-dismiss-target="#badge-dismiss-default" aria-label="Remove" />
-        </div>
         <div className="flex flex-row w-full rounded-md border-gray-300 border-2">
           <input
             type="text"
@@ -145,11 +141,11 @@ const MultiSelectGeoFilter = ({
                 >
                   <div className="flex items-center mb-4 gap-2">
                     <div>
-                      {provincesId && provinceIdItem === provincesId ?
+                      {provincesId && provinceIdItem === provincesId ? (
                         <TiMinus />
-                        :
+                      ) : (
                         <TiPlus />
-                      }
+                      )}
                     </div>
                     <p
                       onClick={() => {
@@ -182,8 +178,8 @@ const MultiSelectGeoFilter = ({
                               checked
                                 ? [...new Set([...cityIds, ...currentCityIds])]
                                 : cityIds.filter(
-                                  (id) => !currentCityIds.includes(id)
-                                )
+                                    (id) => !currentCityIds.includes(id)
+                                  )
                             );
                             toggleItem(
                               handleProvincesIds,
@@ -194,9 +190,7 @@ const MultiSelectGeoFilter = ({
                           }}
                           className="w-4 h-4 bg-gray-100 border-gray-300 rounded"
                         />
-                        <p>
-                          {`انتخاب کل ${provinceNameItem}`}
-                        </p>
+                        <p>{`انتخاب کل ${provinceNameItem}`}</p>
                       </div>
                       {fuzzySearch(
                         cities,
@@ -209,11 +203,11 @@ const MultiSelectGeoFilter = ({
                         >
                           <div className="flex items-center mb-4 gap-2">
                             <div>
-                              {cityId && cityIdItem === cityId ?
+                              {cityId && cityIdItem === cityId ? (
                                 <TiMinus />
-                                :
+                              ) : (
                                 <TiPlus />
-                              }
+                              )}
                             </div>
                             <p
                               onClick={() => {
@@ -234,8 +228,12 @@ const MultiSelectGeoFilter = ({
                                 <input
                                   type="checkbox"
                                   checked={
-                                    (places.length === 0 && cityIds.includes(cityIdItem)) || placeIds.length > 0 &&
-                                    places.every((place) => placeIds.includes(place.id))
+                                    (places.length === 0 &&
+                                      cityIds.includes(cityIdItem)) ||
+                                    (placeIds.length > 0 &&
+                                      places.every((place) =>
+                                        placeIds.includes(place.id)
+                                      ))
                                   }
                                   onChange={(e) => {
                                     const { checked } = e.target;
@@ -243,13 +241,16 @@ const MultiSelectGeoFilter = ({
                                       (place) => place.id
                                     );
                                     const finalIds = checked
-                                      ? [...new Set([...placeIds, ...currentPlacesIds])]
+                                      ? [
+                                          ...new Set([
+                                            ...placeIds,
+                                            ...currentPlacesIds
+                                          ])
+                                        ]
                                       : placeIds.filter(
-                                        (id) => !currentPlacesIds.includes(id)
-                                      )
-                                    handlePlaceIds(
-                                      finalIds
-                                    );
+                                          (id) => !currentPlacesIds.includes(id)
+                                        );
+                                    handlePlaceIds(finalIds);
                                     toggleItem(
                                       handleProvincesIds,
                                       provincesIds,
@@ -265,11 +266,7 @@ const MultiSelectGeoFilter = ({
                                   }}
                                   className="w-4 h-4 bg-gray-100 border-gray-300 rounded"
                                 />
-                                <p>
-                                  {typeof provinceNameItem === 'string'
-                                    ? `انتخاب کل ${cityNameItem}`
-                                    : 'Invalid name'}
-                                </p>
+                                <p>{`انتخاب کل ${cityNameItem}`}</p>
                               </div>
                               {fuzzySearch(
                                 places,
@@ -287,13 +284,17 @@ const MultiSelectGeoFilter = ({
                                         checked={placeIds.includes(placeIdItem)}
                                         onChange={(e) => {
                                           const { checked } = e.target;
-                                          const commonCount = countCommonElements(idsExtractor(places), placeIds);
+                                          const commonCount =
+                                            countCommonElements(
+                                              idsExtractor(places),
+                                              placeIds
+                                            );
                                           toggleItem(
                                             handleProvincesIds,
                                             provincesIds,
                                             provinceIdItem,
                                             commonCount > 1 || checked
-                                          )
+                                          );
                                           toggleItem(
                                             handleCityIds,
                                             cityIds,
@@ -305,7 +306,7 @@ const MultiSelectGeoFilter = ({
                                             placeIds,
                                             placeIdItem,
                                             checked
-                                          )
+                                          );
                                         }}
                                         className="w-4 h-4 bg-gray-100 border-gray-300 rounded"
                                       />

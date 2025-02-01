@@ -308,13 +308,33 @@ export const handleSupplyRange = async ({
       CityArray: cityIds.length ? cityIds : [0],
       PlaceArray: placeIds.length ? placeIds : [0],
       isDeleted,
-      IdSelected: id
+      IdSelected: id,
+      actcode: isDeleted ? 10 : 1
     },
     {
       Authorization: `${process.env.NEXT_PUBLIC_API_AUTH_TOKEN}`
     }
   );
   return result;
+};
+
+export const deleteSupplyRange = async ({
+  id,
+  isDeleted
+}) => {
+  const { result } = await post(
+    `${process.env.NEXT_PUBLIC_API_URL}${handleSupplyRangeUrl}`,
+    {
+      ...commonKeys,
+      isDeleted,
+      IdSelected: id,
+      actcode: isDeleted ? 10 : 1
+    },
+    {
+      Authorization: `${process.env.NEXT_PUBLIC_API_AUTH_TOKEN}`
+    }
+  );
+  return result?.[0];
 };
 
 export const getGeo = async ({ actCode, IdSelected, businessId, parentId }) => {
