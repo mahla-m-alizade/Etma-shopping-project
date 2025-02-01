@@ -23,8 +23,6 @@ const MultiSelectGeoFilter = ({
   const [provincesId, setProvincesId] = useState(null);
   const [placeId, setPlaceId] = useState(null);
 
-  console.log({ placeIds })
-
   useEffect(() => {
     const fetchCities = async () => {
       const provincesData = await getGeo({
@@ -69,11 +67,13 @@ const MultiSelectGeoFilter = ({
     }
   }, [cityId, search]);
 
-  const toggleItem = (handleFunction, list, id) => {
-    if (list.includes(id)) {
-      handleFunction(list.filter((item) => item !== id));
-    } else {
+  const toggleItem = (handleFunction, list, id, checked) => {
+    console.log({ handleFunction, list, id, checked });
+    if (checked) {
+      console.log({ changedIds: [...list, id] })
       handleFunction([...list, id]);
+    } else {
+      handleFunction(list.filter((item) => item !== id));
     }
   };
 
@@ -189,14 +189,12 @@ const MultiSelectGeoFilter = ({
                                   (id) => !currentCityIds.includes(id)
                                 )
                             );
-                            const commonCount = countCommonElements(idsExtractor(cities), cityIds)
-                            if ((commonCount === 0 && e.target.checked === true) || (commonCount === 1 && e.target.checked === false)) {
-                              toggleItem(
-                                handleProvincesIds,
-                                provincesIds,
-                                provinceIdItem
-                              );
-                            }
+                            toggleItem(
+                              handleProvincesIds,
+                              provincesIds,
+                              provinceIdItem,
+                              checked
+                            );
                           }}
                           className="w-4 h-4 bg-gray-100 border-gray-300 rounded"
                         />
@@ -217,7 +215,7 @@ const MultiSelectGeoFilter = ({
                         >
                           <div className="flex items-center mb-4 gap-2">
                             <div>
-                              {cityId ?
+                              {cityId && cityIdItem === cityId ?
                                 <TiMinus />
                                 :
                                 <TiPlus />
@@ -260,15 +258,13 @@ const MultiSelectGeoFilter = ({
                                     handlePlaceIds(
                                       finalIds
                                     );
-                                    const commonCount = countCommonElements(idsExtractor(places), placeIds)
-                                    if (places.length === 0 || (commonCount === 0 && e.target.checked === true) || (commonCount === 1 && e.target.checked === false)) {
-                                      toggleItem(
-                                        handleProvincesIds,
-                                        provincesIds,
-                                        provinceIdItem
-                                      );
-                                      toggleItem(handleCityIds, cityIds, cityIdItem);
-                                    }
+                                    toggleItem(
+                                      handleProvincesIds,
+                                      provincesIds,
+                                      provinceIdItem,
+                                      checked
+                                    );
+                                    toggleItem(handleCityIds, cityIds, cityIdItem, checked);
                                   }}
                                   className="w-4 h-4 bg-gray-100 border-gray-300 rounded"
                                 />
@@ -293,20 +289,26 @@ const MultiSelectGeoFilter = ({
                                         type="checkbox"
                                         checked={placeIds.includes(placeIdItem)}
                                         onChange={(e) => {
+                                          const { checked } = e.target;
+                                          const commonCount = countCommonElements(idsExtractor(places), placeIds)
+                                          toggleItem(
+                                            handleProvincesIds,
+                                            provincesIds,
+                                            provinceIdItem,
+                                            (commonCount === 0 && e.target.checked === true) || (commonCount === 1 && e.target.checked === false)
+                                          )
+                                          toggleItem(
+                                            handleCityIds,
+                                            cityIds,
+                                            cityIdItem,
+                                            (commonCount === 0 && e.target.checked === true) || (commonCount === 1 && e.target.checked === false)
+                                          );
                                           toggleItem(
                                             handlePlaceIds,
                                             placeIds,
-                                            placeIdItem
+                                            placeIdItem,
+                                            checked
                                           )
-                                          const commonCount = countCommonElements(idsExtractor(places), placeIds)
-                                          if ((commonCount === 0 && e.target.checked === true) || (commonCount === 1 && e.target.checked === false)) {
-                                            toggleItem(
-                                              handleProvincesIds,
-                                              provincesIds,
-                                              provinceIdItem
-                                            );
-                                            toggleItem(handleCityIds, cityIds, cityIdItem);
-                                          }
                                         }}
                                         className="w-4 h-4 bg-gray-100 border-gray-300 rounded"
                                       />
