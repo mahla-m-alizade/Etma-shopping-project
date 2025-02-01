@@ -304,9 +304,9 @@ export const handleSupplyRange = async ({
       ...commonKeys,
       Name: name,
       CountryArray: [1],
-      ProvinesArray: provincesIds,
-      CityArray: cityIds,
-      PlaceArray: placeIds,
+      ProvinesArray: provincesIds.length ? provincesIds : [0],
+      CityArray: cityIds.length ? cityIds : [0],
+      PlaceArray: placeIds.length ? placeIds : [0],
       isDeleted,
       IdSelected: id
     },

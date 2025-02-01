@@ -68,12 +68,10 @@ const MultiSelectGeoFilter = ({
   }, [cityId, search]);
 
   const toggleItem = (handleFunction, list, id, checked) => {
-    console.log({ handleFunction, list, id, checked });
     if (checked) {
-      console.log({ changedIds: [...list, id] })
-      handleFunction([...list, id]);
+      handleFunction([...new Set([...list, id])]);
     } else {
-      handleFunction(list.filter((item) => item !== id));
+      handleFunction([...new Set(list.filter((item) => item !== id))]);
     }
   };
 
@@ -163,9 +161,7 @@ const MultiSelectGeoFilter = ({
                         );
                       }}
                     >
-                      {typeof provinceNameItem === 'string'
-                        ? provinceNameItem
-                        : 'Invalid name'}
+                      {provinceNameItem}
                     </p>
                   </div>
                   {provincesId && provincesId === provinceIdItem && (
@@ -199,9 +195,7 @@ const MultiSelectGeoFilter = ({
                           className="w-4 h-4 bg-gray-100 border-gray-300 rounded"
                         />
                         <p>
-                          {typeof provinceNameItem === 'string'
-                            ? `انتخاب کل ${provinceNameItem}`
-                            : 'Invalid name'}
+                          {`انتخاب کل ${provinceNameItem}`}
                         </p>
                       </div>
                       {fuzzySearch(
@@ -231,9 +225,7 @@ const MultiSelectGeoFilter = ({
                                 );
                               }}
                             >
-                              {typeof cityNameItem === 'string'
-                                ? cityNameItem
-                                : 'Invalid name'}
+                              {cityNameItem}
                             </p>
                           </div>
                           {cityId && cityId === cityIdItem && (
@@ -264,7 +256,12 @@ const MultiSelectGeoFilter = ({
                                       provinceIdItem,
                                       checked
                                     );
-                                    toggleItem(handleCityIds, cityIds, cityIdItem, checked);
+                                    toggleItem(
+                                      handleCityIds,
+                                      cityIds,
+                                      cityIdItem,
+                                      checked
+                                    );
                                   }}
                                   className="w-4 h-4 bg-gray-100 border-gray-300 rounded"
                                 />
@@ -290,18 +287,18 @@ const MultiSelectGeoFilter = ({
                                         checked={placeIds.includes(placeIdItem)}
                                         onChange={(e) => {
                                           const { checked } = e.target;
-                                          const commonCount = countCommonElements(idsExtractor(places), placeIds)
+                                          const commonCount = countCommonElements(idsExtractor(places), placeIds);
                                           toggleItem(
                                             handleProvincesIds,
                                             provincesIds,
                                             provinceIdItem,
-                                            (commonCount === 0 && e.target.checked === true) || (commonCount === 1 && e.target.checked === false)
+                                            commonCount > 1 || checked
                                           )
                                           toggleItem(
                                             handleCityIds,
                                             cityIds,
                                             cityIdItem,
-                                            (commonCount === 0 && e.target.checked === true) || (commonCount === 1 && e.target.checked === false)
+                                            commonCount > 1 || checked
                                           );
                                           toggleItem(
                                             handlePlaceIds,
@@ -321,9 +318,7 @@ const MultiSelectGeoFilter = ({
                                           )
                                         }
                                       >
-                                        {typeof placeNameItem === 'string'
-                                          ? placeNameItem
-                                          : 'Invalid name'}
+                                        {placeNameItem}
                                       </p>
                                     </div>
                                   </li>

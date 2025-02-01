@@ -1,3 +1,4 @@
+import { handleSupplyRange } from '@/api/apis';
 import MultiSelectGeoFilter from '@/components/base/filters/MultiSelectGeoFilter';
 import TextInput from '@/components/base/input/TextInput';
 import ButtonLoader from '@/components/base/loaders/ButtonLoader';
@@ -15,32 +16,22 @@ const SupplyRangeModal = ({ prevData, open, setOpen, id, refetch }) => {
   });
 
   useEffect(() => {
-    console.log({
-      provincesIds: data.provincesIds,
-      cityIds: data.cityIds,
-      placeIds: data.placeIds
-    })
-  }, [])
-
-
-  useEffect(() => {
     if (prevData) {
       setData({
         name: prevData?.name,
         provincesIds: prevData?.provinceArray,
         cityIds: prevData?.cityArray,
         placeIds: prevData?.placeArray
-      })
+      });
     } else {
       setData({
         name: '',
         provincesIds: [],
         cityIds: [],
         placeIds: []
-      })
+      });
     }
-  }, [prevData])
-
+  }, [prevData]);
 
   const handleChange = (key, value) => {
     setData((prev) => ({
@@ -50,32 +41,31 @@ const SupplyRangeModal = ({ prevData, open, setOpen, id, refetch }) => {
   };
 
   const handleSubmit = async () => {
-    // setLoading(true);
-    console.log(data);
-    // if (data.provincesIds) {
-    //   setError('حداقل یک استان انتخاب کنید.');
-    //   return;
-    // } 0
-    // if (data.cityIds) {
-    //   setError('حداقل یک شهر انتخاب کنید.');
-    //   return;
-    // }
-    // if (data.placeIds) {
-    //   setError('حداقل یک محله انتخاب کنید.');
-    //   return;
-    // }
-    // if (!data.provincesIds && !data.cityIds && !data.placeIds) {
-    //   const res = await handleSupplyRange({ ...data, id });
-    //   if (res[0]?.Status === 1) {
-    //     setOpen(false);
-    //     refetch();
-    //     setLoading(false)
-    //   }
-    // }
+    setLoading(true);
+    if (!data.placeIds) {
+      setError('حداقل یک محله شهر را انتخاب کنید.');
+      return;
+    }
+    const res = await handleSupplyRange({ ...data, id });
+    if (res[0]?.Status === 1) {
+      setOpen(false);
+      refetch();
+      setData({
+        name: '',
+        provincesIds: [],
+        cityIds: [],
+        placeIds: []
+      });
+    }
+    setLoading(false);
   };
 
   return (
-    <Modal open={open} setOpen={setOpen} title={`${id ? 'ثبت' : 'ویرایش'} محدوده عرضه`}>
+    <Modal
+      open={open}
+      setOpen={setOpen}
+      title={`${id ? 'ثبت' : 'ویرایش'} محدوده عرضه`}
+    >
       <div className="flex flex-col w-full gap-4">
         <TextInput
           label="نام"
@@ -100,9 +90,7 @@ const SupplyRangeModal = ({ prevData, open, setOpen, id, refetch }) => {
             onClick={handleSubmit}
             className="inline-flex w-full justify-center rounded-md bg-primary text-sm font-semibold text-white shadow-sm hover:bg-primary"
           >
-            {
-              loading ? <ButtonLoader /> : `${id ? 'ثبت' : 'ویرایش'}`
-            }
+            {loading ? <ButtonLoader /> : `${id ? 'ثبت' : 'ویرایش'}`}
           </button>
         </div>
       </div>
