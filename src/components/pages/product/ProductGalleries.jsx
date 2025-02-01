@@ -239,7 +239,7 @@ const ProductGalleries = ({ main }) => {
             className='w-full flex gap-2'
           >
             <div>
-              <div className="flex justify-center bg-black items-center w-20 h-20  border border-gray-200 rounded overflow-hidden" onClick={handlerGalleries}>
+              <div className="flex justify-center  items-center w-20 h-20  border border-gray-200 rounded overflow-hidden" onClick={handlerGalleries}>
                 <Image
                   src={Images[0].src}
                   objectFit="contain"
@@ -251,7 +251,7 @@ const ProductGalleries = ({ main }) => {
               </div>
             </div>
             <div>
-              <div className="flex justify-center bg-red-600 items-center w-20 h-20  border border-gray-200 rounded overflow-hidden" onClick={handlerGalleries}>
+              <div className="flex justify-center  items-center w-20 h-20  border border-gray-200 rounded overflow-hidden" onClick={handlerGalleries}>
                 <Image
                   src={Images[1].src}
                   objectFit="contain"
