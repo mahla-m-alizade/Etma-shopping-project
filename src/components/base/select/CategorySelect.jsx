@@ -14,7 +14,6 @@ const CategorySelect = ({
   handleChangeValue,
   required
 }) => {
-  console.log(businessId);
   const [isOpen, setIsOpen] = useState(false);
   const [selectedValues, setSelectedValues] = useState([null, null, null]);
   const { data: categoryList } = useFetch(getCategories, { businessId });
@@ -32,6 +31,10 @@ const CategorySelect = ({
       return updatedValues;
     });
   };
+
+  useEffect(() => {
+    setIsOpen(false);
+  }, [businessId]);
 
   return (
     <div className="text-right">
@@ -62,35 +65,30 @@ const CategorySelect = ({
             <span>{isOpen ? <IoIosArrowUp /> : <IoIosArrowDown />}</span>
           </div>
           {isOpen && categoryList && (
-            <div className="absolute w-full bg-white border border-gray-200 rounded-lg shadow-lg mt-2 p-2 max-h-60 overflow-auto z-50">
+            <div className="absolute w-full bg-white border border-gray-200 rounded-lg shadow-lg mt-2 p-2 max-h-60 overflow-auto z-40">
               {/* Level 1 */}
               {categorySlice(categoryList, 1, 0).map(
                 ({ title: titleOne, id: idOne }) => (
                   <div className="flex flex-col w-full" key={idOne}>
                     <div
-                      className="flex items-center justify-between cursor-pointer p-2 w-full"
+                      className="flex items-center justify-start gap-2 cursor-pointer p-2 w-full"
                       onClick={() => handleCategoryClick(idOne, 0)}
                     >
-                      <span>{titleOne}</span>
                       <span>
                         {selectedValues[0] === idOne ? <FaMinus /> : <FaPlus />}
                       </span>
+                      <span>{titleOne}</span>
                     </div>
                     <div className="w-full">
                       {/* Level 2 */}
                       {selectedValues[0] === idOne &&
                         categorySlice(categoryList, 2, selectedValues[0]).map(
                           ({ title: titleTwo, id: idTwo }) => (
-                            <div
-                              key={idTwo}
-                              className="flex flex-col"
-                              onClick={() => handleCategoryClick(idTwo, 1)}
-                            >
+                            <div key={idTwo} className="flex flex-col">
                               <div
-                                className="flex items-center justify-between cursor-pointer p-2 w-full"
-                                onClick={() => handleCategoryClick(idOne, 0)}
+                                className="flex items-center justify-start gap-2 cursor-pointer p-2 w-full"
+                                onClick={() => handleCategoryClick(idOne, 1)}
                               >
-                                <span>{titleTwo}</span>
                                 <span>
                                   {selectedValues[1] === idTwo ? (
                                     <FaMinus />
@@ -98,6 +96,7 @@ const CategorySelect = ({
                                     <FaPlus />
                                   )}
                                 </span>
+                                <span>{titleTwo}</span>
                               </div>
                               {/* Level 3 */}
                               <div className="w-full">
@@ -112,7 +111,7 @@ const CategorySelect = ({
                                         key={idThree}
                                         className="flex items-center justify-between pl-8 cursor-pointer p-2"
                                         onClick={() => {
-                                          handleChangeValue(idThree);
+                                          handleChangeValue(idThree, 2);
                                           setIsOpen(false);
                                         }}
                                       >

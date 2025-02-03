@@ -76,6 +76,7 @@ const Stepper = forwardRef((props, ref) => {
         labelPosition="top"
         currentStepIndex={props.currentStep}
         styles={styles}
+        onChange={() => {}}
       />
     </div>
   );

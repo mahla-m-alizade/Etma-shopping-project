@@ -45,7 +45,7 @@ const ProductTypeSelect = ({
           </span>
         </div>
         {isOpen && (
-          <div className="absolute w-full bg-white border border-gray-200 rounded-lg shadow-lg mt-2 p-2 z-50">
+          <div className="absolute w-full bg-white border border-gray-200 rounded-lg shadow-lg mt-2 p-2 z-30">
             {productTypeList.map(({ title, id }) => (
               <div
                 key={id}

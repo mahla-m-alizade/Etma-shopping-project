@@ -1,4 +1,3 @@
-
 const TextInput = ({ label, required, error, value, onChange, className }) => {
   return (
     <div className={`text-right ${className} flex flex-col gap-y-2`}>
