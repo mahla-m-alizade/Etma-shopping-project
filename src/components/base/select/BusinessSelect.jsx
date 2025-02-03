@@ -44,7 +44,7 @@ const BusinessSelect = ({
           </span>
         </div>
         {isOpen && businessList && (
-          <div className="absolute w-full bg-white border border-gray-200 rounded-lg shadow-lg mt-2 p-2">
+          <div className="absolute w-full bg-white border border-gray-200 rounded-lg shadow-lg mt-2 p-2 z-50">
             {businessList.map(({ title, id }) => (
               <div
                 key={id}

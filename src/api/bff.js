@@ -14,7 +14,9 @@ export const getBusinessBff = async (data) => {
 };
 
 export const getCategoriesBff = async (data) => {
-  return data?.map(
+  console.log({ data })
+
+  const categoryData = data?.map(
     ({
       ID,
       BusinessID,
@@ -26,21 +28,20 @@ export const getCategoriesBff = async (data) => {
       ParentID,
       ProfileFormID,
       Step
-    }) => {
-      return {
-        id: ID,
-        businessId: BusinessID,
-        dateTime: Datetime,
-        iconLink: IconLink,
-        isDeleted: IsDeleted,
-        title: Name,
-        orderBy: OrderBy,
-        parentId: ParentID,
-        profileFormId: ProfileFormID,
-        step: Step
-      };
-    }
+    }) => ({
+      id: ID,
+      businessId: BusinessID,
+      iconLink: IconLink,
+      title: Name,
+      orderBy: OrderBy,
+      parentId: ParentID,
+      profileFormId: ProfileFormID,
+      step: Step
+    })
   );
+
+  console.log({ categoryData })
+  return categoryData;
 };
 
 export const getGroupsBff = async (data) => {

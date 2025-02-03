@@ -90,7 +90,7 @@ const DetailStep = forwardRef(
               title="دسته بندی"
               error={formik.errors.categoryID}
               id={formik.values.categoryID}
-              businessID={formik.values.businessID}
+              businessId={formik.values.businessID}
               handleChangeValue={(value) =>
                 formik.setFieldValue('categoryID', value)
               }
