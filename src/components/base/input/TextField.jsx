@@ -1,22 +1,21 @@
-import { Textarea } from '@material-tailwind/react';
-
-const TextField = ({ title, required, error, value, onChange }) => {
+const TextField = ({ label, required, error, value, onChange }) => {
   return (
     <div className="text-right">
       <div className="flex flex-row justify-between">
         <label
           htmlFor="business"
-          className="text-sm font-semibold text-gray-900 flex flex-row gap-1"
+          className="text-base font-semibold text-gray-900 flex flex-row gap-1"
         >
-          <span>{title}</span>
-          <span className="text-primary">{required && '*'}</span>
+          <span>{label}</span>
+          <span className="text-red-600">{required && '*'}</span>
         </label>
         <p className="text-primary text-xs">{error}</p>
       </div>
-      <Textarea
+      <textarea
+        label={label}
         name="text-field"
         variant="outlined"
-        className="mt-2 min-h-28"
+        className="bg-gray-50 text-gray-900 w-full rounded-md border-2 active:border-gray-300 hover:border-gray-300"
         value={value}
         onChange={(e) => onChange(e.target.value)}
       />

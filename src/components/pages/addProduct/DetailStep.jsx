@@ -106,8 +106,8 @@ const DetailStep = forwardRef(
               required
             />
             <InputTypeBase
-              label="عنوان"
-              type="1"
+              label="نام"
+              type="text"
               value={formik.values.productName}
               error={formik.errors.productName}
               handleChangeValue={(value) =>
