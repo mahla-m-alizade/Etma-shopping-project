@@ -95,7 +95,7 @@ const ProductList = ({ productsFilter, isFilterOpen, filters, setFilterProductDi
                 <button
                   type="button"
                   className="p-2 text-sm text-primary inline-flex items-center md:border-2 md:border-primary gap-2"
-                  onClick={() => setIsDropdownOpen((prev) => !prev)}
+                // onClick={() => setFilterProductDialogOpen((prev) => !prev)}
                 >
                   <FaFilter />
                 </button>
@@ -169,7 +169,7 @@ const ProductList = ({ productsFilter, isFilterOpen, filters, setFilterProductDi
         ) : (
           productList
             ?.sort((a, b) =>
-              filters.byPrice ? a.price - b.price : b.price - a.price
+              filters?.byPrice ? a.price - b.price : b.price - a.price
             )
             ?.map(({ id, name, price, mainPhoto, discount }, index) => (
               <ProductItem

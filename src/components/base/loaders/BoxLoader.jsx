@@ -1,4 +1,4 @@
-const BoxLoader = ({ variant, className }) => {
+const BoxLoader = ({ size, className }) => {
   const sizes = {
     full: 'h-full w-full',
     item: 'h-72 w-full',
@@ -16,7 +16,7 @@ const BoxLoader = ({ variant, className }) => {
 
   return (
     <div
-      className={`animate-pulse bg-gray-200 rounded ${variant ? sizes[variant] : ''} ${className || ''} `}
+      className={`animate-pulse bg-gray-200 rounded ${size ? sizes[size] : ''} ${className || ''} `}
     ></div>
   );
 };
