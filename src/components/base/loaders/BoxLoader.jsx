@@ -4,6 +4,8 @@ const BoxLoader = ({ variant, className }) => {
     item: 'h-72 w-full',
     list: 'h-32 w-52',
     text: 'h-6 w-52',
+    slider: 'h-28 w-full',
+    filterList: 'h-96 w-full',
     imgList: 'h-52 w-full',
     imgListitem: 'h-44 w-full',
     smImgListitem: 'h-36 w-36',
