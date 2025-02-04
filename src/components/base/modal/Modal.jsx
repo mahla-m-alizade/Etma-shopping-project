@@ -3,8 +3,7 @@
 import {
   Dialog,
   DialogBackdrop,
-  DialogPanel,
-  DialogTitle
+  DialogPanel
 } from '@headlessui/react';
 import { HiOutlineX } from 'react-icons/hi';
 
@@ -12,11 +11,7 @@ export default function Modal({
   children,
   title,
   open,
-  setOpen,
-  handleSubmit,
-  handleCancel,
-  error,
-  cancleStyle
+  setOpen
 }) {
   return (
     <Dialog open={open} onClose={setOpen} className="relative z-50">
@@ -35,18 +30,9 @@ export default function Modal({
                 className="font-medium bg-white text-gray-900 hover:text-gray-500"
               >
                 <h1 className='text-base font-medium'> {title} </h1>
-                {/* <HiOutlineX aria-hidden="true" className="h-6 w-6  bg-red-700" /> */}
               </span>
             </div>
             <div className="">
-              {/* <div className="mt-3 text-center sm:ml-4 sm:mt-0 sm:text-left w-full">
-                <DialogTitle
-                  as="h3"
-                  className="text-base font-semibold leading-6 text-gray-900"
-                >
-                  {title}
-                </DialogTitle>
-              </div> */}
               <div className="hidden sm:block">
                 <button
                   type="button"
@@ -58,30 +44,7 @@ export default function Modal({
               </div>
             </div>
             <div className="pt-10">
-
-              <div className="flex justify-center">{children}</div>
-              <div className={`mt-8 sm:mt-6 ${cancleStyle === 'hidden' ? 'w-full' : 'sm:flex sm:flex-row-reverse gap-4'}`}>
-                <button
-                  type="button"
-                  onClick={() => {
-                    setOpen(error ? true : false);
-                    handleSubmit();
-                  }}
-                  className={`inline-flex w-full justify-center rounded-md bg-primary text-sm font-semibold text-white shadow-sm hover:bg-primary ${cancleStyle === 'hidden' ? 'py-4' : 'sm:w-auto px-8 py-2'}`}
-                >
-                  تایید
-                </button>
-                <button
-                  type="button"
-                  onClick={() => {
-                    handleSubmit();
-                    setOpen(false);
-                  }}
-                  className={`${cancleStyle} w-full justify-center rounded-md bg-white px-8 py-2 text-sm font-semibold text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 hover:bg-gray-50 sm:mt-0 sm:w-auto`}
-                >
-                  لغو
-                </button>
-              </div>
+              <div className="w-full flex justify-center">{children}</div>
             </div>
           </DialogPanel>
         </div>

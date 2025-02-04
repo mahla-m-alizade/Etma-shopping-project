@@ -1,18 +1,11 @@
-import BoxLoader from '@/components/base/loaders/BoxLoader';
 import SingleCardSeller from './SingleCardSeller';
 
-const BestSeller = ({ main, bestSeller, loading }) => {
+const BestSeller = ({ main, bestSeller, sellers }) => {
   return (
     <div className="w-full md:w-3/12 mt-10">
-      {loading ? (
-        <BoxLoader size="item" />
-      ) : (
-        bestSeller && (
-          <div className="hidden md:block fix top-5">
-            <SingleCardSeller main={main} seller={bestSeller} />
-          </div>
-        )
-      )}
+      <div className="hidden lg:block fix top-5">
+        <SingleCardSeller main={main} seller={bestSeller} sellers={sellers} />
+      </div>
     </div>
   );
 };

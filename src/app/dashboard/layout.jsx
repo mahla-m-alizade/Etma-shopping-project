@@ -14,6 +14,7 @@ import Image from 'next/image';
 import { useState } from 'react';
 
 import {
+  HiChevronDown,
   HiOutlineBell,
   HiOutlineCalendar,
   HiOutlineCog,
@@ -21,8 +22,7 @@ import {
   HiOutlineHome,
   HiOutlineMenuAlt3,
   HiOutlineUsers,
-  HiOutlineX,
-  HiChevronDown
+  HiOutlineX
 } from 'react-icons/hi';
 
 import { HiMagnifyingGlass } from 'react-icons/hi2';
@@ -107,8 +107,8 @@ export default function Layout({ children }) {
                 <ul role="list" className="flex flex-1 flex-col gap-y-7">
                   <li>
                     <ul role="list" className="-mx-2 space-y-1">
-                      {navigation.map((item) => (
-                        <li key={item.name}>
+                      {navigation.map((item, index) => (
+                        <li key={index}>
                           <a
                             href={item.href}
                             className={classNames(
@@ -138,8 +138,8 @@ export default function Layout({ children }) {
                       تیم ما
                     </div>
                     <ul role="list" className="-mx-2 mt-2 space-y-1">
-                      {teams.map((team) => (
-                        <li key={team.name}>
+                      {teams.map((team, index) => (
+                        <li key={index}>
                           <a
                             href={team.href}
                             className={classNames(
@@ -200,8 +200,8 @@ export default function Layout({ children }) {
             <ul role="list" className="flex flex-1 flex-col gap-y-7">
               <li>
                 <ul role="list" className="-mx-2 space-y-1">
-                  {navigation.map((item) => (
-                    <li key={item.name}>
+                  {navigation.map((item, index) => (
+                    <li key={index}>
                       <a
                         href={item.href}
                         className={classNames(
@@ -231,8 +231,8 @@ export default function Layout({ children }) {
                   پنل ها
                 </div>
                 <ul role="list" className="-mx-2 mt-2 space-y-1">
-                  {teams.map((team) => (
-                    <li key={team.name}>
+                  {teams.map((team, index) => (
+                    <li key={index}>
                       <a
                         href={team.href}
                         className={classNames(
@@ -357,8 +357,8 @@ export default function Layout({ children }) {
                     transition
                     className="absolute right-0 z-10 mt-2.5 w-32 origin-top-right rounded-md bg-white py-2 shadow-lg ring-1 ring-gray-900/5 transition focus:outline-none data-[closed]:scale-95 data-[closed]:transform data-[closed]:opacity-0 data-[enter]:duration-100 data-[leave]:duration-75 data-[enter]:ease-out data-[leave]:ease-in"
                   >
-                    {userNavigation.map((item) => (
-                      <MenuItem key={item.name}>
+                    {userNavigation.map((item, index) => (
+                      <MenuItem key={index}>
                         <a
                           href={item.href}
                           className="block px-3 py-1 text-sm leading-6 text-white data-[focus]:bg-gray-50"

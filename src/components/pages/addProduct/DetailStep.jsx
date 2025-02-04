@@ -1,7 +1,6 @@
 import { getProduct, handleProduct } from '@/api/apis';
 import FileUploaderInput from '@/components/base/input/FileUploaderInput';
 import InputTypeBase from '@/components/base/input/InputTypeBase';
-import TextField from '@/components/base/input/TextField';
 import BusinessSelect from '@/components/base/select/BusinessSelect';
 import CategorySelect from '@/components/base/select/CategorySelect';
 import ProductTypeSelect from '@/components/base/select/PorductTypeSelect';
@@ -9,7 +8,7 @@ import { useFormik } from 'formik';
 import { forwardRef, useEffect, useImperativeHandle } from 'react';
 import * as Yup from 'yup';
 
-const ProductDetailStep = forwardRef(
+const DetailStep = forwardRef(
   (
     { handleLoading, productId, handleProductId, handleBusinessId, handleStep },
     ref
@@ -90,7 +89,7 @@ const ProductDetailStep = forwardRef(
               title="دسته بندی"
               error={formik.errors.categoryID}
               id={formik.values.categoryID}
-              businessID={formik.values.businessID}
+              businessId={formik.values.businessId}
               handleChangeValue={(value) =>
                 formik.setFieldValue('categoryID', value)
               }
@@ -106,20 +105,21 @@ const ProductDetailStep = forwardRef(
               required
             />
             <InputTypeBase
-              label="عنوان"
-              type="1"
+              label="نام"
+              type="text"
               value={formik.values.productName}
               error={formik.errors.productName}
-              handleChangeValue={(value) =>
-                formik.setFieldValue('productName', value)
+              onChange={(e) =>
+                formik.setFieldValue('productName', e.target.value)
               }
               required
             />
-            <TextField
+            <InputTypeBase
               label="توضیحات"
+              type="langText"
               value={formik.values.productMemo}
               error={formik.errors.productMemo}
-              handleChangeValue={(value) =>
+              handleChange={(value) =>
                 formik.setFieldValue('productMemo', value)
               }
               required
@@ -136,4 +136,4 @@ const ProductDetailStep = forwardRef(
   }
 );
 
-export default ProductDetailStep;
+export default DetailStep;

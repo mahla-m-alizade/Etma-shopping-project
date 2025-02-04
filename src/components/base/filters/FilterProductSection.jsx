@@ -1,11 +1,6 @@
-import FilterContainerProductList from '@/components/pages/product-list/FilterContainerProductList';
 import { memo } from 'react';
 import ColorFilterProducts from './ColorFilterProducts';
-import GeoFilter from './GeoFilter';
 import MultiSelectFilter from './MultiSelectFilter';
-import PriceFilter from './PriceFilter';
-import SortFilterProduct from './SortFilter';
-import ToggleFilter from './ToggleFilter';
 
 const FilterProductSection = memo(
   ({ productsFilter, handleProductsFilter, filters }) => {

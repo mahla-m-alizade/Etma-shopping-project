@@ -1,24 +1,23 @@
 import { getGeo } from '@/api/apis';
 import { useEffect, useState } from 'react';
 
-const GeoFilter = ({
+const SingleSelectGeoFilter = ({
   label,
   required,
   error,
   mainTitle = 'مرتب بر اساس',
-  multiSelect = false
+  provincesId = '',
+  cityId = '',
+  placeId = '',
+  handleProvincesId,
+  handleCityId,
+  handlePlaceId
 }) => {
   const [searchPlaceHolder, setSearchPlaceHolder] = useState('');
   const [search, setSearch] = useState('');
   const [provinces, setProvinces] = useState([]);
   const [cities, setCities] = useState([]);
   const [places, setPlaces] = useState([]);
-  const [provincesIds, setProvincesIds] = useState([]);
-  const [cityIds, setCityIds] = useState([]);
-  const [placeIds, setPlaceIds] = useState([]);
-  const [provincesId, setProvincesId] = useState(null);
-  const [cityId, setCityId] = useState(null);
-  const [placeId, setPlaceId] = useState(null);
 
   useEffect(() => {
     const fetchCities = async () => {
@@ -66,15 +65,7 @@ const GeoFilter = ({
 
   const toggleItem = (setState, list, id) => {
     setState((prev) => {
-      if (multiSelect) {
-        if (prev.includes(id)) {
-          return prev.filter((item) => item !== id);
-        } else {
-          return [...prev, id];
-        }
-      } else {
-        return prev.includes(id) ? [] : [id];
-      }
+      return prev.includes(id) ? [] : [id];
     });
   };
 
@@ -130,24 +121,14 @@ const GeoFilter = ({
                   <div className="flex items-center mb-4 gap-2">
                     <input
                       type="checkbox"
-                      checked={
-                        multiSelect
-                          ? provincesIds.includes(provinceIdItem)
-                          : provincesId === provinceIdItem
-                      }
+                      checked={provincesId === provinceIdItem}
                       onChange={() => {
-                        setCityId(null);
-                        setPlaceId(null);
+                        handleCityId(null);
+                        handlePlaceId(null);
                         setSearch('');
-                        multiSelect
-                          ? toggleItem(
-                              setProvincesIds,
-                              provincesIds,
-                              provinceIdItem
-                            )
-                          : setProvincesId((prev) =>
-                              prev === provinceIdItem ? '' : provinceIdItem
-                            );
+                        handleProvincesId(
+                          provincesId === provinceIdItem ? '' : provinceIdItem
+                        );
                       }}
                       className="w-4 h-4 bg-gray-100 border-gray-300 rounded"
                     />
@@ -156,8 +137,9 @@ const GeoFilter = ({
                         setSearchPlaceHolder(
                           provincesId ? '' : `استان ${provinceNameItem}`
                         );
-                        setProvincesId((prev) =>
-                          prev === provinceIdItem ? '' : provinceIdItem
+                        handleProvincesId(
+                          provincesId === provinceIdItem ? '' : provinceIdItem
+
                         );
                       }}
                     >
@@ -180,19 +162,13 @@ const GeoFilter = ({
                           <div className="flex items-center mb-4 gap-2">
                             <input
                               type="checkbox"
-                              checked={
-                                multiSelect
-                                  ? cityIds.includes(cityIdItem)
-                                  : cityId === cityIdItem
-                              }
+                              checked={cityId === cityIdItem}
                               onChange={(e) => {
-                                setPlaceId(null);
+                                handlePlaceId(null);
                                 setSearch('');
-                                multiSelect
-                                  ? toggleItem(setCityIds, cityIds, cityIdItem)
-                                  : setCityId((prev) =>
-                                      prev === cityIdItem ? '' : cityIdItem
-                                    );
+                                handleCityId(
+                                  cityId === cityIdItem ? '' : cityIdItem
+                                );
                               }}
                               className="w-4 h-4 bg-gray-100 border-gray-300 rounded"
                             />
@@ -201,8 +177,8 @@ const GeoFilter = ({
                                 setSearchPlaceHolder(
                                   cityId ? '' : `شهر ${cityNameItem}`
                                 );
-                                setCityId((prev) =>
-                                  prev === cityIdItem ? '' : cityIdItem
+                                handleCityId(
+                                  cityId === cityIdItem ? '' : cityIdItem
                                 );
                               }}
                             >
@@ -216,7 +192,7 @@ const GeoFilter = ({
                               {fuzzySearch(
                                 places,
                                 search,
-                                provincesId && cityIds && !placeId
+                                provincesId && !placeId
                               )?.map(
                                 ({ name: placeNameItem, id: placeIdItem }) => (
                                   <li
@@ -226,30 +202,20 @@ const GeoFilter = ({
                                     <div className="flex items-center mb-4 gap-2">
                                       <input
                                         type="checkbox"
-                                        checked={
-                                          multiSelect
-                                            ? placeIds.includes(placeIdItem)
-                                            : placeId === placeIdItem
-                                        }
+                                        checked={placeId === placeIdItem}
                                         onChange={() =>
-                                          multiSelect
-                                            ? toggleItem(
-                                                setPlaceIds,
-                                                placeIds,
-                                                placeIdItem
-                                              )
-                                            : setPlaceId((prev) =>
-                                                prev === placeIdItem
-                                                  ? ''
-                                                  : placeIdItem
-                                              )
+                                          handlePlaceId(
+                                            placeId === placeIdItem
+                                              ? ''
+                                              : placeIdItem
+                                          )
                                         }
                                         className="w-4 h-4 bg-gray-100 border-gray-300 rounded"
                                       />
                                       <p
                                         onClick={() =>
-                                          setPlaceId((prev) =>
-                                            prev === placeIdItem
+                                          handlePlaceId(
+                                            placeId === placeIdItem
                                               ? ''
                                               : placeIdItem
                                           )
@@ -279,4 +245,4 @@ const GeoFilter = ({
   );
 };
 
-export default GeoFilter;
+export default SingleSelectGeoFilter;

@@ -31,10 +31,10 @@ const FileUploaderInput = ({
       <div className="text-right">
         <label
           htmlFor="file"
-          className="text-sm font-semibold text-gray-900 w-full flex flex-row gap-1"
+          className="text-base font-semibold text-gray-900 w-full flex flex-row gap-1"
         >
           <span>{title}</span>
-          <span className="text-primary">{required && '*'}</span>
+          <span className="text-red-600">{required && '*'}</span>
         </label>
       </div>
       <div className="flex items-center justify-center w-full mt-2">
@@ -43,7 +43,7 @@ const FileUploaderInput = ({
           className="flex flex-col items-center justify-center w-full h-64 border-2 border-gray-300 border-dashed rounded-lg cursor-pointer bg-gray-50 :bg-gray-100 :hover:border-gray-500 dark:hover:bg-gray-600"
         >
           <div className="flex flex-col items-center justify-center pt-5 pb-6">
-            <HiCloudUpload className="w-8 h-8 mb-4 text-gray-500" />
+            <HiCloudUpload size={64} className="mb-4 text-gray-500" />
             <p className="mb-2 text-sm text-gray-500 ">
               <span className="font-semibold">برای آپلود کلیک کنید</span> یا
               فایل را بکشید و رها کنید.

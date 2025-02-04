@@ -21,6 +21,7 @@ const ProductList = ({ productsFilter, isFilterOpen, filters, setFilterProductDi
     businessId
   });
 
+
   const [isDropdownOpen, setIsDropdownOpen] = useState(false);
   const dropdownRef = useRef();
 

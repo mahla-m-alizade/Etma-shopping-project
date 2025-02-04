@@ -1,5 +1,5 @@
 'use client';
-import { getAddress } from '@/api/apis';
+import { getAddress, handleAddress } from '@/api/apis';
 import Container from '@/components/pages/layout/container/Container';
 import useFetch from '@/hooks/useFetch';
 import { usePersistentState } from '@/hooks/usePersistentState';
@@ -9,20 +9,21 @@ const AddressTable = lazy(
   () => import('@/components/pages/addresses/AddressTable')
 );
 const RegisterAddressModal = lazy(
-  () => import('@/components/pages/addresses/RegisterAddressModal')
+  () => import('@/components/pages/addresses/AddressModal')
 );
 const DeleteModal = lazy(() => import('@/components/base/modal/DeleteModal'));
 
 export default function Page() {
   const [editOpen, setEditOpen] = useState(false);
   const [deleteOpen, setDeleteOpen] = useState(false);
-  const [id, setId] = useState('');
-  const { value: businessId } = usePersistentState('businessId');
+  const [id, setId] = useState(null);
+  const [selectedData, setSelectedData] = useState(null);
   const {
     data: tableBody,
     error,
-    isLoading
+    refetch
   } = useFetch(getAddress, { idSelected: null });
+
 
   const tableHeader = [
     { id: 1, name: 'عنوان', align: 'text-right' },
@@ -38,17 +39,36 @@ export default function Page() {
   const handleEdit = (id) => {
     setEditOpen(true);
     setId(id);
+    setSelectedData(tableBody.filter(({ id: itemId }) => itemId === id)[0]);
   };
+
   const handleDelete = (id) => {
-    setDeleteOpen(true);
     setId(id);
+    setSelectedData(tableBody.filter(({ id: itemId }) => itemId === id)[0]);
+    setDeleteOpen(true);
+  };
+
+  const onDeleteConfirm = async () => {
+    const res = await handleAddress({
+      ...selectedData,
+      selectedID: id,
+      isDeleted: 1
+    });
+    if (res[0].Status === 1) {
+      refetch();
+      setDeleteOpen(false);
+    }
   };
 
   const headerActions = [
     <button
       key="add-address"
       className="bg-primary text-white px-3 py-2 shadow-lg"
-      onClick={() => setEditId('new')}
+      onClick={() => {
+        setId(null);
+        setEditOpen(true);
+        setSelectedData(null);
+      }}
     >
       آدرس جدید
     </button>
@@ -65,10 +85,10 @@ export default function Page() {
         />
       </Suspense>
       <Suspense fallback={<div>Loading modal...</div>}>
-        <RegisterAddressModal open={editOpen} setOpen={setEditOpen} id={id} />
+        <RegisterAddressModal prevData={selectedData} open={editOpen} setOpen={setEditOpen} id={id} refetch={refetch} />
       </Suspense>
       <Suspense fallback={<div>Loading modal...</div>}>
-        <DeleteModal open={deleteOpen} setOpen={setDeleteOpen} title="آدرس" />
+        <DeleteModal open={deleteOpen} setOpen={setDeleteOpen} title="آدرس" onConfirm={onDeleteConfirm} />
       </Suspense>
     </Container>
   );

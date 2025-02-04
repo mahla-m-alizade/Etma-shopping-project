@@ -2,10 +2,26 @@ import { Drawer } from '@material-tailwind/react';
 import { useEffect, useState } from 'react';
 import { IoIosSearch } from 'react-icons/io';
 import SearchResultContent from './SearchResultContent';
+
+
+
+
+
+
+
+//function
 export default function PhoneSearch() {
   const [open, setOpen] = useState(false);
+  const [searchValue, setSearchValue] = useState('')
+
+
   const openDrawer = () => setOpen(true);
   const closeDrawer = () => setOpen(false);
+
+  const searchHandler = (e) => {
+    setSearchValue(e.target.value)
+  }
+
   useEffect(() => {
     if (open) {
       document.body.classList.add('overflow-hidden');
@@ -16,6 +32,8 @@ export default function PhoneSearch() {
       document.body.classList.remove('overflow-hidden');
     };
   }, [open]);
+
+
   return (
     <div className="sm:hidden">
       <div className="relative">
@@ -29,6 +47,7 @@ export default function PhoneSearch() {
           placeholder=""
           required
           title="لطفا عبارت موردنظر خود را تایپ کنید"
+          onChange={searchHandler}
         />
         <button
           className="text-white absolute right-0.5 bottom-0.5 bg-primary focus:ring-4 focus:outline-nonefont-medium px-1.5 py-2.5 text-xs md:text-base"
@@ -41,7 +60,7 @@ export default function PhoneSearch() {
         placement="bottom"
         open={open}
         onClose={closeDrawer}
-        className={` bg-white fixed mb-20 ${open && '!h-fit !max-h-[300px] p-5 !z-[9999] rounded-t-xl'} sm:hidden overflow-y-scroll z-0`}
+        className={` bg-white hidden fixed mb-20 ${open ? '!h-fit !max-h-[300px] p-5 !z-[9998] rounded-t-xl' : 'hidden'} sm:hidden overflow-y-scroll z-0`}
         overlayProps={{
           className: 'custom-height !z-[9999]'
         }}

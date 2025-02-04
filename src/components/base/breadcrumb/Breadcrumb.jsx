@@ -8,7 +8,7 @@ const Breadcrumb = () => {
   ];
 
   return (
-    <div className={`w-12/12 md:w-${routes.length + 1}/12`}>
+    <div className={`w-12/12 flex justify-start md:w-${routes.length + 1}/12`}>
       <nav
         className="flex justify-center sm:justify-start text-gray-300 rounded-lg "
         aria-label="Breadcrumb"
@@ -18,10 +18,10 @@ const Breadcrumb = () => {
             <li aria-current="page" key={title}>
               <Link href="/category/product">
                 <div className="flex items-center">
-                  <div className="text-gray-400" style={{ fontSize: '10px' }}>
+                  <div className="text-gray-400" style={{ fontSize: '8px' }}>
                     {icon}
                   </div>
-                  <span className="ms-1 ml-1 text-sm font-medium text-cyan-500 md:ms-2 ">
+                  <span className=" mx-1 text-xs sm:text-sm font-medium text-gray-400  sm:text-cyan-500 ">
                     {title}
                   </span>
                 </div>

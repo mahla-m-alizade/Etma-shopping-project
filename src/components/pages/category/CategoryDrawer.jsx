@@ -8,7 +8,7 @@ import Link from 'next/link';
 import { useState } from 'react';
 import { HiOutlineChevronLeft, HiOutlineChevronRight } from 'react-icons/hi';
 
-const CategoryDrawer = ({ open, handleOpen }) => {
+const CategoryDrawer = ({ open, handleClose }) => {
   const [parentIds, setParentIds] = useState([]);
   const [clickedTitle, setClickedTitle] = useState('');
   const [activeId, setActiveId] = useState(0);
@@ -21,7 +21,7 @@ const CategoryDrawer = ({ open, handleOpen }) => {
   );
 
   return (
-    <Drawer open={open} handleOpen={handleOpen}>
+    <Drawer open={open} handleClose={handleClose}>
       <ul className="text-center flex flex-col gap-1 -z-10">
         {parentIds.length > 0 && (
           <Link

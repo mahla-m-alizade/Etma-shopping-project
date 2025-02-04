@@ -1,5 +1,7 @@
-import { getProductSupplyRange, handleProductSupplyRange } from '@/api/apis';
+import { getFilters, handleProductPricing } from '@/api/apis';
+import FromCreator from '@/components/base/form/FromCreator';
 import InputTypeBase from '@/components/base/input/InputTypeBase';
+import useFetch from '@/hooks/useFetch';
 import {
   Button,
   Dialog,
@@ -12,23 +14,30 @@ import { useFormik } from 'formik';
 import { useEffect, useState } from 'react';
 import * as Yup from 'yup';
 
-const ProductDelivering = ({
+const PricingModal = ({
   open,
   handleRefetch,
   handleOpen,
   productId,
-  productDelivering
+  productPricing
 }) => {
   const [loading, setLoading] = useState(false);
+  const { data: filters } = useFetch(getFilters, {
+    ProductID: productId,
+    actcode: 1,
+    selectedID: productPricing?.ID || null
+  });
 
   const formik = useFormik({
     initialValues: {
-      name: '',
-      provincesArray: [],
-      cityArray: [],
-      placeArray: [],
-      isDeleted: null,
-      idSelected: null
+      ID: null,
+      ProductId: productId,
+      OrginalPrice: '',
+      Price: '',
+      ArrayParametrID: '[]',
+      AccountProductCode: '',
+      Count: '',
+      BusinessID: 1
     },
     validateOnChange: false,
     validateOnBlur: false,
@@ -46,7 +55,7 @@ const ProductDelivering = ({
     onSubmit: async (values, { setSubmitting, setFieldError }) => {
       setLoading(true);
       try {
-        const res = await getProductSupplyRange({
+        const res = await handleProductPricing({
           ...values,
           IsDeleted: 0
         });
@@ -65,31 +74,27 @@ const ProductDelivering = ({
   });
 
   useEffect(() => {
-    (async () => {
-      const result = await handleProductSupplyRange({
-        ProductID: productId || 430,
-        actcode: 1,
-        selectedID: productDelivering?.ID || null
-      });
-      setFilters(
-        result?.filter(({ effectiveInPrice }) => effectiveInPrice === true)
-      );
-    })();
-  }, []);
-
-  useEffect(() => {
-    if (productDelivering?.ID) {
+    if (productPricing?.ID) {
       formik.setValues({
         ...formik.values,
-        name: productDelivering.Name,
-        provincesArray: productDelivering.provincesArray,
-        cityArray: productDelivering.cityArray,
-        placeArray: productDelivering.ProductDelivering,
-        isDeleted: productDelivering.isDeleted,
-        idSelected: productDelivering.idSelected
+        IdSelected: productPricing.ID,
+        OrginalPrice: productPricing.OrginalPrice,
+        Price: productPricing.Price,
+        AccountProductCode: productPricing.AccountProductCode,
+        Count: productPricing.Count
       });
     }
-  }, [productDelivering]);
+  }, [productPricing]);
+
+  const updateInfo = (formId, paramID) => {
+    formik.setFieldValue('ArrayParametrID', (prev) => {
+      const parsedArray = JSON.parse(prev);
+      const updatedArray = parsedArray.includes(paramID)
+        ? parsedArray.filter((id) => id !== paramID)
+        : [...parsedArray, paramID];
+      return JSON.stringify(updatedArray);
+    });
+  };
 
   return (
     <Dialog
@@ -108,12 +113,51 @@ const ProductDelivering = ({
             <p className="text-primary text-xs">{formik.errors.general}</p>
           )}
           <InputTypeBase
-            title="نام محل عرضه"
+            label="کد محصول"
             type="1"
-            value={formik.values.name}
-            handleChangeValue={(value) => formik.setFieldValue('name', value)}
+            value={formik.values.AccountProductCode}
+            handleChangeValue={(value) =>
+              formik.setFieldValue('AccountProductCode', value)
+            }
             className="w-full"
-            error={formik.errors.name}
+            error={formik.errors.AccountProductCode}
+          />
+          {!productPricing?.ID && (
+            <FromCreator
+              info={formik.values.ArrayParametrID}
+              parameters={filters?.filter(
+                ({ effectiveInPrice }) => effectiveInPrice === true
+              )}
+              handleInfo={updateInfo}
+            />
+          )}
+          <InputTypeBase
+            label="موجودی"
+            type="1"
+            value={formik.values.Count}
+            handleChangeValue={(value) => formik.setFieldValue('Count', value)}
+            className="w-full"
+            error={formik.errors.Count}
+            required
+          />
+          <InputTypeBase
+            label="قیمت"
+            type="1"
+            value={formik.values.OrginalPrice}
+            handleChangeValue={(value) =>
+              formik.setFieldValue('OrginalPrice', value)
+            }
+            className="w-full"
+            error={formik.errors.OrginalPrice}
+            required
+          />
+          <InputTypeBase
+            label="قیمت بدون تخفیف"
+            type="1"
+            value={formik.values.Price}
+            handleChangeValue={(value) => formik.setFieldValue('Price', value)}
+            className="w-full"
+            error={formik.errors.Price}
             required
           />
         </DialogBody>
@@ -139,4 +183,4 @@ const ProductDelivering = ({
   );
 };
 
-export default ProductDelivering;
+export default PricingModal;

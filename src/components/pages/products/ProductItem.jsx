@@ -4,7 +4,9 @@ import Image from 'next/image';
 import Link from 'next/link';
 
 const ProductItem = ({ id, name, price, mainPhoto, discount }) => {
-  const [minPrice, maxPrice] = price.includes("تا") ? price.split("تا") : [price, null];
+  
+  const [minPrice, maxPrice] = price?.includes("تا" || "از") ? price?.split("تا" || 'از') : [price, null];
+
 
   return (
     <Link href={`/category/product/${id}`}>
@@ -50,8 +52,6 @@ const ProductItem = ({ id, name, price, mainPhoto, discount }) => {
               </div>
             )}
           </div>
-
-
 
         </div>
 

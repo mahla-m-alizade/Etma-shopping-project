@@ -5,6 +5,7 @@ import {
   getFiltersBff,
   getGeoBff,
   getGroupsBff,
+  getProductBff,
   getProductPricingBff,
   getProductsBff,
   getSupplyRangeBff,
@@ -21,17 +22,19 @@ import {
   getFiltersUrl,
   getGeoUrl,
   getGroupsUrl,
-  getProductPricingUrl,
-  getProductSupplyRangeUrl,
+  getPricingUrl,
   getProductsUrl,
   getProductUrl,
+  getSupplyRangeUrl,
   handleAddressUrl,
   handleFormUrl,
-  handleProductPricingUrl,
-  handleProductSendingMethodUrl,
+  handlePricingUrl,
   handleProductUrl,
-  handleSendMessageUrl
+  handleSendingMethodUrl,
+  handleSendMessageUrl,
+  handleSupplyRangeUrl
 } from './urls';
+
 
 const AppToken = 'FC7501D5-23CC-4BC7-BB6B-93F3A00076D0';
 const AccountToken = 'B81273F4-026B-4AEC-A876-BE8FB8013718';
@@ -191,7 +194,7 @@ export const getProduct = async ({ businessId, productId }) => {
     { Authorization: `${process.env.NEXT_PUBLIC_API_AUTH_TOKEN}` }
   );
 
-  return getProductsBff(result);
+  return getProductBff(result);
 };
 
 export const handleProduct = async (data = {}) => {
@@ -210,7 +213,7 @@ export const handleProduct = async (data = {}) => {
 
 export const getProductPricing = async () => {
   const { result } = await post(
-    `${process.env.NEXT_PUBLIC_API_URL}${getProductPricingUrl}`,
+    `${process.env.NEXT_PUBLIC_API_URL}${getPricingUrl}`,
     {
       ...commonKeys,
       IsDeleted: 0,
@@ -226,7 +229,7 @@ export const getProductPricing = async () => {
 
 export const handleProductPricing = async () => {
   const result = await post(
-    `${process.env.NEXT_PUBLIC_API_URL}${handleProductPricingUrl}`,
+    `${process.env.NEXT_PUBLIC_API_URL}${handlePricingUrl}`,
     {
       ...commonKeys,
       Actcode: 1,
@@ -252,7 +255,7 @@ export const handleProductSendingMethod = async ({
   formData
 }) => {
   const { result } = await post(
-    `${process.env.NEXT_PUBLIC_API_URL}${handleProductSendingMethodUrl}`,
+    `${process.env.NEXT_PUBLIC_API_URL}${handleSendingMethodUrl}`,
     {
       ...commonKeys,
       BusinessID: businessId,
@@ -268,16 +271,16 @@ export const handleProductSendingMethod = async ({
     {
       headers: {
         'Content-Type': 'application/json',
-        Authorization: `Basic ${process.env.NEXT_PUBLIC_API_AUTH_TOKEN}`
+        Authorization: `${process.env.NEXT_PUBLIC_API_AUTH_TOKEN}`
       }
     }
   );
   return result;
 };
 
-export const getProductSupplyRange = async ({ idSelected }) => {
+export const getSupplyRange = async ({ idSelected }) => {
   const { result } = await post(
-    `${process.env.NEXT_PUBLIC_API_URL}${getProductSupplyRangeUrl}`,
+    `${process.env.NEXT_PUBLIC_API_URL}${getSupplyRangeUrl}`,
     {
       ...commonKeys,
       IdSelected: idSelected
@@ -285,35 +288,53 @@ export const getProductSupplyRange = async ({ idSelected }) => {
     { Authorization: `${process.env.NEXT_PUBLIC_API_AUTH_TOKEN}` }
   );
   return getSupplyRangeBff(result);
-};
+}
 
-export const handleProductSupplyRange = async ({
-  isDeleted,
-  idSelected,
+export const handleSupplyRange = async ({
   name,
-  provincesArray,
-  cityArray,
-  placeArray
+  provincesIds,
+  cityIds,
+  placeIds,
+  id,
+  isDeleted
 }) => {
   const { result } = await post(
-    `${process.env.NEXT_PUBLIC_API_URL}${getProductSupplyRangeUrl}`,
+    `${process.env.NEXT_PUBLIC_API_URL}${handleSupplyRangeUrl}`,
     {
       ...commonKeys,
       Name: name,
-      ProvinesArray: provincesArray,
-      CityArray: cityArray,
-      PlaceArray: placeArray,
-      IsDeleted: isDeleted,
-      IdSelected: idSelected
+      CountryArray: [1],
+      ProvinesArray: provincesIds.length ? provincesIds : [0],
+      CityArray: cityIds.length ? cityIds : [0],
+      PlaceArray: placeIds.length ? placeIds : [0],
+      isDeleted,
+      IdSelected: id,
+      actcode: isDeleted ? 10 : 1
     },
     {
-      headers: {
-        'Content-Type': 'application/json',
-        Authorization: `Basic ${process.env.NEXT_PUBLIC_API_AUTH_TOKEN}`
-      }
+      Authorization: `${process.env.NEXT_PUBLIC_API_AUTH_TOKEN}`
     }
   );
   return result;
+};
+
+export const deleteSupplyRange = async ({
+  id,
+  isDeleted
+}) => {
+  const { result } = await post(
+    `${process.env.NEXT_PUBLIC_API_URL}${handleSupplyRangeUrl}`,
+    {
+      ...commonKeys,
+      isDeleted,
+      IdSelected: id,
+      actcode: isDeleted ? 10 : 1
+    },
+    {
+      Authorization: `${process.env.NEXT_PUBLIC_API_AUTH_TOKEN}`
+    }
+  );
+  return result?.[0];
 };
 
 export const getGeo = async ({ actCode, IdSelected, businessId, parentId }) => {
@@ -346,19 +367,37 @@ export const getAddress = async ({ idSelected }) => {
   return getAddressBff(result);
 };
 
-export const handleAddress = async ({ }) => {
+export const handleAddress = async ({
+  title,
+  countryId,
+  provinceId,
+  cityId,
+  placeId,
+  address,
+  additionalAddress,
+  zipCode,
+  id,
+  isDeleted
+}) => {
   const { result } = await post(
     `${process.env.NEXT_PUBLIC_API_URL}${handleAddressUrl}`,
     {
       ...commonKeys,
       ProductID: null,
-      IdSelected: null
+      IdSelected: null,
+      name: title,
+      countryID: countryId,
+      provinceID: provinceId,
+      cityID: cityId,
+      placeID: placeId,
+      address,
+      additionalAddress,
+      zipCode,
+      idSelected: id,
+      isDeleted
     },
     {
-      headers: {
-        'Content-Type': 'application/json',
-        Authorization: `Basic ${process.env.NEXT_PUBLIC_API_AUTH_TOKEN}`
-      }
+      Authorization: `${process.env.NEXT_PUBLIC_API_AUTH_TOKEN}`
     }
   );
   return result;

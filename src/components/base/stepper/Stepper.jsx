@@ -1,28 +1,85 @@
-const Stepper = ({ stepperConfig, step: activeStep }) => {
+import Steps from '@keyvaluesystems/react-stepper';
+import React, { forwardRef, useImperativeHandle, useState } from 'react';
+
+const Stepper = forwardRef((props, ref) => {
+  const [steps, setSteps] = useState([
+    { stepLabel: 'مشخصات', completed: false },
+    { stepLabel: 'ویژگی', completed: false },
+    { stepLabel: 'قیمت گذاری', completed: false },
+    { stepLabel: 'روش ارسال', completed: false }
+  ]);
+
+  const handleStep = (direction) => {
+    const newStep = props.currentStep + direction;
+    if (newStep >= 0 && newStep < steps.length) {
+      const updatedSteps = steps.map((step, index) => {
+        if (direction === 1 && index === props.currentStep) {
+          return { ...step, completed: true };
+        } else if (direction === -1 && index === newStep) {
+          return { ...step, completed: false };
+        }
+        return step;
+      });
+      setSteps(updatedSteps);
+      props.setCurrentStep(newStep);
+    }
+  };
+
+  const styles = {
+    LineSeparator: () => ({ backgroundColor: '#028A0F', height: '4px' }), // Adjust line thickness
+    ActiveNode: () => ({
+      backgroundColor: '#028A0F',
+      width: '32px',
+      height: '32px',
+      fontSize: '14px', // Make number inside bigger
+      display: 'flex',
+      alignItems: 'center',
+      justifyContent: 'center',
+      color: 'white',
+      fontWeight: 'bold'
+    }), // Node size
+    CompletedNode: () => ({
+      backgroundColor: '#028A0F',
+      width: '32px',
+      height: '32px',
+      fontSize: '14px', // Make number inside bigger
+      display: 'flex',
+      alignItems: 'center',
+      justifyContent: 'center',
+      color: 'white',
+      fontWeight: 'bold'
+    }), // Node size
+    Node: () => ({
+      backgroundColor: 'bg-gray-50',
+      width: '32px',
+      height: '32px',
+      fontSize: '14px', // Make number inside bigger
+      display: 'flex',
+      alignItems: 'center',
+      justifyContent: 'center',
+      color: 'white',
+      fontWeight: 'bold'
+    }),
+    Label: () => ({ fontSize: '16px', fontWeight: 'bold', color: '#333' }), // Adjust font size
+    Container: () => ({ width: '100%', height: 'auto', padding: '20px' }) // Adjust container size
+  };
+
+  useImperativeHandle(ref, () => ({
+    handleStep
+  }));
+
   return (
-    <div className="relative flex items-center justify-between w-full min-h-28">
-      {stepperConfig.map(({ title, step, icon }) => (
-        <div key={title}>
-          <div className="absolute left-0 top-2/4 h-0.5 w-full -translate-y-2/4 bg-primary"></div>
-          <div
-            className={`absolute left-0 top-2/4 h-0.5 w-full -translate-y-2/4 transition-all duration-500 ${step < activeStep + 1 ? 'bg-primary' : 'bg-gray-400'}`}
-          ></div>
-          <div
-            className={`relative z-10 grid w-10 h-10 font-bold text-white transition-all duration-300 rounded-full place-items-center  ${step < activeStep + 1 ? 'bg-primary' : 'bg-gray-400'}`}
-          >
-            {icon}
-            <div className="absolute -bottom-[2rem] w-max text-center">
-              <h6
-                className={`block text-base antialiased font-semibold leading-relaxed tracking-normal  ${step < activeStep + 1 ? 'text-primary' : 'text-gray-400'}`}
-              >
-                {title}
-              </h6>
-            </div>
-          </div>
-        </div>
-      ))}
+    <div>
+      <Steps
+        orientation="horizontal"
+        steps={steps}
+        labelPosition="top"
+        currentStepIndex={props.currentStep}
+        styles={styles}
+        onChange={() => {}}
+      />
     </div>
   );
-};
+});
 
 export default Stepper;

@@ -3,9 +3,9 @@ import DeliveryCard from '@/components/base/card/PricingCard';
 import useFetch from '@/hooks/useFetch';
 import { Button, Spinner } from '@material-tailwind/react';
 import { forwardRef, useEffect, useImperativeHandle, useState } from 'react';
-import PricingProductModal from './pricingStep/PricingProductModal';
+import PricingModal from './pricingStep/PricingModal';
 
-const PricingProductStep = forwardRef(
+const PricingStep = forwardRef(
   ({ handleLoading, productId, categoryID, businessId, handleStep }, ref) => {
     const [open, setOpen] = useState(false);
     const [priceId, setPriceId] = useState(null);
@@ -110,7 +110,7 @@ const PricingProductStep = forwardRef(
             </div>
           </div>
         )}
-        <PricingProductModal
+        <PricingModal
           open={open}
           handleRefetch={handleRefetch}
           productId={productId}
@@ -123,4 +123,4 @@ const PricingProductStep = forwardRef(
   }
 );
 
-export default PricingProductStep;
+export default PricingStep;

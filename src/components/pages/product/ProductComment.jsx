@@ -1,7 +1,6 @@
 import Image from 'next/image';
-// icons
-import { FaEllipsisH } from 'react-icons/fa';
-import { FaSave } from 'react-icons/fa';
+
+import { FaEllipsisH, FaSave } from 'react-icons/fa';
 import { FiFolder } from 'react-icons/fi';
 
 const ProductComment = () => {
