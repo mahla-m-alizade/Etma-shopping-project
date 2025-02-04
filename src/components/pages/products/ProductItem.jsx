@@ -4,13 +4,13 @@ import Image from 'next/image';
 import Link from 'next/link';
 
 const ProductItem = ({ id, name, price, mainPhoto, discount }) => {
-  
+
   const [minPrice, maxPrice] = price?.includes("تا" || "از") ? price?.split("تا" || 'از') : [price, null];
 
 
   return (
     <Link href={`/category/product/${id}`}>
-      <div className="group w-full sm:h-80 border-b border-r border-gray-200 p-4 sm:p-2 relative flex flex-row sm:flex-col items-center hover:shadow-xl">
+      <div className="group w-full sm:h-80 border-b md:border-r border-gray-200 p-4 sm:p-2 relative flex flex-row sm:flex-col items-center hover:shadow-xl">
         {/* {discount > "0" && (
           <div className="text-red-500 font-bold absolute top-2 right-2">
             <h1 className="text-xs">فروش ویژه</h1>
@@ -26,7 +26,7 @@ const ProductItem = ({ id, name, price, mainPhoto, discount }) => {
             className="object-cover object-center w-full h-full"
           />
         </div>
-        <div className="w-full flex flex-col justify-between gap-y-4">
+        <div className="w-full flex flex-col justify-between gap-y-4   md:mb-0">
           <div className="mt-4 text-right w-full min-h-[40px] flex items-center">
             <h3 className="text-xs sm:text-sm sm:font-light text-gray-600 line-clamp-2">
               {textShortener(name, 65)}
