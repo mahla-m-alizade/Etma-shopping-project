@@ -1,5 +1,4 @@
 export const getBusinessBff = async (data) => {
-  // { ID, Datetime, Name, IconLink, Type, Link, IsDeleted }
   return data?.map(({ Name, IconLink, Link, Type, Datetime, ID }) => {
     return {
       backGround: 'bg-primary',
@@ -15,7 +14,9 @@ export const getBusinessBff = async (data) => {
 };
 
 export const getCategoriesBff = async (data) => {
-  return data?.map(
+  console.log({ data })
+
+  const categoryData = data?.map(
     ({
       ID,
       BusinessID,
@@ -27,21 +28,20 @@ export const getCategoriesBff = async (data) => {
       ParentID,
       ProfileFormID,
       Step
-    }) => {
-      return {
-        id: ID,
-        businessId: BusinessID,
-        dateTime: Datetime,
-        iconLink: IconLink,
-        isDeleted: IsDeleted,
-        title: Name,
-        orderBy: OrderBy,
-        parentId: ParentID,
-        profileFormId: ProfileFormID,
-        step: Step
-      };
-    }
+    }) => ({
+      id: ID,
+      businessId: BusinessID,
+      iconLink: IconLink,
+      title: Name,
+      orderBy: OrderBy,
+      parentId: ParentID,
+      profileFormId: ProfileFormID,
+      step: Step
+    })
   );
+
+  console.log({ categoryData })
+  return categoryData;
 };
 
 export const getGroupsBff = async (data) => {
@@ -122,10 +122,10 @@ export const getProductBff = async (data) => {
   return data?.map(
     ({ ProductMaster, ProductParametr, SallerDetail, GroupDetail }) => {
       return {
-        productMaster: JSON.parse(ProductMaster)[0],
-        productParameter: JSON.parse(ProductParametr) || [],
-        sellerDetail: JSON.parse(SallerDetail),
-        groupDetail: JSON.parse(GroupDetail)
+        productMaster: ProductMaster ? JSON.parse(ProductMaster)[0] : null,
+        productParameter: ProductParametr ? JSON.parse(ProductParametr) || [] : null,
+        sellerDetail: SallerDetail ? JSON.parse(SallerDetail) : null,
+        groupDetail: GroupDetail ? JSON.parse(GroupDetail) : null
       };
     }
   )[0];

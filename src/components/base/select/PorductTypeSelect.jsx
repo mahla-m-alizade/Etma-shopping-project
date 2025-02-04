@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { FiChevronDown } from 'react-icons/fi';
 
 const ProductTypeSelect = ({
@@ -8,52 +8,58 @@ const ProductTypeSelect = ({
   handleChangeValue,
   required
 }) => {
+  const [isOpen, setIsOpen] = useState(false);
   const productTypeList = [
-    {
-      title: 'خدماتی',
-      id: 1
-    },
-    {
-      title: 'کالا',
-      id: 2
-    }
+    { title: 'خدماتی', id: 1 },
+    { title: 'کالا', id: 2 }
   ];
 
   useEffect(() => {
     if (productTypeList.length && !value) {
       handleChangeValue(productTypeList[0].id);
     }
-  }, []);
+  }, [value, handleChangeValue]);
 
   return (
-    <div className="text-right gap-4">
-      <div className="flex flex-row justify-between">
-        <label
-          htmlFor="business"
-          className="text-sm font-semibold text-gray-900 flex flex-row gap-1"
-        >
+    <div className="text-right relative w-full">
+      <div className="flex justify-between">
+        <label className="text-base font-semibold text-gray-900 flex gap-1">
           <span>{title}</span>
-          <span className="text-primary">{required && '*'}</span>
+          {required && <span className="text-red-600">*</span>}
         </label>
         <p className="text-primary text-xs">{error}</p>
       </div>
-      <div className={`relative w-full mt-2`}>
-        <select
-          className={`rounded border appearance-none border-gray-200 py-2 focus:outline-none focus:border-primary pl-2 pr-8 font-medium text-sm text-gray-600 w-full`}
-          onChange={(e) => {
-            handleChangeValue(e.target.value);
-          }}
-          value={value}
+      <div className="mt-2 relative">
+        <div
+          className="bg-gray-50 text-gray-900 w-full rounded-md border-2 px-4 py-2 cursor-pointer flex justify-between items-center"
+          onClick={() => setIsOpen(!isOpen)}
         >
-          {productTypeList?.map(({ title, id }) => (
-            <option className="py-1" value={id} key={id}>
-              {title}
-            </option>
-          ))}
-        </select>
-        <span className="absolute right-0 top-0 h-full w-10 text-center text-gray-600 pointer-events-none flex items-center justify-center">
-          <FiChevronDown className="w-4 h-4" />
-        </span>
+          <span>
+            {productTypeList.find((item) => item.id === value)?.title ||
+              'انتخاب کنید'}
+          </span>
+          <span>
+            <FiChevronDown
+              className={`transition-transform ${isOpen ? 'rotate-180' : ''}`}
+            />
+          </span>
+        </div>
+        {isOpen && (
+          <div className="absolute w-full bg-white border border-gray-200 rounded-lg shadow-lg mt-2 p-2 z-30">
+            {productTypeList.map(({ title, id }) => (
+              <div
+                key={id}
+                className="p-2 cursor-pointer hover:bg-gray-100 flex justify-between"
+                onClick={() => {
+                  handleChangeValue(id);
+                  setIsOpen(false);
+                }}
+              >
+                <span>{title}</span>
+              </div>
+            ))}
+          </div>
+        )}
       </div>
     </div>
   );

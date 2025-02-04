@@ -1,11 +1,10 @@
-
 const TextInput = ({ label, required, error, value, onChange, className }) => {
   return (
     <div className={`text-right ${className} flex flex-col gap-y-2`}>
       <div className="flex flex-row justify-between">
         <label
           htmlFor="business"
-          className="text-sm font-semibold flex flex-row gap-1"
+          className="text-base font-semibold flex flex-row gap-1"
         >
           <span>{label}</span>
           <span className="text-red-600">{required && '*'}</span>

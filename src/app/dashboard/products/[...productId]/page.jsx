@@ -1,5 +1,4 @@
 'use client';
-
 import Stepper from '@/components/base/stepper/Stepper';
 import StepperButtonContainer from '@/components/base/stepper/StepperButtonContainer';
 import Container from '@/components/pages/layout/container/Container';
@@ -23,8 +22,9 @@ export default function Page() {
   const [loading, setLoading] = useState(false);
   const [productId, setProductId] = useState(null);
   const [businessId, setBusinessId] = useState(null);
-  const [step, setStep] = useState(4);
+  const [currentStep, setCurrentStep] = useState(1);
   const childRef = useRef(null);
+  const stepperRef = useRef(null);
   const params = useParams();
 
   useEffect(() => {
@@ -41,7 +41,6 @@ export default function Page() {
   ];
 
   const handleLoading = (value) => setLoading(value);
-  const handleStep = (newStep) => setStep(newStep);
 
   const handleStepActions = (currentStep) => {
     if (!childRef.current) {
@@ -67,15 +66,25 @@ export default function Page() {
     }
   };
 
+  const handleStep = (value) => {
+    if (stepperRef.current) {
+      stepperRef.current.handleStep(value);
+    }
+  };
+
   return (
     <Container title="لیست محصولات">
       <div className="flex flex-col justify-between h-full flex-1">
         <div className="w-4/12 mx-auto">
-          <Stepper stepperConfig={stepperConfig} step={step} />
+          <Stepper
+            currentStep={currentStep - 1}
+            setCurrentStep={setCurrentStep}
+            ref={childRef}
+          />
         </div>
         <div className="w-8/12 mx-auto mt-8">
           <Suspense fallback={<div>Loading...</div>}>
-            {step === 1 && (
+            {currentStep === 1 && (
               <DetailStep
                 handleStep={handleStep}
                 productId={productId}
@@ -85,7 +94,7 @@ export default function Page() {
                 ref={childRef}
               />
             )}
-            {step === 2 && (
+            {currentStep === 2 && (
               <ProductFeatureStep
                 handleStep={handleStep}
                 productId={productId}
@@ -94,7 +103,7 @@ export default function Page() {
                 ref={childRef}
               />
             )}
-            {step === 3 && (
+            {currentStep === 3 && (
               <ProductPricingStep
                 handleStep={handleStep}
                 productId={productId}
@@ -103,7 +112,7 @@ export default function Page() {
                 ref={childRef}
               />
             )}
-            {step === 4 && (
+            {currentStep === 4 && (
               <DeliveringStep
                 handleStep={handleStep}
                 productId={productId}
@@ -118,7 +127,7 @@ export default function Page() {
           <StepperButtonContainer
             loading={loading}
             stepperConfig={stepperConfig}
-            step={step}
+            currentStep={currentStep}
             handleStep={handleStepActions}
           />
         </div>

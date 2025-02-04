@@ -27,9 +27,9 @@ export default function Page() {
 
   const tableHeader = [
     { id: 1, name: 'عنوان', align: 'text-right' },
-    { id: 3, name: 'استان ها', align: 'text-center' },
-    { id: 4, name: 'شهر ها', align: 'text-center' },
-    { id: 5, name: 'محله ها', align: 'text-center' },
+    { id: 3, name: 'استان ها', align: 'text-right' },
+    { id: 4, name: 'شهر ها', align: 'text-right' },
+    { id: 5, name: 'محله ها', align: 'text-right' },
     { id: 8, name: 'عملیات', align: 'pl-8 text-left' }
   ];
 

@@ -5,7 +5,7 @@ import TextInput from './TextInput';
 
 const InputTypeBase = ({
   value,
-  onChange,
+  onChange = () => {},
   placeholder,
   label,
   required,
@@ -17,8 +17,8 @@ const InputTypeBase = ({
   onFileSelect
 }) => {
   const renderInput = () => {
-    switch (+type) {
-      case 1: // Short Text
+    switch (type) {
+      case 'text':
         return (
           <TextInput
             type="text"
@@ -31,21 +31,21 @@ const InputTypeBase = ({
             error={error}
           />
         );
-      case 2: // Long Text
+      case 'langText':
         return (
           <TextField
-            type="number"
+            type="text"
             value={value}
             onChange={onChange}
             placeholder={placeholder}
-            title={title}
+            label={label}
             required={required}
             error={error}
             value={value}
             rows={length}
           ></TextField>
         );
-      case 3: // Number
+      case 'number':
         return (
           <TextInput
             type="number"
@@ -53,48 +53,48 @@ const InputTypeBase = ({
             value={value}
             onChange={onChange}
             placeholder={placeholder}
-            title={title}
+            label={label}
             required={required}
             error={error}
             value={value}
             rows={length}
           />
         );
-      case 4: // Date
+      case 'date':
         return (
           <TextField
             type="date"
             value={value}
             onChange={onChange}
             placeholder={placeholder}
-            title={title}
+            label={label}
             required={required}
             error={error}
             value={value}
             rows={length}
           />
         );
-      case 5: // Color
+      case 'color':
         return (
           <ColorFilter
             type="color"
             value={value}
             onChange={onChange}
             placeholder={placeholder}
-            title={title}
+            label={label}
             required={required}
             error={error}
             value={value}
             rows={length}
           />
         );
-      case 6: // Single Choice Option
+      case 'option':
         return (
           <select
             value={value}
             onChange={onChange}
             placeholder={placeholder}
-            title={title}
+            label={label}
             required={required}
             error={error}
             value={value}
@@ -106,7 +106,7 @@ const InputTypeBase = ({
             <option value="option3">Option 3</option>
           </select>
         );
-      case 7: // Multiple Choice Option
+      case 'MultipleOption':
         return (
           <div className="flex flex-col space-y-2">
             {['Option 1', 'Option 2', 'Option 3'].map((opt, index) => (
@@ -132,7 +132,7 @@ const InputTypeBase = ({
             ))}
           </div>
         );
-      case 8: // Image
+      case 'image':
         return (
           <input
             type="file"
@@ -141,7 +141,7 @@ const InputTypeBase = ({
             type={'number'}
             value={value}
             onChange={onChange}
-            title={title}
+            label={label}
             required={required}
             error={error}
             value={value}
@@ -151,7 +151,7 @@ const InputTypeBase = ({
             className="w-full"
           />
         );
-      case 9: // Video
+      case 'video':
         return (
           <input
             type="file"
@@ -160,7 +160,7 @@ const InputTypeBase = ({
             type={'number'}
             value={value}
             onChange={onChange}
-            title={title}
+            label={label}
             required={required}
             error={error}
             value={value}
@@ -169,7 +169,7 @@ const InputTypeBase = ({
             onFileSelect={onFileSelect}
           />
         );
-      case 10: // Voice
+      case 'audio':
         return (
           <input
             type="file"
@@ -178,7 +178,7 @@ const InputTypeBase = ({
             type={'number'}
             value={value}
             onChange={onChange}
-            title={title}
+            label={label}
             required={required}
             error={error}
             value={value}
@@ -187,7 +187,7 @@ const InputTypeBase = ({
             onFileSelect={onFileSelect}
           />
         );
-      case 11: // PhoneNumber
+      case 'phoneNumber':
         return (
           <PhoneNumberInput
             type="file"
@@ -196,13 +196,13 @@ const InputTypeBase = ({
             type={'number'}
             value={value}
             onChange={onChange}
-            title={title}
+            label={label}
             required={required}
             error={error}
             value={value}
           />
         );
-      case 12: // PhoneNumber
+      case 'file':
         return (
           <PhoneNumberInput
             type="file"
@@ -211,7 +211,7 @@ const InputTypeBase = ({
             type={'number'}
             value={value}
             onChange={onChange}
-            title={title}
+            label={label}
             required={required}
             error={error}
             value={value}

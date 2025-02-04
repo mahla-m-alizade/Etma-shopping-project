@@ -1,7 +1,7 @@
 'use client';
 import { useEffect, useRef, useState } from 'react';
 
-const useFetch = (fetchFunction, params) => {
+const useFetch = (fetchFunction, params = {}) => {
   const [data, setData] = useState([]);
   const [error, setError] = useState(null);
   const [loading, setLoading] = useState(true);
@@ -18,15 +18,17 @@ const useFetch = (fetchFunction, params) => {
       setLoading(false);
     }
   };
+
   useEffect(() => {
     if (isNotMount.current) {
       fetchData();
     }
-  }, [params]);
+  }, [JSON.stringify(params)]); // Ensure dependency tracking
 
   const refetch = () => {
     fetchData();
-  }
+  };
+
   return { data, loading, error, refetch };
 };
 

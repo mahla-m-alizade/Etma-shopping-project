@@ -18,14 +18,14 @@ const
     const tabs = ['مشخصات', 'نقد و بررسی', ' توضیحات تکمیلی '];
 
     return (
-      <div className="w-full text-xs font-medium text-center mb-6">
+      <div className="w-full text-xs font-medium text-center my-6">
         {loading ? (
           <BoxLoader size="text" />
         ) : (
-          <ul className="w-full  flex justify-between sm:justify-start  z-0 ">
+          <ul className="w-full  flex gap-1 sm:justify-start  z-0 ">
             {tabs.map((item) => (
               <li
-                className={`inline-block p-1 sm:p-2 md:p-4 rounded-t-lg border-b-4 font-semibold md:font-bold text-xs md:text-base ${activeTab === item
+                className={`inline-block p-1 sm:p-2 md:p-4 rounded-t-lg border-b-4 font-semibold md:font-bold text-sm md:text-base ${activeTab === item
                   ? 'text-primary border-primary '
                   : ' text-gray-600'
                   }`}
