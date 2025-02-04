@@ -6,7 +6,7 @@ import { useState } from 'react';
 const NavbarCardItem = () => {
   const [count, setCount] = useState(1);
   return (
-    <div className="w-full flex flex-row my-2 ">
+    <div className="w-full flex flex-row my-3 ">
       <div className="flex items-center">
         <div className="aspect-h-1 aspect-w-1 w-12 overflow-hidden rounded-md bg-gray-200 md:aspect-1 group-hover:opacity-75 md:h-auto">
           <Image

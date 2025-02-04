@@ -62,7 +62,7 @@ const Card = () => {
                     </div>
                   </div>
                 </MenuHandler>
-                <MenuList className="min-h-60 min-w-[300px] shadow-xl !top-[97px] ">
+                <MenuList className="h-auto min-w-[500px] shadow-xl !top-[97px] ">
                   <div className="w-full px-4 focus-visible:outline-none">
                     <CardContent />
                   </div>
