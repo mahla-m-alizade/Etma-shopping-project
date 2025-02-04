@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { FiChevronDown } from 'react-icons/fi';
 
 const ProductTypeSelect = ({
@@ -9,6 +9,8 @@ const ProductTypeSelect = ({
   required
 }) => {
   const [isOpen, setIsOpen] = useState(false);
+  const dropdownRef = useRef(null);
+
   const productTypeList = [
     { title: 'خدماتی', id: 1 },
     { title: 'کالا', id: 2 }
@@ -20,8 +22,22 @@ const ProductTypeSelect = ({
     }
   }, [value, handleChangeValue]);
 
+  // Close dropdown when clicking outside
+  useEffect(() => {
+    const handleClickOutside = (event) => {
+      if (dropdownRef.current && !dropdownRef.current.contains(event.target)) {
+        setIsOpen(false);
+      }
+    };
+
+    document.addEventListener('mousedown', handleClickOutside);
+    return () => {
+      document.removeEventListener('mousedown', handleClickOutside);
+    };
+  }, []);
+
   return (
-    <div className="text-right relative w-full">
+    <div className="text-right relative w-full" ref={dropdownRef}>
       <div className="flex justify-between">
         <label className="text-base font-semibold text-gray-900 flex gap-1">
           <span>{title}</span>

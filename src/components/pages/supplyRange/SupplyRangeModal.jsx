@@ -15,6 +15,8 @@ const SupplyRangeModal = ({ prevData, open, setOpen, id, refetch }) => {
     placeIds: []
   });
 
+  console.log(prevData);
+
   useEffect(() => {
     if (prevData) {
       setData({

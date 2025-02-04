@@ -3,14 +3,14 @@ import { useEffect, useState } from 'react';
 import { TiMinus, TiPlus } from 'react-icons/ti';
 
 const MultiSelectGeoFilter = ({
-  label,
-  cityIds,
-  provincesIds,
-  placeIds,
-  handleCityIds,
-  handleProvincesIds,
-  handlePlaceIds,
-  required,
+  label = '',
+  cityIds = [],
+  provincesIds = [],
+  placeIds = [],
+  handleCityIds = () => {},
+  handleProvincesIds = () => {},
+  handlePlaceIds = () => {},
+  required = false,
   error,
   mainTitle = 'مرتب بر اساس'
 }) => {
@@ -71,7 +71,7 @@ const MultiSelectGeoFilter = ({
     if (checked) {
       handleFunction([...new Set([...list, id])]);
     } else {
-      handleFunction([...new Set(list.filter((item) => item !== id))]);
+      handleFunction([...new Set(list?.filter((item) => item !== id))]);
     }
   };
 
@@ -86,7 +86,7 @@ const MultiSelectGeoFilter = ({
       return [exactMatch];
     }
 
-    return searchItems.filter(({ name }) => {
+    return searchItems?.filter(({ name }) => {
       const lowerCaseItem = name?.toLowerCase();
       return lowerCaseItem?.startsWith(lowerCaseSearchValue);
     });
@@ -98,7 +98,7 @@ const MultiSelectGeoFilter = ({
   }
 
   function countCommonElements(array1, array2) {
-    const commonElements = array2.filter((item) => array1.includes(item));
+    const commonElements = array2?.filter((item) => array1?.includes(item));
     return commonElements.length; // Returns the count of common elements
   }
 
@@ -167,18 +167,18 @@ const MultiSelectGeoFilter = ({
                           type="checkbox"
                           checked={
                             cityIds.length > 0 &&
-                            cities.every((city) => cityIds.includes(city.id))
+                            cities.every((city) => cityIds?.includes(city.id))
                           }
                           onChange={(e) => {
                             const { checked } = e.target;
-                            const currentCityIds = cities.map(
+                            const currentCityIds = cities?.map(
                               (city) => city.id
                             );
                             handleCityIds(
                               checked
                                 ? [...new Set([...cityIds, ...currentCityIds])]
-                                : cityIds.filter(
-                                    (id) => !currentCityIds.includes(id)
+                                : cityIds?.filter(
+                                    (id) => !currentCityIds?.includes(id)
                                   )
                             );
                             toggleItem(
@@ -229,15 +229,15 @@ const MultiSelectGeoFilter = ({
                                   type="checkbox"
                                   checked={
                                     (places.length === 0 &&
-                                      cityIds.includes(cityIdItem)) ||
+                                      cityIds?.includes(cityIdItem)) ||
                                     (placeIds.length > 0 &&
                                       places.every((place) =>
-                                        placeIds.includes(place.id)
+                                        placeIds?.includes(place.id)
                                       ))
                                   }
                                   onChange={(e) => {
                                     const { checked } = e.target;
-                                    const currentPlacesIds = places.map(
+                                    const currentPlacesIds = places?.map(
                                       (place) => place.id
                                     );
                                     const finalIds = checked
@@ -247,8 +247,9 @@ const MultiSelectGeoFilter = ({
                                             ...currentPlacesIds
                                           ])
                                         ]
-                                      : placeIds.filter(
-                                          (id) => !currentPlacesIds.includes(id)
+                                      : placeIds?.filter(
+                                          (id) =>
+                                            !currentPlacesIds?.includes(id)
                                         );
                                     handlePlaceIds(finalIds);
                                     toggleItem(
@@ -281,7 +282,9 @@ const MultiSelectGeoFilter = ({
                                     <div className="flex items-center mb-4 gap-2">
                                       <input
                                         type="checkbox"
-                                        checked={placeIds.includes(placeIdItem)}
+                                        checked={placeIds?.includes(
+                                          placeIdItem
+                                        )}
                                         onChange={(e) => {
                                           const { checked } = e.target;
                                           const commonCount =

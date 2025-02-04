@@ -15,7 +15,7 @@ const DetailStep = forwardRef(
   ) => {
     const formik = useFormik({
       initialValues: {
-        businessID: '',
+        businessId: '',
         categoryID: '',
         productType: '',
         productName: '',
@@ -23,7 +23,7 @@ const DetailStep = forwardRef(
         uploadedFile: null
       },
       validationSchema: Yup.object({
-        businessID: Yup.string().required('کسب و کار الزامی است'),
+        businessId: Yup.string().required('کسب و کار الزامی است'),
         categoryID: Yup.string().required('دسته بندی الزامی است'),
         productType: Yup.string().required('نوع الزامی است'),
         productName: Yup.string().required('عنوان الزامی است'),
@@ -77,12 +77,12 @@ const DetailStep = forwardRef(
             )}
             <BusinessSelect
               title="کسب و کار"
-              value={formik.values.businessID}
+              value={formik.values.businessId}
               handleChangeValue={(value) => {
-                formik.setFieldValue('businessID', value);
+                formik.setFieldValue('businessId', value);
                 handleBusinessId(value);
               }}
-              error={formik.errors.businessID}
+              error={formik.errors.businessId}
               required
             />
             <CategorySelect

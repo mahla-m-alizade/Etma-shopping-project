@@ -1,7 +1,9 @@
 export function categorySlice(data, step, parentId) {
-  return data?.filter(
+  const slicedCategory = data?.filter(
     (item) => item.step === step && item.parentId === parentId
   );
+  debugger;
+  return slicedCategory;
 }
 
 export function toggleItem(arr, item) {

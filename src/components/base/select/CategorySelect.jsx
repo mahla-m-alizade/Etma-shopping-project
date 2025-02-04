@@ -1,9 +1,8 @@
-'use client';
 import { getCategories } from '@/api/apis';
 import useFetch from '@/hooks/useFetch';
 import { categorySlice } from '@/utils/utils';
-import { useEffect, useState } from 'react';
-import { FaMinus, FaPlus } from 'react-icons/fa';
+import { useEffect, useRef, useState } from 'react';
+import { FaCircle, FaMinus, FaPlus } from 'react-icons/fa';
 import { IoIosArrowDown, IoIosArrowUp } from 'react-icons/io';
 
 const CategorySelect = ({
@@ -16,7 +15,25 @@ const CategorySelect = ({
 }) => {
   const [isOpen, setIsOpen] = useState(false);
   const [selectedValues, setSelectedValues] = useState([null, null, null]);
-  const { data: categoryList } = useFetch(getCategories, { businessId });
+  const { data: categoryList, refetch } = useFetch(getCategories, {
+    businessId
+  });
+
+  const dropdownRef = useRef(null);
+
+  // Close dropdown when clicking outside
+  useEffect(() => {
+    const handleClickOutside = (event) => {
+      if (dropdownRef.current && !dropdownRef.current.contains(event.target)) {
+        setIsOpen(false);
+      }
+    };
+
+    document.addEventListener('mousedown', handleClickOutside);
+    return () => {
+      document.removeEventListener('mousedown', handleClickOutside);
+    };
+  }, []);
 
   useEffect(() => {
     setSelectedValues([null, null, null]);
@@ -33,11 +50,12 @@ const CategorySelect = ({
   };
 
   useEffect(() => {
+    refetch();
     setIsOpen(false);
   }, [businessId]);
 
   return (
-    <div className="text-right">
+    <div className="text-right" ref={dropdownRef}>
       <div className="relative w-full gap-4">
         <div className="flex justify-between">
           <label className="text-base font-semibold text-gray-900 flex gap-1">
@@ -75,11 +93,15 @@ const CategorySelect = ({
                       onClick={() => handleCategoryClick(idOne, 0)}
                     >
                       <span>
-                        {selectedValues[0] === idOne ? <FaMinus /> : <FaPlus />}
+                        {selectedValues[0] === idOne ? (
+                          <FaMinus size={12} />
+                        ) : (
+                          <FaPlus size={12} />
+                        )}
                       </span>
                       <span>{titleOne}</span>
                     </div>
-                    <div className="w-full">
+                    <div className="w-fit mr-6">
                       {/* Level 2 */}
                       {selectedValues[0] === idOne &&
                         categorySlice(categoryList, 2, selectedValues[0]).map(
@@ -87,19 +109,19 @@ const CategorySelect = ({
                             <div key={idTwo} className="flex flex-col">
                               <div
                                 className="flex items-center justify-start gap-2 cursor-pointer p-2 w-full"
-                                onClick={() => handleCategoryClick(idOne, 1)}
+                                onClick={() => handleCategoryClick(idTwo, 1)}
                               >
                                 <span>
                                   {selectedValues[1] === idTwo ? (
-                                    <FaMinus />
+                                    <FaMinus size={12} />
                                   ) : (
-                                    <FaPlus />
+                                    <FaPlus size={12} />
                                   )}
                                 </span>
                                 <span>{titleTwo}</span>
                               </div>
                               {/* Level 3 */}
-                              <div className="w-full">
+                              <div className="w-fit mr-8">
                                 {selectedValues[1] === idTwo &&
                                   categorySlice(
                                     categoryList,
@@ -109,12 +131,16 @@ const CategorySelect = ({
                                     ({ title: titleThree, id: idThree }) => (
                                       <div
                                         key={idThree}
-                                        className="flex items-center justify-between pl-8 cursor-pointer p-2"
+                                        className="flex items-center justify-between pl-8 gap-2 cursor-pointer p-2"
                                         onClick={() => {
-                                          handleChangeValue(idThree, 2);
+                                          handleChangeValue(idThree);
+                                          handleCategoryClick(idThree, 2);
                                           setIsOpen(false);
                                         }}
                                       >
+                                        <span>
+                                          <FaCircle size={4} />
+                                        </span>
                                         <span>{titleThree}</span>
                                       </div>
                                     )

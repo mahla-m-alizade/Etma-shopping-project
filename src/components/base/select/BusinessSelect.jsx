@@ -1,6 +1,6 @@
 import { getBusiness } from '@/api/apis';
 import useFetch from '@/hooks/useFetch';
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { HiChevronDown } from 'react-icons/hi';
 
 const BusinessSelect = ({
@@ -12,6 +12,7 @@ const BusinessSelect = ({
 }) => {
   const { data: businessList } = useFetch(getBusiness);
   const [isOpen, setIsOpen] = useState(false);
+  const dropdownRef = useRef(null);
 
   useEffect(() => {
     if (businessList?.length && !value) {
@@ -19,8 +20,22 @@ const BusinessSelect = ({
     }
   }, [businessList, value, handleChangeValue]);
 
+  // Close dropdown when clicking outside
+  useEffect(() => {
+    const handleClickOutside = (event) => {
+      if (dropdownRef.current && !dropdownRef.current.contains(event.target)) {
+        setIsOpen(false);
+      }
+    };
+
+    document.addEventListener('mousedown', handleClickOutside);
+    return () => {
+      document.removeEventListener('mousedown', handleClickOutside);
+    };
+  }, []);
+
   return (
-    <div className="text-right relative w-full">
+    <div className="text-right relative w-full" ref={dropdownRef}>
       <div className="flex justify-between">
         <label className="text-base font-semibold text-gray-900 flex gap-1">
           <span>{title}</span>

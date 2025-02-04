@@ -4,7 +4,7 @@ import useFetch from '@/hooks/useFetch';
 import { forwardRef, useImperativeHandle, useState } from 'react';
 
 const FeatureStep = forwardRef(
-  ({ handleLoading, productId, businessID: businessId, handleStep }, ref) => {
+  ({ handleLoading, productId, businessId: businessId, handleStep }, ref) => {
     const [error, setError] = useState('');
     const { data: filters } = useFetch(getFilters, {
       ProductID: productId
@@ -12,7 +12,7 @@ const FeatureStep = forwardRef(
 
     const [info, setInfo] = useState({
       FormType: 2,
-      BusinessID: businessId,
+      businessId: businessId,
       RelationID: 895,
       FormDetailID: null,
       SelectedValues: '[]'

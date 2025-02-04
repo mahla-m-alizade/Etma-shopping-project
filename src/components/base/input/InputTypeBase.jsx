@@ -192,7 +192,6 @@ const InputTypeBase = ({
           <PhoneNumberInput
             type="file"
             accept="audio/*"
-            onChange={onChange}
             type={'number'}
             value={value}
             onChange={onChange}
@@ -207,7 +206,6 @@ const InputTypeBase = ({
           <PhoneNumberInput
             type="file"
             accept="audio/*"
-            onChange={onChange}
             type={'number'}
             value={value}
             onChange={onChange}
