@@ -40,7 +40,7 @@ const Card = () => {
                 className="flex items-center space-x-3 w-full pb-4 sm:hidden"
                 onClick={openDrawer}
               >
-                <div slot="icon" className="relative bg-red-600">
+                <div slot="icon" className="relative">
 
                   <CardCount />
                   <CardIcon />
