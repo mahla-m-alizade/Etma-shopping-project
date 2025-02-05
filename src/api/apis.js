@@ -90,6 +90,11 @@ export const getGroups = async ({ businessId }) => {
 };
 
 export const getFilters = async ({ categoryId, productId }) => {
+  /*
+  act1: category
+  act2: products
+  ac3: prev selected Values
+  */
   const { result } = await post(
     `${process.env.NEXT_PUBLIC_API_URL}${getFiltersUrl}`,
     {
@@ -160,6 +165,14 @@ export const getProducts = async ({
   province,
   city
 }) => {
+  /*
+  act1 => return all products
+  act2 => return one product
+  {
+  statusApproach: product status
+  statusSeller: is user Seller
+  }
+  */
   const { result } = await post(
     `${process.env.NEXT_PUBLIC_API_URL}${getProductsUrl}`,
     {
@@ -197,15 +210,10 @@ export const getProduct = async ({ businessId, productId }) => {
   return getProductBff(result);
 };
 
-export const handleProduct = async ({
-  businessId,
-  categoryId,
-  productType,
-  productName,
-  productMemo,
-  mainPhotoLink,
-  idSelected
-}) => {
+export const handleProduct = async (data = {}) => {
+  /*
+  just to last step could be Edit
+  */
   const result = await post(
     `${process.env.NEXT_PUBLIC_API_URL}${handleProductUrl}`,
     {
@@ -242,6 +250,9 @@ export const getProductPricing = async () => {
 };
 
 export const handleProductPricing = async () => {
+  /*
+  handle depends on typeInput, so if has option give selectId ,otherwise selectedValues
+  */
   const result = await post(
     `${process.env.NEXT_PUBLIC_API_URL}${handlePricingUrl}`,
     {
@@ -268,6 +279,12 @@ export const handleProductSendingMethod = async ({
   isDeleted,
   formData
 }) => {
+  /*
+   act1 - normal massage
+    required: deviceType + massage + appToken
+   act2 -otp
+   ct3 - token
+   */
   const { result } = await post(
     `${process.env.NEXT_PUBLIC_API_URL}${handleSendingMethodUrl}`,
     {
