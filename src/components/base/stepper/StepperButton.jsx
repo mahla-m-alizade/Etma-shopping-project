@@ -10,7 +10,7 @@ const StepperButton = ({ label, onClick, disabled, helperText }) => (
     )}
     <div className="flex justify-center text-center w-full">
       <button
-        className="rounded-lg w-36 justify-center bg-white-900 py-3 px-4 uppercase border-2 bg-primary text-white shadow-md shadow-gray-900/10 transition-all hover:shadow-lg hover:bg-gray-900 focus:opacity-[0.85] focus:shadow-none active:opacity-[0.85] active:shadow-none disabled:pointer-events-none disabled:opacity-50 disabled:shadow-none"
+        className="rounded-lg w-full justify-center bg-white-900 py-3 uppercase border-2 bg-primary text-white shadow-md shadow-gray-900/10 transition-all hover:shadow-lg hover:bg-gray-900 focus:opacity-[0.85] focus:shadow-none active:opacity-[0.85] active:shadow-none disabled:pointer-events-none disabled:opacity-50 disabled:shadow-none"
         onClick={onClick}
         disabled={disabled}
       >

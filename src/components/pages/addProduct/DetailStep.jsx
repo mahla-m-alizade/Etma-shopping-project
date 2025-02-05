@@ -15,19 +15,19 @@ const DetailStep = forwardRef(
   ) => {
     const formik = useFormik({
       initialValues: {
-        businessId: '',
-        categoryID: '',
-        productType: '',
-        productName: '',
-        productMemo: '',
+        businessId: null,
+        categoryId: null,
+        productType: null,
+        productName: null,
+        productMemo: null,
         uploadedFile: null
       },
       validationSchema: Yup.object({
-        businessId: Yup.string().required('کسب و کار الزامی است'),
-        categoryID: Yup.string().required('دسته بندی الزامی است'),
-        productType: Yup.string().required('نوع الزامی است'),
-        productName: Yup.string().required('عنوان الزامی است'),
-        productMemo: Yup.string().required('توضیحات الزامی است')
+        // businessId: Yup.string().required('کسب و کار الزامی است'),
+        // categoryId: Yup.string().required('دسته بندی الزامی است'),
+        // productType: Yup.string().required('نوع الزامی است'),
+        // productName: Yup.string().required('عنوان الزامی است'),
+        // productMemo: Yup.string().required('توضیحات الزامی است')
       }),
       validateOnChange: false,
       validateOnBlur: false,
@@ -35,12 +35,12 @@ const DetailStep = forwardRef(
         handleLoading(true);
         try {
           const res = await handleProduct(values);
-          if (res?.error) {
-            formik.setFieldError('general', res.error.message);
-          } else {
+          if (res.result[0].Status) {
             formik.resetForm();
             handleProductId(res.result[0].ProductID);
             handleStep(2);
+          } else {
+            formik.setFieldError('general', res.error.message || '');
           }
         } catch (error) {
           console.error('Error registering product:', error);
@@ -50,11 +50,31 @@ const DetailStep = forwardRef(
       }
     });
 
+    //   {
+    //     "status": "DONE",
+    //     "result": [
+    //         {
+    //             "Status": 1,
+    //             "Meesage": null,
+    //             "ProductID": 505
+    //         }
+    //     ]
+    // }
+
+    //   {
+    //     "status": "FAILED",
+    //     "error": {
+    //         "code": "SERVICE_CALL_ERROR",
+    //         "message": "خطای پردازش سرور : Cannot insert the value NULL into column 'Name', table 'SalesManagement.dbo.Tbl4_Product';"
+    //     }
+    // }
+
     useEffect(() => {
       if (!productId) return;
       (async () => {
         const productData = await getProduct({ ProductID: productId });
-        formik.setValues(productData);
+        // console.log({ productData });
+        // formik.setValues(productData);
       })();
     }, [productId]);
 
@@ -70,15 +90,15 @@ const DetailStep = forwardRef(
         <div className="flex flex-1 justify-center align-middle h-full w-full">
           <form
             onSubmit={formik.handleSubmit}
-            className="flex-1 flex flex-col gap-y-4 mx-28"
+            className="flex-1 flex flex-col gap-y-4"
           >
             {formik.errors.general && (
               <p className="text-red-500 text-xs">{formik.errors.general}</p>
             )}
             <BusinessSelect
               title="کسب و کار"
-              value={formik.values.businessId}
-              handleChangeValue={(value) => {
+              businessId={formik.values.businessId}
+              onChange={(value) => {
                 formik.setFieldValue('businessId', value);
                 handleBusinessId(value);
               }}
@@ -87,12 +107,10 @@ const DetailStep = forwardRef(
             />
             <CategorySelect
               title="دسته بندی"
-              error={formik.errors.categoryID}
-              id={formik.values.categoryID}
+              error={formik.errors.categoryId}
+              id={formik.values.categoryId}
               businessId={formik.values.businessId}
-              handleChangeValue={(value) =>
-                formik.setFieldValue('categoryID', value)
-              }
+              onChange={(value) => formik.setFieldValue('categoryId', value)}
               required
             />
             <ProductTypeSelect
@@ -119,8 +137,8 @@ const DetailStep = forwardRef(
               type="langText"
               value={formik.values.productMemo}
               error={formik.errors.productMemo}
-              handleChange={(value) =>
-                formik.setFieldValue('productMemo', value)
+              onChange={(e) =>
+                formik.setFieldValue('productMemo', e.target.value)
               }
               required
             />

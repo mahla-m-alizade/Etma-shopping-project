@@ -2,7 +2,6 @@ export function categorySlice(data, step, parentId) {
   const slicedCategory = data?.filter(
     (item) => item.step === step && item.parentId === parentId
   );
-  debugger;
   return slicedCategory;
 }
 

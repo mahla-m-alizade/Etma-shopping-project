@@ -5,24 +5,25 @@ import Container from '@/components/pages/layout/container/Container';
 import { useParams } from 'next/navigation';
 import { Suspense, lazy, useEffect, useRef, useState } from 'react';
 import { FaInfoCircle } from 'react-icons/fa';
-const DeliveringStep = lazy(
-  () => import('@/components/pages/addProduct/DeliveringStep')
-);
+
 const DetailStep = lazy(
   () => import('@/components/pages/addProduct/DetailStep')
 );
-const ProductFeatureStep = lazy(
+const FeatureStep = lazy(
   () => import('@/components/pages/addProduct/FeatureStep')
 );
-const ProductPricingStep = lazy(
+const PricingStep = lazy(
   () => import('@/components/pages/addProduct/PricingStep')
+);
+const DeliveringStep = lazy(
+  () => import('@/components/pages/addProduct/DeliveringStep')
 );
 
 export default function Page() {
   const [loading, setLoading] = useState(false);
   const [productId, setProductId] = useState(null);
   const [businessId, setBusinessId] = useState(null);
-  const [currentStep, setCurrentStep] = useState(1);
+  const [currentStep, setCurrentStep] = useState(3);
   const childRef = useRef(null);
   const stepperRef = useRef(null);
   const params = useParams();
@@ -67,9 +68,7 @@ export default function Page() {
   };
 
   const handleStep = (value) => {
-    if (stepperRef.current) {
-      stepperRef.current.handleStep(value);
-    }
+    setCurrentStep(value);
   };
 
   return (
@@ -82,7 +81,7 @@ export default function Page() {
             ref={childRef}
           />
         </div>
-        <div className="w-8/12 mx-auto mt-8">
+        <div className="w-6/12 mx-auto mt-8">
           <Suspense fallback={<div>Loading...</div>}>
             {currentStep === 1 && (
               <DetailStep
@@ -95,7 +94,7 @@ export default function Page() {
               />
             )}
             {currentStep === 2 && (
-              <ProductFeatureStep
+              <FeatureStep
                 handleStep={handleStep}
                 productId={productId}
                 businessId={businessId}
@@ -104,7 +103,7 @@ export default function Page() {
               />
             )}
             {currentStep === 3 && (
-              <ProductPricingStep
+              <PricingStep
                 handleStep={handleStep}
                 productId={productId}
                 businessId={businessId}
@@ -123,7 +122,7 @@ export default function Page() {
             )}
           </Suspense>
         </div>
-        <div className="w-8/12 mx-auto mt-8">
+        <div className="w-6/12 mx-auto mt-auto">
           <StepperButtonContainer
             loading={loading}
             stepperConfig={stepperConfig}

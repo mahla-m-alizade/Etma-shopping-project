@@ -5,9 +5,9 @@ import { HiChevronDown } from 'react-icons/hi';
 
 const BusinessSelect = ({
   title,
-  value,
+  businessId,
   error,
-  handleChangeValue,
+  onChange,
   required
 }) => {
   const { data: businessList } = useFetch(getBusiness);
@@ -15,10 +15,10 @@ const BusinessSelect = ({
   const dropdownRef = useRef(null);
 
   useEffect(() => {
-    if (businessList?.length && !value) {
-      handleChangeValue(businessList[0].id);
+    if (businessList?.length && !businessId) {
+      onChange(businessList[0].id);
     }
-  }, [businessList, value, handleChangeValue]);
+  }, [businessList, businessId, onChange]);
 
   // Close dropdown when clicking outside
   useEffect(() => {
@@ -49,7 +49,7 @@ const BusinessSelect = ({
           onClick={() => setIsOpen(!isOpen)}
         >
           <span>
-            {businessList?.find((item) => item.id === value)?.title ||
+            {businessList?.find((item) => item.id === businessId)?.title ||
               'انتخاب کنید'}
           </span>
           <span>
@@ -65,7 +65,7 @@ const BusinessSelect = ({
                 key={id}
                 className="p-2 cursor-pointer hover:bg-gray-100 flex justify-between"
                 onClick={() => {
-                  handleChangeValue(id);
+                  onChange(id);
                   setIsOpen(false);
                 }}
               >

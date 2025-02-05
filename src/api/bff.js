@@ -53,17 +53,18 @@ export const getGroupsBff = async (data) => {
 };
 
 export const getFiltersBff = async (data) => {
-  return data?.map(({ ID, Title, SetDetail, SelectableValues, TypeInput }) => {
-    return {
-      id: ID,
-      title: Title || 'عنوان پیدا نشد',
-      selectableValues: JSON.parse(SelectableValues) || [],
-      setDetail: JSON.parse(SetDetail) || [],
-      typeInput: TypeInput,
-      categories: [CategoryIDLevel1, CategoryIDLevel2, CategoryIDLevel3]
-    };
-  });
+  const filterData = data.map(({ ID, Title, SetDetail, SelectableValues, TypeInput, EffectiveInPrice }) => ({
+    id: ID,
+    title: Title || 'عنوان پیدا نشد',
+    effectiveInPrice: EffectiveInPrice || false,
+    selectableValues: JSON.parse(SelectableValues),
+    items: JSON.parse(SetDetail)?.map(({ Name, ID }) => ({ title: Name, id: ID })),
+    typeInput: TypeInput || 'default'
+  }));
+
+  return filterData;
 };
+
 
 export const handleFormBff = async (data) => {
   return data;

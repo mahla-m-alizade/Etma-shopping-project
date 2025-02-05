@@ -6,7 +6,7 @@ import { forwardRef, useEffect, useImperativeHandle, useState } from 'react';
 import PricingModal from './pricingStep/PricingModal';
 
 const PricingStep = forwardRef(
-  ({ handleLoading, productId, categoryID, businessId, handleStep }, ref) => {
+  ({ handleLoading, productId,  categoryId, businessId, handleStep }, ref) => {
     const [open, setOpen] = useState(false);
     const [priceId, setPriceId] = useState(null);
     const {
@@ -114,7 +114,7 @@ const PricingStep = forwardRef(
           open={open}
           handleRefetch={handleRefetch}
           productId={productId}
-          categoryID={categoryID}
+          categoryID={categoryId}
           productPricing={productPricing?.filter(({ ID }) => ID === priceId)[0]}
           handleOpen={(value) => handleOpen(value)}
         />

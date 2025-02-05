@@ -36,14 +36,14 @@ import {
 } from './urls';
 
 
-const AppToken = 'FC7501D5-23CC-4BC7-BB6B-93F3A00076D0';
-const AccountToken = 'B81273F4-026B-4AEC-A876-BE8FB8013718';
-const LnID = 1;
+const appToken = 'FC7501D5-23CC-4BC7-BB6B-93F3A00076D0';
+const accountToken = 'B81273F4-026B-4AEC-A876-BE8FB8013718';
+const lnID = 1;
 const commonKeys = {
-  AppToken,
-  AccountToken,
+  appToken,
+  accountToken,
   actcode: 1,
-  LnID
+  lnID
 };
 
 export const getBusiness = async ({ businessId }) => {
@@ -94,15 +94,15 @@ export const getFilters = async ({ categoryId, productId }) => {
     `${process.env.NEXT_PUBLIC_API_URL}${getFiltersUrl}`,
     {
       ...commonKeys,
-      CategoryID: categoryId,
-      ProductID: productId
+      categoryId,
+      productId
     },
     {
       Authorization: `${process.env.NEXT_PUBLIC_API_AUTH_TOKEN}`
     }
   );
 
-  return await getFiltersBff(result);
+  return getFiltersBff(result);
 };
 
 export const handleForm = async ({ businessId }) => {
@@ -197,12 +197,26 @@ export const getProduct = async ({ businessId, productId }) => {
   return getProductBff(result);
 };
 
-export const handleProduct = async (data = {}) => {
+export const handleProduct = async ({
+  businessId,
+  categoryId,
+  productType,
+  productName,
+  productMemo,
+  mainPhotoLink,
+  idSelected
+}) => {
   const result = await post(
     `${process.env.NEXT_PUBLIC_API_URL}${handleProductUrl}`,
     {
       ...commonKeys,
-      ...data
+      businessID: businessId,
+      categoryID: categoryId,
+      productType,
+      productName,
+      productMemo,
+      mainPhotoLink,
+      idSelected
     },
     {
       Authorization: `${process.env.NEXT_PUBLIC_API_AUTH_TOKEN}`

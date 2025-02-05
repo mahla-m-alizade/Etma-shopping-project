@@ -10,7 +10,7 @@ const CategorySelect = ({
   id,
   businessId,
   error,
-  handleChangeValue,
+  onChange,
   required
 }) => {
   const [isOpen, setIsOpen] = useState(false);
@@ -131,9 +131,9 @@ const CategorySelect = ({
                                     ({ title: titleThree, id: idThree }) => (
                                       <div
                                         key={idThree}
-                                        className="flex items-center justify-between pl-8 gap-2 cursor-pointer p-2"
+                                        className="flex items-center justify-start pl-8 gap-2 cursor-pointer p-2"
                                         onClick={() => {
-                                          handleChangeValue(idThree);
+                                          onChange(idThree);
                                           handleCategoryClick(idThree, 2);
                                           setIsOpen(false);
                                         }}

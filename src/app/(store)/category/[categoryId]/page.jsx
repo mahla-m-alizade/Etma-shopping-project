@@ -10,8 +10,6 @@ import { useEffect, useState } from 'react';
 import { FaFilter } from 'react-icons/fa';
 
 export default function Products() {
-
-
   const [isFilterOpen, setFilterProductDialogOpen] = useState(true);
   const { data: filters, loading } = useFetch(getFilters);
   const [productsFilter, setProductsFilter] = useState({
@@ -29,9 +27,6 @@ export default function Products() {
     businessID: 1
   });
 
-
-
-
   useEffect(() => {
     const handleResize = () => {
       if (window.innerWidth < 640) {
@@ -48,7 +43,6 @@ export default function Products() {
       window.removeEventListener('resize', handleResize);
     };
   }, []);
-
 
   return (
     <div className='w-full'>

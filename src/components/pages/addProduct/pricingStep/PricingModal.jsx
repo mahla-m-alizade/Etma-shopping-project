@@ -23,10 +23,10 @@ const PricingModal = ({
 }) => {
   const [loading, setLoading] = useState(false);
   const { data: filters } = useFetch(getFilters, {
-    ProductID: productId,
-    actcode: 1,
-    selectedID: productPricing?.ID || null
+    productId: 527
   });
+
+  console.log(filters);
 
   const formik = useFormik({
     initialValues: {
@@ -114,7 +114,7 @@ const PricingModal = ({
           )}
           <InputTypeBase
             label="کد محصول"
-            type="1"
+            type="text"
             value={formik.values.AccountProductCode}
             handleChangeValue={(value) =>
               formik.setFieldValue('AccountProductCode', value)
@@ -133,7 +133,7 @@ const PricingModal = ({
           )}
           <InputTypeBase
             label="موجودی"
-            type="1"
+            type="text"
             value={formik.values.Count}
             handleChangeValue={(value) => formik.setFieldValue('Count', value)}
             className="w-full"
@@ -142,7 +142,7 @@ const PricingModal = ({
           />
           <InputTypeBase
             label="قیمت"
-            type="1"
+            type="text"
             value={formik.values.OrginalPrice}
             handleChangeValue={(value) =>
               formik.setFieldValue('OrginalPrice', value)
@@ -153,7 +153,7 @@ const PricingModal = ({
           />
           <InputTypeBase
             label="قیمت بدون تخفیف"
-            type="1"
+            type="text"
             value={formik.values.Price}
             handleChangeValue={(value) => formik.setFieldValue('Price', value)}
             className="w-full"

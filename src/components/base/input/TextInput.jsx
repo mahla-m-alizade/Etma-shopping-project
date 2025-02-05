@@ -1,4 +1,4 @@
-const TextInput = ({ label, required, error, value, onChange, className }) => {
+const TextInput = ({ label, required, error, value,  onChange = () => {}, className }) => {
   return (
     <div className={`text-right ${className} flex flex-col gap-y-2`}>
       <div className="flex flex-row justify-between">

@@ -4,10 +4,10 @@ import useFetch from '@/hooks/useFetch';
 import { forwardRef, useImperativeHandle, useState } from 'react';
 
 const FeatureStep = forwardRef(
-  ({ handleLoading, productId, businessId: businessId, handleStep }, ref) => {
+  ({ handleLoading, productId, businessId, handleStep }, ref) => {
     const [error, setError] = useState('');
     const { data: filters } = useFetch(getFilters, {
-      ProductID: productId
+      productId: 527
     });
 
     const [info, setInfo] = useState({
@@ -72,7 +72,7 @@ const FeatureStep = forwardRef(
     return (
       <div className="flex-1">
         <div className="flex flex-1 justify-center align-middle h-full w-full">
-          <div className="w-full mx-28">
+          <div className="w-full">
             <p className="text-primary my-4">{error}</p>
             <FromCreator
               parameters={filters?.filter(
