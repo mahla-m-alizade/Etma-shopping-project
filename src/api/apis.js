@@ -249,7 +249,17 @@ export const getProductPricing = async () => {
   return await getProductPricingBff(result);
 };
 
-export const handleProductPricing = async () => {
+
+export const handleProductPricing = async ({
+  id,
+  productId,
+  originalPrice,
+  price,
+  arrayParameterId,
+  accountProductCode,
+  count,
+  businessId
+}) => {
   /*
   handle depends on typeInput, so if has option give selectId ,otherwise selectedValues
   */
@@ -257,8 +267,14 @@ export const handleProductPricing = async () => {
     `${process.env.NEXT_PUBLIC_API_URL}${handlePricingUrl}`,
     {
       ...commonKeys,
-      Actcode: 1,
-      FormData: null
+      IdSelected: id,
+      ProductID: productId,
+      OrginalPrice: originalPrice,
+      Price: price,
+      ArrayParametrID: arrayParameterId,
+      AccountProductCode: accountProductCode,
+      Count: count,
+      BusinessID: businessId
     },
     {
       Authorization: `${process.env.NEXT_PUBLIC_API_AUTH_TOKEN}`

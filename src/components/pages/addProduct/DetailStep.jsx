@@ -117,8 +117,8 @@ const DetailStep = forwardRef(
               title="نوع"
               value={formik.values.productType}
               error={formik.errors.productType}
-              handleChangeValue={(value) =>
-                formik.setFieldValue('productType', value)
+              onChange={(id) =>
+                formik.setFieldValue('productType', id)
               }
               required
             />

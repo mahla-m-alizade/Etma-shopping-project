@@ -5,7 +5,7 @@ const ProductTypeSelect = ({
   title,
   value,
   error,
-  handleChangeValue,
+  onChange,
   required
 }) => {
   const [isOpen, setIsOpen] = useState(false);
@@ -18,9 +18,9 @@ const ProductTypeSelect = ({
 
   useEffect(() => {
     if (productTypeList.length && !value) {
-      handleChangeValue(productTypeList[0].id);
+      onChange(productTypeList[0].id);
     }
-  }, [value, handleChangeValue]);
+  }, [value, onChange]);
 
   // Close dropdown when clicking outside
   useEffect(() => {
@@ -67,7 +67,7 @@ const ProductTypeSelect = ({
                 key={id}
                 className="p-2 cursor-pointer hover:bg-gray-100 flex justify-between"
                 onClick={() => {
-                  handleChangeValue(id);
+                  onChange(id);
                   setIsOpen(false);
                 }}
               >

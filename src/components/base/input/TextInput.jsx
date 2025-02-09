@@ -1,4 +1,12 @@
-const TextInput = ({ label, required, error, value,  onChange = () => {}, className }) => {
+const TextInput = ({
+  label,
+  type,
+  required,
+  error,
+  value,
+  onChange = () => {},
+  className
+}) => {
   return (
     <div className={`text-right ${className} flex flex-col gap-y-2`}>
       <div className="flex flex-row justify-between">
@@ -12,9 +20,10 @@ const TextInput = ({ label, required, error, value,  onChange = () => {}, classN
         <p className="text-red-600 text-xs">{error}</p>
       </div>
       <input
-        className="bg-gray-50 text-gray-900 w-full rounded-md border-2 active:border-gray-300 hover:border-gray-300"
+        className="bg-gray-50 text-gray-900 w-full rounded-md border-2 border-gray-200 active:border-gray-300 hover:border-gray-300"
         value={!isNaN(value) ? value?.toLocaleString('en-US') : value}
         onChange={onChange}
+        type={type}
       />
     </div>
   );

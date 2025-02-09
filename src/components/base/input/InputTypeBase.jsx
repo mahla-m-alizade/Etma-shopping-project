@@ -22,7 +22,6 @@ const InputTypeBase = ({
         return (
           <TextInput
             type="text"
-            className="my-2 text-black w-full"
             value={value}
             onChange={onChange}
             placeholder={placeholder}
@@ -48,8 +47,7 @@ const InputTypeBase = ({
       case 'number':
         return (
           <TextInput
-            type="number"
-            className="my-2 text-black w-full"
+            type="tel"
             value={value}
             onChange={onChange}
             placeholder={placeholder}

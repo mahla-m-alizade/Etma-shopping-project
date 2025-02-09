@@ -1,4 +1,4 @@
-import { getFilters, handleProductPricing } from '@/api/apis';
+import { getFilters } from '@/api/apis';
 import FromCreator from '@/components/base/form/FromCreator';
 import InputTypeBase from '@/components/base/input/InputTypeBase';
 import useFetch from '@/hooks/useFetch';
@@ -30,64 +30,65 @@ const PricingModal = ({
 
   const formik = useFormik({
     initialValues: {
-      ID: null,
+      id: null,
       ProductId: productId,
-      OrginalPrice: '',
-      Price: '',
-      ArrayParametrID: '[]',
-      AccountProductCode: '',
-      Count: '',
-      BusinessID: 1
+      arrayParameterId: '[]',
+      accountProductCode: '',
+      count: '',
+      businessID: 1,
+      originalPrice: '',
+      price: '',
     },
     validateOnChange: false,
     validateOnBlur: false,
     validationSchema: Yup.object({
-      Count: Yup.number()
+      count: Yup.number()
         .required('موجودی الزامی است')
         .min(1, 'موجودی باید حداقل 1 باشد'),
-      OrginalPrice: Yup.number()
+      originalPrice: Yup.number()
         .required('قیمت الزامی است')
         .min(0, 'قیمت باید مثبت باشد'),
-      Price: Yup.number()
+      price: Yup.number()
         .required('قیمت بدون تخفیف الزامی است')
         .min(0, 'قیمت بدون تخفیف باید مثبت باشد')
     }),
     onSubmit: async (values, { setSubmitting, setFieldError }) => {
-      setLoading(true);
-      try {
-        const res = await handleProductPricing({
-          ...values,
-          IsDeleted: 0
-        });
-        if (res?.error) {
-          setFieldError('general', res?.error.message);
-        } else {
-          handleRefetch();
-        }
-      } catch (error) {
-        setFieldError('general', 'An unexpected error occurred.');
-      } finally {
-        setSubmitting(false);
-        setLoading(true);
-      }
+      console.log(values);
+      // setLoading(true);
+      // try {
+      //   const res = await handleProductPricing({
+      //     ...values,
+      //     id: 0
+      //   });
+      //   if (res?.error) {
+      //     setFieldError('general', res?.error.message);
+      //   } else {
+      //     handleRefetch();
+      //   }
+      // } catch (error) {
+      //   setFieldError('general', 'An unexpected error occurred.');
+      // } finally {
+      //   setSubmitting(false);
+      //   setLoading(true);
+      // }
     }
   });
 
   useEffect(() => {
-    if (productPricing?.ID) {
+    if (productPricing?.id) {
       formik.setValues({
         ...formik.values,
-        IdSelected: productPricing.ID,
-        OrginalPrice: productPricing.OrginalPrice,
-        Price: productPricing.Price,
-        AccountProductCode: productPricing.AccountProductCode,
-        Count: productPricing.Count
+        IdSelected: productPricing.id,
+        originalPrice: productPricing.originalPrice,
+        price: productPricing.price,
+        accountProductCode: productPricing.accountProductCode,
+        count: productPricing.count
       });
     }
   }, [productPricing]);
 
   const updateInfo = (formId, paramID) => {
-    formik.setFieldValue('ArrayParametrID', (prev) => {
+    formik.setFieldValue('accountProductCode', (prev) => {
       const parsedArray = JSON.parse(prev);
       const updatedArray = parsedArray.includes(paramID)
         ? parsedArray.filter((id) => id !== paramID)
@@ -115,16 +116,16 @@ const PricingModal = ({
           <InputTypeBase
             label="کد محصول"
             type="text"
-            value={formik.values.AccountProductCode}
-            handleChangeValue={(value) =>
-              formik.setFieldValue('AccountProductCode', value)
+            value={formik.values.accountProductCode}
+            onChange={(e) =>
+              formik.setFieldValue('accountProductCode', e.target.value)
             }
             className="w-full"
-            error={formik.errors.AccountProductCode}
+            error={formik.errors.accountProductCode}
           />
-          {!productPricing?.ID && (
+          {!productPricing?.id && (
             <FromCreator
-              info={formik.values.ArrayParametrID}
+              info={formik.values.accountProductCode}
               parameters={filters?.filter(
                 ({ effectiveInPrice }) => effectiveInPrice === true
               )}
@@ -133,31 +134,31 @@ const PricingModal = ({
           )}
           <InputTypeBase
             label="موجودی"
-            type="text"
-            value={formik.values.Count}
-            handleChangeValue={(value) => formik.setFieldValue('Count', value)}
+            type="number"
+            value={formik.values.count}
+            onChange={(e) => formik.setFieldValue('count', e.target.value)}
             className="w-full"
-            error={formik.errors.Count}
+            error={formik.errors.count}
             required
           />
           <InputTypeBase
             label="قیمت"
-            type="text"
-            value={formik.values.OrginalPrice}
-            handleChangeValue={(value) =>
-              formik.setFieldValue('OrginalPrice', value)
+            type="number"
+            e={formik.values.originalPrice}
+            onChange={(e) =>
+              formik.setFieldValue('originalPrice', e.target.value)
             }
             className="w-full"
-            error={formik.errors.OrginalPrice}
+            error={formik.errors.originalPrice}
             required
           />
           <InputTypeBase
             label="قیمت بدون تخفیف"
-            type="text"
-            value={formik.values.Price}
-            handleChangeValue={(value) => formik.setFieldValue('Price', value)}
+            type="number"
+            e={formik.values.price}
+            onChange={(e) => formik.setFieldValue('price', e.targe.value)}
             className="w-full"
-            error={formik.errors.Price}
+            error={formik.errors.price}
             required
           />
         </DialogBody>
