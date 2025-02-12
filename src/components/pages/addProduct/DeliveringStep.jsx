@@ -10,15 +10,13 @@ const DeliveringStep = forwardRef(
     const [open, setOpen] = useState(false);
     const [id, setId] = useState(null);
     const {
-      data: ProductDelivering,
+      data: deliveryData,
       loading,
       refetch
     } = useFetch(getSupplyRange, {
       productId,
       businessId
     });
-
-    console.log({ ProductDelivering });
 
     const handleProductDelivery = async () => {
       refetch();
@@ -40,7 +38,7 @@ const DeliveringStep = forwardRef(
       <>
         {loading ? (
           <Spinner className="h-16 w-16 text-gray-900/50" />
-        ) : ProductDelivering?.length > 0 ? (
+        ) : deliveryData?.length > 0 ? (
           <div className="flex flex-1 justify-center align-middle h-full w-full">
             <div className="w-full h-full">
               <>
@@ -60,7 +58,7 @@ const DeliveringStep = forwardRef(
                   </div>
                 </div>
                 <div className="row gap-4 grid-cols-3 grid h-96 mt-4 flex-wrap w-full overflow-y-scroll">
-                  {ProductDelivering.map(({ id, name }, index) => (
+                  {deliveryData.map(({ id, name }, index) => (
                     <DeliveryCard
                       name={name}
                       Name={id}
@@ -98,7 +96,7 @@ const DeliveringStep = forwardRef(
           setOpen={setOpen}
           productId={productId}
           businessId={businessId}
-          prevData={ProductDelivering?.filter(({ ID }) => ID === id)[0]}
+          prevData={deliveryData?.filter(({ ID }) => ID === id)[0]}
           refetch={refetch}
         />
       </>

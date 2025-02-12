@@ -14,7 +14,6 @@ export const getBusinessBff = async (data) => {
 };
 
 export const getCategoriesBff = async (data) => {
-  console.log({ data })
 
   const categoryData = data?.map(
     ({
@@ -40,7 +39,6 @@ export const getCategoriesBff = async (data) => {
     })
   );
 
-  console.log({ categoryData })
   return categoryData;
 };
 

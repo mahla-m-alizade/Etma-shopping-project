@@ -35,7 +35,6 @@ import {
   handleSupplyRangeUrl
 } from './urls';
 
-
 const appToken = 'FC7501D5-23CC-4BC7-BB6B-93F3A00076D0';
 const accountToken = 'B81273F4-026B-4AEC-A876-BE8FB8013718';
 const lnID = 1;
@@ -248,7 +247,6 @@ export const getProductPricing = async () => {
 
   return await getProductPricingBff(result);
 };
-
 
 export const handleProductPricing = async ({
   id,

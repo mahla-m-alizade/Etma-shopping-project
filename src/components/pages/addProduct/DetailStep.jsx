@@ -73,7 +73,6 @@ const DetailStep = forwardRef(
       if (!productId) return;
       (async () => {
         const productData = await getProduct({ ProductID: productId });
-        // console.log({ productData });
         // formik.setValues(productData);
       })();
     }, [productId]);
