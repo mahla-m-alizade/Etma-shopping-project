@@ -21,20 +21,23 @@ export default function ProductTable({ tableBody, tableHeader }) {
               ))}
             </tr>
           </thead>
-          <tbody className="divide-y divide-gray-200 bg-white">
+          <tbody className="divide-y divide-gray-200">
             {tableBody?.map(
-              ({
-                mainPhoto,
-                memo,
-                name,
-                code,
-                price,
-                category,
-                id,
-                statusApprovalName,
-                dateTime,
-                statusSeller
-              }, index) => (
+              (
+                {
+                  mainPhoto,
+                  memo,
+                  name,
+                  code,
+                  price,
+                  category,
+                  id,
+                  statusApprovalName,
+                  dateTime,
+                  statusSeller
+                },
+                index
+              ) => (
                 <tr key={index}>
                   <td className="py-2 px-3 text-sm">
                     <div className="flex items-center gap-4">

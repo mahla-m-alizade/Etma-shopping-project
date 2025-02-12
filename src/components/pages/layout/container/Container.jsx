@@ -12,7 +12,7 @@ export default function Container({ children, title, headerActions }) {
             ))}
         </div>
       </div>
-      <div className="bg-white shadow-lg rounded-lg border border-gray-100 p-6 mt-6 flex-1 mb-10">
+      <div className="bg-gray-100 shadow-lg rounded-lg border border-gray-200 p-6 mt-6 flex-1">
         {children}
       </div>
     </div>

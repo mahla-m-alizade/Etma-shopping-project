@@ -18,6 +18,8 @@ const DeliveringStep = forwardRef(
       businessId
     });
 
+    console.log({ ProductDelivering });
+
     const handleProductDelivery = async () => {
       refetch();
     };
@@ -42,7 +44,7 @@ const DeliveringStep = forwardRef(
           <div className="flex flex-1 justify-center align-middle h-full w-full">
             <div className="w-full h-full">
               <>
-                <div className="flex items-center justify-between w-full flex-row mt-8">
+                <div className="flex items-center justify-between w-full flex-row">
                   <div>
                     <p className="text-base font-bold">روش ارسال های موجود</p>
                   </div>
@@ -57,14 +59,14 @@ const DeliveringStep = forwardRef(
                     </Button>
                   </div>
                 </div>
-                <div className="flex row gap-4 w-full h-full mt-8">
-                  {ProductDelivering.map(({ ID, Name }, index) => (
+                <div className="row gap-4 grid-cols-3 grid h-96 mt-4 flex-wrap w-full overflow-y-scroll">
+                  {ProductDelivering.map(({ id, name }, index) => (
                     <DeliveryCard
-                      name={Name}
-                      Name={ID}
+                      name={name}
+                      Name={id}
                       key={index}
                       handleOpen={() => setOpen(true)}
-                      handleDeliveryId={() => setId(ID)}
+                      handleDeliveryId={() => setId(id)}
                     />
                   ))}
                 </div>
@@ -79,8 +81,10 @@ const DeliveringStep = forwardRef(
                   برای این محصول روش ارسالی تعیین نکرده اید.
                 </p>
                 <Button
-                  className="inline-flex items-center px-3 py-3 text-sm font-medium text-center text-white border-primary rounded-lg hover:border-primary mt-4 bg-gray-900"
-                  onClick={() => setOpen(true)}
+                  className="inline-flex items-center px-3 py-3 text-sm font-medium text-center text-white border-primary rounded-lg hover:border-primary bg-gray-900"
+                  onClick={() => {
+                    setOpen(true);
+                  }}
                 >
                   افزودن روش ارسال
                 </Button>

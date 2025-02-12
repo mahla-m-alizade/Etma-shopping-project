@@ -1,5 +1,5 @@
-import Steps from '@keyvaluesystems/react-stepper';
 import React, { forwardRef, useImperativeHandle, useState } from 'react';
+import Steps from './Steps';
 
 const Stepper = forwardRef((props, ref) => {
   const [steps, setSteps] = useState([
@@ -69,16 +69,18 @@ const Stepper = forwardRef((props, ref) => {
   }));
 
   return (
-    <div>
-      <Steps
-        orientation="horizontal"
-        steps={steps}
-        labelPosition="top"
-        currentStepIndex={props.currentStep}
-        styles={styles}
-        onChange={() => {}}
-      />
-    </div>
+    <ol class="flex items-center w-full p-3 space-x-2 text-sm font-medium text-center text-gray-500 border border-gray-200 bg-white rounded-lg shadow-xs sm:p-4 sm:space-x-4 rtl:space-x-reverse justify-center">
+      {steps.map(({ stepLabel }, index) => (
+        <Steps
+          key={index}
+          label={stepLabel}
+          number={index + 1}
+          isLastItem={steps.length - 1 === index}
+          currentStepIndex={props.currentStep}
+          onChange={() => {}}
+        />
+      ))}
+    </ol>
   );
 });
 

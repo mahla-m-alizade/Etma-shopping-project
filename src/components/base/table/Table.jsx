@@ -31,7 +31,7 @@ export default function ProductTable({ tableBody }) {
               ))}
             </tr>
           </thead>
-          <tbody className="divide-y divide-gray-200 bg-white">
+          <tbody className="divide-y divide-gray-200">
             {tableBody.map((row, rowIndex) => (
               <tr key={row.id || rowIndex}>
                 {tableHeader.map(({ key, textAlign }) => {

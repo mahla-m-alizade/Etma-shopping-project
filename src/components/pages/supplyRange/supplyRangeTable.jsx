@@ -29,7 +29,7 @@ export default function SupplyRangeTable({
               ))}
             </tr>
           </thead>
-          <tbody className="divide-y divide-gray-200 bg-white">
+          <tbody className="divide-y divide-gray-300">
             {tableBody?.map(
               (
                 { id, name, provinceArrayName, cityArrayName, placeArrayName },
@@ -40,7 +40,7 @@ export default function SupplyRangeTable({
                     (text, i) => (
                       <td
                         key={i}
-                        className="relative px-3 py-2 text-sm text-gray-500 text-right"
+                        className="relative px-3 text-sm text-gray-500 text-right"
                       >
                         <div className="inline-block relative group">
                           <span>{truncateText(text || 'همه')}</span>
@@ -53,7 +53,7 @@ export default function SupplyRangeTable({
                       </td>
                     )
                   )}
-                  <td className="py-2 px-3 text-sm text-left">
+                  <td className="px-3 text-sm text-left">
                     <div className="flex justify-end gap-4">
                       <button
                         className="text-primary hover:text-indigo-900"

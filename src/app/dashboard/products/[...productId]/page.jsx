@@ -73,15 +73,15 @@ export default function Page() {
 
   return (
     <Container title="لیست محصولات">
-      <div className="flex flex-col justify-between h-full flex-1">
-        <div className="w-4/12 mx-auto">
+      <div className="flex flex-col justify-center items-center h-full flex-1">
+        <div className="w-full md:w-auto mx-auto">
           <Stepper
             currentStep={currentStep - 1}
             setCurrentStep={setCurrentStep}
             ref={childRef}
           />
         </div>
-        <div className="w-6/12 mx-auto mt-8">
+        <div className="w-10/12 flex justify-center mt-8 flex-1">
           <Suspense fallback={<div>Loading...</div>}>
             {currentStep === 1 && (
               <DetailStep
@@ -122,7 +122,7 @@ export default function Page() {
             )}
           </Suspense>
         </div>
-        <div className="w-6/12 mx-auto mt-auto">
+        <div className="w-10/12">
           <StepperButtonContainer
             loading={loading}
             stepperConfig={stepperConfig}

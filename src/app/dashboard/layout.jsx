@@ -96,12 +96,13 @@ export default function Layout({ children }) {
             </TransitionChild>
             {/* Sidebar component, swap this element with another sidebar if you like */}
             <div className="flex grow flex-col gap-y-5 overflow-y-auto bg-gray-900 px-6 pb-4">
-              <div className="flex h-16 shrink-0 items-center">
+              <div className="flex h-16 shrink-0 items-center justify-center">
                 <Image
                   alt="Your Company"
                   src="/images/logo/logo.png"
-                  className="h-8 w-auto"
+                  className="h-16 w-auto"
                 />
+                <p>سامانه جامع فروشگاهی اتما</p>
               </div>
               <nav className="flex flex-1 flex-col">
                 <ul role="list" className="flex flex-1 flex-col gap-y-7">
@@ -114,7 +115,7 @@ export default function Layout({ children }) {
                             className={classNames(
                               item.current
                                 ? 'bg-gray-50 text-primary'
-                                : 'text-gray-700 hover:bg-gray-50 hover:text-primary',
+                                : 'text-gray-400 hover:text-white',
                               'group flex gap-x-3 rounded-md p-2 text-sm font-semibold leading-6'
                             )}
                           >
@@ -123,7 +124,7 @@ export default function Layout({ children }) {
                               className={classNames(
                                 item.current
                                   ? 'text-primary'
-                                  : 'text-gray-400 group-hover:text-primary',
+                                  : 'text-gray-400 group-hover:text-white',
                                 'h-6 w-6 shrink-0'
                               )}
                             />
@@ -145,7 +146,7 @@ export default function Layout({ children }) {
                             className={classNames(
                               team.current
                                 ? 'bg-gray-50 text-primary'
-                                : 'text-gray-700 hover:bg-gray-50 hover:text-primary',
+                                : 'text-gray-400 hover:text-white',
                               'group flex gap-x-3 rounded-md p-2 text-sm font-semibold leading-6'
                             )}
                           >
@@ -168,7 +169,7 @@ export default function Layout({ children }) {
                   <li className="mt-auto">
                     <a
                       href="#"
-                      className="group -mx-2 flex gap-x-3 rounded-md p-2 text-sm font-semibold leading-6 text-gray-700 hover:bg-gray-50 hover:text-indigo-600"
+                      className="group -mx-2 flex gap-x-3 rounded-md p-2 text-sm font-semibold leading-6 text-gray-400 hover:bg-gray-50 hover:text-indigo-600"
                     >
                       <HiOutlineCog
                         aria-hidden="true"
@@ -186,15 +187,16 @@ export default function Layout({ children }) {
       {/* Static sidebar for desktop */}
       <div className="hidden lg:fixed lg:inset-y-0 lg:z-50 lg:flex lg:w-72 lg:flex-col min-h-full">
         {/* Sidebar component, swap this element with another sidebar if you like */}
-        <div className="flex grow flex-col gap-y-5 overflow-y-auto border-r border-gray-200 bg-gray-900 px-6 pb-4">
-          <div className="flex h-16 shrink-0 items-center">
+        <div className="py-10 flex grow flex-col gap-y-5 overflow-y-auto border-r border-gray-200 bg-gray-900 px-6 pb-4">
+          <div className="flex h-16 flex-col gap-4 text-white shrink-0 items-center justify-center mb-4">
             <Image
               alt="Your Company"
               width={50}
               height={50}
               src="/images/logo/logo.png"
-              className="h-8 w-auto"
+              className="h-16 w-auto"
             />
+            <p>سامانه جامع فروشگاهی اتما</p>
           </div>
           <nav className="flex flex-1 flex-col">
             <ul role="list" className="flex flex-1 flex-col gap-y-7">
@@ -207,7 +209,7 @@ export default function Layout({ children }) {
                         className={classNames(
                           item.current
                             ? 'bg-gray-50 text-primary'
-                            : 'text-gray-700 hover:bg-gray-50 hover:text-primary',
+                            : 'text-gray-400 hover:text-white',
                           'group flex gap-x-3 rounded-md p-2 text-sm font-semibold leading-6'
                         )}
                       >
@@ -216,7 +218,7 @@ export default function Layout({ children }) {
                           className={classNames(
                             item.current
                               ? 'text-primary'
-                              : 'text-gray-400 group-hover:text-primary',
+                              : 'text-gray-400 group-hover:text-white',
                             'h-6 w-6 shrink-0'
                           )}
                         />
@@ -238,7 +240,7 @@ export default function Layout({ children }) {
                         className={classNames(
                           team.current
                             ? 'bg-gray-50 text-primary'
-                            : 'text-gray-700 hover:bg-gray-50 hover:text-primary',
+                            : 'text-gray-400 hover:text-white',
                           'group flex gap-x-3 rounded-md p-2 text-sm font-semibold leading-6'
                         )}
                       >
@@ -246,7 +248,7 @@ export default function Layout({ children }) {
                           className={classNames(
                             team.current
                               ? 'border-indigo-600 text-primary'
-                              : 'border-gray-200 text-gray-400 group-hover:border-indigo-600 group-hover:text-primary',
+                              : 'border-gray-200 text-gray-400 group-hover:border-indigo-600 group-hover:text-white',
                             'flex h-6 w-6 shrink-0 items-center justify-center rounded-lg border bg-white text-[0.625rem] font-medium'
                           )}
                         >
@@ -261,11 +263,11 @@ export default function Layout({ children }) {
               <li className="mt-auto">
                 <a
                   href="#"
-                  className="group -mx-2 flex gap-x-3 rounded-md p-2 text-sm font-semibold leading-6 text-gray-700 hover:bg-gray-50 hover:text-primary"
+                  className="group -mx-2 flex gap-x-3 rounded-md p-2 text-sm font-semibold leading-6 text-gray-400 hover:text-white"
                 >
                   <HiOutlineCog
                     aria-hidden="true"
-                    className="h-6 w-6 shrink-0 text-gray-400 group-hover:text-primary"
+                    className="h-6 w-6 shrink-0 text-gray-400 group-hover:text-white"
                   />
                   تنظیمات
                 </a>
@@ -276,11 +278,11 @@ export default function Layout({ children }) {
       </div>
       <div className="lg:pr-72 h-full">
         <div className="sticky top-0 z-40 lg:mx-auto lg:px-8">
-          <div className="flex h-16 items-center gap-x-4 border-b border-gray-200 bg-white px-4 shadow-sm sm:gap-x-6 sm:px-6 lg:px-0 lg:shadow-none">
+          <div className="flex h-16 items-center gap-x-4 border-b border-gray-300 bg-white px-4 shadow-sm sm:gap-x-6 sm:px-6 lg:px-0 lg:shadow-none">
             <button
               type="button"
               onClick={() => setSidebarOpen(true)}
-              className="-m-2.5 p-2.5 text-gray-700 lg:hidden"
+              className="-m-2.5 p-2.5 text-gray-400 lg:hidden"
             >
               <span className="sr-only">Open sidebar</span>
               <HiOutlineMenuAlt3 aria-hidden="true" className="h-6 w-6" />
@@ -292,7 +294,7 @@ export default function Layout({ children }) {
               className="h-6 w-px bg-gray-200 lg:hidden"
             />
             <div className="flex flex-1 gap-x-4 self-stretch lg:gap-x-6">
-              <div className="w-4/12 ml-auto flex align-middle">
+              <div className="w-3/12 ml-auto flex align-middle">
                 <form
                   action="#"
                   method="GET"
@@ -303,7 +305,7 @@ export default function Layout({ children }) {
                   </label>
                   <HiMagnifyingGlass
                     aria-hidden="true"
-                    className="pointer-events-none absolute inset-y-0 left-0 h-full w-5 text-gray-400"
+                    className="pointer-events-none absolute inset-y-0 left-0 h-full w-5 text-gray-500"
                   />
                   <input
                     id="search-field"
@@ -317,7 +319,7 @@ export default function Layout({ children }) {
               <div className="flex items-center gap-x-4 lg:gap-x-6">
                 <button
                   type="button"
-                  className="-m-2.5 p-2.5 text-gray-400 hover:text-gray-500"
+                  className="-m-2.5 p-2.5 text-gray-400 hover:text-gray-600"
                 >
                   <span className="sr-only">View notifications</span>
                   <HiOutlineBell aria-hidden="true" className="h-6 w-6" />
@@ -338,7 +340,7 @@ export default function Layout({ children }) {
                       width={50}
                       height={50}
                       src=""
-                      className="h-8 w-8 rounded-full bg-gray-50"
+                      className="h-16 w-8 rounded-full bg-gray-50"
                     /> */}
                     <span className="hidden lg:flex lg:items-center">
                       <span

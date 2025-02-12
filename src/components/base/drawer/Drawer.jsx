@@ -5,19 +5,21 @@ import { HiOutlineX } from 'react-icons/hi';
 
 export default function Drawer({ title, open, handleClose, children }) {
   return (
-    <Dialog open={open} onClose={handleClose} className="relative z-10 md:hidden">
+    <Dialog
+      open={open}
+      onClose={handleClose}
+      className="relative z-10 md:hidden"
+    >
       {/* Backdrop */}
       <div className="fixed inset-0 bg-black bg-opacity-50" />
       <div className="fixed inset-0 overflow-hidden">
         <div className="absolute inset-0 overflow-hidden">
-          <div
-            className="pointer-events-none fixed inset-y-auto ease-in-out md:hidden bottom-20 flex max-w-full"
-          >
+          <div className="pointer-events-none fixed inset-y-auto ease-in-out md:hidden bottom-20 flex max-w-full">
             <DialogPanel
               transition
               className="pointer-events-auto w-screen transform transition duration-500 ease-in-out data-[closed]:translate-y-30 sm:duration-700"
             >
-              <div className="flex h-full flex-col divide-y divide-gray-200 bg-white shadow-xl rounded-lg">
+              <div className="flex h-full flex-col divide-y divide-gray-200 shadow-xl rounded-lg">
                 <div className="flex min-h-0 flex-1 flex-col overflow-y-scroll py-6">
                   <div className="px-4 sm:px-6">
                     <div className="flex items-start justify-between">
