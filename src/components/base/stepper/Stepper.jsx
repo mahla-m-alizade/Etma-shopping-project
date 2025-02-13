@@ -31,7 +31,7 @@ const Stepper = ({ currentStep, setCurrentStep, ref }) => {
 
   return (
     <ol
-      className={`flex items-center w-full p-3 space-x-2 text-sm font-medium text-center text-gray-500 border border-gray-200 bg-white rounded-lg shadow-xs sm:p-4 sm:space-x-4 rtl:space-x-reverse justify-center ${steps.length === currentStep}`}
+      className={`flex items-center w-full p-3 text-sm font-medium text-center justify-center border-b border-gray-500 mb-4  gap-4 ${steps.length === currentStep}`}
     >
       {steps.map(({ label, completed }, index) => (
         <Steps

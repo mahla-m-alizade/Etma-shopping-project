@@ -61,9 +61,9 @@ const CategorySelect = ({
         <div className="flex justify-between">
           <label className="text-base font-semibold text-gray-900 flex gap-1">
             <span>{title}</span>
-            {required && <span className="text-red-600 text-sm">*</span>}
+            {required && <span className="text-red-500 text-xs">*</span>}
           </label>
-          <p className="text-red-600 text-xs font-semibold">
+          <p className="text-red-500 text-xs font-semibold">
             {error ||
               (!categoryList &&
                 'امکان تعریف محصول برای این کسب و کار وجود ندارد')}
@@ -71,7 +71,7 @@ const CategorySelect = ({
         </div>
         <div className="mt-2 relative">
           <div
-            className={`text-gray-900 w-full rounded-md border-2 px-4 py-2 cursor-pointer flex justify-between items-center h-12 ${disabled ? 'bg-gray-300' : 'bg-gray-50'}`}
+            className={`text-gray-900 w-full rounded-md border-2 px-4 py-2 cursor-pointer flex justify-between items-center h-12 ${disabled ? 'bg-gray-200' : 'bg-gray-50'}`}
             onClick={() => setIsOpen(!isOpen)}
           >
             <span>

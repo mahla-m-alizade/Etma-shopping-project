@@ -36,11 +36,9 @@ const FileUploaderInput = ({
           className="text-base font-semibold text-gray-900 flex flex-row gap-1"
         >
           <span>{label}</span>
-          {required && (
-            <span className="text-red-600 text-xs font-semibold">*</span>
-          )}
+          {required && <span className="text-red-500 text-xs">*</span>}
         </label>
-        <p className="text-red-600 text-xs font-semibold">{error}</p>
+        <p className="text-red-500 text-xs font-semibold">{error}</p>
       </div>
       <div className="flex items-center justify-center w-full mt-2">
         <label

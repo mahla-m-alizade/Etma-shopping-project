@@ -16,9 +16,9 @@ const TextInput = ({
           className="text-base font-semibold flex flex-row gap-1"
         >
           <span>{label}</span>
-          {required && <span className="text-red-600 text-sm">*</span>}
+          {required && <span className="text-red-500 text-xs">*</span>}
         </label>
-        <p className="text-red-600 text-xs font-semibold">{error}</p>
+        <p className="text-red-500 text-xs font-semibold">{error}</p>
       </div>
       <input
         className={`bg-gray-50 text-gray-900 w-full rounded-md border-2 border-gray-200 active:border-gray-300 hover:border-gray-300 ${disabled ? 'bg-gray-500' : ''}`}

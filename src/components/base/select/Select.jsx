@@ -9,7 +9,7 @@ const Select = ({ title, items, value, onClick, required, error }) => {
           className="text-sm font-semibold text-gray-900 flex flex-row gap-1"
         >
           <span>{title}</span>
-          {required && <span className="text-red-600 text-sm">*</span>}
+          {required && <span className="text-red-500 text-xs">*</span>}
         </label>
         <p className="text-primary text-xs">{error}</p>
       </div>
