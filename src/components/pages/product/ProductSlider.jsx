@@ -26,10 +26,10 @@ const ProductSlider = ({ title, productGroup }) => {
             <h2 className="text-black text-base font-bold md:text-lg pb-2 border-primary border-b-2">{title}</h2>
           </div>
         </div>
-        <div className="custom-prev text-primary hover:text-white bg-white hover:bg-primary border rounded-full w-8 h-8 md:w-12 md:h-12 flex justify-center items-center absolute left-2 top-1/2 transform -translate-y-1/2 z-10 cursor-pointer">
+        <div className="custom-prev text-primary hover:text-white bg-white hover:bg-primary border rounded-full w-8 h-8 md:w-12 md:h-12 flex justify-center items-center absolute left-2 top-1/2 transform -translate-y-1/2 z-20 cursor-pointer">
           <MdOutlineKeyboardArrowLeft size={32} />
         </div>
-        <div className="custom-next text-primary hover:text-white bg-white hover:bg-primary border rounded-full w-8 h-8 md:w-12 md:h-12  flex justify-center items-center absolute right-2 top-1/2 transform -translate-y-1/2 z-10 cursor-pointer">
+        <div className="custom-next text-primary hover:text-white bg-white hover:bg-primary border rounded-full w-8 h-8 md:w-12 md:h-12  flex justify-center items-center absolute right-2 top-1/2 transform -translate-y-1/2 z-20 cursor-pointer">
           <MdOutlineKeyboardArrowRight size={32} />
         </div>
         <Swiper
@@ -70,7 +70,7 @@ const ProductSlider = ({ title, productGroup }) => {
           }}
         >
           {productGroup?.map(({ MainPhotoLink, Name, ID, PriceMemu }) => (
-            <SwiperSlide className="w-full h-full border-r border-gray-300 last:border-none" key={ID}>
+            <SwiperSlide className="w-full h-full border-r border-gray-300 last:border-none z-10" key={ID}>
               <ProductSliderItem
                 imageUrl={MainPhotoLink}
                 title={Name}

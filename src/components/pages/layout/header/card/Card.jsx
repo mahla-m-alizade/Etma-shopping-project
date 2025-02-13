@@ -7,6 +7,7 @@ import CardContent from './CardContent';
 import CardCount from './CardCount';
 
 const Card = () => {
+
   const [open, setOpen] = useState(false);
   const [openMenu, setOpenMenu] = useState(false);
 
@@ -31,7 +32,7 @@ const Card = () => {
 
 
   return (
-    <div className='w-ful'>
+    <div className='w-full z-50'>
       <div className="md:p-3">
         <div className="flex h-0 justify-center">
           <div className="relative top-0 ">
@@ -41,7 +42,6 @@ const Card = () => {
                 onClick={openDrawer}
               >
                 <div slot="icon" className="relative">
-
                   <CardCount />
                   <CardIcon />
                 </div>
@@ -62,9 +62,9 @@ const Card = () => {
                     </div>
                   </div>
                 </MenuHandler>
-                <MenuList className="h-auto min-w-[500px] shadow-xl !top-[97px] ">
-                  <div className="w-full px-4 focus-visible:outline-none">
-                    <CardContent />
+                <MenuList className="h-auto  !z-[9999] min-w-[500px] shadow-2xl !top-[97px]  ">
+                  <div className="w-full z-50 px-1 focus-visible:outline-none">
+                    <CardContent openMenu={openMenu} setOpenMenu={setOpenMenu} />
                   </div>
                 </MenuList>
               </Menu>
@@ -73,29 +73,17 @@ const Card = () => {
         </div>
         <div className="h-14"></div>
       </div>
-      {/* ------------------------------------------ */}
-      {/* <Drawer
-        placement="bottom"
-        open={open}
-        onClose={closeDrawer}
-        className={` bg-white fixed  ${open && '!h-fit !max-h-fit p-10 max-[300px]:p-4 !z-[9999] rounded-t-xl'} `}
-        overlayProps={{
-          className: 'custom-height  !z-[9999]'
-        }}
-      >
-        <CardContent />
-      </Drawer> */}
-      {/* ------------------------------------------ */}
+      {/* -------------------------------------------------------------------------- */}
       <Drawer
         placement="bottom"
         open={open}
         onClose={closeDrawer}
-        className={`bg-red-700 fixed  ${open ? '!h-fit !max-h-fit mb-12  p-10 !z-[9999] rounded-t-xl' : 'hidden'}`}
+        className={`bg-white fixed  ${open ? '!max-h-[80vh] !h-[80vh] p-10 !z-[9999] rounded-t-xl bottom-0 !w-full' : 'hidden sm:block'}`}
         overlayProps={{
-          className: 'custom-height  !z-[9999]'
+          className: ' !z-[9999] '
         }}
       >
-        <CardContent />
+        <CardContent openMenu={openMenu} setOpenMenu={setOpenMenu} open={open} setOpen={setOpen} />
       </Drawer>
 
     </div>

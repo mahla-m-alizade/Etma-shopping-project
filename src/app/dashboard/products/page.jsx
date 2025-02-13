@@ -10,6 +10,7 @@ export default function Page({ children, title }) {
   const router = useRouter();
   const { value: businessId } = usePersistentState('businessId');
   const { data: tableBody } = useFetch(getProducts, { businessId });
+
   const tableHeader = [
     { id: 1, name: 'تصویر', align: 'text-right' },
     { id: 1, name: 'عنوان', align: 'text-right' },

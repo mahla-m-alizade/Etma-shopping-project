@@ -1,17 +1,17 @@
 'use client';
 
-import Pagination from '@/components/base/pagination/Pagination';
+import Pagination from '@/components/base/pagination/PaginationComponent';
 import Image from 'next/image';
 import { MdDelete, MdEdit } from 'react-icons/md';
 
 export default function ProductTable({ tableBody }) {
   const tableHeader = tableBody.length
     ? Object.keys(tableBody[0]).map((key) => ({
-        name: key,
-        key: key,
-        textAlign:
-          key === 'image' || key === 'actions' ? 'text-center' : 'text-left'
-      }))
+      name: key,
+      key: key,
+      textAlign:
+        key === 'image' || key === 'actions' ? 'text-center' : 'text-left'
+    }))
     : [];
 
   return (

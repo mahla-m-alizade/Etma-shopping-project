@@ -55,7 +55,7 @@ export default function DeleteModal({
                     `}
               </p>
             </div>
-            <div className="mt-5 sm:ml-10 sm:mt-4 sm:flex sm:pl-4 gap-4">
+            <div className="mt-5 text-left sm:ml-10 sm:mt-4 sm:flex sm:pl-4 gap-4">
               <button
                 type="button"
                 onClick={onConfirm}

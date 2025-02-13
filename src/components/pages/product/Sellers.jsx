@@ -13,6 +13,8 @@ const Sellers = ({
 }) => {
   const [showAll, setShowAll] = useState();
   const sellersItems = showAll ? sellers : sellers?.slice(0, 1);
+  // const sellersItems = showAll ? sellers ?? [] : sellers?.slice(0, 1) ?? [];
+
 
 
 
@@ -50,6 +52,7 @@ const Sellers = ({
               />
             ))
           }
+
         </div>
         {sellers?.length > 1 && (
           <div className='flex justify-center items-center mt-3'>

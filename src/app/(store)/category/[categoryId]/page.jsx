@@ -1,4 +1,5 @@
 'use client';
+
 import { getFilters } from '@/api/apis';
 import FilterProductDialog from '@/components/base/filters/FilterProductDialog';
 import FilterProductSection from '@/components/base/filters/FilterProductSection';
@@ -8,6 +9,8 @@ import ProductList from '@/components/pages/products/ProductList';
 import useFetch from '@/hooks/useFetch';
 import { useEffect, useState } from 'react';
 import { FaFilter } from 'react-icons/fa';
+
+
 
 export default function Products() {
 

@@ -42,15 +42,15 @@ const SingleTableSeller = ({ main, seller, index }) => {
 
 
   return (
-    <div className={`h-24   flex text-gray-300 px-4 justify-between ${index % 2 === 0 ? 'bg-gray-100' : 'bg-gray-50'}`}>
+    (<div className={`h-24  flex text-gray-300 px-4 justify-between ${index % 2 === 0 ? 'bg-gray-100' : 'bg-gray-50'}`}>
       <div className="w-3/12 flex justify-start items-center gap-4">
         <div className=" aspect-square w-9 h-9 rounded-lg  flex flex-row items-center gap-4">
           <Image
-            src={main}
+            src={`/images/brand/images.jpg`}
             width={100}
             height={100}
             className="h-full w-full object-cover object-center group-hover:opacity-75 rounded-full"
-            alt=""
+            alt="Seller.img"
           />
         </div>
         <div className="w-full flex flex-col text-right justify-start items-center gap-2">
@@ -145,7 +145,7 @@ const SingleTableSeller = ({ main, seller, index }) => {
           </button>
         </div>
       </div>
-    </div>
+    </div>)
   );
 };
 
