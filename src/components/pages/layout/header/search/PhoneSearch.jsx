@@ -5,10 +5,6 @@ import SearchResultContent from './SearchResultContent';
 
 
 
-
-
-
-
 //function
 export default function PhoneSearch() {
   const [open, setOpen] = useState(false);

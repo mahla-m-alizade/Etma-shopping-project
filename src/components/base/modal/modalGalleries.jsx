@@ -17,6 +17,7 @@ import {
     MdOutlineKeyboardArrowLeft,
     MdOutlineKeyboardArrowRight
 } from 'react-icons/md';
+import { GallerySlider } from '../slider/GallerySlider';
 
 export default function ModalGalleries({
     open,
@@ -128,6 +129,7 @@ export default function ModalGalleries({
                     </div>
                 </DialogPanel>
             </div>
+            <GallerySlider open={open} setOpen={setOpen} Images={Images} />
         </Dialog>
     );
 }
