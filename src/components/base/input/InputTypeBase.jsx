@@ -14,7 +14,8 @@ const InputTypeBase = ({
   length,
   acceptedFormats,
   maxSize,
-  onFileSelect
+  onFileSelect,
+  disabled
 }) => {
   const renderInput = () => {
     switch (type) {
@@ -28,6 +29,7 @@ const InputTypeBase = ({
             label={label}
             required={required}
             error={error}
+            disabled={disabled}
           />
         );
       case 'langText':
@@ -42,6 +44,7 @@ const InputTypeBase = ({
             error={error}
             value={value}
             rows={length}
+            disabled={disabled}
           ></TextField>
         );
       case 'number':
@@ -56,6 +59,7 @@ const InputTypeBase = ({
             error={error}
             value={value}
             rows={length}
+            disabled={disabled}
           />
         );
       case 'date':
@@ -70,6 +74,7 @@ const InputTypeBase = ({
             error={error}
             value={value}
             rows={length}
+            disabled={disabled}
           />
         );
       case 'color':
@@ -84,6 +89,7 @@ const InputTypeBase = ({
             error={error}
             value={value}
             rows={length}
+            disabled={disabled}
           />
         );
       case 'option':
@@ -97,6 +103,7 @@ const InputTypeBase = ({
             error={error}
             value={value}
             rows={length}
+            disabled={disabled}
           >
             <option value="">Select an option</option>
             <option value="option1">Option 1</option>
@@ -146,6 +153,7 @@ const InputTypeBase = ({
             acceptedFormats={acceptedFormats}
             maxSize={maxSize}
             onFileSelect={onFileSelect}
+            disabled={disabled}
             className="w-full"
           />
         );
@@ -165,6 +173,7 @@ const InputTypeBase = ({
             acceptedFormats={acceptedFormats}
             maxSize={maxSize}
             onFileSelect={onFileSelect}
+            disabled={disabled}
           />
         );
       case 'audio':
@@ -183,6 +192,7 @@ const InputTypeBase = ({
             acceptedFormats={acceptedFormats}
             maxSize={maxSize}
             onFileSelect={onFileSelect}
+            disabled={disabled}
           />
         );
       case 'phoneNumber':
@@ -197,6 +207,7 @@ const InputTypeBase = ({
             required={required}
             error={error}
             value={value}
+            disabled={disabled}
           />
         );
       case 'file':
@@ -211,6 +222,7 @@ const InputTypeBase = ({
             required={required}
             error={error}
             value={value}
+            disabled={disabled}
           />
         );
       default:

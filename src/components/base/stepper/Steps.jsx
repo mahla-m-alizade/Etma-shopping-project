@@ -1,19 +1,22 @@
 import React from 'react';
+import { FaCheck } from 'react-icons/fa';
 import { MdKeyboardDoubleArrowLeft } from 'react-icons/md';
 
-const Steps = ({ label, number, isLastItem }) => {
+const Steps = ({ label, completed, step, isFirstItem }) => {
   return (
-    <li class="flex items-center justify-center gap-1">
+    <li
+      className={`flex items-center justify-center gap-1 ${completed ? 'text-primary' : ''}`}
+    >
       <div className="flex flex-row">
+        {!isFirstItem && <MdKeyboardDoubleArrowLeft size={20} />}
         <span
-          class="items-center justify-center w-5 h-5 text-xs border rounded-full shrink-0 hidden sm:flex "
+          className="items-center justify-center w-5 h-5 font-semibold text-xs border rounded-full shrink-0 hidden sm:flex "
           dir="ltr"
         >
-          {number}
+          {completed ? <FaCheck /> : step}
         </span>
-        <span class="sm:ms-2">{label}</span>
+        <span className="sm:ms-2">{label}</span>
       </div>
-      {!isLastItem && <MdKeyboardDoubleArrowLeft size={20} />}
     </li>
   );
 };

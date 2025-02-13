@@ -23,7 +23,7 @@ export default function Page() {
   const [loading, setLoading] = useState(false);
   const [productId, setProductId] = useState(null);
   const [businessId, setBusinessId] = useState(null);
-  const [currentStep, setCurrentStep] = useState(3);
+  const [currentStep, setCurrentStep] = useState(1);
   const childRef = useRef(null);
   const stepperRef = useRef(null);
   const params = useParams();
@@ -73,7 +73,7 @@ export default function Page() {
 
   return (
     <Container title="لیست محصولات">
-      <div className="flex flex-col justify-center items-center h-full flex-1">
+      <div className="flex flex-col justify-center items-center h-full flex-1 gap-4">
         <div className="w-full md:w-auto mx-auto">
           <Stepper
             currentStep={currentStep - 1}
@@ -81,7 +81,7 @@ export default function Page() {
             ref={childRef}
           />
         </div>
-        <div className="w-10/12 flex justify-center mt-8 flex-1">
+        <div className="w-8/12 flex justify-center flex-1" >
           <Suspense fallback={<div>Loading...</div>}>
             {currentStep === 1 && (
               <DetailStep
@@ -122,7 +122,7 @@ export default function Page() {
             )}
           </Suspense>
         </div>
-        <div className="w-10/12">
+        <div className="w-8/12 mt-4">
           <StepperButtonContainer
             loading={loading}
             stepperConfig={stepperConfig}

@@ -1,4 +1,4 @@
-const TextField = ({ label, required, error, value, onChange }) => {
+const TextField = ({ label, required, error, value, onChange, disabled }) => {
   return (
     <div className="text-right">
       <div className="flex flex-row justify-between">
@@ -7,15 +7,17 @@ const TextField = ({ label, required, error, value, onChange }) => {
           className="text-base font-semibold text-gray-900 flex flex-row gap-1"
         >
           <span>{label}</span>
-          <span className="text-red-600">{required && '*'}</span>
+          {required && (
+            <span className="text-red-600 text-xs font-semibold">*</span>
+          )}
         </label>
-        <p className="text-primary text-xs">{error}</p>
+        <p className="text-red-600 text-xs font-semibold">{error}</p>
       </div>
       <textarea
         label={label}
         name="text-field"
         variant="outlined"
-        className="bg-gray-50 text-gray-900 w-full rounded-md border-2 active:border-gray-300 hover:border-gray-300"
+        className={`bg-gray-50 text-gray-900 w-full rounded-md border-2 active:border-gray-300 hover:border-gray-300 ${disabled ? 'bg-gray-500' : ''}`}
         value={value}
         onChange={onChange}
       />

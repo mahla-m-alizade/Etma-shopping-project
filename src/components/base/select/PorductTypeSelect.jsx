@@ -6,7 +6,8 @@ const ProductTypeSelect = ({
   value,
   error,
   onChange,
-  required
+  required,
+  disabled
 }) => {
   const [isOpen, setIsOpen] = useState(false);
   const dropdownRef = useRef(null);
@@ -16,13 +17,6 @@ const ProductTypeSelect = ({
     { title: 'کالا', id: 2 }
   ];
 
-  useEffect(() => {
-    if (productTypeList.length && !value) {
-      onChange(productTypeList[0].id);
-    }
-  }, [value, onChange]);
-
-  // Close dropdown when clicking outside
   useEffect(() => {
     const handleClickOutside = (event) => {
       if (dropdownRef.current && !dropdownRef.current.contains(event.target)) {
@@ -41,13 +35,13 @@ const ProductTypeSelect = ({
       <div className="flex justify-between">
         <label className="text-base font-semibold text-gray-900 flex gap-1">
           <span>{title}</span>
-          {required && <span className="text-red-600">*</span>}
+          {required && <span className="text-red-600 text-sm">*</span>}
         </label>
-        <p className="text-primary text-xs">{error}</p>
+        <p className="text-red-600 text-xs font-semibold">{error}</p>
       </div>
       <div className="mt-2 relative">
         <div
-          className="bg-gray-50 text-gray-900 w-full rounded-md border-2 px-4 py-2 cursor-pointer flex justify-between items-center"
+          className={` text-gray-900 w-full rounded-md border-2 px-4 py-2 cursor-pointer flex justify-between items-center ${disabled ? 'bg-gray-300' : 'bg-gray-50'}`}
           onClick={() => setIsOpen(!isOpen)}
         >
           <span>
@@ -60,7 +54,7 @@ const ProductTypeSelect = ({
             />
           </span>
         </div>
-        {isOpen && (
+        {!disabled && isOpen && (
           <div className="absolute w-full bg-white border border-gray-200 rounded-lg shadow-lg mt-2 p-2 z-30">
             {productTypeList.map(({ title, id }) => (
               <div

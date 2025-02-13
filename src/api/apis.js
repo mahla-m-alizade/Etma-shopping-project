@@ -209,9 +209,26 @@ export const getProduct = async ({ businessId, productId }) => {
   return getProductBff(result);
 };
 
-export const handleProduct = async (data = {}) => {
+export const handleProduct = async ({ businessId, categoryId, productType, productName, productMemo, mainPhotoLink, idSelected }) => {
   /*
   just to last step could be Edit
+      //   {
+      //     "status": "DONE",
+      //     "result": [
+      //         {
+      //             "Status": 1,
+      //             "Meesage": null,
+      //             "ProductID": 505
+      //         }
+      //     ]
+      // }
+      //   {
+      //     "status": "FAILED",
+      //     "error": {
+      //         "code": "SERVICE_CALL_ERROR",
+      //         "message": "خطای پردازش سرور : Cannot insert the value NULL into column 'Name', table 'SalesManagement.dbo.Tbl4_Product';"
+      //     }
+      // }
   */
   const result = await post(
     `${process.env.NEXT_PUBLIC_API_URL}${handleProductUrl}`,

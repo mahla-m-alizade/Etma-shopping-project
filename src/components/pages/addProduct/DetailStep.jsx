@@ -23,11 +23,11 @@ const DetailStep = forwardRef(
         uploadedFile: null
       },
       validationSchema: Yup.object({
-        // businessId: Yup.string().required('کسب و کار الزامی است'),
-        // categoryId: Yup.string().required('دسته بندی الزامی است'),
-        // productType: Yup.string().required('نوع الزامی است'),
-        // productName: Yup.string().required('عنوان الزامی است'),
-        // productMemo: Yup.string().required('توضیحات الزامی است')
+        businessId: Yup.string().required('کسب و کار الزامی است'),
+        categoryId: Yup.string().required('دسته بندی الزامی است'),
+        productType: Yup.string().required('نوع الزامی است'),
+        productName: Yup.string().required('عنوان الزامی است'),
+        productMemo: Yup.string().required('توضیحات الزامی است')
       }),
       validateOnChange: false,
       validateOnBlur: false,
@@ -50,30 +50,10 @@ const DetailStep = forwardRef(
       }
     });
 
-    //   {
-    //     "status": "DONE",
-    //     "result": [
-    //         {
-    //             "Status": 1,
-    //             "Meesage": null,
-    //             "ProductID": 505
-    //         }
-    //     ]
-    // }
-
-    //   {
-    //     "status": "FAILED",
-    //     "error": {
-    //         "code": "SERVICE_CALL_ERROR",
-    //         "message": "خطای پردازش سرور : Cannot insert the value NULL into column 'Name', table 'SalesManagement.dbo.Tbl4_Product';"
-    //     }
-    // }
-
     useEffect(() => {
       if (!productId) return;
       (async () => {
         const productData = await getProduct({ ProductID: productId });
-        // formik.setValues(productData);
       })();
     }, [productId]);
 
@@ -106,20 +86,24 @@ const DetailStep = forwardRef(
             />
             <CategorySelect
               title="دسته بندی"
-              error={formik.errors.categoryId}
+              error={
+                formik.errors.categoryId ||
+                (!formik.values.businessId &&
+                  'ابتدا کسب و کار را تعیین کنید.')
+              }
               id={formik.values.categoryId}
               businessId={formik.values.businessId}
               onChange={(value) => formik.setFieldValue('categoryId', value)}
               required
+              disabled={!formik.values.businessId}
             />
             <ProductTypeSelect
               title="نوع"
               value={formik.values.productType}
               error={formik.errors.productType}
-              onChange={(id) =>
-                formik.setFieldValue('productType', id)
-              }
+              onChange={(id) => formik.setFieldValue('productType', id)}
               required
+              disabled={!formik.values.categoryId}
             />
             <InputTypeBase
               label="نام"
@@ -143,7 +127,7 @@ const DetailStep = forwardRef(
             />
             <FileUploaderInput
               onFileSelect={handleFileSelect}
-              title="تصاویر محصولات"
+              label="تصاویر محصولات"
               required
             />
           </form>

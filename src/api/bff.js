@@ -118,7 +118,7 @@ export const getProductsBff = async (data) => {
 };
 
 export const getProductBff = async (data) => {
-  return data?.map(
+  const parsedData = data?.map(
     ({ ProductMaster, ProductParametr, SallerDetail, GroupDetail }) => {
       return {
         productMaster: ProductMaster ? JSON.parse(ProductMaster)[0] : null,
@@ -128,6 +128,7 @@ export const getProductBff = async (data) => {
       };
     }
   )[0];
+  return parsedData;
 };
 
 export const handleProductBff = async (data) => {
