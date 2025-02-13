@@ -156,6 +156,7 @@ export default function PaginationComponent({ data, itemsPerPage, setPageIndex }
     }
   };
 
+
   const renderPageNumbers = () => {
     let pages = [];
     if (totalPages <= 4) {
