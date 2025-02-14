@@ -1,7 +1,6 @@
 const DetailStep = forwardRef(
   (
-    { handleLoading, productId, handleProductId, handleBusinessId, handleStep },
-    ref
+    { handleLoading, productId, handleProductId, handleBusinessId, handleStep ,ref},
   ) => {
     const formik = useFormik({
       initialValues: {

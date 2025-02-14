@@ -5,10 +5,13 @@ import useFetch from '@/hooks/useFetch';
 import { Button, Spinner } from '@material-tailwind/react';
 import { useImperativeHandle, useState } from 'react';
 
-const DeliveringStep = (
-  { handleLoading, productId, businessId, handleStep },
+const DeliveringStep = ({
+  handleLoading,
+  productId,
+  businessId,
+  handleStep,
   ref
-) => {
+}) => {
   const [open, setOpen] = useState(false);
   const [id, setId] = useState(null);
   const {
@@ -25,7 +28,7 @@ const DeliveringStep = (
   };
 
   useImperativeHandle(ref, () => ({
-    async handleDelivering() {
+    handleDelivering() {
       handleStep(4);
       handleLoading(true);
     }
@@ -36,6 +39,10 @@ const DeliveringStep = (
     handleProductDelivery();
   };
 
+  const handleOpen = (value) => {
+    setOpen(value);
+  };
+
   return (
     <>
       {loading ? (
@@ -43,34 +50,32 @@ const DeliveringStep = (
       ) : deliveryData?.length > 0 ? (
         <div className="flex flex-1 justify-center align-middle h-full w-full">
           <div className="w-full h-full">
-            <>
-              <div className="flex items-center justify-between w-full flex-row">
-                <div>
-                  <p className="text-base font-bold">روش ارسال های موجود</p>
-                </div>
-                <div>
-                  <Button
-                    className="inline-flex items-center px-3 py-3 text-sm font-medium text-center text-white border-primary rounded-lg hover:border-primary bg-gray-900"
-                    onClick={() => {
-                      setOpen(true);
-                    }}
-                  >
-                    افزودن روش ارسال
-                  </Button>
-                </div>
+            <div className="flex items-center justify-between w-full flex-row">
+              <div>
+                <p className="text-base font-bold">روش ارسال های موجود</p>
               </div>
-              <div className="row gap-4 grid-cols-3 grid h-96 mt-4 flex-wrap w-full overflow-y-scroll">
-                {deliveryData.map(({ id, name }, index) => (
-                  <DeliveryCard
-                    name={name}
-                    Name={id}
-                    key={index}
-                    handleOpen={() => setOpen(true)}
-                    handleDeliveryId={() => setId(id)}
-                  />
-                ))}
+              <div>
+                <Button
+                  className="inline-flex items-center px-3 py-3 text-sm font-medium text-center text-white border-primary rounded-lg hover:border-primary bg-gray-900"
+                  onClick={() => {
+                    setOpen(true);
+                  }}
+                >
+                  افزودن روش ارسال
+                </Button>
               </div>
-            </>
+            </div>
+            <div className="row gap-4 grid-cols-3 grid h-96 mt-4 flex-wrap w-full overflow-y-scroll">
+              {deliveryData.map(({ id, name }, index) => (
+                <DeliveryCard
+                  name={name}
+                  Name={id}
+                  key={index}
+                  handleOpen={() => setOpen(true)}
+                  handleDeliveryId={() => setId(id)}
+                />
+              ))}
+            </div>
           </div>
         </div>
       ) : (
@@ -98,10 +103,11 @@ const DeliveringStep = (
         setOpen={setOpen}
         productId={productId}
         businessId={businessId}
-        prevData={deliveryData?.filter(({ ID }) => ID === id)[0]}
+        prevData={deliveryData?.find(({ ID }) => ID === id)}
         refetch={refetch}
       />
     </>
   );
 };
+
 export default DeliveringStep;

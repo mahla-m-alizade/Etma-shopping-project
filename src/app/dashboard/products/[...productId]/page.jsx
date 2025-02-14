@@ -2,8 +2,7 @@
 import Stepper from '@/components/base/stepper/Stepper';
 import StepperButtonContainer from '@/components/base/stepper/StepperButtonContainer';
 import Container from '@/components/pages/layout/container/Container';
-import { useParams } from 'next/navigation';
-import { Suspense, lazy, useEffect, useRef, useState } from 'react';
+import { Suspense, lazy, use, useEffect, useRef, useState } from 'react';
 import { FaInfoCircle } from 'react-icons/fa';
 
 const DetailStep = lazy(
@@ -19,19 +18,29 @@ const DeliveringStep = lazy(
   () => import('@/components/pages/addProduct/DeliveringStep')
 );
 
-export default function Page() {
+export default function Page({ params }) {
+  const unwrappedParams = use(params);
   const [loading, setLoading] = useState(false);
-  const [productId, setProductId] = useState(null);
+  const [productId, setProductId] = useState();
   const [businessId, setBusinessId] = useState(null);
   const [currentStep, setCurrentStep] = useState(2);
   const childRef = useRef(null);
   const stepperRef = useRef(null);
-  const params = useParams();
 
   useEffect(() => {
-    if (params?.productId) {
-      setProductId(params.productId);
+    async function fetchProductId() {
+      setLoading(true);
+      try {
+        const id = await unwrappedParams.productId;
+        setProductId(isNaN(id) ? 5 : id);
+      } catch (error) {
+        console.error('Error fetching productId:', error);
+      } finally {
+        setLoading(false);
+      }
     }
+
+    fetchProductId();
   }, [params]);
 
   const stepperConfig = [

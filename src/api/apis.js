@@ -109,17 +109,17 @@ export const getFilters = async ({ categoryId, productId }) => {
   return getFiltersBff(result);
 };
 
-export const handleForm = async ({ businessId, productId, formData }) => {
+export const handleForm = async ({ businessId, productId, formData, id, value, typeInput }) => {
   // when what to send whole data use formData 
   const result = await post(
     `${process.env.NEXT_PUBLIC_API_URL}${handleFormUrl}`,
     {
       ...commonKeys,
-      FormType: 2,
+      formType: typeInput,
       businessId,
-      RelationID: productId,
-      formDetailID,
-      selectedValues,
+      relationID: productId,
+      formDetailID: id,
+      selectedValues: [+value],
       FormData: null
     },
     {
