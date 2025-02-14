@@ -1,7 +1,5 @@
-import { IoIosWarning } from 'react-icons/io';
-
-const StepperButton = ({ label, onClick, disabled, helperText }) => (
-  <div className="flex flex-col justify-center text-center">
+const StepperButton = ({ loading, label, onClick, disabled, helperText }) => (
+  <div className="flex flex-col justify-center text-center w-40">
     {helperText && (
       <div className="flex flex-row gap-2 mb-2">
         <p className="text-gray-500 text-sm">{helperText}</p>
@@ -13,7 +11,7 @@ const StepperButton = ({ label, onClick, disabled, helperText }) => (
         onClick={onClick}
         disabled={disabled}
       >
-        {label}
+        {loading ? 'در حال ثبت...': label}
       </button>
     </div>
   </div>

@@ -23,7 +23,7 @@ export default function Page() {
   const [loading, setLoading] = useState(false);
   const [productId, setProductId] = useState(null);
   const [businessId, setBusinessId] = useState(null);
-  const [currentStep, setCurrentStep] = useState(1);
+  const [currentStep, setCurrentStep] = useState(2);
   const childRef = useRef(null);
   const stepperRef = useRef(null);
   const params = useParams();
@@ -65,10 +65,8 @@ export default function Page() {
       default:
         console.warn('No action for this step');
     }
-  };
 
-  const handleStep = (value) => {
-    setCurrentStep(value);
+    setCurrentStep(currentStep);
   };
 
   return (
@@ -81,11 +79,11 @@ export default function Page() {
             ref={childRef}
           />
         </div>
-        <div className="w-8/12 flex justify-center flex-1" >
+        <div className="w-8/12 flex justify-center flex-1">
           <Suspense fallback={<div>Loading...</div>}>
             {currentStep === 1 && (
               <DetailStep
-                handleStep={handleStep}
+                handleStep={handleStepActions}
                 productId={productId}
                 handleProductId={(id) => setProductId(id)}
                 handleBusinessId={(id) => setBusinessId(id)}
@@ -95,7 +93,7 @@ export default function Page() {
             )}
             {currentStep === 2 && (
               <FeatureStep
-                handleStep={handleStep}
+                handleStep={handleStepActions}
                 productId={productId}
                 businessId={businessId}
                 handleLoading={handleLoading}
@@ -104,7 +102,7 @@ export default function Page() {
             )}
             {currentStep === 3 && (
               <PricingStep
-                handleStep={handleStep}
+                handleStep={handleStepActions}
                 productId={productId}
                 businessId={businessId}
                 handleLoading={handleLoading}
@@ -113,7 +111,7 @@ export default function Page() {
             )}
             {currentStep === 4 && (
               <DeliveringStep
-                handleStep={handleStep}
+                handleStep={handleStepActions}
                 productId={productId}
                 businessId={businessId}
                 handleLoading={handleLoading}

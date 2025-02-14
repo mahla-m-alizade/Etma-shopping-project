@@ -1,13 +1,3 @@
-import { getProduct, handleProduct } from '@/api/apis';
-import FileUploaderInput from '@/components/base/input/FileUploaderInput';
-import InputTypeBase from '@/components/base/input/InputTypeBase';
-import BusinessSelect from '@/components/base/select/BusinessSelect';
-import CategorySelect from '@/components/base/select/CategorySelect';
-import ProductTypeSelect from '@/components/base/select/PorductTypeSelect';
-import { useFormik } from 'formik';
-import { forwardRef, useEffect, useImperativeHandle } from 'react';
-import * as Yup from 'yup';
-
 const DetailStep = forwardRef(
   (
     { handleLoading, productId, handleProductId, handleBusinessId, handleStep },
@@ -88,8 +78,7 @@ const DetailStep = forwardRef(
               title="دسته بندی"
               error={
                 formik.errors.categoryId ||
-                (!formik.values.businessId &&
-                  'ابتدا کسب و کار را تعیین کنید.')
+                (!formik.values.businessId && 'ابتدا کسب و کار را تعیین کنید.')
               }
               id={formik.values.categoryId}
               businessId={formik.values.businessId}

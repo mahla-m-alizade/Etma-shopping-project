@@ -3,7 +3,7 @@ import Steps from './Steps';
 
 const Stepper = ({ currentStep, setCurrentStep, ref }) => {
   const [steps, setSteps] = useState([
-    { label: 'مشخصات', completed: false },
+    { label: 'مشخصات', completed: true },
     { label: 'ویژگی', completed: false },
     { label: 'قیمت گذاری', completed: false },
     { label: 'روش ارسال', completed: false }
@@ -31,7 +31,7 @@ const Stepper = ({ currentStep, setCurrentStep, ref }) => {
 
   return (
     <ol
-      className={`flex items-center w-full p-3 text-sm font-medium text-center justify-center border-b border-gray-500 mb-4  gap-4 ${steps.length === currentStep}`}
+      className={`flex items-center w-full p-3 text-sm font-medium text-right justify-right mb-4 border-b border-gray-300 ${steps.length === currentStep}`}
     >
       {steps.map(({ label, completed }, index) => (
         <Steps
@@ -39,7 +39,7 @@ const Stepper = ({ currentStep, setCurrentStep, ref }) => {
           label={label}
           completed={completed}
           step={index + 1}
-          isFirstItem={index === 0}
+          isFirstItem={steps.length - 1 === index}
           currentStepIndex={currentStep}
           className="cursor-pointer"
         />

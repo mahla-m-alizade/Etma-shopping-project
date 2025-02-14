@@ -7,15 +7,15 @@ const FeatureStep = forwardRef(
   ({ handleLoading, productId, businessId, handleStep }, ref) => {
     const [error, setError] = useState('');
     const { data: filters } = useFetch(getFilters, {
-      productId: 527
+      productId
     });
 
     const [info, setInfo] = useState({
-      FormType: 2,
+      formType: 2,
       businessId: businessId,
-      RelationID: 895,
-      FormDetailID: null,
-      SelectedValues: '[]'
+      relationID: productId,
+      formDetailID: null,
+      selectedValues: '[]'
     });
 
     const handleInfo = (clickedItem) => {
