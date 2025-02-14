@@ -12,6 +12,7 @@ const FeatureStep = ({
   const [error, setError] = useState('');
 
   const handleInfo = async (clickedItem) => {
+    handleLoading(true);
     const { typeInput, id, value } = clickedItem;
     await handleForm({
       typeInput,
@@ -20,10 +21,14 @@ const FeatureStep = ({
       id,
       value
     });
+    handleLoading(false);
   };
 
   useImperativeHandle(ref, () => ({
-    moveToStepThree: () => handleStep(3)
+    handleFeature() {
+      console.log('ooook');
+      handleStep(3);
+    }
   }));
 
   return (

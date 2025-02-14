@@ -20,6 +20,7 @@ const DeliveringStep = lazy(
 
 export default function Page({ params }) {
   const unwrappedParams = use(params);
+  const { productsId } = unwrappedParams;
   const [loading, setLoading] = useState(false);
   const [productId, setProductId] = useState();
   const [businessId, setBusinessId] = useState(null);
@@ -28,20 +29,8 @@ export default function Page({ params }) {
   const stepperRef = useRef(null);
 
   useEffect(() => {
-    async function fetchProductId() {
-      setLoading(true);
-      try {
-        const id = await unwrappedParams.productId;
-        setProductId(isNaN(id) ? 5 : id);
-      } catch (error) {
-        console.error('Error fetching productId:', error);
-      } finally {
-        setLoading(false);
-      }
-    }
-
-    fetchProductId();
-  }, [params]);
+    setProductId(isNaN(productsId) ? 5 : productsId);
+  }, [productsId]);
 
   const stepperConfig = [
     { step: 1, title: 'مشخصات', icon: <FaInfoCircle /> },
@@ -53,6 +42,7 @@ export default function Page({ params }) {
   const handleLoading = (value) => setLoading(value);
 
   const handleStepActions = (currentStep) => {
+    console.log('ok');
     if (!childRef.current) {
       console.error('childRef is not available');
       return;
