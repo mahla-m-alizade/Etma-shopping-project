@@ -11,9 +11,8 @@ const FeatureStep = ({
 }) => {
   const [error, setError] = useState('');
 
-  const handleInfo = async (clickedItem) => {
+  const handleChangeParameter = async ({ typeInput, id, value }) => {
     handleLoading(true);
-    const { typeInput, id, value } = clickedItem;
     await handleForm({
       typeInput,
       businessId,
@@ -26,7 +25,6 @@ const FeatureStep = ({
 
   useImperativeHandle(ref, () => ({
     handleFeature() {
-      console.log('ooook');
       handleStep(3);
     }
   }));
@@ -37,7 +35,7 @@ const FeatureStep = ({
         <div className="w-full">
           <p className="text-primary my-4">{error}</p>
           <FromCreator
-            handleInfo={handleInfo}
+            onChange={handleChangeParameter}
             isEffectiveInPrice={false}
             productId={productId}
           />

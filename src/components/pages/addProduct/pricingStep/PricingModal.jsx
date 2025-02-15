@@ -1,7 +1,7 @@
-import { getFilters } from '@/api/apis';
+import { handleProductPricing } from '@/api/apis';
 import FromCreator from '@/components/base/form/FromCreator';
 import InputTypeBase from '@/components/base/input/InputTypeBase';
-import useFetch from '@/hooks/useFetch';
+import { updateFinalArrayByIds } from '@/utils/utils';
 import {
   Button,
   Dialog,
@@ -22,20 +22,17 @@ const PricingModal = ({
   productPricing
 }) => {
   const [loading, setLoading] = useState(false);
-  const { data: filters } = useFetch(getFilters, {
-    productId: 527
-  });
 
   const formik = useFormik({
     initialValues: {
       id: null,
-      ProductId: productId,
-      arrayParameterId: '[]',
-      accountProductCode: '',
+      productId,
+      parameters: [],
+      code: '',
       count: '',
-      businessID: 1,
+      businessId: 1,
       originalPrice: '',
-      price: '',
+      price: ''
     },
     validateOnChange: false,
     validateOnBlur: false,
@@ -51,47 +48,52 @@ const PricingModal = ({
         .min(0, 'قیمت بدون تخفیف باید مثبت باشد')
     }),
     onSubmit: async (values, { setSubmitting, setFieldError }) => {
-      // setLoading(true);
-      // try {
-      //   const res = await handleProductPricing({
-      //     ...values,
-      //     id: 0
-      //   });
-      //   if (res?.error) {
-      //     setFieldError('general', res?.error.message);
-      //   } else {
-      //     handleRefetch();
-      //   }
-      // } catch (error) {
-      //   setFieldError('general', 'An unexpected error occurred.');
-      // } finally {
-      //   setSubmitting(false);
-      //   setLoading(true);
-      // }
+      console.log(values);
+      setLoading(true);
+      try {
+        const res = await handleProductPricing({
+          ...values,
+          id: 0
+        });
+        if (res?.error) {
+          setFieldError('general', res?.error.message);
+        } else {
+          handleRefetch();
+        }
+      } catch (error) {
+        setFieldError('general', 'An unexpected error occurred.');
+      } finally {
+        setSubmitting(false);
+        setLoading(true);
+      }
     }
   });
 
   useEffect(() => {
     if (productPricing?.id) {
+      const {
+        arrayParameterId,
+        id,
+        originalPrice,
+        price,
+        accountProductCode,
+        count
+      } = productPricing;
       formik.setValues({
-        ...formik.values,
-        IdSelected: productPricing.id,
-        originalPrice: productPricing.originalPrice,
-        price: productPricing.price,
-        accountProductCode: productPricing.accountProductCode,
-        count: productPricing.count
+        parameters: arrayParameterId,
+        IdSelected: id,
+        originalPrice,
+        price,
+        code: accountProductCode,
+        count
       });
     }
   }, [productPricing]);
 
-  const updateInfo = (formId, paramID) => {
-    formik.setFieldValue('accountProductCode', (prev) => {
-      const parsedArray = JSON.parse(prev);
-      const updatedArray = parsedArray.includes(paramID)
-        ? parsedArray.filter((id) => id !== paramID)
-        : [...parsedArray, paramID];
-      return JSON.stringify(updatedArray);
-    });
+  const handleChangeParameter = ({ values, value }) => {
+    const ids = values.map(({ id }) => String(id));
+    const prev = formik.values.parameters;
+    formik.setFieldValue('parameters', updateFinalArrayByIds(ids, value, prev));
   };
 
   return (
@@ -103,7 +105,7 @@ const PricingModal = ({
       <form onSubmit={formik.handleSubmit}>
         <DialogHeader>
           <Typography variant="h5" className="text-gray-700 text-base">
-            {productId ? 'ویرایش قیمت گذاری' : 'ثبت قیمت گذاری جدید'}
+            {`${productId ? 'ویرایش' : 'جدید'} قیمت گذاری`}
           </Typography>
         </DialogHeader>
         <DialogBody divider className="grid place-items-center gap-4 h-auto">
@@ -113,47 +115,41 @@ const PricingModal = ({
           <InputTypeBase
             label="کد محصول"
             type="text"
-            value={formik.values.accountProductCode}
-            onChange={(e) =>
-              formik.setFieldValue('accountProductCode', e.target.value)
-            }
+            value={formik.values.code}
+            onChange={(value) => formik.setFieldValue('code', value)}
             className="w-full"
-            error={formik.errors.accountProductCode}
+            error={formik.errors.code}
           />
           {!productPricing?.id && (
             <FromCreator
-              info={formik.values.accountProductCode}
-              parameters={filters?.filter(
-                ({ effectiveInPrice }) => effectiveInPrice === true
-              )}
-              handleInfo={updateInfo}
+              onChange={handleChangeParameter}
+              isEffectiveInPrice={true}
+              productId={productId}
             />
           )}
           <InputTypeBase
             label="موجودی"
-            type="number"
+            type="amount"
             value={formik.values.count}
-            onChange={(e) => formik.setFieldValue('count', e.target.value)}
+            onChange={(value) => formik.setFieldValue('count', value)}
             className="w-full"
             error={formik.errors.count}
             required
           />
           <InputTypeBase
             label="قیمت"
-            type="number"
-            e={formik.values.originalPrice}
-            onChange={(e) =>
-              formik.setFieldValue('originalPrice', e.target.value)
-            }
+            type="amount"
+            value={formik.values.originalPrice}
+            onChange={(value) => formik.setFieldValue('originalPrice', value)}
             className="w-full"
             error={formik.errors.originalPrice}
             required
           />
           <InputTypeBase
             label="قیمت بدون تخفیف"
-            type="number"
-            e={formik.values.price}
-            onChange={(e) => formik.setFieldValue('price', e.targe.value)}
+            type="amount"
+            value={formik.values.price}
+            onChange={(value) => formik.setFieldValue('price', value)}
             className="w-full"
             error={formik.errors.price}
             required

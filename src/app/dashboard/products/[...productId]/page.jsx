@@ -22,14 +22,14 @@ export default function Page({ params }) {
   const unwrappedParams = use(params);
   const { productsId } = unwrappedParams;
   const [loading, setLoading] = useState(false);
-  const [productId, setProductId] = useState();
-  const [businessId, setBusinessId] = useState(null);
-  const [currentStep, setCurrentStep] = useState(2);
+  const [productId, setProductId] = useState(null);
+  const [businessId, setBusinessId] = useState(1);
+  const [currentStep, setCurrentStep] = useState(3);
   const childRef = useRef(null);
   const stepperRef = useRef(null);
 
   useEffect(() => {
-    setProductId(isNaN(productsId) ? 5 : productsId);
+    setProductId(isNaN(productsId) ? 14  : productsId);
   }, [productsId]);
 
   const stepperConfig = [
@@ -42,7 +42,6 @@ export default function Page({ params }) {
   const handleLoading = (value) => setLoading(value);
 
   const handleStepActions = (currentStep) => {
-    console.log('ok');
     if (!childRef.current) {
       console.error('childRef is not available');
       return;

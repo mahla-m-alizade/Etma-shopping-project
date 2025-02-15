@@ -20,8 +20,8 @@ const PricingStep = ({
     loading,
     refetch
   } = useFetch(getProductPricing, {
-    ProductId: productId,
-    businessId: businessId
+    productId,
+    businessId
   });
 
   useEffect(() => {
