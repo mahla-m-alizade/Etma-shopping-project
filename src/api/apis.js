@@ -35,14 +35,14 @@ import {
   handleSupplyRangeUrl
 } from './urls';
 
-const appToken = '3CF5111E-1B36-4665-92F7-D570D44D1A3B';
-const accountToken = 'B81273F4-026B-4AEC-A876-BE8FB8013718';
-const lnID = 1;
+const AccountToken = '3CF5111E-1B36-4665-92F7-D570D44D1A3B';
+const AppToken = 'BCDF8644-6970-47A8-AA59-B7083EFAF2F5';
+const LnID = 1;
 const commonKeys = {
-  appToken,
-  accountToken,
-  actcode: 1,
-  lnID
+  AppToken,
+  AccountToken,
+  Actcode: 1,
+  LnID
 };
 
 export const getBusiness = async ({ businessId }) => {
@@ -259,8 +259,8 @@ export const getProductPricing = async ({ productId, businessId }) => {
     `${process.env.NEXT_PUBLIC_API_URL}${getPricingUrl}`,
     {
       ...commonKeys,
-      productID: productId,
-      businessID: businessId,
+      ProductId: productId,
+      BusinessID: businessId,
       IsDeleted: 0
     },
     {
@@ -410,10 +410,10 @@ export const getGeo = async ({ actCode, IdSelected, businessId, parentId }) => {
     `${process.env.NEXT_PUBLIC_API_URL}${getGeoUrl}`,
     {
       ...commonKeys,
-      BusinessID: businessId,
-      actcode: actCode,
+      businessId,
+      actCode,
       IdSelected,
-      ParentId: parentId
+      parentId
     },
     {
       Authorization: `${process.env.NEXT_PUBLIC_API_AUTH_TOKEN}`

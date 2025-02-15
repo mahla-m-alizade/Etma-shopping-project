@@ -48,7 +48,6 @@ const PricingModal = ({
         .min(0, 'قیمت بدون تخفیف باید مثبت باشد')
     }),
     onSubmit: async (values, { setSubmitting, setFieldError }) => {
-      console.log(values);
       setLoading(true);
       try {
         const res = await handleProductPricing({
