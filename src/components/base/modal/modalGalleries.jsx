@@ -42,7 +42,7 @@ export default function ModalGalleries({
     return (
         <Dialog open={open} onClose={setOpen} className="relative  min-h-screen  z-50">
             <DialogBackdrop
-                transitin
+                // transitin
                 className="fixed inset-0 bg-black bg-opacity-80"
             />
             <div className="fixed inset-0 z-10 flex items-center justify-center">
@@ -81,7 +81,6 @@ export default function ModalGalleries({
                                             <SwiperSlide key={index} className="w-full h-full flex justify-center items-center">
                                                 <Image
                                                     src={`${image.src}`}
-                                                    objectFit="contain"
                                                     width={600}
                                                     height={600}
                                                     className="object-contain w-[300px] h-[300px] flex justify-center items-center mx-auto"
@@ -111,8 +110,7 @@ export default function ModalGalleries({
                                         <SwiperSlide key={index} className="flex flex-row justify-between mx-2 md:mx-3 lg:mx-0">
                                             <div className="w-12 h-12 lg:w-24 lg:h-24 md:w-20 md:h-20 p-1 border rounded-lg bg-white">
                                                 <Image
-                                                    src={`${image.src}`}
-                                                    objectFit="contain"
+                                                    src={image.src}
                                                     width={100}
                                                     height={100}
                                                     className="object-contain w-full h-full"

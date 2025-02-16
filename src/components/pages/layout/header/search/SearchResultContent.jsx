@@ -9,6 +9,17 @@ const SearchResultContent = () => {
       <SearchResultItem />
       <SearchResultItem />
       <SearchResultItem />
+      <SearchResultItem />
+      <SearchResultItem />
+      <SearchResultItem />
+      <SearchResultItem />
+      <SearchResultItem />
+      <SearchResultItem />
+      <SearchResultItem />
+      <SearchResultItem />
+      <SearchResultItem />
+      <SearchResultItem />
+      <SearchResultItem />
     </div>
   );
 };

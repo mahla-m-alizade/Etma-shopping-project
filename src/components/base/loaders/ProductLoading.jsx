@@ -5,6 +5,7 @@ const ProductLoading = () => {
     return (
         <div className="w-12/12  mx-2 flex flex-col justify-center z-50 mt-8 md:mt-6 min-h-96">
             <BoxLoader className="h-4 w-8/12 md:w-80" />
+
             <div className="flex flex-col lg:flex-row gap-4 mt-8 mx-6">
                 <div className="w-12/12 lg:w-9/12">
                     <div className="w-12/12 flex flex-col lg:flex-row gap-4">
@@ -42,7 +43,7 @@ const ProductLoading = () => {
                     <BoxLoader className="h-32 sm:h-20 w-full my-4" />
                     <BoxLoader className="h-40 md:h-52 w-full my-4" />
                 </div>
-                {/* <BoxLoader className="h-60 w-3/12 hidden md:block  mt-10" /> */}
+                <BoxLoader className="h-60 w-3/12 hidden md:block  mt-10" />
             </div>
             {/* <BoxLoader className="h-14 w-full" />
             <BoxLoader className="h-32 md:h-64 w-full my-4" /> */}

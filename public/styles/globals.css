@@ -7,11 +7,12 @@
   --foreground-rgb: 0, 0, 0;
   --background-start-rgb: 214, 219, 220;
   --background-end-rgb: 255, 255, 255;
-    --custom-bg-color: rgba(0, 0, 0, 0.6);
-    --custom-border-color: rgba(255, 255, 255, 0.2);
-    --custom-active-color: #fff;
-    --custom-inactive-color: rgba(255, 255, 255, 0.3);
+  --custom-bg-color: rgba(0, 0, 0, 0.6);
+  --custom-border-color: rgba(255, 255, 255, 0.2);
+  --custom-active-color: #fff;
+  --custom-inactive-color: rgba(255, 255, 255, 0.3);
 }
+
 /* 
 @font-face {
   font-family: 'IRANSansX';
@@ -83,7 +84,7 @@ body {
   font-family: var(--font-iranSansX);
   font-size: 1rem;
   color: #333;
-  font-feature-settings: 'ss01' on; 
+  font-feature-settings: 'ss01' on;
   font-variant-numeric: proportional-nums !important;
 }
 
@@ -247,7 +248,7 @@ textarea:focus {
   border-radius: 50px;
   align-items: center;
   width: 1.5rem;
-  
+
 }
 
 .scrollbar-track {
@@ -292,12 +293,15 @@ textarea:focus {
 }
 
 .otp-container {
-  direction: ltr; /* Ensures inputs align left-to-right */
+  direction: ltr;
+  /* Ensures inputs align left-to-right */
 }
 
 .otp-input {
-  direction: ltr !important; /* Forces left-to-right for inputs */
-  text-align: center; /* Centers the text inside inputs */
+  direction: ltr !important;
+  /* Forces left-to-right for inputs */
+  text-align: center;
+  /* Centers the text inside inputs */
 }
 
 @media (prefers-color-scheme: dark) {
@@ -323,6 +327,7 @@ textarea:focus {
 }
 
 @keyframes show {
+
   0%,
   49.99% {
     opacity: 0;

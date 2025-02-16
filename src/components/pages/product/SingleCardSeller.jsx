@@ -12,7 +12,7 @@ import { CgSpinner } from "react-icons/cg";
 import { RiDeleteBin6Line } from "react-icons/ri";
 import { GoPlus } from "react-icons/go";
 import { useBasket } from '@/context/basketContext';
-
+// import { imageBestSeller } from "../../../../public/images/brand/images.jpg"
 
 
 
@@ -20,6 +20,8 @@ const SingleCardSeller = ({ main, seller, title, sellers }) => {
 
 
   // const {basket, updateBasket, handleClearBasket} = useBasket()
+
+  // console.log(sellers);
 
 
 
@@ -46,6 +48,8 @@ const SingleCardSeller = ({ main, seller, title, sellers }) => {
 
 
   return (
+
+
     <div className="justify-center flex mb-4 h-auto">
       <div className="flex flex-col w-full bg-gray-100 rounded-lg border border-gray-200 text-gray-800 h-[450px] px-4 py-8  content-between justify-between sticky top-7">
         <div className=" w- full flex justify-between">
@@ -53,19 +57,22 @@ const SingleCardSeller = ({ main, seller, title, sellers }) => {
           <p className="text-sm font-semibold md:font-bold mb-2">
             {title || 'فروشنده'}
           </p>
-          {
+          {sellers ? (
             sellers?.length > 1 && (
               <p className='text-blue-400 text-base'>
                 {` ${sellers?.length}  فروشنده دیگر`}
               </p>
             )
+          ) : (
+            <div className="bg-black"></div>
+          )
 
           }
         </div>
         <div className="flex justify-start items-center gap-2">
           <div className="aspect-square w-9 h-9 rounded-lg ">
             <Image
-              src={main}
+              src={`/images/brand/images.jpg`} //when main add to backend chaing this url
               width={100}
               height={100}
               className="h-full w-full object-cover object-center group-hover:opacity-75 rounded-lg"
@@ -162,7 +169,7 @@ const SingleCardSeller = ({ main, seller, title, sellers }) => {
             </div>
           </div>
           {/* <hr className='w-11/12 h-2 flex justify-center items-center mx-auto my-2 text-gray-800' /> */}
-          <hr class="w-11/12 h-[1px] my-2 bg-gray-200 border-0 " />
+          <hr className="w-11/12 h-[1px] my-2 bg-gray-200 border-0 " />
 
           <div className="w-full flex justify-start items-center gap-1 text-green-600">
             <div className="aspect-square w-6 h-6 rounded-lg">

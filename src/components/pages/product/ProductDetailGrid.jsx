@@ -49,7 +49,7 @@ const ProductDetailGrid = ({ noneEffectiveParameter }) => {
             })}
         </ul>
       </div>
-      <div className={`${noneEffectiveParameter.length < 5 ? 'hidden' : 'hidden sm:flex xs:block justify-center items-center gap-4 mt-4 '}`}>
+      <div className={`${noneEffectiveParameter?.length < 5 ? 'hidden' : 'hidden sm:flex xs:block justify-center items-center gap-4 mt-4 '}`}>
         <hr className="w-3/12" />
         <div className="relative flex items-center user-select-none text-button-2 rounded-md border border-gray-300">
           <div className="flex items-center justify-center relative grow p-2 my-2 ">

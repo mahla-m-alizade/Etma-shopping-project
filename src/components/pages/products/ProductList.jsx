@@ -49,39 +49,45 @@ const ProductList = ({ productsFilter, isFilterOpen, filters, setFilterProductDi
     <div className="">
       <div className="w-full flex items-baseline border-b border-gray-300 md:pb-6 md:pt-12 pt-8 pb-2">
         <div className="w-full flex justify-between">
-          <div className="w-full flex text-sm items-center gap-3">
-            <PiSortAscending
-              className="text-gray-600 cursor-pointer h-7 w-7 lg:h-5 lg:w-5"
-              onClick={DropdownOpenHandler}
-            />
-            <span className="text-gray-600 font-bold text-xs hidden lg:block">
-              مرتب سازی:
-            </span>
-            <a className="text-gray-600 hover:text-red-500 hidden lg:block text-xs">
-              مرتبط‌ترین
-            </a>
-            <a className="text-gray-600 hover:text-red-500 hidden lg:block text-xs">
-              پربازدیدترین
-            </a>
-            <a className="text-gray-600 hover:text-red-500 hidden lg:block text-xs">
-              جدیدترین
-            </a>
-            <a className="text-gray-600 hover:text-red-500 hidden lg:block text-xs">
-              پرفروش‌ترین
-            </a>
-            <a className="text-gray-600 hover:text-red-500 hidden lg:block text-xs">
-              گران‌ترین
-            </a>
-            <a className="text-gray-600 hover:text-red-500 hidden lg:block text-xs">
-              ارزان‌ترین
-            </a>
-            <a className="text-gray-600 hover:text-red-500 hidden lg:block text-xs">
-              پیشنهاد خریداران
-            </a>
-            <a className="text-gray-600 hover:text-red-500 hidden lg:block text-xs">
-              سریع‌ترین ارسال
-            </a>
-          </div>
+          {
+            loading ? <BoxLoader size="text" /> :
+              <div className="w-full flex text-sm items-center gap-3">
+                <PiSortAscending
+                  className="text-gray-600 cursor-pointer h-7 w-7 lg:h-5 lg:w-5"
+                  onClick={DropdownOpenHandler}
+                />
+                <span className="text-gray-600 font-bold text-xs hidden lg:block">
+                  مرتب سازی:
+                </span>
+                <a className="text-gray-600 hover:text-red-500 hidden lg:block text-xs">
+                  مرتبط‌ترین
+                </a>
+                <a className="text-gray-600 hover:text-red-500 hidden lg:block text-xs">
+                  پربازدیدترین
+                </a>
+                <a className="text-gray-600 hover:text-red-500 hidden lg:block text-xs">
+                  جدیدترین
+                </a>
+                <a className="text-gray-600 hover:text-red-500 hidden lg:block text-xs">
+                  پرفروش‌ترین
+                </a>
+                <a className="text-gray-600 hover:text-red-500 hidden lg:block text-xs">
+                  گران‌ترین
+                </a>
+                <a className="text-gray-600 hover:text-red-500 hidden lg:block text-xs">
+                  ارزان‌ترین
+                </a>
+                <a className="text-gray-600 hover:text-red-500 hidden lg:block text-xs">
+                  پیشنهاد خریداران
+                </a>
+                <a className="text-gray-600 hover:text-red-500 hidden lg:block text-xs">
+                  سریع‌ترین ارسال
+                </a>
+              </div>
+
+
+
+          }
           <div>
             <div className="w-full flex justify-between gap-2 ">
               {
