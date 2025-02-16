@@ -193,7 +193,9 @@ const ProductGalleries = ({ main }) => {
 
 
   const [thumbsSwiper, setThumbsSwiper] = useState(null);
-  const [open, setOpen] = useState(false);
+  const [openModal, setOpenModal] = useState(false);
+  const [openDrawel, setOpenDrawel] = useState(false);
+
 
   const Images = [
     { id: 1, name: 'image-1', src: `${main}` },
@@ -210,13 +212,18 @@ const ProductGalleries = ({ main }) => {
   ];
 
   const handlerGalleries = () => {
-    setOpen(true)
+    setOpenModal(true)
   }
+
+  const handlerDrawel = () => {
+    setOpenDrawel(true)
+  }
+
 
   return (
     <div className="w-full text-center">
-      <GalleryDesktop Images={Images} open={open} setOpen={setOpen} handlerGalleries={handlerGalleries} />
-      <GalleryPhone Images={Images} open={open} setOpen={setOpen} handlerGalleries={handlerGalleries} />
+      <GalleryDesktop Images={Images} openModal={openModal} setOpenModal={setOpenModal} handlerGalleries={handlerGalleries} />
+      <GalleryPhone Images={Images} openDrawel={openDrawel} setOpenDrawel={setOpenDrawel} handlerDrawel={handlerDrawel} />
       {/* <ModalGalleries open={open} setOpen={setOpen} Images={Images} /> */}
     </div>
   );

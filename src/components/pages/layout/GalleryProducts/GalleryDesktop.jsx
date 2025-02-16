@@ -9,13 +9,14 @@ import 'swiper/css/thumbs';
 import { FreeMode, Navigation, Pagination, Thumbs } from 'swiper/modules';
 import { Swiper, SwiperSlide } from 'swiper/react';
 import { MdMoreHoriz } from 'react-icons/md';
+import ModalGalleries from '@/components/base/modal/modalGalleries';
 
 
 
 
 
 
-export const GalleryDesktop = ({ Images, open, setOpen, handlerGalleries }) => {
+export const GalleryDesktop = ({ Images, openModal, setOpenModal, handlerGalleries }) => {
 
     const [thumbsSwiper, setThumbsSwiper] = useState(null);
 
@@ -27,7 +28,7 @@ export const GalleryDesktop = ({ Images, open, setOpen, handlerGalleries }) => {
                 <div
                     key={Images[0].id}
                     className="aspect-square  flex justify-center items-center pt-4"
-                    onClick={handlerGalleries}
+
                 >
                     <Image
                         src={Images[0].src}
@@ -46,7 +47,7 @@ export const GalleryDesktop = ({ Images, open, setOpen, handlerGalleries }) => {
                         className='w-full flex gap-2'
                     >
                         <div>
-                            <div className="flex justify-center  items-center w-20 h-20  border border-gray-200 rounded overflow-hidden" onClick={handlerGalleries}>
+                            <div className="flex justify-center  items-center w-20 h-20  border border-gray-200 rounded overflow-hidden" >
                                 <Image
                                     src={Images[0].src}
                                     width={100}
@@ -57,7 +58,7 @@ export const GalleryDesktop = ({ Images, open, setOpen, handlerGalleries }) => {
                             </div>
                         </div>
                         <div>
-                            <div className="flex justify-center  items-center w-20 h-20  border border-gray-200 rounded overflow-hidden" onClick={handlerGalleries}>
+                            <div className="flex justify-center  items-center w-20 h-20  border border-gray-200 rounded overflow-hidden" >
                                 <Image
                                     src={Images[1].src}
                                     width={100}
@@ -84,6 +85,8 @@ export const GalleryDesktop = ({ Images, open, setOpen, handlerGalleries }) => {
                     </div>
                 </div>
             </div>
+            <ModalGalleries open={openModal} setOpen={setOpenModal} Images={Images} />
+
         </div>
     )
 };
