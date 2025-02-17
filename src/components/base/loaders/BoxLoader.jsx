@@ -1,3 +1,5 @@
+import { title } from "process";
+
 const BoxLoader = ({ size, className }) => {
   const sizes = {
     full: 'h-full w-full',
@@ -11,12 +13,14 @@ const BoxLoader = ({ size, className }) => {
     smImgListitem: 'h-36 w-36',
     baseText: 'h-6 w-44',
     smTitle: 'h-6 w-24',
-    xsTitle: 'h-6 w-12'
+    xsTitle: 'h-6 w-12',
+    title: 'h-6 w-56',
+    bestseller: 'h-4 w-8/12 md:w-80'
   };
 
   return (
     <div
-      className={`animate-pulse bg-gray-200 rounded ${size ? sizes[size] : ''} ${className || ''} `}
+      className={`animate-pulse bg-gray-200 rounded ${size ? sizes[size] : ''} ${className || ''} w-`}
     ></div>
   );
 };

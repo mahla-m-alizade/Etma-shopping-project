@@ -30,7 +30,7 @@ const StepperButtonContainer = ({
               stepperConfig.length > currentStep ? currentStep : currentStep - 1
             );
           }}
-          helperText="این فرآیند ممکن است زمانبر باشد."
+          helperText=".ممکن است زمانبر باشد."
         />
       )}
     </div>

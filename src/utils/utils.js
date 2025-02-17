@@ -86,3 +86,35 @@ export function textFilterArray(arr, num) {
   return arr;
 }
 
+export function amountParser(number) {
+  return number.toLocaleString('en-US');
+}
+
+
+export function toggleId(array, id) {
+  const index = array.indexOf(id);
+  if (index === -1) {
+    array.push(id);
+  } else {
+    array.splice(index, 1);
+  }
+
+  return array;
+}
+
+
+export function updateFinalArrayByIds(ids, id, finalArray) {
+  if (finalArray.includes(id)) {
+    return finalArray;
+  }
+  const existingIndex = finalArray.findIndex((item) => ids.includes(item.toString()));
+  if (existingIndex !== -1) {
+    finalArray.splice(existingIndex, 1, id);
+  } else {
+    finalArray.push(id);
+  }
+
+  return finalArray;
+
+}
+

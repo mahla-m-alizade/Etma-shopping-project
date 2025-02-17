@@ -1,0 +1,9 @@
+0.clean input items in apis file
+1. determine with infos can edit in pricing modal
+2.validation for pricing modal
+3.add fist item "select one" in selects
+4.show pricing info cards
+5.implement register address modal
+6.implement validation for address modal
+7.show add info cards
+8. 

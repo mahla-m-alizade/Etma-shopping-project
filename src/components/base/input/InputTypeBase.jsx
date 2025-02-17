@@ -2,6 +2,7 @@ import React from 'react';
 import PhoneNumberInput from './PhonenumberInput';
 import TextField from './TextField';
 import TextInput from './TextInput';
+import AmountInput from './AmountInput';
 
 const InputTypeBase = ({
   value,
@@ -51,7 +52,21 @@ const InputTypeBase = ({
         return (
           <TextInput
             type="tel"
+            value={+value}
+            onChange={onChange}
+            placeholder={placeholder}
+            label={label}
+            required={required}
+            error={error}
             value={value}
+            rows={length}
+          />
+        );
+      case 'amount':
+        return (
+          <AmountInput
+            type="tel"
+            value={+value}
             onChange={onChange}
             placeholder={placeholder}
             label={label}

@@ -35,14 +35,14 @@ import {
   handleSupplyRangeUrl
 } from './urls';
 
-const appToken = 'FC7501D5-23CC-4BC7-BB6B-93F3A00076D0';
-const accountToken = 'B81273F4-026B-4AEC-A876-BE8FB8013718';
-const lnID = 1;
+const AccountToken = '3CF5111E-1B36-4665-92F7-D570D44D1A3B';
+const AppToken = 'BCDF8644-6970-47A8-AA59-B7083EFAF2F5';
+const LnID = 1;
 const commonKeys = {
-  appToken,
-  accountToken,
-  actcode: 1,
-  lnID
+  AppToken,
+  AccountToken,
+  Actcode: 1,
+  LnID
 };
 
 export const getBusiness = async ({ businessId }) => {
@@ -109,12 +109,17 @@ export const getFilters = async ({ categoryId, productId }) => {
   return getFiltersBff(result);
 };
 
-export const handleForm = async ({ businessId }) => {
+export const handleForm = async ({ businessId, productId, formData, id, value, typeInput }) => {
+  // when what to send whole data use formData 
   const result = await post(
     `${process.env.NEXT_PUBLIC_API_URL}${handleFormUrl}`,
     {
       ...commonKeys,
-      BusinessID: businessId,
+      formType: typeInput,
+      businessId,
+      relationID: productId,
+      formDetailID: id,
+      selectedValues: [+value],
       FormData: null
     },
     {
@@ -249,13 +254,14 @@ export const handleProduct = async ({ businessId, categoryId, productType, produ
   return handleProductBff(result);
 };
 
-export const getProductPricing = async () => {
+export const getProductPricing = async ({ productId, businessId }) => {
   const { result } = await post(
     `${process.env.NEXT_PUBLIC_API_URL}${getPricingUrl}`,
     {
       ...commonKeys,
-      IsDeleted: 0,
-      Actcode: 1
+      ProductId: productId,
+      BusinessID: businessId,
+      IsDeleted: 0
     },
     {
       Authorization: `${process.env.NEXT_PUBLIC_API_AUTH_TOKEN}`
@@ -404,10 +410,10 @@ export const getGeo = async ({ actCode, IdSelected, businessId, parentId }) => {
     `${process.env.NEXT_PUBLIC_API_URL}${getGeoUrl}`,
     {
       ...commonKeys,
-      BusinessID: businessId,
-      actcode: actCode,
+      businessId,
+      actCode,
       IdSelected,
-      ParentId: parentId
+      parentId
     },
     {
       Authorization: `${process.env.NEXT_PUBLIC_API_AUTH_TOKEN}`

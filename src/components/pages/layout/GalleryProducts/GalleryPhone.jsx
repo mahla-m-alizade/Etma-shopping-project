@@ -1,3 +1,4 @@
+
 // 'use client';
 
 // import Image from 'next/image';
@@ -82,7 +83,6 @@
 
 // ===========================================================================================================================================================================
 
-
 'use client';
 
 import Image from 'next/image';
@@ -98,9 +98,11 @@ import { Drawer } from '@material-tailwind/react';
 import { GallerySlider } from '@/components/base/slider/GallerySlider';
 
 
+
 export const GalleryPhone = ({ Images, openDrawel, setOpenDrawel, handlerDrawel }) => {
 
     console.log(Images[0]);
+
 
 
     const [thumbsSwiper, setThumbsSwiper] = useState(null);
@@ -109,6 +111,7 @@ export const GalleryPhone = ({ Images, openDrawel, setOpenDrawel, handlerDrawel 
 
     const openDrawer = () => setOpenDrawel(true);
     const closeDrawer = () => setOpenDrawel(false);
+
 
 
 
@@ -130,9 +133,11 @@ export const GalleryPhone = ({ Images, openDrawel, setOpenDrawel, handlerDrawel 
                         <SwiperSlide key={index} style={{ alignContent: 'center' }}>
                             <div
                                 className="flex flex-row w-12/12 justify-center  bg-white "
+
                                 onClick={handlerDrawel}>
                                 <Image
                                     src={image?.src}
+
                                     width={200}
                                     height={200}
                                     className=" w-[250px] h-[250px] object-contain object-center "
@@ -155,6 +160,7 @@ export const GalleryPhone = ({ Images, openDrawel, setOpenDrawel, handlerDrawel 
             >
                 <div className=" z-50">
                     <GallerySlider open={openDrawel} setOpen={setOpenDrawel} Images={Images} />
+
                 </div>
             </Drawer>
 

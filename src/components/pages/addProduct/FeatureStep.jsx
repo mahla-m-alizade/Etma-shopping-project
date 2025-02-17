@@ -1,91 +1,48 @@
-import { getFilters, handleForm } from '@/api/apis';
+import { handleForm } from '@/api/apis';
 import FromCreator from '@/components/base/form/FromCreator';
-import useFetch from '@/hooks/useFetch';
-import { forwardRef, useImperativeHandle, useState } from 'react';
+import { useImperativeHandle, useState } from 'react';
 
-const FeatureStep = forwardRef(
-  ({ handleLoading, productId, businessId, handleStep }, ref) => {
-    const [error, setError] = useState('');
-    const { data: filters } = useFetch(getFilters, {
-      productId: 527
+const FeatureStep = ({
+  handleLoading,
+  productId,
+  businessId,
+  handleStep,
+  ref
+}) => {
+  const [error, setError] = useState('');
+
+  const handleChangeParameter = async ({ typeInput, id, value }) => {
+    handleLoading(true);
+    await handleForm({
+      typeInput,
+      businessId,
+      productId,
+      id,
+      value
     });
+    handleLoading(false);
+  };
 
-    const [info, setInfo] = useState({
-      FormType: 2,
-      businessId: businessId,
-      RelationID: 895,
-      FormDetailID: null,
-      SelectedValues: '[]'
-    });
+  useImperativeHandle(ref, () => ({
+    handleFeature() {
+      handleStep(3);
+    }
+  }));
 
-    const handleInfo = (clickedItem) => {
-      const { ID, typeInput } = clickedItem;
-      const areAllItemsInArray = (arr1, arr2) =>
-        arr1?.some((item) => arr2.includes(+item));
-
-      setInfo((prev) => {
-        let prevArrayParameterID = JSON.parse(prev.SelectedValues);
-
-        const isItemInArray = areAllItemsInArray(
-          prevArrayParameterID,
-          clickedItem.items
-        );
-
-        let updatedArray;
-
-        if (isItemInArray) {
-          updatedArray = prevArrayParameterID.map((id) =>
-            clickedItem.items.includes(+id) ? clickedItem.value : id
-          );
-        } else {
-          updatedArray = [...prevArrayParameterID, clickedItem.value];
-        }
-
-        return {
-          ...prev,
-          SelectedValues: JSON.stringify(updatedArray),
-          FormType: typeInput,
-          RelationID: productId,
-          FormDetailID: ID
-        };
-      });
-    };
-
-    useImperativeHandle(ref, () => ({
-      async handleFeature() {
-        try {
-          handleLoading(true);
-          const res = await handleForm(info);
-          if (res?.error) {
-            setError(res?.error.message);
-          } else {
-            handleStep(3);
-          }
-        } catch (error) {
-          console.error('Error registering product:', error);
-        } finally {
-          handleLoading(false);
-        }
-      }
-    }));
-
-    return (
-      <div className="flex-1">
-        <div className="flex flex-1 justify-center align-middle h-full w-full">
-          <div className="w-full">
-            <p className="text-primary my-4">{error}</p>
-            <FromCreator
-              parameters={filters?.filter(
-                ({ effectiveInPrice }) => effectiveInPrice === false
-              )}
-              info={info}
-              handleInfo={handleInfo}
-            />
-          </div>
+  return (
+    <div className="flex-1">
+      <div className="flex flex-1 justify-center align-middle h-full w-full">
+        <div className="w-full">
+          <p className="text-primary my-4">{error}</p>
+          <FromCreator
+            onChange={handleChangeParameter}
+            isEffectiveInPrice={false}
+            productId={productId}
+          />
         </div>
       </div>
-    );
-  }
-);
+    </div>
+  );
+};
 
 export default FeatureStep;

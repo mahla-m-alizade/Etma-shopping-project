@@ -1,8 +1,14 @@
+
 import SingleCardSeller from './SingleCardSeller';
 import SingleTableSeller from './SingleTableSeller';
 
 const SellersItem = ({ main, seller, index }) => {
+
+
+
+
   return (
+
     <div>
       <div className="lg:hidden">
         <SingleCardSeller
@@ -14,6 +20,7 @@ const SellersItem = ({ main, seller, index }) => {
         <SingleTableSeller main={main} seller={seller} index={index} />
       </div>
     </div>
+
   );
 };
 

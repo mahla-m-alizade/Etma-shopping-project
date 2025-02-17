@@ -1,6 +1,6 @@
 'use client';
 
-import Pagination from '@/components/base/pagination/Pagination';
+import Pagination from '@/components/base/pagination/PaginationComponent';
 import Image from 'next/image';
 import { MdDelete, MdEdit } from 'react-icons/md';
 

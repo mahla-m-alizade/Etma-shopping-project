@@ -55,6 +55,7 @@ export default function Store() {
 
 
 
+
   return (
     <>
       {
@@ -108,7 +109,7 @@ export default function Store() {
               </div>
               {sellers?.length > 0 && (
                 <BestSeller
-                  // main={product?.productMaster?.MainPhotoLink}  need data from back for shopping
+                  // main={product?.productMaster?.MainPhotoLink}  //need data from back for shopping
                   main={`/images/brand/images.jpg`}
                   bestSeller={sellers?.[0]}
                   sellers={sellers}

@@ -185,14 +185,16 @@ export default function ModalGalleries({
     return (
         <Dialog open={open} onClose={setOpen} className="relative  min-h-screen  z-50">
             <DialogBackdrop
-                transitin
+                // transitin
                 className="fixed inset-0 bg-black bg-opacity-80"
             />
             <div className="fixed inset-0 z-10 flex items-center justify-center">
                 <DialogPanel
                     className="relative transform bg-black w-full  min-h-screen overflow-hidden "
                 >
+
                     <GallerySlider open={open} setOpen={setOpen} Images={Images} />
+
 
                 </DialogPanel>
             </div>

@@ -2,8 +2,7 @@
 import Stepper from '@/components/base/stepper/Stepper';
 import StepperButtonContainer from '@/components/base/stepper/StepperButtonContainer';
 import Container from '@/components/pages/layout/container/Container';
-import { useParams } from 'next/navigation';
-import { Suspense, lazy, useEffect, useRef, useState } from 'react';
+import { Suspense, lazy, use, useEffect, useRef, useState } from 'react';
 import { FaInfoCircle } from 'react-icons/fa';
 
 const DetailStep = lazy(
@@ -19,20 +18,19 @@ const DeliveringStep = lazy(
   () => import('@/components/pages/addProduct/DeliveringStep')
 );
 
-export default function Page() {
+export default function Page({ params }) {
+  const unwrappedParams = use(params);
+  const { productsId } = unwrappedParams;
   const [loading, setLoading] = useState(false);
   const [productId, setProductId] = useState(null);
-  const [businessId, setBusinessId] = useState(null);
-  const [currentStep, setCurrentStep] = useState(1);
+  const [businessId, setBusinessId] = useState(1);
+  const [currentStep, setCurrentStep] = useState(3);
   const childRef = useRef(null);
   const stepperRef = useRef(null);
-  const params = useParams();
 
   useEffect(() => {
-    if (params?.productId) {
-      setProductId(params.productId);
-    }
-  }, [params]);
+    setProductId(isNaN(productsId) ? 14  : productsId);
+  }, [productsId]);
 
   const stepperConfig = [
     { step: 1, title: 'مشخصات', icon: <FaInfoCircle /> },
@@ -65,10 +63,8 @@ export default function Page() {
       default:
         console.warn('No action for this step');
     }
-  };
 
-  const handleStep = (value) => {
-    setCurrentStep(value);
+    setCurrentStep(currentStep);
   };
 
   return (
@@ -81,11 +77,11 @@ export default function Page() {
             ref={childRef}
           />
         </div>
-        <div className="w-8/12 flex justify-center flex-1" >
+        <div className="w-8/12 flex justify-center flex-1">
           <Suspense fallback={<div>Loading...</div>}>
             {currentStep === 1 && (
               <DetailStep
-                handleStep={handleStep}
+                handleStep={handleStepActions}
                 productId={productId}
                 handleProductId={(id) => setProductId(id)}
                 handleBusinessId={(id) => setBusinessId(id)}
@@ -95,7 +91,7 @@ export default function Page() {
             )}
             {currentStep === 2 && (
               <FeatureStep
-                handleStep={handleStep}
+                handleStep={handleStepActions}
                 productId={productId}
                 businessId={businessId}
                 handleLoading={handleLoading}
@@ -104,7 +100,7 @@ export default function Page() {
             )}
             {currentStep === 3 && (
               <PricingStep
-                handleStep={handleStep}
+                handleStep={handleStepActions}
                 productId={productId}
                 businessId={businessId}
                 handleLoading={handleLoading}
@@ -113,7 +109,7 @@ export default function Page() {
             )}
             {currentStep === 4 && (
               <DeliveringStep
-                handleStep={handleStep}
+                handleStep={handleStepActions}
                 productId={productId}
                 businessId={businessId}
                 handleLoading={handleLoading}
