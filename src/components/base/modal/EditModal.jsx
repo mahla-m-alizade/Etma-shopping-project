@@ -10,7 +10,7 @@ import { HiOutlinePencilAlt } from "react-icons/hi";
 
 export default function EditModal({
     children,
-    title = 'آیتم',
+    title,
     open,
     setOpen,
     onConfirm,
@@ -36,7 +36,7 @@ export default function EditModal({
                                     as="h3"
                                     className="text-base font-semibold leading-6 text-gray-900 text-right"
                                 >
-                                    {`  ویرایش ${title}`}
+                                    {`  ویرایش ${title || 'آیتم'}`}
                                 </DialogTitle>
                             </div>
                             <div className="mx-auto flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-full bg-yellow-100 sm:mx-0 sm:h-10 sm:w-10">
