@@ -16,9 +16,18 @@ import ModalGalleries from '@/components/base/modal/modalGalleries';
 
 
 
-export const GalleryDesktop = ({ Images, openModal, setOpenModal, handlerGalleries }) => {
+export const GalleryDesktop = ({ Images }) => {
 
     const [thumbsSwiper, setThumbsSwiper] = useState(null);
+    const [openModal, setOpenModal] = useState(false);
+
+
+    const handlerGalleries = () => {
+        setOpenModal(true)
+    }
+
+
+
 
     return (
 

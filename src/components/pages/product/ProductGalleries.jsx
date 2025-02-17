@@ -19,9 +19,7 @@ import { GalleryPhone } from '../layout/GalleryProducts/GalleryPhone';
 const ProductGalleries = ({ main }) => {
 
 
-  const [thumbsSwiper, setThumbsSwiper] = useState(null);
-  const [openModal, setOpenModal] = useState(false);
-  const [openDrawel, setOpenDrawel] = useState(false);
+
 
 
   const Images = [
@@ -38,21 +36,15 @@ const ProductGalleries = ({ main }) => {
     { id: 6, name: 'image-6', src: `${main}` }
   ];
 
-  const handlerGalleries = () => {
-    setOpenModal(true)
-  }
 
 
-  const handlerDrawel = () => {
-    setOpenDrawel(true)
-  }
+
 
 
   return (
     <div className="w-full text-center">
-      <GalleryDesktop Images={Images} openModal={openModal} setOpenModal={setOpenModal} handlerGalleries={handlerGalleries} />
-      <GalleryPhone Images={Images} openDrawel={openDrawel} setOpenDrawel={setOpenDrawel} handlerDrawel={handlerDrawel} />
-      {/* <ModalGalleries open={open} setOpen={setOpen} Images={Images} /> */}
+      <GalleryDesktop Images={Images} />
+      <GalleryPhone Images={Images} />
     </div>
   );
 };
