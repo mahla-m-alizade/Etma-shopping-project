@@ -82,10 +82,6 @@ import { BaseSearchPhone } from './BaseSearchPhone';
 
 
 
-
-
-
-
 //function
 export default function PhoneSearch() {
   const [open, setOpen] = useState(false);
