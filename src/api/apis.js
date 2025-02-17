@@ -35,8 +35,8 @@ import {
   handleSupplyRangeUrl
 } from './urls';
 
-const AccountToken = '3CF5111E-1B36-4665-92F7-D570D44D1A3B';
-const AppToken = 'BCDF8644-6970-47A8-AA59-B7083EFAF2F5';
+const AccountToken = 'B81273F4-026B-4AEC-A876-BE8FB8013718';
+const AppToken = 'FC7501D5-23CC-4BC7-BB6B-93F3A00076D0';
 const LnID = 1;
 const commonKeys = {
   AppToken,
