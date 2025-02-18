@@ -99,15 +99,19 @@ import { GallerySlider } from '@/components/base/slider/GallerySlider';
 
 
 
-export const GalleryPhone = ({ Images, openDrawel, setOpenDrawel, handlerDrawel }) => {
-
-    console.log(Images[0]);
+export const GalleryPhone = ({ Images }) => {
 
 
 
     const [thumbsSwiper, setThumbsSwiper] = useState(null);
-    // const [open, setOpen] = useState(false);
+    const [openDrawel, setOpenDrawel] = useState(false);
 
+
+
+
+    const handlerDrawel = () => {
+        setOpenDrawel(true)
+    }
 
     const openDrawer = () => setOpenDrawel(true);
     const closeDrawer = () => setOpenDrawel(false);
