@@ -10,7 +10,7 @@ import { HiOutlinePencilAlt } from "react-icons/hi";
 
 export default function EditModal({
     children,
-    title,
+    title = "آیتم",
     open,
     setOpen,
     onConfirm,
@@ -30,19 +30,19 @@ export default function EditModal({
                         transition
                         className="relative w-full h-full transform overflow-hidden rounded-lg bg-white px-4 pb-4 pt-5 text-left shadow-xl transition-all data-[closed]:translate-y-4 data-[closed]:opacity-0 data-[enter]:duration-300 data-[leave]:duration-200 data-[enter]:ease-out data-[leave]:ease-in sm:my-8 sm:w-full sm:max-w-lg sm:p-6 data-[closed]:sm:translate-y-0 data-[closed]:sm:scale-95  flex flex-col justify-between"
                     >
-                        <div className="sm:flex sm:items-start w-full justify-between">
+                        <div className="flex items-center w-full justify-between">
                             <div className="mt-3 text-center sm:ml-4 sm:mt-0 sm:text-left">
                                 <DialogTitle
                                     as="h3"
                                     className="text-base font-semibold leading-6 text-gray-900 text-right"
                                 >
-                                    {`  ویرایش ${title || 'آیتم'}`}
+                                    {`  ویرایش ${title}`}
                                 </DialogTitle>
                             </div>
-                            <div className="mx-auto flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-full bg-yellow-100 sm:mx-0 sm:h-10 sm:w-10">
+                            <div className=" flex h-8 w-8 sm:h-10 sm:w-10 flex-shrink-0 items-center justify-center rounded-full bg-yellow-100 sm:mx-0 ">
                                 <HiOutlinePencilAlt
                                     aria-hidden="true"
-                                    className="h-6 w-6 text-yellow-700 "
+                                    className="h-4 w-4 sm:h-6 sm:w-6 text-yellow-400 "
                                 />
                             </div>
                         </div>
@@ -52,7 +52,7 @@ export default function EditModal({
                         <div className="w-full  mt-5 text-left sm:ml-10 sm:mt-10 sm:flex sm:pl-4 gap-4">
                             <button
                                 type="button"
-                                onClick={onConfirm}
+                                onClick={() => setOpen(false)}
                                 className="inline-flex w-full justify-center rounded-md bg-primary py-2 text-sm font-semibold text-white shadow-sm hover:bg-cyan-500 sm:w-auto px-4"
                             >
                                 {loading ? <ButtonLoader /> : 'ویرایش'}

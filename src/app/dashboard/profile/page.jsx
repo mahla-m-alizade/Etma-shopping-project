@@ -1,50 +1,49 @@
 'use client';
 import EditModal from '@/components/base/modal/EditModal';
-import Modal from '@/components/base/modal/Modal';
 import Container from '@/components/pages/layout/container/Container';
 import { useState } from 'react';
+import Image from 'next/image';
 
 
 export default function Profile() {
-
     const [editOpen, setEditOpen] = useState(false);
-    const [value, setValue] = useState('--')
 
-
-    const HendlerEdite = () => {
-        setEditOpen(true)
-        console.log('modal edit ', editOpen);
-
-    }
-
-    const handlerValue = (e) => {
-        setValue(e.target.value)
-    }
-
-    const ProfileData = [
-        { key: "fullName", value: "علیرضا بابایی" },
-        { key: "code", value: "123456789" },
-        { key: "county", value: "تهران" },
-        { key: "province", value: "تهران" },
-        { key: "address", value: " کوی ولیعصر - خیابان ولیعصر" },
-        { key: "job", value: "برنامه نویس" }
-    ];
+    // مقدار اولیه فیلدهای فرم
+    const [formData, setFormData] = useState({
+        fullName: "علیرضا بابایی",
+        phone: "09181112233",
+        code: "123456789",
+        county: "تهران",
+        province: "تهران",
+        address: "کوی ولیعصر - خیابان ولیعصر"
+    });
 
     const HeaderProfile = [
         { key: "fullName", label: "نام و نام خانوادگی" },
+        { key: "phone", label: "شماره موبایل" },
         { key: "code", label: "کد ملی" },
         { key: "county", label: "شهرستان" },
         { key: "province", label: "استان" },
-        { key: "address", label: "آدرس" },
-        { key: "job", label: "شغل" }
+        { key: "address", label: "آدرس" }
     ];
 
+    const handleEdit = () => {
+        setEditOpen(true);
+    };
+
+    // تابع برای تغییر مقدار هر فیلد به‌صورت جداگانه
+    const handleInputChange = (e, key) => {
+        setFormData(prevState => ({
+            ...prevState,
+            [key]: e.target.value
+        }));
+    };
 
     const headerActions = [
         <button
             key="Profile"
-            className="bg-primary text-white px-3 py-2 shadow-lg"
-            onClick={HendlerEdite}
+            className="bg-primary text-white px-3 py-2 shadow-lg text-xs sm:text-base"
+            onClick={handleEdit}
         >
             ویرایش اطلاعات کاربری
         </button>
@@ -52,55 +51,49 @@ export default function Profile() {
 
     return (
         <Container title="پروفایل" headerActions={headerActions}>
-            <div className="p-10 h-full w-full ">
-                <div className="p-8">
-                    <div className="p-4">
-                        <div className="w-12/12  flex gap-12">
-                            <div className="">
-                                {
-                                    HeaderProfile?.map((item, index) => {
-                                        return (
-                                            <div className="py-2" key={item.key} >{item.label}</div>
-                                        )
-                                    })
-                                }
+
+
+            <div className="p-2 h-full w-full">
+                <div className=" h-full w-full bg-white shadow-lg rounded-lg p-4 flex flex-col items-center">
+
+                    {/* عکس پروفایل */}
+                    <Image
+                        src="/images/user/user.png"
+                        width={100}
+                        height={100}
+                        alt="Profile Picture"
+                        className="w-20 h-20 rounded-full border-2 shadow-md m-4"
+                    />
+                    <div className="w-full border border-gray-200 rounded-md p-4">
+                        {HeaderProfile.map(item => (
+                            <div key={item.key} className="grid grid-cols-2  py-5 border-b last:border-b-0 items-center">
+                                <div className="text-gray-600 text-xs sm:text-base font-semibold text-right pr-4">{`${item.label} : `}</div>
+                                <div className="text-gray-900 text-xs sm:text-base text-right">{formData[item.key]}</div>
                             </div>
-                            <div className="">
-                                {
-                                    ProfileData?.map((item, index) => {
-                                        return (
-                                            <div className="py-2" key={item.key} >{item.value}</div>
-                                        )
-                                    })
-                                }
-                            </div>
-                        </div>
+                        ))}
                     </div>
                 </div>
-
             </div>
-            {
 
-                <EditModal title="پروفایل" open={editOpen} setOpen={setEditOpen} >
-                    <div className="w-12/12">
-                        <div className="w-12/12">
-                            {
-                                HeaderProfile?.map((item, index) => {
-                                    return (
-                                        <div className="py-2 gap-y-4" key={item.key} >
-                                            <div className="flex flex-col gap-y-2">
-                                                <label className='flex items-end'>{item.label}</label>
-                                                <input type="text" className='rounded-md border-gray-300' value={value} onChange={handlerValue} />
-                                            </div>
-                                        </div>
-                                    )
-                                })
-                            }
+
+            {/* ویرایش اطلاعات */}
+            <EditModal title="پروفایل" open={editOpen} setOpen={setEditOpen}>
+                <div className="w-12/12">
+                    {HeaderProfile.map(item => (
+                        <div className="py-2 gap-y-4" key={item.key}>
+                            <div className="flex flex-col gap-y-2">
+                                <label className="flex items-end text-xs sm:text-base">{item.label}</label>
+                                <input
+                                    type="text"
+                                    className="rounded-md border-gray-300 text-xs sm:text-base"
+                                    value={formData[item.key]}
+                                    onChange={(e) => handleInputChange(e, item.key)}
+                                />
+                            </div>
                         </div>
-                    </div>
-                </EditModal>
-            }
+                    ))}
+                </div>
+            </EditModal>
         </Container>
-
     );
 }

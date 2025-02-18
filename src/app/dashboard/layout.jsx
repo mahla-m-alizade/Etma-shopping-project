@@ -77,22 +77,22 @@ export default function Layout({ children }) {
   const [sidebarOpen, setSidebarOpen] = useState(false);
 
   return (
-    <div className="h-full">
+    <div className="h-full inset-y-0 left-0">
       <Dialog
         open={sidebarOpen}
         onClose={setSidebarOpen}
-        className="relative z-50 lg:hidden"
+        className="relative z-50 lg:hidden inset-y-0 left-0"
       >
         <DialogBackdrop
           transition
-          className="fixed inset-0 bg-gray-900/80 transition-opacity duration-300 ease-linear data-[closed]:opacity-0"
+          className="fixed inset-0  inset-y-0 left-0  bg-gray-900/80 transition-opacity duration-300 ease-linear data-[closed]:opacity-0"
         />
-        <div className="fixed inset-0 flex">
+        <div className="fixed inset-0 flex inset-y-0 left-0">
           <DialogPanel
             transition
             className="relative flex w-full max-w-md flex-1 transform transition duration-300 ease-in-out data-[closed]:-translate-x-full"
           >
-            <TransitionChild>
+            {/* <TransitionChild>
               <div className="absolute left-full top-0 flex w-16 justify-center pt-5 duration-300 ease-in-out data-[closed]:opacity-0">
                 <button
                   type="button"
@@ -102,23 +102,29 @@ export default function Layout({ children }) {
                   <span className="sr-only">Close sidebar</span>
                   <HiOutlineX
                     aria-hidden="true"
-                    className="h-6 w-6 text-white"
+                    className="h-6 w-6 bg-red-700 text-white"
                   />
                 </button>
               </div>
-            </TransitionChild>
+            </TransitionChild> */}
             {/* Sidebar component, swap this element with another sidebar if you like */}
-            <div className="flex grow flex-col gap-y-5 overflow-y-auto bg-gray-900 px-6 pb-4">
-              <div className="flex h-16 shrink-0 items-center justify-center">
+            <div className="flex flex-col grow gap-y-5 overflow-y-auto bg-gray-900 px-6 pb-4">
+              {/* Logo Section */}
+              <div className="flex flex-col gap-y-4 items-center justify-center h-32 shrink-0 pt-8">
                 <Image
                   alt="Your Company"
+                  width={100}
+                  height={100}
                   src="/images/logo/logo.png"
                   className="h-16 w-auto"
                 />
-                <p>سامانه جامع فروشگاهی اتما</p>
+                <p className="text-white">سامانه جامع فروشگاهی اتما</p>
               </div>
+
+              {/* Navigation */}
               <nav className="flex flex-1 flex-col">
                 <ul role="list" className="flex flex-1 flex-col gap-y-7">
+                  {/* Main Navigation Items */}
                   <li>
                     <ul role="list" className="-mx-2 space-y-1">
                       {navigation.map((item, index) => (
@@ -147,10 +153,10 @@ export default function Layout({ children }) {
                       ))}
                     </ul>
                   </li>
+
+                  {/* Team Section */}
                   <li>
-                    <div className="text-xs font-semibold leading-6 text-gray-400">
-                      تیم ما
-                    </div>
+                    <div className="text-xs font-semibold leading-6 text-gray-400">تیم ما</div>
                     <ul role="list" className="-mx-2 mt-2 space-y-1">
                       {teams.map((team, index) => (
                         <li key={index}>
@@ -179,6 +185,8 @@ export default function Layout({ children }) {
                       ))}
                     </ul>
                   </li>
+
+                  {/* Settings */}
                   <li className="mt-auto">
                     <a
                       href="#"
@@ -352,7 +360,7 @@ export default function Layout({ children }) {
                       alt=""
                       width={50}
                       height={50}
-                      src="/images/brand/images2.png"
+                      src="/images/user/user.png"
                       className="h-8 w-8 rounded-full bg-gray-50"
                     />
                     <span className="hidden lg:flex lg:items-center gap-2">
