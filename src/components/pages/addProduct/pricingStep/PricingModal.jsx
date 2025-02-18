@@ -32,7 +32,8 @@ const PricingModal = ({
       count: '',
       businessId: 1,
       originalPrice: '',
-      price: ''
+      price: '',
+      memo: ''
     },
     validateOnChange: false,
     validateOnBlur: false,
@@ -51,8 +52,7 @@ const PricingModal = ({
       setLoading(true);
       try {
         const res = await handleProductPricing({
-          ...values,
-          id: 0
+          ...values
         });
         if (res?.error) {
           setFieldError('general', res?.error.message);
@@ -68,23 +68,31 @@ const PricingModal = ({
     }
   });
 
+  console.log(formik.values);
+
   useEffect(() => {
-    if (productPricing?.id) {
+    if (productPricing?.ID) {
       const {
-        arrayParameterId,
-        id,
-        originalPrice,
-        price,
-        accountProductCode,
-        count
+        ID,
+        ProductId,
+        ArrayParametrID,
+        Count,
+        OrginalPrice,
+        Price,
+        ArrayParametrName,
+        AccountProductCode,
+        AccountMemo
       } = productPricing;
       formik.setValues({
-        parameters: arrayParameterId,
-        IdSelected: id,
-        originalPrice,
-        price,
-        code: accountProductCode,
-        count
+        id: ID,
+        productId: ProductId,
+        parameters: JSON.parse(ArrayParametrID),
+        code: AccountProductCode,
+        count: Count,
+        businessId: productId,
+        originalPrice: OrginalPrice,
+        price: Price,
+        memo: AccountMemo
       });
     }
   }, [productPricing]);
@@ -98,7 +106,10 @@ const PricingModal = ({
   return (
     <Dialog
       open={open}
-      handler={() => handleOpen(false)}
+      handler={() => {
+        handleOpen(false);
+        formik.resetForm();
+      }}
       className="sm:w-[26rem] max-sm:w-11/12"
     >
       <form onSubmit={formik.handleSubmit}>
