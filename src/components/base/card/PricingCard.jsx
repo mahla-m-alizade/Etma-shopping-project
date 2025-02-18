@@ -4,7 +4,8 @@ const PricingCard = ({
   Count,
   OrginalPrice,
   Price,
-  handleOpen,
+  handleEditOpen,
+  handleDeleteOpen,
   handlePriceId
 }) => {
   return (
@@ -30,12 +31,18 @@ const PricingCard = ({
           className="inline-flex items-center px-3 py-2 text-xs font-medium text-center text-white bg-blue-700 rounded-lg hover:bg-blue-800 focus:ring-4 focus:outline-none focus:ring-blue-300 :hover:bg-blue-700 dark:focus:ring-blue-800"
           onClick={() => {
             handlePriceId(priceId);
-            handleOpen();
+            handleEditOpen();
           }}
         >
           ویرایش
         </button>
-        <button className="inline-flex items-center px-3 py-2 text-sm font-medium text-center text-white bg-primary rounded-lg hover:bg-primary focus:ring-4 focus:outline-none focus:ring-primary :hover:bg-primary dark:focus:ring-primary">
+        <button
+          className="inline-flex items-center px-3 py-2 text-sm font-medium text-center text-white bg-primary rounded-lg hover:bg-primary focus:ring-4 focus:outline-none focus:ring-primary :hover:bg-primary dark:focus:ring-primary"
+          onClick={() => {
+            handlePriceId(priceId);
+            handleDeleteOpen();
+          }}
+        >
           حذف
         </button>
       </div>

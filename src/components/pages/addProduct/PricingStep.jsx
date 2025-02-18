@@ -1,5 +1,7 @@
-import { getProductPricing } from '@/api/apis';
+import { deleteSupplyRange, getProductPricing } from '@/api/apis';
 import DeliveryCard from '@/components/base/card/PricingCard';
+import DeleteModal from '@/components/base/modal/DeleteModal';
+import Notification from '@/components/base/toast/Notification';
 import useFetch from '@/hooks/useFetch';
 import { Button, Spinner } from '@material-tailwind/react';
 import { useEffect, useImperativeHandle, useState } from 'react';
@@ -15,6 +17,10 @@ const PricingStep = ({
 }) => {
   const [open, setOpen] = useState(false);
   const [priceId, setPriceId] = useState(null);
+  const [editOpen, setEditOpen] = useState(false);
+  const [deleteOpen, setDeleteOpen] = useState(false);
+  const [isSuccess, setIsSuccess] = useState(false);
+  const [message, setMessage] = useState('');
   const {
     data: productPricing,
     loading,
@@ -42,6 +48,17 @@ const PricingStep = ({
   const handleRefetch = () => {
     handleOpen(false);
     refetch();
+  };
+
+  const onDeleteConfirm = async () => {
+    const res = await deleteSupplyRange({ id: priceId });
+    if (res?.Status === 1) {
+      setIsSuccess(true);
+      setDeleteOpen(false);
+      refetch();
+    } else {
+      setMessage(res.Message);
+    }
   };
 
   return (
@@ -89,7 +106,8 @@ const PricingStep = ({
                     businessId={businessId}
                     productId={productId}
                     key={index}
-                    handleOpen={() => handleOpen(true)}
+                    handleEditOpen={() => setEditOpen(true)}
+                    handleDeleteOpen={() => setDeleteOpen(true)}
                     handlePriceId={(value) => setPriceId(value)}
                     priceId={ID}
                   />
@@ -118,13 +136,20 @@ const PricingStep = ({
         </div>
       )}
       <PricingModal
-        open={open}
+        open={editOpen}
         handleRefetch={handleRefetch}
         productId={productId}
         categoryID={categoryId}
         productPricing={productPricing?.find(({ ID }) => ID === priceId)}
-        handleOpen={(value) => handleOpen(value)}
+        handleOpen={(value) => setEditOpen(false)}
       />
+      <DeleteModal
+        open={deleteOpen}
+        setOpen={() => setDeleteOpen(false)}
+        title="قیمت"
+        onConfirm={onDeleteConfirm}
+      />
+      <Notification message={message} isSuccess={isSuccess} />
     </>
   );
 };

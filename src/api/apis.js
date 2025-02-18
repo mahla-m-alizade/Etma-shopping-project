@@ -35,14 +35,14 @@ import {
   handleSupplyRangeUrl
 } from './urls';
 
-const AccountToken = 'B81273F4-026B-4AEC-A876-BE8FB8013718';
-const AppToken = 'FC7501D5-23CC-4BC7-BB6B-93F3A00076D0';
-const LnID = 1;
+const accountToken = 'B81273F4-026B-4AEC-A876-BE8FB8013718';
+const appToken = 'FC7501D5-23CC-4BC7-BB6B-93F3A00076D0';
+const lnID = 1;
 const commonKeys = {
-  AppToken,
-  AccountToken,
-  Actcode: 1,
-  LnID
+  appToken,
+  accountToken,
+  actcode: 1,
+  lnID
 };
 
 export const getBusiness = async ({ businessId }) => {
@@ -305,6 +305,24 @@ export const handleProductPricing = async ({
   return handleProductPricingBff(result);
 };
 
+export const deleteProductPricing = async ({
+  id
+}) => {
+  const { result } = await post(
+    `${process.env.NEXT_PUBLIC_API_URL}${handlePricingUrl}`,
+    {
+      ...commonKeys,
+      isDeleted: 1,
+      IdSelected: id,
+      actcode: 10
+    },
+    {
+      Authorization: `${process.env.NEXT_PUBLIC_API_AUTH_TOKEN}`
+    }
+  );
+  return result?.[0];
+};
+
 export const handleProductSendingMethod = async ({
   businessId,
   productId,
@@ -387,16 +405,15 @@ export const handleSupplyRange = async ({
 };
 
 export const deleteSupplyRange = async ({
-  id,
-  isDeleted
+  id
 }) => {
   const { result } = await post(
     `${process.env.NEXT_PUBLIC_API_URL}${handleSupplyRangeUrl}`,
     {
       ...commonKeys,
-      isDeleted,
+      isDeleted: 1,
       IdSelected: id,
-      actcode: isDeleted ? 10 : 1
+      actcode: 10
     },
     {
       Authorization: `${process.env.NEXT_PUBLIC_API_AUTH_TOKEN}`
