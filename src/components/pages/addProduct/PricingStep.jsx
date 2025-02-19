@@ -3,7 +3,7 @@ import DeliveryCard from '@/components/base/card/PricingCard';
 import DeleteModal from '@/components/base/modal/DeleteModal';
 import Notification from '@/components/base/toast/Notification';
 import useFetch from '@/hooks/useFetch';
-import { Button, Spinner } from '@material-tailwind/react';
+import { Button } from '@material-tailwind/react';
 import { useEffect, useImperativeHandle, useState } from 'react';
 import PricingModal from './pricingStep/PricingModal';
 
@@ -21,11 +21,7 @@ const PricingStep = ({
   const [deleteOpen, setDeleteOpen] = useState(false);
   const [isSuccess, setIsSuccess] = useState(false);
   const [message, setMessage] = useState('');
-  const {
-    data: productPricing,
-    loading,
-    refetch
-  } = useFetch(getProductPricing, {
+  const { data: productPricing, refetch } = useFetch(getProductPricing, {
     productId,
     businessId
   });
@@ -37,7 +33,6 @@ const PricingStep = ({
   useImperativeHandle(ref, () => ({
     handlePricing() {
       handleStep(4);
-      handleLoading(true);
     }
   }));
 
@@ -63,9 +58,7 @@ const PricingStep = ({
 
   return (
     <>
-      {loading ? (
-        <Spinner className="h-16 w-16 text-gray-900/50" />
-      ) : productPricing?.length > 0 ? (
+      {productPricing?.length > 0 ? (
         <div className="flex flex-1 justify-center align-middle h-full w-full">
           <div className="w-full h-full">
             <div className="flex items-center justify-between w-full flex-row">

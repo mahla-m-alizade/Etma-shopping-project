@@ -276,10 +276,11 @@ export const handleProductPricing = async ({
   productId,
   originalPrice,
   price,
-  arrayParameterId,
-  accountProductCode,
+  parameters,
+  code,
   count,
-  businessId
+  businessId,
+  memo
 }) => {
   /*
   handle depends on typeInput, so if has option give selectId ,otherwise selectedValues
@@ -288,14 +289,15 @@ export const handleProductPricing = async ({
     `${process.env.NEXT_PUBLIC_API_URL}${handlePricingUrl}`,
     {
       ...commonKeys,
-      IdSelected: id,
-      ProductID: productId,
-      OrginalPrice: originalPrice,
-      Price: price,
-      ArrayParametrID: arrayParameterId,
-      AccountProductCode: accountProductCode,
-      Count: count,
-      BusinessID: businessId
+      idSelected: id,
+      productID: productId,
+      orginalPrice: originalPrice,
+      price: price,
+      arrayParametrID: JSON.stringify(parameters),
+      accountProductCode: code,
+      count: count,
+      businessID: businessId,
+      accountMemo: memo
     },
     {
       Authorization: `${process.env.NEXT_PUBLIC_API_AUTH_TOKEN}`

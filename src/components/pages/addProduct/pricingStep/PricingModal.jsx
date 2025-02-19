@@ -19,6 +19,7 @@ const PricingModal = ({
   handleRefetch,
   handleOpen,
   productId,
+  businessId,
   productPricing
 }) => {
   const [loading, setLoading] = useState(false);
@@ -58,19 +59,18 @@ const PricingModal = ({
           setFieldError('general', res?.error.message);
         } else {
           handleRefetch();
+          handleOpen(false);
         }
       } catch (error) {
         setFieldError('general', 'An unexpected error occurred.');
       } finally {
         setSubmitting(false);
-        setLoading(true);
       }
     }
   });
 
-  console.log(formik.values);
-
   useEffect(() => {
+    // formik.resetForm();
     if (productPricing?.ID) {
       const {
         ID,
@@ -85,14 +85,14 @@ const PricingModal = ({
       } = productPricing;
       formik.setValues({
         id: ID,
-        productId: ProductId,
         parameters: JSON.parse(ArrayParametrID),
         code: AccountProductCode,
         count: Count,
-        businessId: productId,
         originalPrice: OrginalPrice,
         price: Price,
-        memo: AccountMemo
+        memo: AccountMemo,
+        productId: businessId,
+        businessId: businessId
       });
     }
   }, [productPricing]);
@@ -106,7 +106,7 @@ const PricingModal = ({
   return (
     <Dialog
       open={open}
-      handler={() => {
+      handler={(value) => {
         handleOpen(false);
         formik.resetForm();
       }}
@@ -164,12 +164,19 @@ const PricingModal = ({
             error={formik.errors.price}
             required
           />
+          <InputTypeBase
+            label="توضیحات"
+            type="langText"
+            value={formik.values.memo}
+            error={formik.errors.memo}
+            onChange={(e) => formik.setFieldValue('memo', e.target.value)}
+            required
+          />
         </DialogBody>
         <DialogFooter className="space-x-2 gap-4">
           <Button
             variant="text"
             className="border-2 border-primary text-primary"
-            loading={loading}
             onClick={() => handleOpen(false)}
           >
             بستن
@@ -177,7 +184,8 @@ const PricingModal = ({
           <Button
             type="submit"
             className="bg-primary disabled:bg-gray-600"
-            disabled={formik.isSubmitting}
+            disabled={formik.isSubmitting && formik.errors.leghnth}
+            loading={loading}
           >
             {formik.isSubmitting ? 'در حال ثبت...' : 'ثبت'}
           </Button>

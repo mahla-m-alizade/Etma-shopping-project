@@ -2,19 +2,20 @@
 import Stepper from '@/components/base/stepper/Stepper';
 import StepperButtonContainer from '@/components/base/stepper/StepperButtonContainer';
 import Container from '@/components/pages/layout/container/Container';
-import { Suspense, lazy, use, useEffect, useRef, useState } from 'react';
+import dynamic from 'next/dynamic';
+import { Suspense, use, useEffect, useRef, useState } from 'react';
 import { FaInfoCircle } from 'react-icons/fa';
 
-const DetailStep = lazy(
+const DetailStep = dynamic(
   () => import('@/components/pages/addProduct/DetailStep')
 );
-const FeatureStep = lazy(
+const FeatureStep = dynamic(
   () => import('@/components/pages/addProduct/FeatureStep')
 );
-const PricingStep = lazy(
+const PricingStep = dynamic(
   () => import('@/components/pages/addProduct/PricingStep')
 );
-const DeliveringStep = lazy(
+const DeliveringStep = dynamic(
   () => import('@/components/pages/addProduct/DeliveringStep')
 );
 
@@ -29,7 +30,7 @@ export default function Page({ params }) {
   const stepperRef = useRef(null);
 
   useEffect(() => {
-    setProductId(isNaN(productsId) ? 14  : productsId);
+    setProductId(isNaN(productsId) ? 14 : productsId);
   }, [productsId]);
 
   const stepperConfig = [
