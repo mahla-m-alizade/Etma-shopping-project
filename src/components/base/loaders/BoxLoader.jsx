@@ -20,7 +20,7 @@ const BoxLoader = ({ size, className }) => {
 
   return (
     <div
-      className={`animate-pulse bg-gray-200 rounded ${size ? sizes[size] : ''} ${className || ''} w-`}
+      className={`animate-pulse bg-gray-200 rounded ${size ? sizes[size] : ''} ${className || ''}`}
     ></div>
   );
 };

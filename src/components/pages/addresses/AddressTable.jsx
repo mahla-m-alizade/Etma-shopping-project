@@ -1,17 +1,32 @@
 'use client';
 
-import Pagination from '@/components/base/pagination/PaginationComponent';
+import BoxLoader from '@/components/base/loaders/BoxLoader';
+import Pagination from '@/components/base/pagination/Pagination';
+import { useState } from 'react';
 import { MdDelete, MdEdit } from 'react-icons/md';
 
 export default function AddressTable({
   tableBody,
   tableHeader,
   handleEdit,
-  handleDelete
+  handleDelete,
+  loading
 }) {
+
+
+  const [pageIndex, setPageIndex] = useState(1);
+  const itemsPerPage = 6;
+  const startIndex = (pageIndex - 1) * itemsPerPage;
+  const endIndex = startIndex + itemsPerPage;
+  const currentItems = tableBody?.slice(startIndex, endIndex);
+
+
+
   return (
     <div className="sm:mx-6 lg:mx-2 py-4 flex flex-col h-full">
+
       <div className="w-full overflow-x-auto">
+
         <table className="min-w-full divide-y divide-gray-300">
           <thead>
             <tr>
@@ -26,7 +41,7 @@ export default function AddressTable({
             </tr>
           </thead>
           <tbody className="divide-y divide-gray-200">
-            {tableBody?.map(
+            {currentItems?.map(
               (
                 {
                   id,
@@ -93,8 +108,12 @@ export default function AddressTable({
         </table>
       </div>
       <div className="w-full md:w-4/12 mx-auto mt-auto">
-        <Pagination />
+        <Pagination
+          totalPages={Math.ceil(tableBody?.length / itemsPerPage)}
+          setPageIndex={setPageIndex}
+        />
       </div>
+
     </div>
   );
 }

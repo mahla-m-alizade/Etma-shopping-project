@@ -77,17 +77,17 @@ export default function Layout({ children }) {
   const [sidebarOpen, setSidebarOpen] = useState(false);
 
   return (
-    <div className="h-full inset-y-0 left-0">
+    <div className=" h-full inset-y-0 left-0">
       <Dialog
         open={sidebarOpen}
         onClose={setSidebarOpen}
-        className="relative z-50 lg:hidden inset-y-0 left-0"
+        className="relative z-50 lg:hidden inset-y-0 left-0 "
       >
         <DialogBackdrop
           transition
-          className="fixed inset-0  inset-y-0 left-0  bg-gray-900/80 transition-opacity duration-300 ease-linear data-[closed]:opacity-0"
+          className="fixed inset-0  inset-y-0 left-0   bg-gray-900/80 transition-opacity duration-300 ease-linear data-[closed]:opacity-0"
         />
-        <div className="fixed inset-0 flex inset-y-0 left-0">
+        <div className="fixed  inset-0 flex inset-y-0 left-0">
           <DialogPanel
             transition
             className="relative flex w-full max-w-md flex-1 transform transition duration-300 ease-in-out data-[closed]:-translate-x-full"

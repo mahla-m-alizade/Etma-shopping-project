@@ -31,7 +31,7 @@ export default function Profile() {
         setEditOpen(true);
     };
 
-    // تابع برای تغییر مقدار هر فیلد به‌صورت جداگانه
+
     const handleInputChange = (e, key) => {
         setFormData(prevState => ({
             ...prevState,
@@ -51,41 +51,34 @@ export default function Profile() {
 
     return (
         <Container title="پروفایل" headerActions={headerActions}>
-
-
-            <div className="p-2 h-full w-full">
-                <div className=" h-full w-full bg-white shadow-lg rounded-lg p-4 flex flex-col items-center">
-
-                    {/* عکس پروفایل */}
+            <div className="p-1 h-full w-full">
+                <div className=" h-full w-full bg-white shadow-lg rounded-lg p-3 flex flex-col gap-y-2 items-center">
                     <Image
                         src="/images/user/user.png"
                         width={100}
                         height={100}
                         alt="Profile Picture"
-                        className="w-20 h-20 rounded-full border-2 shadow-md m-4"
+                        className="w-20 h-20 rounded-full border-2 shadow-md m-1"
                     />
                     <div className="w-full border border-gray-200 rounded-md p-4">
                         {HeaderProfile.map(item => (
                             <div key={item.key} className="grid grid-cols-2  py-5 border-b last:border-b-0 items-center">
-                                <div className="text-gray-600 text-xs sm:text-base font-semibold text-right pr-4">{`${item.label} : `}</div>
-                                <div className="text-gray-900 text-xs sm:text-base text-right">{formData[item.key]}</div>
+                                <div className="text-gray-600 text-xs sm:text-sm font-semibold text-right pr-4">{`${item.label} : `}</div>
+                                <div className="text-gray-900 text-xs sm:text-sm text-right">{formData[item.key]}</div>
                             </div>
                         ))}
                     </div>
                 </div>
             </div>
-
-
-            {/* ویرایش اطلاعات */}
             <EditModal title="پروفایل" open={editOpen} setOpen={setEditOpen}>
                 <div className="w-12/12">
                     {HeaderProfile.map(item => (
                         <div className="py-2 gap-y-4" key={item.key}>
                             <div className="flex flex-col gap-y-2">
-                                <label className="flex items-end text-xs sm:text-base">{item.label}</label>
+                                <label className="flex items-end text-xs sm:text-sm">{item.label}</label>
                                 <input
                                     type="text"
-                                    className="rounded-md border-gray-300 text-xs sm:text-base"
+                                    className="rounded-md border-gray-300 text-xs sm:text-sm"
                                     value={formData[item.key]}
                                     onChange={(e) => handleInputChange(e, item.key)}
                                 />

@@ -1,10 +1,21 @@
 'use client';
 
-import Pagination from '@/components/base/pagination/PaginationComponent';
-import Image from 'next/image';
-import { MdDelete, MdEdit } from 'react-icons/md';
+import React, { useState } from "react";
+import Image from "next/image";
+import { MdEdit, MdDelete } from "react-icons/md";
+import Pagination from "@/components/base/pagination/Pagination";
+
 
 export default function ProductTable({ tableBody, tableHeader }) {
+
+  const [pageIndex, setPageIndex] = useState(1);
+  const itemsPerPage = 6;
+
+
+  const startIndex = (pageIndex - 1) * itemsPerPage;
+  const endIndex = startIndex + itemsPerPage;
+  const currentItems = tableBody?.slice(startIndex, endIndex);
+
   return (
     <div className="sm:mx-6 lg:mx-2 py-4 flex flex-col h-full">
       <div className="w-full overflow-x-auto">
@@ -22,7 +33,7 @@ export default function ProductTable({ tableBody, tableHeader }) {
             </tr>
           </thead>
           <tbody className="divide-y divide-gray-200">
-            {tableBody?.map(
+            {currentItems?.map(
               (
                 {
                   mainPhoto,
@@ -34,7 +45,7 @@ export default function ProductTable({ tableBody, tableHeader }) {
                   id,
                   statusApprovalName,
                   dateTime,
-                  statusSeller
+                  statusSeller,
                 },
                 index
               ) => (
@@ -73,16 +84,10 @@ export default function ProductTable({ tableBody, tableHeader }) {
                   </td>
                   <td className="py-2 px-3 text-sm text-left">
                     <div className="flex justify-end gap-4">
-                      <a
-                        href="#"
-                        className="text-primary hover:text-indigo-900"
-                      >
+                      <a href="#" className="text-primary hover:text-indigo-900">
                         <MdEdit size={22} />
                       </a>
-                      <a
-                        href="#"
-                        className="text-primary hover:text-indigo-900"
-                      >
+                      <a href="#" className="text-primary hover:text-indigo-900">
                         <MdDelete size={22} />
                       </a>
                     </div>
@@ -94,7 +99,10 @@ export default function ProductTable({ tableBody, tableHeader }) {
         </table>
       </div>
       <div className="w-full md:w-4/12 mx-auto mt-auto">
-        <Pagination />
+        <Pagination
+          totalPages={Math.ceil(tableBody?.length / itemsPerPage)}
+          setPageIndex={setPageIndex}
+        />
       </div>
     </div>
   );
