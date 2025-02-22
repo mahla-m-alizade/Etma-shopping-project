@@ -8,7 +8,7 @@ const DeliveryCard = ({ deliveryId, name, handleOpen, handleDeliveryId }) => {
       <div className="justify-between mt-4 gap-2 grid-cols-2 grid">
         <div className="w-full">
           <button
-            className="inline-flex justify-center items-center px-3 py-2 text-xs font-medium text-center text-white bg-blue-700 rounded-lg w-full"
+            className="inline-flex justify-center items-center px-3 py-2 text-xs font-medium text-center text-white bg-blue-900 rounded-lg w-full"
             onClick={() => {
               handleDeliveryId(deliveryId);
               handleOpen();
@@ -18,7 +18,7 @@ const DeliveryCard = ({ deliveryId, name, handleOpen, handleDeliveryId }) => {
           </button>
         </div>
         <div className="w-full">
-          <button className="inline-flex justify-center items-center px-3 py-2 text-sm font-medium text-center text-white bg-primary rounded-lg w-full">
+          <button className="inline-flex justify-center items-center px-3 py-2 text-sm font-medium text-center text-white bg-red-400 rounded-lg w-full">
             حذف
           </button>
         </div>

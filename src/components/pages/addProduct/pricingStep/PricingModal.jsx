@@ -65,6 +65,7 @@ const PricingModal = ({
         setFieldError('general', 'An unexpected error occurred.');
       } finally {
         setSubmitting(false);
+        setLoading(false);
       }
     }
   });
@@ -184,10 +185,10 @@ const PricingModal = ({
           <Button
             type="submit"
             className="bg-primary disabled:bg-gray-600"
-            disabled={formik.isSubmitting && formik.errors.leghnth}
-            loading={loading}
+            disabled={formik.isSubmitting && formik.errors.length}
+            loading={formik.isSubmitting}
           >
-            {formik.isSubmitting ? 'در حال ثبت...' : 'ثبت'}
+            ثبت
           </Button>
         </DialogFooter>
       </form>

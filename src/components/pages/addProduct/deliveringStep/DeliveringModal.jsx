@@ -4,28 +4,34 @@ import ButtonLoader from '@/components/base/loaders/ButtonLoader';
 import Modal from '@/components/base/modal/Modal';
 import { useEffect, useState } from 'react';
 
-const DeliveringModal = ({ prevData, open, setOpen, id, refetch, productId, businessId }) => {
+const DeliveringModal = ({
+  prevData,
+  open,
+  setOpen,
+  id,
+  refetch,
+  productId,
+  businessId
+}) => {
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
   // const [cityIds, setCityIds] = useState([]);
   // const [placeIds, setPlaceIds] = useState([]);
   // const [provincesId, setProvincesId] = useState(null);
 
-  // {
-  //   "id": 1,
-  //     "dateTime": "2024-11-30T14:05:33.68",
-  //       "name": "کل کشور",
-  //         "isDeleted": 0,
-  //           "countryArray": "[1]",
-  //             "countryArrayName": "ایران",
-  //               "provinceArray": "[0]",
-  //                 "provinceArrayName": "همه",
-  //                   "cityArray": "[0]",
-  //                     "cityArrayName": "همه",
-  //                       "placeArray": "[0]",
-  //                         "placeArrayName": "همه",
-  //                           "accountToken": "FC7501D5-23CC-4BC7-BB6B-93F3A00076D0"
+  //   {
+  //     ProductId: null,
+  //     SourceAddressID: null,
+  //     SendingMethodID: null,
+  //     PeriodSending: null,
+  //     Cost: null,
+  //     SupplyRangeID: null,
+  //     IsDeleted: null,
+  //     IdSelected: null,
+  //     FormData: null,
+  //     BusinessID: null,
   // }
+
   const [data, setData] = useState({
     name: '',
     provincesIds: [],
@@ -40,17 +46,16 @@ const DeliveringModal = ({ prevData, open, setOpen, id, refetch, productId, busi
         provincesIds: prevData?.provinceArray,
         cityIds: prevData?.cityArray,
         placeIds: prevData?.placeArray
-      })
+      });
     } else {
       setData({
         name: '',
         provincesIds: [],
         cityIds: [],
         placeIds: []
-      })
+      });
     }
-  }, [prevData])
-
+  }, [prevData]);
 
   const handleChange = (key, value) => {
     setData((prev) => ({
@@ -65,12 +70,16 @@ const DeliveringModal = ({ prevData, open, setOpen, id, refetch, productId, busi
     if (res[0]?.Status === 1) {
       setOpen(false);
       refetch();
-      setLoading(false)
+      setLoading(false);
     }
   };
 
   return (
-    <Modal open={open} setOpen={setOpen} title={`${id ? 'ثبت' : 'ویرایش'} محدوده عرضه`}>
+    <Modal
+      open={open}
+      setOpen={setOpen}
+      title={`${id ? 'ثبت' : 'ویرایش'} محدوده عرضه`}
+    >
       <div className="flex flex-col w-full gap-4">
         <TextInput
           label="قیمت"
@@ -90,9 +99,7 @@ const DeliveringModal = ({ prevData, open, setOpen, id, refetch, productId, busi
             onClick={handleSubmit}
             className="inline-flex w-full justify-center rounded-md bg-primary text-sm font-semibold text-white shadow-sm hover:bg-primary"
           >
-            {
-              loading ? <ButtonLoader /> : `${id ? 'ثبت' : 'ویرایش'}`
-            }
+            {loading ? <ButtonLoader /> : `${id ? 'ثبت' : 'ویرایش'}`}
           </button>
         </div>
       </div>

@@ -7,6 +7,7 @@ const FeatureStep = ({
   productId,
   businessId,
   handleStep,
+  productName,
   ref
 }) => {
   const [error, setError] = useState('');
@@ -17,6 +18,7 @@ const FeatureStep = ({
       typeInput,
       businessId,
       productId,
+      productName,
       id,
       value
     });
@@ -31,6 +33,11 @@ const FeatureStep = ({
 
   return (
     <div className="flex-1">
+      <div className="flex items-center justify-between w-full flex-row">
+        <div>
+          <p className="text-base font-bold">{`ویژگی های ${productName}`}</p>
+        </div>
+      </div>
       <div className="flex flex-1 justify-center align-middle h-full w-full">
         <div className="w-full">
           <p className="text-primary my-4">{error}</p>

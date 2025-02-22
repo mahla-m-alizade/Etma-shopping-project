@@ -33,6 +33,16 @@ const StepperButtonContainer = ({
           helperText=".ممکن است زمانبر باشد."
         />
       )}
+      {stepperConfig.length === currentStep && (
+        <StepperButton
+          label="رفتن به لیست"
+          loading={loading}
+          disabled={disabled}
+          onClick={() => {
+            handleStep(currentStep);
+          }}
+        />
+      )}
     </div>
   );
 };

@@ -10,6 +10,7 @@ const DeliveringStep = ({
   productId,
   businessId,
   handleStep,
+  productName,
   ref
 }) => {
   const [open, setOpen] = useState(false);
@@ -52,7 +53,7 @@ const DeliveringStep = ({
           <div className="w-full h-full">
             <div className="flex items-center justify-between w-full flex-row">
               <div>
-                <p className="text-base font-bold">روش ارسال های موجود</p>
+                <p className="text-base font-bold">{`روش های ارسال ${productName}`}</p>
               </div>
               <div>
                 <Button
@@ -86,7 +87,7 @@ const DeliveringStep = ({
                 برای این محصول روش ارسالی تعیین نکرده اید.
               </p>
               <Button
-                className="inline-flex items-center px-3 py-3 text-sm font-medium text-center text-white border-primary rounded-lg hover:border-primary bg-gray-900"
+                className="inline-flex items-center px-3 py-3 text-sm font-medium text-center bg-gray-700 text-white border-primary rounded-lg hover:border-primary bg-gray-900"
                 onClick={() => {
                   setOpen(true);
                 }}

@@ -14,6 +14,7 @@ const DetailStep = ({
   handleProductId,
   handleBusinessId,
   handleStep,
+  setProductName,
   ref
 }) => {
   const formik = useFormik({
@@ -111,9 +112,10 @@ const DetailStep = ({
             type="text"
             value={formik.values.productName}
             error={formik.errors.productName}
-            onChange={(e) =>
-              formik.setFieldValue('productName', e.target.value)
-            }
+            onChange={(e) => {
+              formik.setFieldValue('productName', e.target.value);
+              setProductName(e.target.value);
+            }}
             required
           />
           <InputTypeBase

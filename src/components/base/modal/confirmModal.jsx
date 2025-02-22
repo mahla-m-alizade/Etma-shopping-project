@@ -33,7 +33,7 @@ export const ConfirmModal = ({ open, setOpen }) => {
                         type="button"
                         data-autofocus
                         onClick={() => setOpen(false)}
-                        className="mt-3 inline-flex w-full justify-center rounded-md bg-red-500 py-2 text-sm font-semibold text-white shadow-sm ring-1 ring-inset ring-gray-300  hover:bg-red-200 hover:text-red-500 sm:ml-3 sm:mt-0 sm:w-2/12 px-4"
+                        className="mt-3 inline-flex w-full justify-center rounded-md bg-red-400 py-2 text-sm font-semibold text-white shadow-sm ring-1 ring-inset ring-gray-300  hover:bg-red-200 hover:text-red-400 sm:ml-3 sm:mt-0 sm:w-2/12 px-4"
                     >
                         خیر
                     </button>

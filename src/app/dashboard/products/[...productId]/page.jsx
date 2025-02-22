@@ -23,9 +23,10 @@ export default function Page({ params }) {
   const unwrappedParams = use(params);
   const { productsId } = unwrappedParams;
   const [loading, setLoading] = useState(false);
+  const [productName, setProductName] = useState('محصول 1');
   const [productId, setProductId] = useState(null);
   const [businessId, setBusinessId] = useState(1);
-  const [currentStep, setCurrentStep] = useState(3);
+  const [currentStep, setCurrentStep] = useState(4);
   const childRef = useRef(null);
   const stepperRef = useRef(null);
 
@@ -87,6 +88,7 @@ export default function Page({ params }) {
                 handleProductId={(id) => setProductId(id)}
                 handleBusinessId={(id) => setBusinessId(id)}
                 handleLoading={handleLoading}
+                setProductName={setProductName}
                 ref={childRef}
               />
             )}
@@ -96,12 +98,14 @@ export default function Page({ params }) {
                 productId={productId}
                 businessId={businessId}
                 handleLoading={handleLoading}
+                productName={productName}
                 ref={childRef}
               />
             )}
             {currentStep === 3 && (
               <PricingStep
                 handleStep={handleStepActions}
+                productName={productName}
                 productId={productId}
                 businessId={businessId}
                 handleLoading={handleLoading}
@@ -111,6 +115,7 @@ export default function Page({ params }) {
             {currentStep === 4 && (
               <DeliveringStep
                 handleStep={handleStepActions}
+                productName={productName}
                 productId={productId}
                 businessId={businessId}
                 handleLoading={handleLoading}
