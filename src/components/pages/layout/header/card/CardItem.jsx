@@ -1,41 +1,49 @@
-import { HiOutlineTrash } from 'react-icons/hi';
-
+import { HiOutlineTrash, HiMinus } from 'react-icons/hi';
 import Image from 'next/image';
 import { useState } from 'react';
+import { amountFormatter } from '@/utils/utils';
 
-const NavbarCardItem = () => {
+const NavbarCardItem = ({ src, itemTitle, priceItem }) => {
   const [count, setCount] = useState(1);
   return (
-    <div className="w-full my-2">
-      <div className="flex items-center">
-        <div className="aspect-h-1 aspect-w-1 w-12 overflow-hidden rounded-md bg-gray-200 md:aspect-1 group-hover:opacity-75 md:h-auto">
+    <div className="w-full h-24 flex flex-row gap-x-2 my-2 ">
+      <div className=" w-2/12 flex  items-center">
+        <div className="w-full h-auto  aspect-square  overflow-hidden rounded-md bg-gray-200 md:aspect-1 group-hover:opacity-75 ">
           <Image
-            src="/images/product-image.jpg"
+            src={src}
             alt="Front of men&#039;s Basic Tee in black."
             width={100}
             height={100}
             className="h-full w-full object-cover object-center md:h-full md:w-full"
           />
         </div>
-        <p className="max-h-4 pr-2 text-gray-800">تیشرت</p>
       </div>
-      <div className="flex justify-between my-4 items-center">
-        <div className="flex justify-between text-black text-lg rounded-lg border border-gray-400 items-center w-1/3 !min-w-11">
-          <span
-            className="mx-2 w-1/4 cursor-pointer"
-            onClick={() => setCount(count + 1)}
-          >
-            +
-          </span>
-          <span className="mx-2 w-2/4">{count}</span>
-          <span
-            className="mx-2 cursor-pointer w-1/4"
-            onClick={() => setCount(count - 1)}
-          >
-            {count > 1 ? '-' : <HiOutlineTrash className="text-primary" />}
-          </span>
+      <div className="flex flex-col gap-y-4 w-10/12 my-auto  items-center mx-2">
+        <div className="flex  w-full text-right">
+          <p className="max-h-4 pr-2 text-gray-800 text-sm "> {itemTitle} </p>
         </div>
-        <p className="max-h-4 text-gray-800">قیمت :12000</p>
+        <div className=" w-full flex flex-row justify-between items-center">
+          <div className="flex justify-center items-center w-6/12 sm:w-4/12  gap-2 px-4 py-1 rounded-lg border bg-primary text-white">
+            <button
+              className=" p-1 font-bold transition "
+              onClick={() => setCount(count + 1)}
+            >
+              +
+            </button>
+            <span className=" mx-auto px-1 text-lg font-medium">{count}</span>
+            <button
+              className="p-1 cursor-pointer"
+              onClick={() => setCount(count - 1)}
+
+            >
+              {count > 1 ? <HiMinus className="text-white" /> : <HiOutlineTrash className="text-white" />}
+            </button>
+          </div>
+          <div className="flex gap-1">
+            <p className="max-h-4 text-gray-800">{amountFormatter(priceItem * count)} </p>
+            <p className='font-light text-[10px]' > تومان </p>
+          </div>
+        </div>
       </div>
     </div>
   );

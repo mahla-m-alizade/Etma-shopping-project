@@ -10,76 +10,89 @@ import {
   MenuItems,
   TransitionChild
 } from '@headlessui/react';
-import {
-  ChevronDownIcon,
-  MagnifyingGlassIcon
-} from '@heroicons/react/20/solid';
-import {
-  Bars3Icon,
-  BellIcon,
-  CalendarIcon,
-  Cog6ToothIcon,
-  FolderIcon,
-  HomeIcon,
-  UsersIcon,
-  XMarkIcon
-} from '@heroicons/react/24/outline';
 import Image from 'next/image';
 import { useState } from 'react';
 
+import {
+  HiChevronDown,
+  HiOutlineBell,
+  HiOutlineCalendar,
+  HiOutlineCog,
+  HiOutlineFolder,
+  HiOutlineHome,
+  HiOutlineMenuAlt3,
+  HiOutlineUser,
+  HiOutlineX
+} from 'react-icons/hi';
+import { BsBoxes } from "react-icons/bs";
+import { HiMagnifyingGlass } from 'react-icons/hi2';
+
+
+
 const navigation = [
-  { name: 'پیشخوان', href: '/dashboard', icon: HomeIcon, current: true },
+  {
+    name: 'پیشخوان',
+    href: '/dashboard',
+    icon: HiOutlineHome,
+    current: true
+  },
   {
     name: 'محصولات',
     href: '/dashboard/products',
-    icon: UsersIcon,
+    icon: BsBoxes,
     current: false
   },
   {
     name: 'آدرس ها',
     href: '/dashboard/address',
-    icon: FolderIcon,
+    icon: HiOutlineFolder,
     current: false
   },
   {
     name: 'محدوه های عرضه',
     href: '/dashboard/supplyRange',
-    icon: CalendarIcon,
+    icon: HiOutlineCalendar,
+    current: false
+  },
+  {
+    name: 'اطلاعات کاربری',
+    href: '/dashboard/profile',
+    icon: HiOutlineUser,
     current: false
   }
 ];
 const teams = [
-  { id: 1, name: 'فروئگاه', href: '#', initial: 'ف', current: false }
+  { id: 1, name: 'فروشگاه', href: '#', initial: 'ف', current: false }
 ];
 const userNavigation = [
-  { name: 'پروفایل', href: '#' },
-  { name: 'خروچ', href: '#' }
+  { name: 'پروفایل', href: '/dashboard/profile' },
+  { name: 'خروج', href: '#' }
 ];
 
 function classNames(...classes) {
   return classes.filter(Boolean).join(' ');
 }
 
-export default function DefaultLayout({ children }) {
+export default function Layout({ children }) {
   const [sidebarOpen, setSidebarOpen] = useState(false);
 
   return (
-    <div className="h-full">
+    <div className=" h-full inset-y-0 left-0">
       <Dialog
         open={sidebarOpen}
         onClose={setSidebarOpen}
-        className="relative z-50 lg:hidden"
+        className="relative z-50 lg:hidden inset-y-0 left-0 "
       >
         <DialogBackdrop
           transition
-          className="fixed inset-0 bg-gray-900/80 transition-opacity duration-300 ease-linear data-[closed]:opacity-0"
+          className="fixed inset-0  inset-y-0 left-0   bg-gray-900/80 transition-opacity duration-300 ease-linear data-[closed]:opacity-0"
         />
-        <div className="fixed inset-0 flex">
+        <div className="fixed  inset-0 flex inset-y-0 left-0">
           <DialogPanel
             transition
             className="relative flex w-full max-w-md flex-1 transform transition duration-300 ease-in-out data-[closed]:-translate-x-full"
           >
-            <TransitionChild>
+            {/* <TransitionChild>
               <div className="absolute left-full top-0 flex w-16 justify-center pt-5 duration-300 ease-in-out data-[closed]:opacity-0">
                 <button
                   type="button"
@@ -87,34 +100,41 @@ export default function DefaultLayout({ children }) {
                   className="-m-2.5 p-2.5"
                 >
                   <span className="sr-only">Close sidebar</span>
-                  <XMarkIcon
+                  <HiOutlineX
                     aria-hidden="true"
-                    className="h-6 w-6 text-white"
+                    className="h-6 w-6 bg-red-700 text-white"
                   />
                 </button>
               </div>
-            </TransitionChild>
+            </TransitionChild> */}
             {/* Sidebar component, swap this element with another sidebar if you like */}
-            <div className="flex grow flex-col gap-y-5 overflow-y-auto bg-gray-900 px-6 pb-4">
-              <div className="flex h-16 shrink-0 items-center">
+            <div className="flex flex-col grow gap-y-5 overflow-y-auto bg-gray-900 px-6 pb-4">
+              {/* Logo Section */}
+              <div className="flex flex-col gap-y-4 items-center justify-center h-32 shrink-0 pt-8">
                 <Image
                   alt="Your Company"
+                  width={100}
+                  height={100}
                   src="/images/logo/logo.png"
-                  className="h-8 w-auto"
+                  className="h-16 w-auto"
                 />
+                <p className="text-white">سامانه جامع فروشگاهی اتما</p>
               </div>
+
+              {/* Navigation */}
               <nav className="flex flex-1 flex-col">
                 <ul role="list" className="flex flex-1 flex-col gap-y-7">
+                  {/* Main Navigation Items */}
                   <li>
                     <ul role="list" className="-mx-2 space-y-1">
-                      {navigation.map((item) => (
-                        <li key={item.name}>
+                      {navigation.map((item, index) => (
+                        <li key={index}>
                           <a
                             href={item.href}
                             className={classNames(
                               item.current
                                 ? 'bg-gray-50 text-primary'
-                                : 'text-gray-700 hover:bg-gray-50 hover:text-primary',
+                                : 'text-gray-400 hover:text-white',
                               'group flex gap-x-3 rounded-md p-2 text-sm font-semibold leading-6'
                             )}
                           >
@@ -123,7 +143,7 @@ export default function DefaultLayout({ children }) {
                               className={classNames(
                                 item.current
                                   ? 'text-primary'
-                                  : 'text-gray-400 group-hover:text-primary',
+                                  : 'text-gray-400 group-hover:text-white',
                                 'h-6 w-6 shrink-0'
                               )}
                             />
@@ -133,19 +153,19 @@ export default function DefaultLayout({ children }) {
                       ))}
                     </ul>
                   </li>
+
+                  {/* Team Section */}
                   <li>
-                    <div className="text-xs font-semibold leading-6 text-gray-400">
-                      تیم ما
-                    </div>
+                    <div className="text-xs font-semibold leading-6 text-gray-400">تیم ما</div>
                     <ul role="list" className="-mx-2 mt-2 space-y-1">
-                      {teams.map((team) => (
-                        <li key={team.name}>
+                      {teams.map((team, index) => (
+                        <li key={index}>
                           <a
                             href={team.href}
                             className={classNames(
                               team.current
                                 ? 'bg-gray-50 text-primary'
-                                : 'text-gray-700 hover:bg-gray-50 hover:text-primary',
+                                : 'text-gray-400 hover:text-white',
                               'group flex gap-x-3 rounded-md p-2 text-sm font-semibold leading-6'
                             )}
                           >
@@ -165,12 +185,14 @@ export default function DefaultLayout({ children }) {
                       ))}
                     </ul>
                   </li>
+
+                  {/* Settings */}
                   <li className="mt-auto">
                     <a
                       href="#"
-                      className="group -mx-2 flex gap-x-3 rounded-md p-2 text-sm font-semibold leading-6 text-gray-700 hover:bg-gray-50 hover:text-indigo-600"
+                      className="group -mx-2 flex gap-x-3 rounded-md p-2 text-sm font-semibold leading-6 text-gray-400 hover:bg-gray-50 hover:text-indigo-600"
                     >
-                      <Cog6ToothIcon
+                      <HiOutlineCog
                         aria-hidden="true"
                         className="h-6 w-6 shrink-0 text-gray-400 group-hover:text-indigo-600"
                       />
@@ -186,28 +208,29 @@ export default function DefaultLayout({ children }) {
       {/* Static sidebar for desktop */}
       <div className="hidden lg:fixed lg:inset-y-0 lg:z-50 lg:flex lg:w-72 lg:flex-col min-h-full">
         {/* Sidebar component, swap this element with another sidebar if you like */}
-        <div className="flex grow flex-col gap-y-5 overflow-y-auto border-r border-gray-200 bg-gray-900 px-6 pb-4">
-          <div className="flex h-16 shrink-0 items-center">
+        <div className="py-10 flex grow flex-col gap-y-5 overflow-y-auto border-r border-gray-200 bg-gray-900 px-6 pb-4">
+          <div className="flex h-16 flex-col gap-4 text-white shrink-0 items-center justify-center mb-4">
             <Image
               alt="Your Company"
               width={50}
               height={50}
               src="/images/logo/logo.png"
-              className="h-8 w-auto"
+              className="h-16 w-auto"
             />
+            <p>سامانه جامع فروشگاهی اتما</p>
           </div>
           <nav className="flex flex-1 flex-col">
             <ul role="list" className="flex flex-1 flex-col gap-y-7">
               <li>
                 <ul role="list" className="-mx-2 space-y-1">
-                  {navigation.map((item) => (
-                    <li key={item.name}>
+                  {navigation.map((item, index) => (
+                    <li key={index}>
                       <a
                         href={item.href}
                         className={classNames(
                           item.current
                             ? 'bg-gray-50 text-primary'
-                            : 'text-gray-700 hover:bg-gray-50 hover:text-primary',
+                            : 'text-gray-400 hover:text-white',
                           'group flex gap-x-3 rounded-md p-2 text-sm font-semibold leading-6'
                         )}
                       >
@@ -216,7 +239,7 @@ export default function DefaultLayout({ children }) {
                           className={classNames(
                             item.current
                               ? 'text-primary'
-                              : 'text-gray-400 group-hover:text-primary',
+                              : 'text-gray-400 group-hover:text-white',
                             'h-6 w-6 shrink-0'
                           )}
                         />
@@ -231,14 +254,14 @@ export default function DefaultLayout({ children }) {
                   پنل ها
                 </div>
                 <ul role="list" className="-mx-2 mt-2 space-y-1">
-                  {teams.map((team) => (
-                    <li key={team.name}>
+                  {teams.map((team, index) => (
+                    <li key={index}>
                       <a
                         href={team.href}
                         className={classNames(
                           team.current
                             ? 'bg-gray-50 text-primary'
-                            : 'text-gray-700 hover:bg-gray-50 hover:text-primary',
+                            : 'text-gray-400 hover:text-white',
                           'group flex gap-x-3 rounded-md p-2 text-sm font-semibold leading-6'
                         )}
                       >
@@ -246,7 +269,7 @@ export default function DefaultLayout({ children }) {
                           className={classNames(
                             team.current
                               ? 'border-indigo-600 text-primary'
-                              : 'border-gray-200 text-gray-400 group-hover:border-indigo-600 group-hover:text-primary',
+                              : 'border-gray-200 text-gray-400 group-hover:border-indigo-600 group-hover:text-white',
                             'flex h-6 w-6 shrink-0 items-center justify-center rounded-lg border bg-white text-[0.625rem] font-medium'
                           )}
                         >
@@ -261,11 +284,11 @@ export default function DefaultLayout({ children }) {
               <li className="mt-auto">
                 <a
                   href="#"
-                  className="group -mx-2 flex gap-x-3 rounded-md p-2 text-sm font-semibold leading-6 text-gray-700 hover:bg-gray-50 hover:text-primary"
+                  className="group -mx-2 flex gap-x-3 rounded-md p-2 text-sm font-semibold leading-6 text-gray-400 hover:text-white"
                 >
-                  <Cog6ToothIcon
+                  <HiOutlineCog
                     aria-hidden="true"
-                    className="h-6 w-6 shrink-0 text-gray-400 group-hover:text-primary"
+                    className="h-6 w-6 shrink-0 text-gray-400 group-hover:text-white"
                   />
                   تنظیمات
                 </a>
@@ -276,14 +299,14 @@ export default function DefaultLayout({ children }) {
       </div>
       <div className="lg:pr-72 h-full">
         <div className="sticky top-0 z-40 lg:mx-auto lg:px-8">
-          <div className="flex h-16 items-center gap-x-4 border-b border-gray-200 bg-white px-4 shadow-sm sm:gap-x-6 sm:px-6 lg:px-0 lg:shadow-none">
+          <div className="flex h-16 items-center gap-x-4 border-b border-gray-300 bg-white px-4 shadow-sm sm:gap-x-6 sm:px-6 lg:px-0 lg:shadow-none">
             <button
               type="button"
               onClick={() => setSidebarOpen(true)}
-              className="-m-2.5 p-2.5 text-gray-700 lg:hidden"
+              className="-m-2.5 p-2.5 text-gray-400 lg:hidden"
             >
               <span className="sr-only">Open sidebar</span>
-              <Bars3Icon aria-hidden="true" className="h-6 w-6" />
+              <HiOutlineMenuAlt3 aria-hidden="true" className="h-6 w-6" />
             </button>
 
             {/* Separator */}
@@ -292,7 +315,7 @@ export default function DefaultLayout({ children }) {
               className="h-6 w-px bg-gray-200 lg:hidden"
             />
             <div className="flex flex-1 gap-x-4 self-stretch lg:gap-x-6">
-              <div className='w-4/12 ml-auto flex align-middle'>
+              <div className="w-3/12 ml-auto flex align-middle">
                 <form
                   action="#"
                   method="GET"
@@ -301,9 +324,9 @@ export default function DefaultLayout({ children }) {
                   <label htmlFor="search-field" className="sr-only">
                     جستجو
                   </label>
-                  <MagnifyingGlassIcon
+                  <HiMagnifyingGlass
                     aria-hidden="true"
-                    className="pointer-events-none absolute inset-y-0 left-0 h-full w-5 text-gray-400"
+                    className="pointer-events-none absolute inset-y-0 left-0 h-full w-5 text-gray-500"
                   />
                   <input
                     id="search-field"
@@ -317,10 +340,10 @@ export default function DefaultLayout({ children }) {
               <div className="flex items-center gap-x-4 lg:gap-x-6">
                 <button
                   type="button"
-                  className="-m-2.5 p-2.5 text-gray-400 hover:text-gray-500"
+                  className="-m-2.5 p-2.5 text-gray-400 hover:text-gray-600"
                 >
                   <span className="sr-only">View notifications</span>
-                  <BellIcon aria-hidden="true" className="h-6 w-6" />
+                  <HiOutlineBell aria-hidden="true" className="h-6 w-6" />
                 </button>
 
                 {/* Separator */}
@@ -331,37 +354,37 @@ export default function DefaultLayout({ children }) {
 
                 {/* Profile dropdown */}
                 <Menu as="div" className="relative">
-                  <MenuButton className="-m-1.5 flex items-center p-1.5">
+                  <MenuButton className="-m-1.5 flex items-center gap-2 p-1.5">
                     <span className="sr-only">Open user menu</span>
-                    {/* <Image
+                    <Image
                       alt=""
                       width={50}
                       height={50}
-                      src=""
+                      src="/images/user/user.png"
                       className="h-8 w-8 rounded-full bg-gray-50"
-                    /> */}
-                    <span className="hidden lg:flex lg:items-center">
+                    />
+                    <span className="hidden lg:flex lg:items-center gap-2">
                       <span
                         aria-hidden="true"
-                        className="ml-4 text-sm font-semibold leading-6 text-gray-900"
+                        className="text-sm font-semibold leading-6 text-gray-900"
                       >
                         علیرضا باباِیی
                       </span>
-                      <ChevronDownIcon
+                      <HiChevronDown
                         aria-hidden="true"
-                        className="ml-2 h-5 w-5 text-white"
+                        className=" h-5 w-5 text-gray-900"
                       />
                     </span>
                   </MenuButton>
                   <MenuItems
                     transition
-                    className="absolute right-0 z-10 mt-2.5 w-32 origin-top-right rounded-md bg-white py-2 shadow-lg ring-1 ring-gray-900/5 transition focus:outline-none data-[closed]:scale-95 data-[closed]:transform data-[closed]:opacity-0 data-[enter]:duration-100 data-[leave]:duration-75 data-[enter]:ease-out data-[leave]:ease-in"
+                    className="absolute left-2 z-10 mt-2.5 w-32 origin-top-right rounded-md bg-white py-2 shadow-lg ring-1 ring-gray-900/5 transition focus:outline-none data-[closed]:scale-95 data-[closed]:transform data-[closed]:opacity-0 data-[enter]:duration-100 data-[leave]:duration-75 data-[enter]:ease-out data-[leave]:ease-in"
                   >
-                    {userNavigation.map((item) => (
-                      <MenuItem key={item.name}>
+                    {userNavigation.map((item, index) => (
+                      <MenuItem key={index}>
                         <a
                           href={item.href}
-                          className="block px-3 py-1 text-sm leading-6 text-white data-[focus]:bg-gray-50"
+                          className="block px-3 py-1 text-sm leading-6 text-gray-500 data-[focus]:bg-gray-50"
                         >
                           {item.name}
                         </a>

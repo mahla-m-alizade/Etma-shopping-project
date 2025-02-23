@@ -1,13 +1,7 @@
-
-import { MinusIcon } from "@heroicons/react/20/solid";
-
-
-
+import { HiMinus } from 'react-icons/hi';
 
 const CloseIcon = () => {
-  return (
-    <MinusIcon className="h-5 w-5" aria-hidden="true" />
-  );
+  return <HiMinus className="h-5 w-5" aria-hidden="true" />;
 };
 
 export default CloseIcon;

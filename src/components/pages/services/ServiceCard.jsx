@@ -4,7 +4,7 @@ import Image from 'next/image';
 import { useRouter } from 'next/navigation';
 
 const ServiceCard = ({ title, backGround, imgSrc, id }) => {
-  const { changeValue: changeBusinessId } = usePersistentState('businessId');
+  const { updateValue: changeBusinessId } = usePersistentState('businessId');
   const router = useRouter();
 
   const handleSelectedBusiness = () => {
@@ -22,35 +22,37 @@ const ServiceCard = ({ title, backGround, imgSrc, id }) => {
     <div
       className={`relative group gap-x-3 w-32 h-32 content-center md:h-36 md:w-36 flex flex-col rounded-xl bg-clip-border shadow-card ${backGround}  duration-300 group-hover:opacity-[0.9]md:py-2 cursor-pointer hover:scale-125 shadow-md`}
     >
-      <div
-        className="h-full flex flex-col justify-center"
-        onClick={handleSelectedBusiness}
-      >
-        <div className="md:relative md:h-16">
-          <div
-            className={`flex justify-center align-center h-14 md:h-14 w-full text-white rounded-xl justify-items-center align-middle`}
-          >
-            <Image
-              src={imgSrc}
-              alt={title}
-              width={50}
-              height={50}
-              className="rounded-lg object-contain"
-              style={{
-                height: 'auto',
-                width: 'auto',
-                maxWidth: '100%',
-                maxHeight: '100%'
-              }}
-            />
+      {
+        <div
+          className="h-full flex flex-col justify-center"
+          onClick={handleSelectedBusiness}
+        >
+          <div className="md:relative md:h-16">
+            <div
+              className={`flex justify-center align-center h-14 md:h-14 w-full text-white rounded-xl justify-items-center align-middle`}
+            >
+              <Image
+                src={imgSrc}
+                alt={title}
+                width={50}
+                height={50}
+                className="rounded-lg object-contain"
+                style={{
+                  height: 'auto',
+                  width: 'auto',
+                  maxWidth: '100%',
+                  maxHeight: '100%'
+                }}
+              />
+            </div>
+          </div>
+          <div className="w-full mt-2 md:mb-2">
+            <p className="inline-block text-center w-full text-sm md:text-lg text-white font-normal">
+              {title}
+            </p>
           </div>
         </div>
-        <div className="w-full mt-2 md:mb-2">
-          <p className="inline-block text-center w-full text-sm md:text-lg text-white font-normal">
-            {title}
-          </p>
-        </div>
-      </div>
+      }
     </div>
   );
 };

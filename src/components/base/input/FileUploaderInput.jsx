@@ -1,16 +1,14 @@
 import { useState } from 'react';
-import { CloudUploadIcon } from "@heroicons/react/20/solid";
-
-
-
-
+import { HiCloudUpload } from 'react-icons/hi';
 
 const FileUploaderInput = ({
-  title,
+  label,
   acceptedFormats = 'image/svg+xml, image/png, image/jpeg, image/gif',
   maxSize = 800 * 400, // 800x400 pixels
   onFileSelect,
-  required
+  error = '',
+  required = false,
+  disabled = false
 }) => {
   const [fileError, setFileError] = useState(null);
   const [selectedFile, setSelectedFile] = useState(null);
@@ -32,22 +30,23 @@ const FileUploaderInput = ({
 
   return (
     <div>
-      <div className="text-right">
+      <div className="flex flex-row justify-between">
         <label
-          htmlFor="file"
-          className="text-sm font-semibold text-gray-900 w-full flex flex-row gap-1"
+          htmlFor="business"
+          className="text-base font-semibold text-gray-900 flex flex-row gap-1"
         >
-          <span>{title}</span>
-          <span className="text-primary">{required && '*'}</span>
+          <span>{label}</span>
+          {required && <span className="text-red-500 text-xs">*</span>}
         </label>
+        <p className="text-red-500 text-xs font-semibold">{error}</p>
       </div>
       <div className="flex items-center justify-center w-full mt-2">
         <label
           htmlFor="dropzone-file"
-          className="flex flex-col items-center justify-center w-full h-64 border-2 border-gray-300 border-dashed rounded-lg cursor-pointer bg-gray-50 :bg-gray-100 :hover:border-gray-500 dark:hover:bg-gray-600"
+          className="flex flex-col items-center justify-center w-full h-44 border-2 border-gray-300 border-dashed rounded-lg cursor-pointer bg-gray-50"
         >
           <div className="flex flex-col items-center justify-center pt-5 pb-6">
-            <CloudUploadIcon className="w-8 h-8 mb-4 text-gray-500" />
+            <HiCloudUpload size={64} className="mb-4 text-gray-500" />
             <p className="mb-2 text-sm text-gray-500 ">
               <span className="font-semibold">برای آپلود کلیک کنید</span> یا
               فایل را بکشید و رها کنید.

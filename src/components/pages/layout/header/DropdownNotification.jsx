@@ -1,7 +1,6 @@
 import Link from 'next/link';
 import { useState } from 'react';
-import { FaBell } from "react-icons/fa";
-
+import { FaBell } from 'react-icons/fa';
 
 const DropdownNotification = () => {
   const ClickOutside = dynamic(() => import('./ClickOutside'), { ssr: false });
@@ -21,13 +20,13 @@ const DropdownNotification = () => {
           className="relative flex h-8.5 w-8.5 items-center justify-center rounded-full border-[0.5px] border-stroke bg-gray hover:text-primary dark:border-strokedark dark:bg-meta-4 dark:text-white"
         >
           <span
-            className={`absolute -top-0.5 right-0 z-1 h-2 w-2 rounded-full bg-meta-1 ${notifying === false ? 'hidden' : 'inline'
-              }`}
+            className={`absolute -top-0.5 right-0 z-1 h-2 w-2 rounded-full bg-meta-1 ${
+              notifying === false ? 'hidden' : 'inline'
+            }`}
           >
             <span className="absolute -z-1 inline-flex h-full w-full animate-ping rounded-full bg-meta-1 opacity-75"></span>
           </span>
           <FaBell className="w-8 h-8 text-gray-500" />
-
         </Link>
         {dropdownOpen && (
           <div

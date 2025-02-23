@@ -1,34 +1,45 @@
+import { getFilters } from '@/api/apis';
+import useFetch from '@/hooks/useFetch';
+import { useState } from 'react';
 import Select from '../select/Select';
 
-const FromCreator = ({ parameters, info, handleInfo }) => {
+const FromCreator = ({
+  productId,
+  value,
+  onChange,
+  isEffectiveInPrice = false
+}) => {
+  const [id, selectedId] = useState();
+  const { data: filters } = useFetch(getFilters, {
+    productId
+  });
   return (
     <div className="flex-1 flex flex-col gap-y-4 w-full">
-      {parameters?.map((parameter) => {
-        return (
-          <div
-            className="flex flex-row gap-4 justify-center w-full"
-            key={parameter.id}
-          >
-            <div className="w-full">
-              <Select
-                title={parameter.title}
-                items={parameter.items}
-                required={!!parameter.isNecessary}
-                value={parameter.items?.[0]?.ID || ''} // Set default value to the first item's ID, or an empty string if no items
-                onClick={(e) =>
-                  handleInfo({
-                    ...parameter,
-                    items: parameter.items.map((item) => item.ID),
-                    value: e.target.value
-                  })
-                }
-              />
+      {filters
+        ?.filter(
+          ({ effectiveInPrice }) => effectiveInPrice === isEffectiveInPrice
+        )
+        ?.map(({ id, title, items, isNecessary }, index) => {
+          return (
+            <div className="flex flex-row gap-4 justify-center w-full" key={id}>
+              <div className="w-full">
+                <Select
+                  title={title}
+                  items={items}
+                  required={!!isNecessary}
+                  value={items?.[0]?.ID || ''}
+                  onClick={(e) =>
+                    onChange({
+                      values: items,
+                      value: +e.target.value
+                    })
+                  }
+                />
+              </div>
             </div>
-          </div>
-        );
-      })}
+          );
+        })}
     </div>
   );
 };
-
 export default FromCreator;

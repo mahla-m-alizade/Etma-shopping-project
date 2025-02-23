@@ -1,41 +1,36 @@
-import FilterContainerProductList from '@/components/pages/product-list/FilterContainerProductList';
 import { memo } from 'react';
 import ColorFilterProducts from './ColorFilterProducts';
-import GeoFilter from './GeoFilter';
 import MultiSelectFilter from './MultiSelectFilter';
-import PriceFilter from './PriceFilter';
-import SortFilterProduct from './SortFilter';
-import ToggleFilter from './ToggleFilter';
 
 const FilterProductSection = memo(
-  ({ productListParam, handleProductListParam, filters }) => {
+  ({ productsFilter, handleProductsFilter, filters }) => {
     return (
-      <form className="hidden md:block border rounded-lg border-gray-300 py-8 px-4">
-        <SortFilterProduct
+      <form className="hidden lg:block border rounded-lg border-gray-300 py-8 px-4">
+        {/* <SortFilterProduct
           mainTitle="مرتب سازی"
-          productListParam={productListParam}
-          handleProductListParam={handleProductListParam}
+          productsFilter={productsFilter}
+          handleProductsFilter={handleProductsFilter}
         />
         <FilterContainerProductList
           mainTitle="موقعیت"
-          productListParam={productListParam}
-          handleProductListParam={handleProductListParam}
+          productsFilter={productsFilter}
+          handleProductsFilter={handleProductsFilter}
         >
           <GeoFilter />
         </FilterContainerProductList>
         <PriceFilter
           mainTitle="قیمت"
-          productListParam={productListParam}
-          handleProductListParam={handleProductListParam}
+          productsFilter={productsFilter}
+          handleProductsFilter={handleProductsFilter}
         />
         <ToggleFilter
           title="فقط محصولات موجود"
-          value={productListParam.isExist}
+          value={productsFilter.isExist}
           handleCheck={() =>
-            handleProductListParam('isExist', !productListParam.isExist)
+            handleProductsFilter('isExist', !productsFilter.isExist)
           }
           hasBorder
-        />
+        /> */}
         {filters?.map(
           ({ ID, title, setDetail, selectableValues, typeInput }) => {
             const items = setDetail?.filter((detail) =>
@@ -48,8 +43,8 @@ const FilterProductSection = memo(
                   <MultiSelectFilter
                     key={ID}
                     mainTitle={title}
-                    productListParam={productListParam}
-                    handleProductListParam={handleProductListParam}
+                    productsFilter={productsFilter}
+                    handleProductsFilter={handleProductsFilter}
                     items={items}
                   />
                 )}
@@ -57,8 +52,8 @@ const FilterProductSection = memo(
                   <ColorFilterProducts
                     key={ID}
                     mainTitle={title}
-                    productListParam={productListParam}
-                    handleProductListParam={handleProductListParam}
+                    productsFilter={productsFilter}
+                    handleProductsFilter={handleProductsFilter}
                     items={items}
                   />
                 )}

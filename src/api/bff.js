@@ -1,5 +1,4 @@
 export const getBusinessBff = async (data) => {
-  // { ID, Datetime, Name, IconLink, Type, Link, IsDeleted }
   return data?.map(({ Name, IconLink, Link, Type, Datetime, ID }) => {
     return {
       backGround: 'bg-primary',
@@ -15,7 +14,8 @@ export const getBusinessBff = async (data) => {
 };
 
 export const getCategoriesBff = async (data) => {
-  return data?.map(
+
+  const categoryData = data?.map(
     ({
       ID,
       BusinessID,
@@ -27,21 +27,19 @@ export const getCategoriesBff = async (data) => {
       ParentID,
       ProfileFormID,
       Step
-    }) => {
-      return {
-        id: ID,
-        businessId: BusinessID,
-        dateTime: Datetime,
-        iconLink: IconLink,
-        isDeleted: IsDeleted,
-        title: Name,
-        orderBy: OrderBy,
-        parentId: ParentID,
-        profileFormId: ProfileFormID,
-        step: Step
-      };
-    }
+    }) => ({
+      id: ID,
+      businessId: BusinessID,
+      iconLink: IconLink,
+      title: Name,
+      orderBy: OrderBy,
+      parentId: ParentID,
+      profileFormId: ProfileFormID,
+      step: Step
+    })
   );
+
+  return categoryData;
 };
 
 export const getGroupsBff = async (data) => {
@@ -53,26 +51,28 @@ export const getGroupsBff = async (data) => {
 };
 
 export const getFiltersBff = async (data) => {
-  return data?.map(({ ID, Title, SetDetail, SelectableValues, TypeInput }) => {
-    return {
-      id: ID,
-      title: Title || 'عنوان پیدا نشد',
-      selectableValues: JSON.parse(SelectableValues) || [],
-      setDetail: JSON.parse(SetDetail) || [],
-      typeInput: TypeInput
-    };
-  });
+  const filterData = data.map(({ ID, Title, SetDetail, SelectableValues, TypeInput, EffectiveInPrice }) => ({
+    id: ID,
+    title: Title || 'عنوان پیدا نشد',
+    effectiveInPrice: EffectiveInPrice || false,
+    selectableValues: JSON.parse(SelectableValues),
+    items: JSON.parse(SetDetail)?.map(({ Name, ID }) => ({ title: Name, id: ID })),
+    typeInput: TypeInput || 'default'
+  }));
+
+  return filterData;
 };
+
 
 export const handleFormBff = async (data) => {
   return data;
 };
 
-export const handleLoginBff = async (data) => {
+export const getTokenBff = async (data) => {
   return data;
 };
-export const getProductsBff = async (data) =>
-  data?.map(
+export const getProductsBff = async (data) => {
+  return data?.map(
     ({
       ID,
       Datetime,
@@ -115,19 +115,20 @@ export const getProductsBff = async (data) =>
       statusSeller: StatusSeller
     })
   );
-
+};
 
 export const getProductBff = async (data) => {
-  return data?.map(
+  const parsedData = data?.map(
     ({ ProductMaster, ProductParametr, SallerDetail, GroupDetail }) => {
       return {
-        productMaster: JSON.parse(ProductMaster)[0],
-        productParameter: JSON.parse(ProductParametr) || [],
-        sellerDetail: JSON.parse(SallerDetail),
-        groupDetail: JSON.parse(GroupDetail)
+        productMaster: ProductMaster ? JSON.parse(ProductMaster)[0] : null,
+        productParameter: ProductParametr ? JSON.parse(ProductParametr) || [] : null,
+        sellerDetail: SallerDetail ? JSON.parse(SallerDetail) : null,
+        groupDetail: GroupDetail ? JSON.parse(GroupDetail) : null
       };
     }
   )[0];
+  return parsedData;
 };
 
 export const handleProductBff = async (data) => {
@@ -151,6 +152,11 @@ export const handleProductSendingMethodBff = async (data) => {
 };
 
 export const getSupplyRangeBff = (data) => {
+  const cleanArrayName = (value) => {
+    if (typeof value !== 'string' || !value.startsWith('[')) return value;
+    return value.replace(/^\[|\]$/g, '').replace(/"/g, '').split(',').join(', ');
+  };
+
   return data?.map(
     ({
       ID,
@@ -166,32 +172,21 @@ export const getSupplyRangeBff = (data) => {
       PlaceArray,
       PlaceArrayName,
       AccountToken
-    }) => {
-      return {
-        id: ID,
-        dateTime: Datetime,
-        name: Name,
-        isDeleted: IsDeleted,
-        countryArray: CountryArray,
-        countryArrayName: CountryArrayName.startsWith('[')
-          ? CountryArrayName.replace(/^\[|\]$/g, '').replace(/"/g, '').split(',').join(', ')
-          : CountryArrayName,
-        provinceArray: ProvinceArray,
-        provinceArrayName: ProvinceArrayName.startsWith('[')
-          ? ProvinceArrayName.replace(/^\[|\]$/g, '').replace(/"/g, '').split(',').join(', ')
-          : ProvinceArrayName,
-        cityArray: CityArray,
-        cityArrayName: CityArrayName.startsWith('[')
-          ? CityArrayName.replace(/^\[|\]$/g, '').replace(/"/g, '').split(',').join(', ')
-          : CityArrayName,
-        placeArray: PlaceArray,
-        placeArrayName: PlaceArrayName.startsWith('[')
-          ? PlaceArrayName.replace(/^\[|\]$/g, '').replace(/"/g, '').split(',').join(', ')
-          : PlaceArrayName,
-        accountToken: AccountToken
-      };
-    }
-
+    }) => ({
+      id: ID,
+      dateTime: Datetime,
+      name: Name,
+      isDeleted: IsDeleted,
+      countryArray: CountryArray,
+      countryArrayName: cleanArrayName(CountryArrayName),
+      provinceArray: ProvinceArray,
+      provinceArrayName: cleanArrayName(ProvinceArrayName),
+      cityArray: CityArray,
+      cityArrayName: cleanArrayName(CityArrayName),
+      placeArray: PlaceArray,
+      placeArrayName: cleanArrayName(PlaceArrayName),
+      accountToken: AccountToken
+    })
   );
 };
 
@@ -205,11 +200,7 @@ export const getGeoBff = async (data) => {
     ({ ID, Datetime, IsDeleted, CountryID, Name, Tel_prefix }) => {
       return {
         id: ID,
-        dateTime: Datetime,
-        isDeleted: IsDeleted,
-        name: Name,
-        countryID: CountryID,
-        telPrefix: Tel_prefix
+        name: Name
       };
     }
   );
@@ -256,7 +247,6 @@ export const getAddressBff = async (data) => {
     }
   );
 };
-
 
 export const handleAddressBff = async (data) => {
   return data;

@@ -1,29 +1,30 @@
-import { Input } from '@material-tailwind/react';
-
 const TextInput = ({
   label,
+  type,
   required,
   error,
   value,
-  onChange,
-  className
+  onChange = () => {},
+  className,
+  disabled
 }) => {
   return (
-    <div className={`text-right ${className}`}>
+    <div className={`text-right ${className} flex flex-col gap-y-2`}>
       <div className="flex flex-row justify-between">
         <label
           htmlFor="business"
-          className="text-sm font-semibold text-gray-900 flex flex-row gap-1"
+          className="text-base font-semibold flex flex-row gap-1"
         >
           <span>{label}</span>
-          <span className="text-primary">{required && '*'}</span>
+          {required && <span className="text-red-500 text-xs">*</span>}
         </label>
-        <p className="text-primary text-xs">{error}</p>
+        <p className="text-red-500 text-xs font-semibold">{error}</p>
       </div>
-      <Input
-        className="my-2 text-black"
+      <input
+        className={`bg-gray-50 text-gray-900 w-full rounded-md border-2 border-gray-200 active:border-gray-300 hover:border-gray-300 ${disabled ? 'bg-gray-500' : ''}`}
         value={!isNaN(value) ? value?.toLocaleString('en-US') : value}
-        onChange={(e) => handleChangeValue(e.target.value)}
+        onChange={(e) => onChange(e.target.value)}
+        type={type}
       />
     </div>
   );

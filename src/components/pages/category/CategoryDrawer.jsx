@@ -1,34 +1,27 @@
 'use client';
-import { getCategories } from '@/api/endpoint';
+import { getCategories } from '@/api/apis';
 import Drawer from '@/components/base/drawer/Drawer';
-import useFetchOnce from '@/hooks/useFetch';
+import useFetch from '@/hooks/useFetch';
 import { usePersistentState } from '@/hooks/usePersistentState';
 import { categorySlice } from '@/utils/utils';
 import Link from 'next/link';
 import { useState } from 'react';
 import { HiOutlineChevronLeft, HiOutlineChevronRight } from 'react-icons/hi';
 
-const CategoryDrawer = () => {
+const CategoryDrawer = ({ open, handleClose }) => {
   const [parentIds, setParentIds] = useState([]);
   const [clickedTitle, setClickedTitle] = useState('');
   const [activeId, setActiveId] = useState(0);
   const { value: businessId } = usePersistentState('businessId');
-  const { data: categoryList } = useFetchOnce(getCategories, { businessId });
+  const { data: categoryList } = useFetch(getCategories, { businessId });
   const filteredCategoryList = categorySlice(
     categoryList,
     parentIds.length + 1,
     activeId
   );
 
-  // useEffect(() => {
-  //   const filterCategories = async () => {
-  //     setFilteredCategoryList();
-  //   };
-  //   filterCategories();
-  // }, [parentIds, activeId, categoryList]);
-
   return (
-    <Drawer >
+    <Drawer open={open} handleClose={handleClose}>
       <ul className="text-center flex flex-col gap-1 -z-10">
         {parentIds.length > 0 && (
           <Link

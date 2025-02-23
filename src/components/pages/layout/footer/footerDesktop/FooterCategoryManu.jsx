@@ -1,14 +1,14 @@
 'use client';
-import { getCategories } from '@/api/endpoint';
+import { getCategories } from '@/api/apis';
 import { LuCircle } from 'react-icons/lu';
 
-import useFetchOnce from '@/hooks/useFetch';
-import Link from 'next/link';
+import useFetch from '@/hooks/useFetch';
 import { usePersistentState } from '@/hooks/usePersistentState';
+import Link from 'next/link';
 
 const FooterCategoryManu = () => {
   const { value: businessId } = usePersistentState('businessId');
-  const { data: categoryList } = useFetchOnce(getCategories, { businessId });
+  const { data: categoryList } = useFetch(getCategories, { businessId });
 
   return (
     <div className="w-5/12">

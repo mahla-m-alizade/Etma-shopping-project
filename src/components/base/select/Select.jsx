@@ -1,8 +1,4 @@
-import { FiChevronDown } from "react-icons/fi";
-
-
-
-
+import { FiChevronDown } from 'react-icons/fi';
 
 const Select = ({ title, items, value, onClick, required, error }) => {
   return (
@@ -13,26 +9,25 @@ const Select = ({ title, items, value, onClick, required, error }) => {
           className="text-sm font-semibold text-gray-900 flex flex-row gap-1"
         >
           <span>{title}</span>
-          <span className="text-primary">{required && '*'}</span>
+          {required && <span className="text-red-500 text-xs">*</span>}
         </label>
         <p className="text-primary text-xs">{error}</p>
       </div>
       <div className={`relative w-full mt-2`}>
         <select
-          className={`rounded border appearance-none border-gray-200 py-2 focus:outline-none focus:border-primary pl-2 pr-8 font-medium text-sm text-gray-600 w-full`}
+          className={`rounded border-2 appearance-none bg-gray-50 text-gray-900 border-gray-200 py-2 focus:outline-none pl-2 pr-8 font-medium text-sm w-full active:border-gray-300 hover:border-gray-300`}
           onChange={onClick}
           value={value}
-          defaultValue={items[0].ID}
+          defaultValue={items?.[0].id}
         >
-          {items?.map(({ title, ID }) => (
-            <option className="py-1" value={ID} key={ID}>
+          {items?.map(({ title, id }) => (
+            <option className="py-1" value={id} key={id}>
               {title}
             </option>
           ))}
         </select>
         <span className="absolute right-0 top-0 h-full w-10 text-center text-gray-600 pointer-events-none flex items-center justify-center">
           <FiChevronDown className="w-4 h-4" />
-
         </span>
       </div>
     </div>

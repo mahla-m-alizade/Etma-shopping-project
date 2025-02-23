@@ -3,7 +3,7 @@ import Image from 'next/image';
 const SearchResultItem = () => {
   return (
     <div className="flex w-full align-center justify-start gap-4">
-      <div className="aspect-h-1 aspect-w-1 w-12 h-10 md:aspect-1 md:h-14 gap-2">
+      <div className="aspect-h-1 aspect-w-1 w-12 h-10 md:aspect-1 md:h-14 gap-2 ">
         <Image
           src="/images/product-image.jpg"
           alt="Front of men&#039;s Basic Tee in black."
@@ -12,7 +12,7 @@ const SearchResultItem = () => {
           className="h-full w-full object-cover object-center md:h-full md:w-full"
         />
       </div>
-      <p className="max-h-4 mt-2 md:mt-4 text-gray-800">تیشرت </p>
+      <p className=" max-h-4 mt-2 md:mt-4 text-gray-800">تیشرت </p>
     </div>
   );
 };

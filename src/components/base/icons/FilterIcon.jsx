@@ -1,11 +1,7 @@
-import { FunnelIcon } from "@heroicons/react/20/solid";
-
-
+import { FaFilter } from 'react-icons/fa';
 
 const OpenIcon = () => {
-  return (
-    <FunnelIcon className="h-5 w-5" aria-hidden="true" />
-  );
+  return <FaFilter className="h-5 w-5" aria-hidden="true" />;
 };
 
 export default OpenIcon;

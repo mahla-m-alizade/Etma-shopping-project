@@ -1,11 +1,20 @@
 import 'swiper/css';
 import 'swiper/css/pagination';
 import '../../public/styles/globals.css';
+import { iranSansX } from './fonts';
+import { AuthProvider } from '@/context/authContext';
+import { NotificationProvider } from '@/context/notificationContext';
 
 export default function RootLayout({ children }) {
   return (
-    <html className="h-full bg-white">
-      <body className="h-full bg-white">{children}</body>
+    <html lang="fa" className="h-full bg-white">
+      <body
+        className={` ${iranSansX.variable} h-full bg-white overflow-y-scroll`}
+      >
+        <AuthProvider>
+          <NotificationProvider>{children}</NotificationProvider>
+        </AuthProvider>
+      </body>
     </html>
   );
 }

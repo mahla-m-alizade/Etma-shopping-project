@@ -3,8 +3,8 @@ import ColorFilter from './ColorFilter';
 
 const ColorFilterProducts = ({
   title = 'رنگ',
-  productListParam,
-  handleProductListParam,
+  productsFilter,
+  handleProductsFilter,
   items
 }) => {
   return (
@@ -24,12 +24,12 @@ const ColorFilterProducts = ({
           title=""
           items={items}
           handleItems={({ id }) => {
-            handleProductListParam(
+            handleProductsFilter(
               'selectedItems',
-              toggleItem(productListParam.selectedItems, id)
+              toggleItem(productsFilter.selectedItems, id)
             );
           }}
-          selectedItems={productListParam.selectedItems}
+          selectedItems={productsFilter.selectedItems}
         />
       </div>
     </div>

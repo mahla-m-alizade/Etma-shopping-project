@@ -1,6 +1,6 @@
 'use client';
 import LoginModal from '@/components/pages/auth/LoginModal';
-import useAuth from '@/hooks/useAuth';
+import { useAuth } from '@/context/authContext';
 import { Button, Menu, MenuHandler, MenuList } from '@material-tailwind/react';
 import Link from 'next/link';
 import { useState } from 'react';
@@ -16,11 +16,11 @@ const handleSignOut = () => {
 const AuthButton = () => {
   const [openMenu, setOpenMenu] = useState(false);
   const [open, setOpen] = useState(false);
-  const isAuthenticated = useAuth();
+  const { isLoggedIn } = useAuth();
 
   return (
     <div className="w-full h-full flex max-sm:hidden gap-4">
-      {isAuthenticated ? (
+      {isLoggedIn ? (
         <div className="flex flex-row cursor-pointer truncate rounded h-auto">
           <Menu open={openMenu} handler={setOpenMenu} placement="bottom">
             <MenuHandler>

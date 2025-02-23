@@ -14,10 +14,12 @@ const NavbarManu = () => {
   }, []);
 
   return (
-    <div className="flex justify-start font-medium gap-4 text-white max-sm:hidden">
-      <NavbarManuItem href="/category/product" title="فروشگاه" active />
-      <MegaManu />
-      <NavbarManuItem href="/category" title="گروه" active={false} />
+    <div className=" hidden sm:block w-full">
+      <div className="flex  font-medium gap-2 lg:gap-4 mx-auto text-white justify-center">
+        <NavbarManuItem href="/category/product" title="فروشگاه" active />
+        <MegaManu />
+        <NavbarManuItem href="/category" title="گروه" active={false} />
+      </div>
     </div>
   );
 };

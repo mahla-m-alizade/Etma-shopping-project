@@ -7,37 +7,34 @@ import {
   HiOutlineViewGrid,
   HiOutlineViewList
 } from 'react-icons/hi';
+import LoginDrawer from '../../auth/LoginDrawer';
 import CategoryDrawer from '../../category/CategoryDrawer';
 import FooterManuItem from './footerMobile/FooterManuItem';
-import LoginModal from '../../auth/LoginModal';
 
 const FooterMobile = () => {
   const router = useRouter();
-  const [open, setOpen] = useState('');
+  const [loginOpen, setLoginOpen] = useState(false);
+  const [categoryOpen, setCategoryOpen] = useState(false);
   const menuItems = [
     {
       id: 1,
       title: 'فروشگاه',
-      icon: <HiOutlineHome size={24} />,
-      link: '/dashboard'
+      icon: <HiOutlineHome size={24} />
     },
     {
       id: 2,
       title: 'گروه',
-      icon: <HiOutlineViewGrid size={24} />,
-      link: '/category'
+      icon: <HiOutlineViewGrid size={24} />
     },
     {
       id: 3,
       title: 'دسته بندی',
-      icon: <HiOutlineViewList size={24} />,
-      link: 'category'
+      icon: <HiOutlineViewList size={24} />
     },
     {
       id: 4,
       title: 'ورود',
-      icon: <HiOutlineLogin size={24} />,
-      link: 'login'
+      icon: <HiOutlineLogin size={24} />
     }
   ];
 
@@ -59,8 +56,19 @@ const FooterMobile = () => {
     };
   }, []);
 
+  // useEffect(() => {
+  //   if (open !== '') {
+  //     document.body.classList.add('overflow-hidden');
+  //   } else {
+  //     document.body.classList.remove('overflow-hidden');
+  //   }
+  //   return () => {
+  //     document.body.classList.remove('overflow-hidden');
+  //   };
+  // }, [open]);
+
   useEffect(() => {
-    if (open !== '') {
+    if (loginOpen !== '') {
       document.body.classList.add('overflow-hidden');
     } else {
       document.body.classList.remove('overflow-hidden');
@@ -68,11 +76,11 @@ const FooterMobile = () => {
     return () => {
       document.body.classList.remove('overflow-hidden');
     };
-  }, [open]);
+  }, [loginOpen]);
 
   return (
-    <div className="sm:hidden">
-      <div className="h-20 bg-gray-900 flex items-center justify-center gap-1 px-4 fixed right-0 left-0 bottom-0">
+    <div className="sm:hidden fixed z-50 w-screen">
+      <div className="h-14 bg-gray-900 flex items-center justify-center gap-1 px-2 fixed right-0 left-0 bottom-0">
         {menuItems.map((item) => (
           <FooterManuItem
             key={item.id}
@@ -80,21 +88,23 @@ const FooterMobile = () => {
             icon={item.icon}
             onClick={() => {
               if (item.id === 1) {
-                setOpen();
-              } else if (item.id === 2) {
-                setOpen(true);
-              } else {
                 router.push(item.link);
+              }
+              if (item.id === 2) {
+                router.push(item.link);
+              }
+              if (item.id === 3) {
+                setCategoryOpen(true);
+              }
+              if (item.id === 4) {
+                setLoginOpen(true);
               }
             }}
           />
         ))}
       </div>
-      <CategoryDrawer />
-      <LoginModal
-        open={open === 'login'}
-        setOpen={setOpen}
-      />
+      <CategoryDrawer open={categoryOpen} handleClose={() => setCategoryOpen(false)} />
+      <LoginDrawer open={loginOpen} handleClose={() => setLoginOpen(false)} />
     </div>
   );
 };

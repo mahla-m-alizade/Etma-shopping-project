@@ -1,27 +1,50 @@
-const Stepper = ({ stepperConfig, step: activeStep }) => {
+import React, { useImperativeHandle, useState } from 'react';
+import Steps from './Steps';
+
+const Stepper = ({ currentStep, setCurrentStep, ref }) => {
+  const [steps, setSteps] = useState([
+    { label: 'مشخصات', completed: true },
+    { label: 'ویژگی', completed: false },
+    { label: 'قیمت گذاری', completed: false },
+    { label: 'روش ارسال', completed: false }
+  ]);
+
+  const handleStep = (direction) => {
+    const newStep = currentStep + direction;
+    if (newStep >= 0 && newStep < steps.length) {
+      const updatedSteps = steps.map((step, index) => {
+        if (direction === 1 && index === currentStep) {
+          return { ...step, completed: true };
+        } else if (direction === -1 && index === newStep) {
+          return { ...step, completed: false };
+        }
+        return step;
+      });
+      setSteps(updatedSteps);
+      setCurrentStep(newStep);
+    }
+  };
+
+  useImperativeHandle(ref, () => ({
+    handleStep
+  }));
+
   return (
-    <div className="relative flex items-center justify-between w-full min-h-28">
-      {stepperConfig.map(({ title, step, icon }) => (
-        <div key={title}>
-          <div className="absolute left-0 top-2/4 h-0.5 w-full -translate-y-2/4 bg-primary"></div>
-          <div
-            className={`absolute left-0 top-2/4 h-0.5 w-full -translate-y-2/4 transition-all duration-500 ${step < activeStep + 1 ? 'bg-primary' : 'bg-gray-400'}`}
-          ></div>
-          <div
-            className={`relative z-10 grid w-10 h-10 font-bold text-white transition-all duration-300 rounded-full place-items-center  ${step < activeStep + 1 ? 'bg-primary' : 'bg-gray-400'}`}
-          >
-            {icon}
-            <div className="absolute -bottom-[2rem] w-max text-center">
-              <h6
-                className={`block text-base antialiased font-semibold leading-relaxed tracking-normal  ${step < activeStep + 1 ? 'text-primary' : 'text-gray-400'}`}
-              >
-                {title}
-              </h6>
-            </div>
-          </div>
-        </div>
+    <ol
+      className={`flex items-center w-full p-3 text-sm font-medium text-right justify-right mb-4 border-b border-gray-300 ${steps.length === currentStep}`}
+    >
+      {steps.map(({ label, completed }, index) => (
+        <Steps
+          key={index}
+          label={label}
+          completed={completed}
+          step={index + 1}
+          isFirstItem={steps.length - 1 === index}
+          currentStepIndex={currentStep}
+          className="cursor-pointer"
+        />
       ))}
-    </div>
+    </ol>
   );
 };
 

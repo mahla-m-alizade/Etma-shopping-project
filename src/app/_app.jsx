@@ -1,14 +1,7 @@
-import LogoLoading from '@/components/base/loading/LogoLoading';
-import { LoadingProvider } from '@/context/LoadingContext';
-// import '../styles/globals.css';
+import 'styles/globals.css';
 
 function MyApp({ Component, pageProps }) {
-  return (
-    <LoadingProvider>
-      <LogoLoading />
-      <Component {...pageProps} />
-    </LoadingProvider>
-  );
+  return <Component {...pageProps} />;
 }
 
 export default MyApp;

@@ -1,7 +1,8 @@
 export function categorySlice(data, step, parentId) {
-  return data?.filter(
+  const slicedCategory = data?.filter(
     (item) => item.step === step && item.parentId === parentId
   );
+  return slicedCategory;
 }
 
 export function toggleItem(arr, item) {
@@ -65,3 +66,55 @@ export const toggleValueByTypeInput = (value, currentValues, typeInput) => {
       return currentValues;
   }
 };
+
+export function amountFormatter(number) {
+  const numberString = number + '';
+  return numberString.replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+}
+
+export function textShortener(str, num) {
+  if (str.length > num) {
+    return str.slice(0, num) + '...';
+  }
+  return str;
+}
+
+export function textFilterArray(arr, num) {
+  if (arr) {
+    return arr?.filter((item) => item.SelectedValues?.split(/\s+/).length < num);
+  }
+  return arr;
+}
+
+export function amountParser(number) {
+  return number.toLocaleString('en-US');
+}
+
+
+export function toggleId(array, id) {
+  const index = array.indexOf(id);
+  if (index === -1) {
+    array.push(id);
+  } else {
+    array.splice(index, 1);
+  }
+
+  return array;
+}
+
+
+export function updateFinalArrayByIds(ids, id, finalArray) {
+  if (finalArray.includes(id)) {
+    return finalArray;
+  }
+  const existingIndex = finalArray.findIndex((item) => ids.includes(item.toString()));
+  if (existingIndex !== -1) {
+    finalArray.splice(existingIndex, 1, id);
+  } else {
+    finalArray.push(id);
+  }
+
+  return finalArray;
+
+}
+

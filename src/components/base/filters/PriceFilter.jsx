@@ -1,7 +1,7 @@
 const PriceFilter = ({
   mainTitle = 'قیمت',
-  productListParam: { minPrice, maxPrice },
-  handleProductListParam
+  productsFilter: { minPrice, maxPrice },
+  handleProductsFilter
 }) => {
   return (
     <div className="border-t border-gray-200 pb-4">
@@ -26,7 +26,7 @@ const PriceFilter = ({
               value={minPrice}
               placeholder={`از 0 تومان`}
               onChange={(e) => {
-                handleProductListParam('minPrice', e.target.value);
+                handleProductsFilter('minPrice', e.target.value);
               }}
             />
           </div>
@@ -40,9 +40,7 @@ const PriceFilter = ({
               className="bg-gray-50 border border-gray-300 text-gray-900 text-sm block w-full p-2.5"
               value={maxPrice}
               placeholder={`تا - تومان`}
-              onChange={(e) =>
-                handleProductListParam('maxPrice', e.target.value)
-              }
+              onChange={(e) => handleProductsFilter('maxPrice', e.target.value)}
             />
           </div>
         </div>

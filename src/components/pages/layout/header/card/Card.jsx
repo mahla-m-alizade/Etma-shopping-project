@@ -7,11 +7,17 @@ import CardContent from './CardContent';
 import CardCount from './CardCount';
 
 const Card = () => {
-  const [open, setOpen] = useState(false);
 
-  const openDrawer = () => setOpen(true);
-  const closeDrawer = () => setOpen(false);
+  const [open, setOpen] = useState(false);
   const [openMenu, setOpenMenu] = useState(false);
+
+  const openDrawer = () => {
+    setOpen(true);
+
+  }
+  const closeDrawer = () => {
+    setOpen(false)
+  }
 
   useEffect(() => {
     if (open) {
@@ -24,11 +30,12 @@ const Card = () => {
     };
   }, [open]);
 
+
   return (
-    <div className="w-full">
+    <div className='w-full z-50'>
       <div className="md:p-3">
         <div className="flex h-0 justify-center">
-          <div className="relative top-0">
+          <div className="relative top-0 ">
             <div className="flex flex-row cursor-pointer truncate p-2 pt-3 rounded">
               <div
                 className="flex items-center space-x-3 w-full pb-4 sm:hidden"
@@ -48,16 +55,16 @@ const Card = () => {
                 }}
               >
                 <MenuHandler>
-                  <div className="flex items-center space-x-3 w-full max-md:pb-5 max-sm:hidden">
+                  <div className="flex items-center space-x-3 w-full max-md:pb-5 max-sm:hidden ">
                     <div slot="icon" className="relative">
                       <CardCount />
                       <CardIcon />
                     </div>
                   </div>
                 </MenuHandler>
-                <MenuList className="min-h-60 min-w-[300px] shadow-xl !top-[97px]">
-                  <div className="w-full px-4 focus-visible:outline-none">
-                    <CardContent />
+                <MenuList className="h-auto  !z-[9999] min-w-[500px] shadow-2xl !top-[97px]  ">
+                  <div className="w-full z-50 px-1 focus-visible:outline-none">
+                    <CardContent openMenu={openMenu} setOpenMenu={setOpenMenu} />
                   </div>
                 </MenuList>
               </Menu>
@@ -66,17 +73,19 @@ const Card = () => {
         </div>
         <div className="h-14"></div>
       </div>
+      {/* -------------------------------------------------------------------------- */}
       <Drawer
         placement="bottom"
         open={open}
         onClose={closeDrawer}
-        className={` bg-white fixed mb-20 ${open && '!h-fit !max-h-fit p-10 max-[300px]:p-4 !z-[9999] rounded-t-xl'} sm:hidden z-0`}
+        className={`bg-white fixed  ${open ? '!max-h-[80vh] !h-[80vh] p-10 !z-[9999] rounded-t-xl bottom-0 !w-full' : 'hidden sm:block'}`}
         overlayProps={{
-          className: 'custom-height !z-[9999]'
+          className: ' !z-[9999] '
         }}
       >
-        <CardContent />
+        <CardContent openMenu={openMenu} setOpenMenu={setOpenMenu} open={open} setOpen={setOpen} />
       </Drawer>
+
     </div>
   );
 };

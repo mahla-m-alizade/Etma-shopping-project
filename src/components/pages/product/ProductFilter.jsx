@@ -1,16 +1,13 @@
 import { isEffectiveInPriceProductParameter } from '@/utils/utils';
-import React, { useEffect, useState } from 'react';
+import React from 'react';
 import ColorFilter from '../../base/filters/ColorFilter';
 import SelectFilter from '../../base/filters/SelectFilter';
 
-
-
-
-const ProductFilter = ({ product, productListParam, handleFilter }) => {
-  const selectedItems = productListParam.map(({ id }) => id);
+const ProductFilter = ({ product, productsFilter, handleFilter }) => {
+  const selectedItems = productsFilter.map(({ id }) => id);
 
   return (
-    <div className="flex items-center justify-start py-5 border-y-2 border-gray-100 gap-2 flex-col md:flex-row">
+    <div className="flex items-center justify-start py-5 border-y-2 border-gray-100 gap-5 flex-col md:flex-row">
       <span className="font-bold text-sm text-gray-700 dark:text-gray-300">
         فیلتر محصول:
       </span>
@@ -26,17 +23,17 @@ const ProductFilter = ({ product, productListParam, handleFilter }) => {
                 handleItems={({ title, id }) => {
                   const obj = { title, id };
                   handleFilter(() => {
-                    const index = productListParam.findIndex(
+                    const index = productsFilter.findIndex(
                       (item) => item.title === title
                     );
                     if (index !== -1) {
                       return [
-                        ...productListParam.slice(0, index),
-                        { ...productListParam[index], ...obj },
-                        ...productListParam.slice(index + 1)
+                        ...productsFilter.slice(0, index),
+                        { ...productsFilter[index], ...obj },
+                        ...productsFilter.slice(index + 1)
                       ];
                     } else {
-                      return [...productListParam, { ...obj, id }];
+                      return [...productsFilter, { ...obj, id }];
                     }
                   });
                 }}
@@ -52,25 +49,24 @@ const ProductFilter = ({ product, productListParam, handleFilter }) => {
                 handleItems={({ title, id }) => {
                   const obj = { title, id };
                   handleFilter(() => {
-                    const index = productListParam.findIndex(
+                    const index = productsFilter.findIndex(
                       (item) => item.title === title
                     );
                     if (index !== -1) {
                       return [
-                        ...productListParam.slice(0, index),
-                        { ...productListParam[index], ...obj },
-                        ...productListParam.slice(index + 1)
+                        ...productsFilter.slice(0, index),
+                        { ...productsFilter[index], ...obj },
+                        ...productsFilter.slice(index + 1)
                       ];
                     } else {
-                      return [...productListParam, { ...obj, id }];
+                      return [...productsFilter, { ...obj, id }];
                     }
                   });
                 }}
               />
             )}
           </React.Fragment>
-        ))
-      }
+        ))}
     </div>
   );
 };
