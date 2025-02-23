@@ -4,6 +4,8 @@ import React, { useState } from "react";
 import Image from "next/image";
 import { MdEdit, MdDelete } from "react-icons/md";
 import Pagination from "@/components/base/pagination/Pagination";
+import Link from 'next/link';
+
 
 
 export default function ProductTable({ tableBody, tableHeader }) {
@@ -15,6 +17,17 @@ export default function ProductTable({ tableBody, tableHeader }) {
   const startIndex = (pageIndex - 1) * itemsPerPage;
   const endIndex = startIndex + itemsPerPage;
   const currentItems = tableBody?.slice(startIndex, endIndex);
+
+
+  if (!tableBody || tableBody?.length === 0) {
+    return (
+      <div className="flex justify-center">
+        <div className="font-normal">
+          <h3> موردی جهت نمایش یافت نشد </h3>
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div className="sm:mx-6 lg:mx-2 py-4 flex flex-col h-full">
@@ -84,12 +97,12 @@ export default function ProductTable({ tableBody, tableHeader }) {
                   </td>
                   <td className="py-2 px-3 text-sm text-left">
                     <div className="flex justify-end gap-4">
-                      <a href="#" className="text-primary hover:text-indigo-900">
+                      <Link href="#" className="text-primary hover:text-indigo-900">
                         <MdEdit size={22} />
-                      </a>
-                      <a href="#" className="text-primary hover:text-indigo-900">
+                      </Link>
+                      <Link href="#" className="text-primary hover:text-indigo-900">
                         <MdDelete size={22} />
-                      </a>
+                      </Link>
                     </div>
                   </td>
                 </tr>

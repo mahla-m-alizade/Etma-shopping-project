@@ -26,7 +26,8 @@ import {
 } from 'react-icons/hi';
 import { BsBoxes } from "react-icons/bs";
 import { HiMagnifyingGlass } from 'react-icons/hi2';
-
+import Link from 'next/link';
+import { usePathname } from 'next/navigation'
 
 
 const navigation = [
@@ -34,35 +35,30 @@ const navigation = [
     name: 'پیشخوان',
     href: '/dashboard',
     icon: HiOutlineHome,
-    current: true
   },
   {
     name: 'محصولات',
     href: '/dashboard/products',
     icon: BsBoxes,
-    current: false
   },
   {
     name: 'آدرس ها',
     href: '/dashboard/address',
     icon: HiOutlineFolder,
-    current: false
   },
   {
     name: 'محدوه های عرضه',
     href: '/dashboard/supplyRange',
     icon: HiOutlineCalendar,
-    current: false
   },
   {
     name: 'اطلاعات کاربری',
     href: '/dashboard/profile',
     icon: HiOutlineUser,
-    current: false
   }
 ];
 const teams = [
-  { id: 1, name: 'فروشگاه', href: '#', initial: 'ف', current: false }
+  { id: 1, name: 'فروشگاه', href: '/', initial: 'ف', current: false }
 ];
 const userNavigation = [
   { name: 'پروفایل', href: '/dashboard/profile' },
@@ -74,7 +70,11 @@ function classNames(...classes) {
 }
 
 export default function Layout({ children }) {
+
+
   const [sidebarOpen, setSidebarOpen] = useState(false);
+  const pathname = usePathname()
+
 
   return (
     <div className=" h-full inset-y-0 left-0">
@@ -129,7 +129,7 @@ export default function Layout({ children }) {
                     <ul role="list" className="-mx-2 space-y-1">
                       {navigation.map((item, index) => (
                         <li key={index}>
-                          <a
+                          <Link
                             href={item.href}
                             className={classNames(
                               item.current
@@ -148,7 +148,7 @@ export default function Layout({ children }) {
                               )}
                             />
                             {item.name}
-                          </a>
+                          </Link>
                         </li>
                       ))}
                     </ul>
@@ -160,7 +160,7 @@ export default function Layout({ children }) {
                     <ul role="list" className="-mx-2 mt-2 space-y-1">
                       {teams.map((team, index) => (
                         <li key={index}>
-                          <a
+                          <Link
                             href={team.href}
                             className={classNames(
                               team.current
@@ -180,7 +180,7 @@ export default function Layout({ children }) {
                               {team.initial}
                             </span>
                             <span className="truncate">{team.name}</span>
-                          </a>
+                          </Link>
                         </li>
                       ))}
                     </ul>
@@ -188,8 +188,8 @@ export default function Layout({ children }) {
 
                   {/* Settings */}
                   <li className="mt-auto">
-                    <a
-                      href="#"
+                    <Link
+                      href="/dashboard/settings"
                       className="group -mx-2 flex gap-x-3 rounded-md p-2 text-sm font-semibold leading-6 text-gray-400 hover:bg-gray-50 hover:text-indigo-600"
                     >
                       <HiOutlineCog
@@ -197,7 +197,7 @@ export default function Layout({ children }) {
                         className="h-6 w-6 shrink-0 text-gray-400 group-hover:text-indigo-600"
                       />
                       تنظیمات
-                    </a>
+                    </Link>
                   </li>
                 </ul>
               </nav>
@@ -223,30 +223,36 @@ export default function Layout({ children }) {
             <ul role="list" className="flex flex-1 flex-col gap-y-7">
               <li>
                 <ul role="list" className="-mx-2 space-y-1">
-                  {navigation.map((item, index) => (
-                    <li key={index}>
-                      <a
-                        href={item.href}
-                        className={classNames(
-                          item.current
-                            ? 'bg-gray-50 text-primary'
-                            : 'text-gray-400 hover:text-white',
-                          'group flex gap-x-3 rounded-md p-2 text-sm font-semibold leading-6'
-                        )}
-                      >
-                        <item.icon
-                          aria-hidden="true"
+
+                  {navigation.map((item, index) => {
+                    const isActive = pathname === item.href;
+                    return (
+                      <li key={index}>
+                        <Link
+                          href={item.href}
                           className={classNames(
-                            item.current
-                              ? 'text-primary'
-                              : 'text-gray-400 group-hover:text-white',
-                            'h-6 w-6 shrink-0'
+                            isActive
+                              ? 'bg-gray-50 text-primary'
+                              : 'text-gray-400 hover:text-white',
+                            'group flex gap-x-3 rounded-md p-2 text-sm font-semibold leading-6'
                           )}
-                        />
-                        {item.name}
-                      </a>
-                    </li>
-                  ))}
+                        >
+                          <item.icon
+                            aria-hidden="true"
+                            className={classNames(
+                              item.current
+                                ? 'text-primary'
+                                : 'text-gray-400 group-hover:text-white',
+                              'h-6 w-6 shrink-0'
+                            )}
+                          />
+                          {item.name}
+                        </Link>
+                      </li>
+                    )
+
+                  }
+                  )}
                 </ul>
               </li>
               <li>
@@ -256,7 +262,7 @@ export default function Layout({ children }) {
                 <ul role="list" className="-mx-2 mt-2 space-y-1">
                   {teams.map((team, index) => (
                     <li key={index}>
-                      <a
+                      <Link
                         href={team.href}
                         className={classNames(
                           team.current
@@ -276,14 +282,14 @@ export default function Layout({ children }) {
                           {team.initial}
                         </span>
                         <span className="truncate">{team.name}</span>
-                      </a>
+                      </Link>
                     </li>
                   ))}
                 </ul>
               </li>
               <li className="mt-auto">
-                <a
-                  href="#"
+                <Link
+                  href="/dashboard/settings"
                   className="group -mx-2 flex gap-x-3 rounded-md p-2 text-sm font-semibold leading-6 text-gray-400 hover:text-white"
                 >
                   <HiOutlineCog
@@ -291,7 +297,7 @@ export default function Layout({ children }) {
                     className="h-6 w-6 shrink-0 text-gray-400 group-hover:text-white"
                   />
                   تنظیمات
-                </a>
+                </Link>
               </li>
             </ul>
           </nav>
@@ -382,12 +388,12 @@ export default function Layout({ children }) {
                   >
                     {userNavigation.map((item, index) => (
                       <MenuItem key={index}>
-                        <a
+                        <Link
                           href={item.href}
                           className="block px-3 py-1 text-sm leading-6 text-gray-500 data-[focus]:bg-gray-50"
                         >
                           {item.name}
-                        </a>
+                        </Link>
                       </MenuItem>
                     ))}
                   </MenuItems>

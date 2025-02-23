@@ -69,7 +69,7 @@ export default function Page() {
 
   return (
     <Container title="محدوده های عرضه" headerActions={headerActions}>
-      <Suspense fallback={<div>Loading table...</div>}>
+      <Suspense fallback={<h3 className='font-normal'> در حال بارگیری اطلاعات ...</h3>}>
         <SupplyRangeTable
           tableBody={tableBody}
           tableHeader={tableHeader}

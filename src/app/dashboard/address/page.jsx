@@ -77,9 +77,11 @@ export default function Page() {
     </button>
   ];
 
+
+
   return (
     <Container title="آدرس ها" headerActions={headerActions}>
-      <Suspense fallback={<div>Loading table...</div>}>
+      <Suspense fallback={<h3 className='font-normal'> در حال بارگیری اطلاعات ...</h3>}>
         <AddressTable
           tableBody={tableBody}
           tableHeader={tableHeader}

@@ -4,6 +4,7 @@ import Pagination from '@/components/base/pagination/Pagination';
 import Image from 'next/image';
 import { useState } from 'react';
 import { MdDelete, MdEdit } from 'react-icons/md';
+import Link from 'next/link';
 
 export default function ProductTable({ tableBody }) {
 
@@ -77,18 +78,18 @@ export default function ProductTable({ tableBody }) {
                         className="relative whitespace-nowrap py-2 pl-3 pr-4 text-left text-sm font-medium sm:pr-0"
                       >
                         <div className="flex flex-row gap-4 justify-end">
-                          <a
+                          <Link
                             href="#"
                             className="text-primary hover:text-indigo-900 text-bold font-semibold"
                           >
                             <MdEdit size={22} />
-                          </a>
-                          <a
+                          </Link>
+                          <Link
                             href="#"
                             className="text-primary hover:text-indigo-900"
                           >
                             <MdDelete size={22} />
-                          </a>
+                          </Link>
                         </div>
                       </td>
                     );

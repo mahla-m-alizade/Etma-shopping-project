@@ -13,6 +13,16 @@ export default function SupplyRangeTable({
     return text.length > maxLength ? `${text.slice(0, maxLength)}...` : text;
   };
 
+  if (!tableBody || tableBody?.length === 0) {
+    return (
+      <div className="flex justify-center">
+        <div className="font-normal">
+          <h3> موردی جهت نمایش یافت نشد </h3>
+        </div>
+      </div>
+    );
+  }
+
   return (
     <div className="sm:mx-6 lg:mx-2 py-4 flex flex-col h-full overflow-x-auto z-[99999996999]">
       <div className="w-full h-full">
