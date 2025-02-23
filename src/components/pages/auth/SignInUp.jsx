@@ -1,5 +1,8 @@
 'use client';
 import { useState } from 'react';
+import Link from 'next/link';
+
+
 
 export default function SignInUp() {
   const [signIn, setSignIn] = useState(false);
@@ -86,9 +89,9 @@ export default function SignInUp() {
               placeholder="رمز عبور"
               className="bg-[#eee] border-none py-2 px-4 my-2 mx-0 w-full text-sm"
             />
-            <a href="#" className="text-[#333] text-sm no-underline my-4 mx-0">
+            <Link href="#" className="text-[#333] text-sm no-underline my-4 mx-0">
               رمزت رو فراموش کردی؟
-            </a>
+            </Link>
             <button className="rounded-[20px] border-[1px] border-primary bg-primary text-[#ffffff] text-xs font-bold py-3 px-11 tracking-[1px] transform ease-in delay-[80ms] active:scale-[.95] focus:outline-none">
               ورود
             </button>

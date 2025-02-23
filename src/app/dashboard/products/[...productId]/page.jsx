@@ -80,7 +80,7 @@ export default function Page({ params }) {
           />
         </div>
         <div className="w-8/12 flex justify-center flex-1">
-          <Suspense fallback={<div>Loading...</div>}>
+          <Suspense fallback={<h3 className='font-normal'> در حال بارگیری اطلاعات ...</h3>}>
             {currentStep === 1 && (
               <DetailStep
                 handleStep={handleStepActions}

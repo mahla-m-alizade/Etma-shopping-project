@@ -1,4 +1,5 @@
 import Image from 'next/image';
+import Link from 'next/link';
 
 import { FaEllipsisH, FaSave } from 'react-icons/fa';
 import { FiFolder } from 'react-icons/fi';
@@ -63,28 +64,28 @@ const ProductComment = () => {
                   aria-labelledby="dropdownMenuIconHorizontalButton"
                 >
                   <li>
-                    <a
+                    <Link
                       href="#"
                       className="block py-2 px-4 hover:bg-gray-100 dark:hover:bg-gray-600 dark:hover:text-white"
                     >
                       ویرایش
-                    </a>
+                    </Link>
                   </li>
                   <li>
-                    <a
+                    <Link
                       href="#"
                       className="block py-2 px-4 hover:bg-gray-100 dark:hover:bg-gray-600 dark:hover:text-white"
                     >
                       حذف
-                    </a>
+                    </Link>
                   </li>
                   <li>
-                    <a
+                    <Link
                       href="#"
                       className="block py-2 px-4 hover:bg-gray-100 dark:hover:bg-gray-600 dark:hover:text-white"
                     >
                       گزارش
-                    </a>
+                    </Link>
                   </li>
                 </ul>
               </div>
@@ -138,34 +139,34 @@ const ProductComment = () => {
                   aria-labelledby="dropdownMenuIconHorizontalButton"
                 >
                   <li>
-                    <a
+                    <Link
                       href="#"
                       className="block py-2 px-4 hover:bg-gray-100 dark:hover:bg-gray-600 dark:hover:text-white"
                     >
                       Edit
-                    </a>
+                    </Link>
                   </li>
                   <li>
-                    <a
+                    <Link
                       href="#"
                       className="block py-2 px-4 hover:bg-gray-100 dark:hover:bg-gray-600 dark:hover:text-white"
                     >
                       Remove
-                    </a>
+                    </Link>
                   </li>
                   <li>
-                    <a
+                    <Link
                       href="#"
                       className="block py-2 px-4 hover:bg-gray-100 dark:hover:bg-gray-600 dark:hover:text-white"
                     >
                       Report
-                    </a>
+                    </Link>
                   </li>
                 </ul>
               </div>
             </footer>
             <p className="text-gray-500 dark:text-gray-400 text-right">
-              از اینکه توناستیم بهترین کالا را به شما عرضه کنیم خورسندیم
+              .باعث خرسندی ماست که توانستیم بهترین کالا را به شما عرضه کنیم
             </p>
             <div className="flex items-center mt-4 space-x-4">
               <button

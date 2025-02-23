@@ -2,6 +2,7 @@
 
 import BoxLoader from '@/components/base/loaders/BoxLoader';
 import Pagination from '@/components/base/pagination/Pagination';
+import Link from 'next/link';
 import { useState } from 'react';
 import { MdDelete, MdEdit } from 'react-icons/md';
 
@@ -20,6 +21,15 @@ export default function AddressTable({
   const endIndex = startIndex + itemsPerPage;
   const currentItems = tableBody?.slice(startIndex, endIndex);
 
+  if (!tableBody || tableBody?.length === 0) {
+    return (
+      <div className="flex justify-center">
+        <div className="font-normal">
+          <h3> موردی جهت نمایش یافت نشد </h3>
+        </div>
+      </div>
+    );
+  }
 
 
   return (
@@ -85,20 +95,20 @@ export default function AddressTable({
                   <td className="px-3 py-2 text-sm text-center text-gray-500">{`${address} ${additionalAddress}`}</td>
                   <td className="py-2 px-3 text-sm text-left">
                     <div className="flex justify-end gap-4">
-                      <a
+                      <Link
                         href="#"
                         className="text-primary hover:text-indigo-900"
                         onClick={() => handleEdit(id)}
                       >
                         <MdEdit size={22} />
-                      </a>
-                      <a
+                      </Link>
+                      <Link
                         href="#"
                         className="text-primary hover:text-indigo-900"
                         onClick={() => handleDelete(id)}
                       >
                         <MdDelete size={22} />
-                      </a>
+                      </Link>
                     </div>
                   </td>
                 </tr>

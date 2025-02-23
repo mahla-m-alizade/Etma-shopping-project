@@ -7,8 +7,6 @@ import Image from 'next/image';
 
 export default function Profile() {
     const [editOpen, setEditOpen] = useState(false);
-
-    // مقدار اولیه فیلدهای فرم
     const [formData, setFormData] = useState({
         fullName: "علیرضا بابایی",
         phone: "09181112233",
@@ -17,6 +15,7 @@ export default function Profile() {
         province: "تهران",
         address: "کوی ولیعصر - خیابان ولیعصر"
     });
+
 
     const HeaderProfile = [
         { key: "fullName", label: "نام و نام خانوادگی" },

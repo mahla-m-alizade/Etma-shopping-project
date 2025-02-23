@@ -3,6 +3,7 @@ import { useAuth } from '@/context/authContext';
 import React, { useState } from 'react';
 import OTPInput from 'react-otp-input';
 import CountdownTimer from './CountdownTimer';
+import Link from 'next/link';
 
 const Login = ({ handleClose }) => {
   const [step, setStep] = useState(1);
@@ -55,9 +56,9 @@ const Login = ({ handleClose }) => {
           </div>
           <p className="text-xs font-semibold text-gray-500 my-4">
             با ثبت نام در اتما ,{' '}
-            <a href="#" className="text-indigo-600 hover:underline text-xs">
+            <Link href="#" className="text-indigo-600 hover:underline text-xs">
               قوانین و مقررات
-            </a>{' '}
+            </Link>{' '}
             استفاده از آن را می‌پذیرم.
           </p>
         </div>
