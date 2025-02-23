@@ -68,7 +68,7 @@ export const handleFormBff = async (data) => {
   return data;
 };
 
-export const handleLoginBff = async (data) => {
+export const getTokenBff = async (data) => {
   return data;
 };
 export const getProductsBff = async (data) => {

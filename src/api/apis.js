@@ -9,8 +9,8 @@ import {
   getProductPricingBff,
   getProductsBff,
   getSupplyRangeBff,
+  getTokenBff,
   handleFormBff,
-  handleLoginBff,
   handleProductBff,
   handleProductPricingBff
 } from './bff';
@@ -130,20 +130,20 @@ export const handleForm = async ({ businessId, productId, formData, id, value, t
   return handleFormBff(result);
 };
 
-export const handleLogin = async ({ mobile, id, code }) => {
+export const sendMessage = async ({ mobile }) => {
   const result = await post(
     `${process.env.NEXT_PUBLIC_API_URL}${handleSendMessageUrl}`,
     {
       ...commonKeys,
       AccountToken: null,
-      actcode: !code ? '123456' : '123000',
+      actcode: 1,
       Mobile: mobile,
-      Message: 'تست پیامک******',
+      Message: message,
       TypeMessage: 1,
       DeviceType: 1,
-      IdSelected: 93,
-      Param: code,
-      UserID: id,
+      IdSelected: null,
+      Param: null,
+      UserID: null,
       LnID: 1
     },
     {
@@ -151,7 +151,55 @@ export const handleLogin = async ({ mobile, id, code }) => {
     }
   );
 
-  return handleLoginBff(result);
+  return getCodeBff(result);
+};
+
+export const getCode = async ({ mobile }) => {
+  const result = await post(
+    `${process.env.NEXT_PUBLIC_API_URL}${handleSendMessageUrl}`,
+    {
+      ...commonKeys,
+      AccountToken: null,
+      actcode: 2,
+      Mobile: mobile,
+      Message: 'تست پیامک******',
+      TypeMessage: 1,
+      DeviceType: 1,
+      IdSelected: null,
+      Param: null,
+      UserID: null,
+      LnID: 1
+    },
+    {
+      Authorization: `${process.env.NEXT_PUBLIC_API_AUTH_TOKEN}`
+    }
+  );
+
+  return getCodeBff(result);
+};
+
+export const getToken = async ({ mobile, id, code }) => {
+  const result = await post(
+    `${process.env.NEXT_PUBLIC_API_URL}${handleSendMessageUrl}`,
+    {
+      ...commonKeys,
+      AccountToken: null,
+      actcode: 3,
+      Mobile: mobile,
+      Message: 'تست پیامک******',
+      TypeMessage: 1,
+      DeviceType: 1,
+      IdSelected: id,
+      Param: code,
+      UserID: 0,
+      LnID: 1
+    },
+    {
+      Authorization: `${process.env.NEXT_PUBLIC_API_AUTH_TOKEN}`
+    }
+  );
+
+  return getTokenBff(result);
 };
 
 export const getProducts = async ({

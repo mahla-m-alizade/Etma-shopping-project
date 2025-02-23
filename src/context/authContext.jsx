@@ -1,5 +1,4 @@
 'use client';
-
 import React, {
   createContext,
   useContext,
@@ -12,16 +11,22 @@ const AuthContext = createContext();
 
 export const AuthProvider = ({ children }) => {
   const [isLoggedIn, setIsLoggedIn] = useState(false);
-  const [error, setError] = useState(null);
+  const { setError, setText } = useNotification();
+  const [profile, setProfile] = useState({
+    name: '',
+    region: '',
+    address: '',
+    address_id: ''
+  });
 
   useEffect(() => {
     const checkAuthToken = async () => {
       try {
-        const token = getCookie('tokens'); // Fetch token from cookies
+        const token = getCookie('tokens');
 
         if (token) {
           setIsLoggedIn(true);
-          await getProfile(); // Ensure this function is defined and functional
+          await getProfile();
         } else {
           setIsLoggedIn(false);
         }
@@ -34,7 +39,6 @@ export const AuthProvider = ({ children }) => {
     checkAuthToken();
   }, []);
 
-  // Helper function to parse cookies
   const getCookie = (name) => {
     const cookies = document.cookie.split('; ').reduce((acc, cookie) => {
       const [key, value] = cookie.split('=');
@@ -44,13 +48,49 @@ export const AuthProvider = ({ children }) => {
     return cookies[name] || null;
   };
 
+  const handleLogin = async (items) => {
+    try {
+      const res = await getToken(items);
+      if (res.token) {
+        document.cookie = `tokens=${res.token}; path=/;`;
+        setIsLoggedIn(true);
+        setText(res[0]?.Msg);
+      }
+      if (res[0]?.Status === 0) {
+        setError(res[0]?.Msg);
+      }
+    } catch (error) {
+      console.error('Error fetching token:', error);
+    }
+  };
+
+  const handleLogout = () => {
+    document.cookie = 'tokens=; path=/; expires=Thu, 01 Jan 1970 00:00:00 UTC;';
+    setIsLoggedIn(false);
+  };
+
   const contextValue = useMemo(
     () => ({
       isLoggedIn,
-      error
+      handleLogin,
+      handleLogout
     }),
-    [isLoggedIn, error]
+    [isLoggedIn]
   );
+
+  // const getProfile = async () => {
+  //   try {
+  //     const res = await getInfo();
+  //     setProfile({
+  //       name: res.name,
+  //       address: res.address,
+  //       region: res.region,
+  //       address_id: res.address_id
+  //     });
+  //   } catch (error) {
+  //     console.error('Error fetching profile:', error);
+  //   }
+  // };
 
   return (
     <AuthContext.Provider value={contextValue}>{children}</AuthContext.Provider>
@@ -62,18 +102,16 @@ export const useAuth = () => {
   const [isClient, setIsClient] = useState(false);
 
   useEffect(() => {
-    setIsClient(true); // Ensure that the hook detects client-side execution.
+    setIsClient(true);
   }, []);
 
   if (!context) {
     throw new Error('useAuth must be used within an AuthProvider');
   }
 
-  // Return default values during SSR
   if (!isClient) {
     return {
-      isLoggedIn: false,
-      error: null
+      isLoggedIn: false
     };
   }
 
