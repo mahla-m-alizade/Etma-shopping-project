@@ -1,4 +1,3 @@
-import { getCode, handleLogin } from '@/api/apis';
 import PhoneNumberInput from '@/components/base/input/PhonenumberInput';
 import { useAuth } from '@/context/authContext';
 import React, { useState } from 'react';
@@ -14,12 +13,12 @@ const Login = ({ handleClose }) => {
   const [otpInfo, setOtpInfo] = useState({});
   const [authInfo, setAuthInfo] = useState();
   const [loading, setLoading] = useState(false);
-  const { login } = useAuth();
+  const { handleLogin, handleCode } = useAuth();
 
   const handleGetCode = async (PhoneNumber) => {
     const phoneRegex = /^09\d{9}$/;
     if (phoneRegex.test(PhoneNumber)) {
-      const { result, status } = await getCode({ PhoneNumber });
+      const { result, status } = await handleCode({ PhoneNumber });
       if (status === 1) {
         const ID = result[0]?.ID;
         setId(ID);
@@ -31,7 +30,7 @@ const Login = ({ handleClose }) => {
   };
 
   const handleSubmit = async () => {
-    const res = login({
+    const res = handleLogin({
       PhoneNumber,
       id,
       otp

@@ -1,4 +1,5 @@
 'use client';
+import { getCode, getToken } from '@/api/apis';
 import React, {
   createContext,
   useContext,
@@ -48,9 +49,20 @@ export const AuthProvider = ({ children }) => {
     return cookies[name] || null;
   };
 
-  const handleLogin = async (items) => {
+  const handleCode = async ({ mobile }) => {
+    const red = await getCode({ PhoneNumber });
+    if (res.token) {
+      setText(res[0]?.Msg);
+      return { id };
+    }
+    if (res[0]?.Status === 0) {
+      setError(res[0]?.Msg);
+    }
+  };
+
+  const handleLogin = async ({ mobile, id, code }) => {
     try {
-      const res = await getToken(items);
+      const res = await getToken({ mobile, id, code });
       if (res.token) {
         document.cookie = `tokens=${res.token}; path=/;`;
         setIsLoggedIn(true);
