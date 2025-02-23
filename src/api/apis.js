@@ -30,7 +30,6 @@ import {
   handleFormUrl,
   handlePricingUrl,
   handleProductUrl,
-  handleSendingMethodUrl,
   handleSendMessageUrl,
   handleSupplyRangeUrl
 } from './urls';
@@ -391,7 +390,48 @@ export const handleProductSendingMethod = async ({
    ct3 - token
    */
   const { result } = await post(
-    `${process.env.NEXT_PUBLIC_API_URL}${handleSendingMethodUrl}`,
+    `${process.env.NEXT_PUBLIC_API_URL}${handleProductSendingMethodUrl}`,
+    {
+      ...commonKeys,
+      BusinessID: businessId,
+      ProductId: productId,
+      SourceAddressID: sourceAddressID,
+      SendingMethodID: sendingMethodID,
+      PeriodSending: periodSending,
+      Cost: cost,
+      SupplyRangeID: supplyRangeID,
+      IsDeleted: isDeleted,
+      FormData: formData
+    },
+    {
+      headers: {
+        'Content-Type': 'application/json',
+        Authorization: `${process.env.NEXT_PUBLIC_API_AUTH_TOKEN}`
+      }
+    }
+  );
+  return result;
+};
+
+export const handleSendingMethod = async ({
+  businessId,
+  productId,
+  sourceAddressID,
+  sendingMethodID,
+  periodSending,
+  cost,
+  supplyRangeID,
+  isDeleted,
+  formData
+}) => {
+  /*
+   act1 - normal massage
+    required: deviceType + massage + appToken
+   act2 -otp
+   ct3 - token
+   */
+  const { result } = await post(
+    `${process.env.NEXT_PUBLIC_API_URL}${handleProductSendingMethodUrl}`,
     {
       ...commonKeys,
       BusinessID: businessId,
