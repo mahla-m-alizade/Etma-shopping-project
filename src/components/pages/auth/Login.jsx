@@ -5,7 +5,7 @@ import OTPInput from 'react-otp-input';
 import CountdownTimer from './CountdownTimer';
 import Link from 'next/link';
 
-const Login = ({ handleClose }) => {
+const Login = ({ setOpen }) => {
   const [step, setStep] = useState(1);
   const [PhoneNumber, setPhoneNumber] = useState('');
   const [otp, setOtp] = useState('');
@@ -15,6 +15,7 @@ const Login = ({ handleClose }) => {
   const [authInfo, setAuthInfo] = useState();
   const [loading, setLoading] = useState(false);
   const { handleLogin, handleCode } = useAuth();
+
 
   const handleGetCode = async (PhoneNumber) => {
     const phoneRegex = /^09\d{9}$/;
@@ -30,6 +31,7 @@ const Login = ({ handleClose }) => {
     }
   };
 
+
   const handleSubmit = async () => {
     const res = handleLogin({
       PhoneNumber,
@@ -37,14 +39,22 @@ const Login = ({ handleClose }) => {
       otp
     });
     if (res) {
-      handleClose();
+      setOpen(false)
     }
   };
 
   return (
-    <div className="w-full flex flex-col justify-center">
+    <div className="w-full flex flex-col justify-center gap-y-4 divide-y divide-gray-200 divide-solid">
+      <div className="pt-4">
+        <div className="font-normal">
+          <h3>  ورود یا ثبت‌نام </h3>
+        </div>
+        <div className="">
+
+        </div>
+      </div>
       {step === 1 && (
-        <div className="w-12/12">
+        <div className="w-12/12 p-5">
           <PhoneNumberInput
             className="w-full p-1 text-lg border border-gray-300 rounded-lg mb-4 text-center"
             setPhoneNumber={setPhoneNumber}

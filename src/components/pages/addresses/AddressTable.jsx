@@ -123,7 +123,6 @@ export default function AddressTable({
           setPageIndex={setPageIndex}
         />
       </div>
-
     </div>
   );
 }

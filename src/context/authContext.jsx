@@ -7,6 +7,7 @@ import React, {
   useMemo,
   useState
 } from 'react';
+import { useNotification } from './notificationContext';
 
 const AuthContext = createContext();
 
@@ -50,8 +51,10 @@ export const AuthProvider = ({ children }) => {
   };
 
   const handleCode = async ({ mobile }) => {
-    const red = await getCode({ PhoneNumber });
-    if (res.token) {
+    // const red = await getCode({ PhoneNumber }); ///mona
+    const res = await getCode({ mobile });
+
+    if (res?.token) {
       setText(res[0]?.Msg);
       return { id };
     }
@@ -63,10 +66,10 @@ export const AuthProvider = ({ children }) => {
   const handleLogin = async ({ mobile, id, code }) => {
     try {
       const res = await getToken({ mobile, id, code });
-      if (res.token) {
+      if (res?.token) {
         document.cookie = `tokens=${res.token}; path=/;`;
         setIsLoggedIn(true);
-        setText(res[0]?.Msg);
+        setText(res[0]?.Msg || "ورود موفقیت‌آمیز بود");
       }
       if (res[0]?.Status === 0) {
         setError(res[0]?.Msg);
@@ -76,14 +79,17 @@ export const AuthProvider = ({ children }) => {
     }
   };
 
+
   const handleLogout = () => {
     document.cookie = 'tokens=; path=/; expires=Thu, 01 Jan 1970 00:00:00 UTC;';
     setIsLoggedIn(false);
   };
 
+
   const contextValue = useMemo(
     () => ({
       isLoggedIn,
+      handleCode,
       handleLogin,
       handleLogout
     }),
@@ -103,6 +109,7 @@ export const AuthProvider = ({ children }) => {
   //     console.error('Error fetching profile:', error);
   //   }
   // };
+
 
   return (
     <AuthContext.Provider value={contextValue}>{children}</AuthContext.Provider>
