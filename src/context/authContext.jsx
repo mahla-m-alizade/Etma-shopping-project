@@ -14,12 +14,12 @@ const AuthContext = createContext();
 export const AuthProvider = ({ children }) => {
   const [isLoggedIn, setIsLoggedIn] = useState(false);
   const { setError, setText } = useNotification();
-  const [profile, setProfile] = useState({
-    name: '',
-    region: '',
-    address: '',
-    address_id: ''
-  });
+  // const [profile, setProfile] = useState({
+  //   name: '',
+  //   region: '',
+  //   address: '',
+  //   address_id: ''
+  // });
 
   useEffect(() => {
     const checkAuthToken = async () => {
