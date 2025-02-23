@@ -20,10 +20,13 @@ export default function Page() {
   const [selectedData, setSelectedData] = useState(null);
   const {
     data: tableBody,
+    loading,
     error,
     refetch
   } = useFetch(getAddress, { idSelected: null });
 
+
+  console.log('AddressTable===>', tableBody);
 
   const tableHeader = [
     { id: 1, name: 'عنوان', align: 'text-right' },
@@ -82,6 +85,7 @@ export default function Page() {
           tableHeader={tableHeader}
           handleEdit={handleEdit}
           handleDelete={handleDelete}
+          loading={loading}
         />
       </Suspense>
       <Suspense fallback={<div>Loading modal...</div>}>

@@ -3,7 +3,7 @@
 import TextInput from '@/components/base/input/TextInput';
 import DeleteModal from '@/components/base/modal/DeleteModal';
 import EditModal from '@/components/base/modal/EditModal';
-import PaginationComponent from '@/components/base/pagination/PaginationComponent';
+import Pagination from '@/components/base/pagination/Pagination';
 import { amountFormatter, textShortener } from '@/utils/utils';
 import Image from 'next/image';
 import { useState } from 'react';
@@ -14,7 +14,13 @@ export default function FinalOrdersTable({ tableBody, tableHeader }) {
 
     const [editOpen, setEditOpen] = useState(false);
     const [deleteOpen, setDeleteOpen] = useState(false);
-    const [pageIndex, setPageIndex] = useState([])
+    const [pageIndex, setPageIndex] = useState(1);
+    const itemsPerPage = 6;
+
+
+    const startIndex = (pageIndex - 1) * itemsPerPage;
+    const endIndex = startIndex + itemsPerPage;
+    const currentItems = tableBody?.slice(startIndex, endIndex);
 
 
 
@@ -36,7 +42,7 @@ export default function FinalOrdersTable({ tableBody, tableHeader }) {
                             </tr>
                         </thead>
                         <tbody className="divide-y divide-gray-200 bg-white">
-                            {pageIndex?.map(({
+                            {currentItems?.map(({
                                 mainPhoto,
                                 memo,
                                 name,
@@ -97,7 +103,10 @@ export default function FinalOrdersTable({ tableBody, tableHeader }) {
                 </div>
             </>
 
-            <PaginationComponent data={tableBody} itemsPerPage={2} setPageIndex={setPageIndex} />
+            <Pagination
+                totalPages={Math.ceil(tableBody?.length / itemsPerPage)}
+                setPageIndex={setPageIndex}
+            />
 
             <DeleteModal open={deleteOpen} setOpen={setDeleteOpen} />
             <EditModal open={editOpen} setOpen={setEditOpen}>

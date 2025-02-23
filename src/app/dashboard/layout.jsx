@@ -21,18 +21,25 @@ import {
   HiOutlineFolder,
   HiOutlineHome,
   HiOutlineMenuAlt3,
-  HiOutlineUsers,
+  HiOutlineUser,
   HiOutlineX
 } from 'react-icons/hi';
-
+import { BsBoxes } from "react-icons/bs";
 import { HiMagnifyingGlass } from 'react-icons/hi2';
 
+
+
 const navigation = [
-  { name: 'پیشخوان', href: '/dashboard', icon: HiOutlineHome, current: true },
+  {
+    name: 'پیشخوان',
+    href: '/dashboard',
+    icon: HiOutlineHome,
+    current: true
+  },
   {
     name: 'محصولات',
     href: '/dashboard/products',
-    icon: HiOutlineUsers,
+    icon: BsBoxes,
     current: false
   },
   {
@@ -46,14 +53,20 @@ const navigation = [
     href: '/dashboard/supplyRange',
     icon: HiOutlineCalendar,
     current: false
+  },
+  {
+    name: 'اطلاعات کاربری',
+    href: '/dashboard/profile',
+    icon: HiOutlineUser,
+    current: false
   }
 ];
 const teams = [
-  { id: 1, name: 'فروئگاه', href: '#', initial: 'ف', current: false }
+  { id: 1, name: 'فروشگاه', href: '#', initial: 'ف', current: false }
 ];
 const userNavigation = [
-  { name: 'پروفایل', href: '#' },
-  { name: 'خروچ', href: '#' }
+  { name: 'پروفایل', href: '/dashboard/profile' },
+  { name: 'خروج', href: '#' }
 ];
 
 function classNames(...classes) {
@@ -64,22 +77,22 @@ export default function Layout({ children }) {
   const [sidebarOpen, setSidebarOpen] = useState(false);
 
   return (
-    <div className="h-full">
+    <div className=" h-full inset-y-0 left-0">
       <Dialog
         open={sidebarOpen}
         onClose={setSidebarOpen}
-        className="relative z-50 lg:hidden"
+        className="relative z-50 lg:hidden inset-y-0 left-0 "
       >
         <DialogBackdrop
           transition
-          className="fixed inset-0 bg-gray-900/80 transition-opacity duration-300 ease-linear data-[closed]:opacity-0"
+          className="fixed inset-0  inset-y-0 left-0   bg-gray-900/80 transition-opacity duration-300 ease-linear data-[closed]:opacity-0"
         />
-        <div className="fixed inset-0 flex">
+        <div className="fixed  inset-0 flex inset-y-0 left-0">
           <DialogPanel
             transition
             className="relative flex w-full max-w-md flex-1 transform transition duration-300 ease-in-out data-[closed]:-translate-x-full"
           >
-            <TransitionChild>
+            {/* <TransitionChild>
               <div className="absolute left-full top-0 flex w-16 justify-center pt-5 duration-300 ease-in-out data-[closed]:opacity-0">
                 <button
                   type="button"
@@ -89,23 +102,29 @@ export default function Layout({ children }) {
                   <span className="sr-only">Close sidebar</span>
                   <HiOutlineX
                     aria-hidden="true"
-                    className="h-6 w-6 text-white"
+                    className="h-6 w-6 bg-red-700 text-white"
                   />
                 </button>
               </div>
-            </TransitionChild>
+            </TransitionChild> */}
             {/* Sidebar component, swap this element with another sidebar if you like */}
-            <div className="flex grow flex-col gap-y-5 overflow-y-auto bg-gray-900 px-6 pb-4">
-              <div className="flex h-16 shrink-0 items-center justify-center">
+            <div className="flex flex-col grow gap-y-5 overflow-y-auto bg-gray-900 px-6 pb-4">
+              {/* Logo Section */}
+              <div className="flex flex-col gap-y-4 items-center justify-center h-32 shrink-0 pt-8">
                 <Image
                   alt="Your Company"
+                  width={100}
+                  height={100}
                   src="/images/logo/logo.png"
                   className="h-16 w-auto"
                 />
-                <p>سامانه جامع فروشگاهی اتما</p>
+                <p className="text-white">سامانه جامع فروشگاهی اتما</p>
               </div>
+
+              {/* Navigation */}
               <nav className="flex flex-1 flex-col">
                 <ul role="list" className="flex flex-1 flex-col gap-y-7">
+                  {/* Main Navigation Items */}
                   <li>
                     <ul role="list" className="-mx-2 space-y-1">
                       {navigation.map((item, index) => (
@@ -134,10 +153,10 @@ export default function Layout({ children }) {
                       ))}
                     </ul>
                   </li>
+
+                  {/* Team Section */}
                   <li>
-                    <div className="text-xs font-semibold leading-6 text-gray-400">
-                      تیم ما
-                    </div>
+                    <div className="text-xs font-semibold leading-6 text-gray-400">تیم ما</div>
                     <ul role="list" className="-mx-2 mt-2 space-y-1">
                       {teams.map((team, index) => (
                         <li key={index}>
@@ -166,6 +185,8 @@ export default function Layout({ children }) {
                       ))}
                     </ul>
                   </li>
+
+                  {/* Settings */}
                   <li className="mt-auto">
                     <a
                       href="#"
@@ -333,37 +354,37 @@ export default function Layout({ children }) {
 
                 {/* Profile dropdown */}
                 <Menu as="div" className="relative">
-                  <MenuButton className="-m-1.5 flex items-center p-1.5">
+                  <MenuButton className="-m-1.5 flex items-center gap-2 p-1.5">
                     <span className="sr-only">Open user menu</span>
-                    {/* <Image
+                    <Image
                       alt=""
                       width={50}
                       height={50}
-                      src=""
-                      className="h-16 w-8 rounded-full bg-gray-50"
-                    /> */}
-                    <span className="hidden lg:flex lg:items-center">
+                      src="/images/user/user.png"
+                      className="h-8 w-8 rounded-full bg-gray-50"
+                    />
+                    <span className="hidden lg:flex lg:items-center gap-2">
                       <span
                         aria-hidden="true"
-                        className="ml-4 text-sm font-semibold leading-6 text-gray-900"
+                        className="text-sm font-semibold leading-6 text-gray-900"
                       >
                         علیرضا باباِیی
                       </span>
                       <HiChevronDown
                         aria-hidden="true"
-                        className="ml-2 h-5 w-5 text-white"
+                        className=" h-5 w-5 text-gray-900"
                       />
                     </span>
                   </MenuButton>
                   <MenuItems
                     transition
-                    className="absolute right-0 z-10 mt-2.5 w-32 origin-top-right rounded-md bg-white py-2 shadow-lg ring-1 ring-gray-900/5 transition focus:outline-none data-[closed]:scale-95 data-[closed]:transform data-[closed]:opacity-0 data-[enter]:duration-100 data-[leave]:duration-75 data-[enter]:ease-out data-[leave]:ease-in"
+                    className="absolute left-2 z-10 mt-2.5 w-32 origin-top-right rounded-md bg-white py-2 shadow-lg ring-1 ring-gray-900/5 transition focus:outline-none data-[closed]:scale-95 data-[closed]:transform data-[closed]:opacity-0 data-[enter]:duration-100 data-[leave]:duration-75 data-[enter]:ease-out data-[leave]:ease-in"
                   >
                     {userNavigation.map((item, index) => (
                       <MenuItem key={index}>
                         <a
                           href={item.href}
-                          className="block px-3 py-1 text-sm leading-6 text-white data-[focus]:bg-gray-50"
+                          className="block px-3 py-1 text-sm leading-6 text-gray-500 data-[focus]:bg-gray-50"
                         >
                           {item.name}
                         </a>
