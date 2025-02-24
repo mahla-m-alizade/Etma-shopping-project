@@ -7,6 +7,7 @@ import React, {
   useMemo,
   useState
 } from 'react';
+import { useNotification } from './notificationContext';
 
 const AuthContext = createContext();
 

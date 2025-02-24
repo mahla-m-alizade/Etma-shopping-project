@@ -31,6 +31,7 @@ import {
   handleAddressUrl,
   handleFormUrl,
   handlePricingUrl,
+  handleProductSendingMethodUrl,
   handleProductUrl,
   handleSendMessageUrl,
   handleSupplyRangeUrl
@@ -385,10 +386,7 @@ export const getSendingMethod = async ({
       ProductID: productId
     },
     {
-      headers: {
-        'Content-Type': 'application/json',
-        Authorization: `${process.env.NEXT_PUBLIC_API_AUTH_TOKEN}`
-      }
+      Authorization: `${process.env.NEXT_PUBLIC_API_AUTH_TOKEN}`
     }
   );
   return result;
@@ -406,10 +404,7 @@ export const getProductSendingMethod = async ({
       IdSelected: id
     },
     {
-      headers: {
-        'Content-Type': 'application/json',
-        Authorization: `${process.env.NEXT_PUBLIC_API_AUTH_TOKEN}`
-      }
+      Authorization: `${process.env.NEXT_PUBLIC_API_AUTH_TOKEN}`
     }
   );
   return result;
@@ -440,10 +435,7 @@ export const handleProductSendingMethod = async ({
       BusinessID: businessId
     },
     {
-      headers: {
-        'Content-Type': 'application/json',
-        Authorization: `${process.env.NEXT_PUBLIC_API_AUTH_TOKEN}`
-      }
+      Authorization: `${process.env.NEXT_PUBLIC_API_AUTH_TOKEN}`
     }
   );
   return result;
@@ -461,7 +453,6 @@ export const deleteProductSendingMethod = async ({
     },
     {
       headers: {
-        'Content-Type': 'application/json',
         Authorization: `${process.env.NEXT_PUBLIC_API_AUTH_TOKEN}`
       }
     }

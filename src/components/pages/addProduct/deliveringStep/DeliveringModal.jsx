@@ -1,8 +1,10 @@
-import { handleSupplyRange } from '@/api/apis';
+import { handleProductSendingMethod } from '@/api/apis';
 import TextInput from '@/components/base/input/TextInput';
 import ButtonLoader from '@/components/base/loaders/ButtonLoader';
 import Modal from '@/components/base/modal/Modal';
+import { useFormik } from 'formik';
 import { useEffect, useState } from 'react';
+import * as Yup from 'yup';
 
 const DeliveringModal = ({
   prevData,
@@ -13,66 +15,43 @@ const DeliveringModal = ({
   productId,
   businessId
 }) => {
-  const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
-  // const [cityIds, setCityIds] = useState([]);
-  // const [placeIds, setPlaceIds] = useState([]);
-  // const [provincesId, setProvincesId] = useState(null);
 
-  //   {
-  //     ProductId: null,
-  //     SourceAddressID: null,
-  //     SendingMethodID: null,
-  //     PeriodSending: null,
-  //     Cost: null,
-  //     SupplyRangeID: null,
-  //     IsDeleted: null,
-  //     IdSelected: null,
-  //     FormData: null,
-  //     BusinessID: null,
-  // }
-
-  const [data, setData] = useState({
-    name: '',
-    provincesIds: [],
-    cityIds: [],
-    placeIds: []
+  const formik = useFormik({
+    initialValues: {
+      name: '',
+      periodSending: ''
+    },
+    validationSchema: Yup.object({
+      name: Yup.string().required('نام الزامی است'),
+      periodSending: Yup.number()
+        .required('مدت زمان ارسال الزامی است')
+        .positive('باید مقدار مثبت باشد')
+    }),
+    onSubmit: async (values) => {
+      setLoading(true);
+      const res = await handleProductSendingMethod({
+        ...values,
+        id,
+        productId,
+        businessId
+      });
+      if (res[0]?.Status === 1) {
+        setOpen(false);
+        refetch();
+      }
+      setLoading(false);
+    }
   });
 
   useEffect(() => {
     if (prevData) {
-      setData({
-        name: prevData?.name,
-        provincesIds: prevData?.provinceArray,
-        cityIds: prevData?.cityArray,
-        placeIds: prevData?.placeArray
-      });
-    } else {
-      setData({
-        name: '',
-        provincesIds: [],
-        cityIds: [],
-        placeIds: []
+      formik.setValues({
+        name: prevData?.name || '',
+        periodSending: prevData?.periodSending || ''
       });
     }
   }, [prevData]);
-
-  const handleChange = (key, value) => {
-    setData((prev) => ({
-      ...prev,
-      [key]: value
-    }));
-  };
-
-  const handleSubmit = async () => {
-    setLoading(true);
-    const res = await handleSupplyRange({ ...data, id, productId, businessId });
-    if (res[0]?.Status === 1) {
-      setOpen(false);
-      refetch();
-      setLoading(false);
-    }
-  };
 
   return (
     <Modal
@@ -80,29 +59,45 @@ const DeliveringModal = ({
       setOpen={setOpen}
       title={`${id ? 'ثبت' : 'ویرایش'} محدوده عرضه`}
     >
-      <div className="flex flex-col w-full gap-4">
+      <form
+        onSubmit={formik.handleSubmit}
+        className="flex flex-col w-full gap-4"
+      >
         <TextInput
           label="قیمت"
-          value={data.name}
-          onChange={(e) => handleChange('name', e.target.value)}
+          name="name"
+          value={formik.values.name}
+          onChange={formik.handleChange}
+          onBlur={formik.handleBlur}
+          error={
+            formik.touched.name && formik.errors.name ? formik.errors.name : ''
+          }
           required
         />
         <TextInput
           label="مدت زمان ارسال"
-          value={data.name}
-          onChange={(e) => handleChange('name', e.target.value)}
+          name="periodSending"
+          type="number"
+          value={formik.values.periodSending}
+          onChange={formik.handleChange}
+          onBlur={formik.handleBlur}
+          error={
+            formik.touched.periodSending && formik.errors.periodSending
+              ? formik.errors.periodSending
+              : ''
+          }
           required
         />
         <div className={`mt-8 sm:mt-6 w-full`}>
           <button
-            type="button"
-            onClick={handleSubmit}
+            type="submit"
             className="inline-flex w-full justify-center rounded-md bg-primary text-sm font-semibold text-white shadow-sm hover:bg-primary"
+            disabled={loading}
           >
             {loading ? <ButtonLoader /> : `${id ? 'ثبت' : 'ویرایش'}`}
           </button>
         </div>
-      </div>
+      </form>
     </Modal>
   );
 };
