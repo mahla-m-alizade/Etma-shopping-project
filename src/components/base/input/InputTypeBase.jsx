@@ -1,8 +1,10 @@
 import React from 'react';
+import SendingMethodSelect from '../select/SendingMethodSelect';
+import SupplyRangeSelect from '../select/SupplyRangeSelect';
+import AmountInput from './AmountInput';
 import PhoneNumberInput from './PhonenumberInput';
 import TextField from './TextField';
 import TextInput from './TextInput';
-import AmountInput from './AmountInput';
 
 const InputTypeBase = ({
   value,
@@ -160,11 +162,9 @@ const InputTypeBase = ({
             onChange={onChange}
             type={'number'}
             value={value}
-            onChange={onChange}
             label={label}
             required={required}
             error={error}
-            value={value}
             acceptedFormats={acceptedFormats}
             maxSize={maxSize}
             onFileSelect={onFileSelect}
@@ -180,11 +180,9 @@ const InputTypeBase = ({
             onChange={onChange}
             type={'number'}
             value={value}
-            onChange={onChange}
             label={label}
             required={required}
             error={error}
-            value={value}
             acceptedFormats={acceptedFormats}
             maxSize={maxSize}
             onFileSelect={onFileSelect}
@@ -199,11 +197,9 @@ const InputTypeBase = ({
             onChange={onChange}
             type={'number'}
             value={value}
-            onChange={onChange}
             label={label}
             required={required}
             error={error}
-            value={value}
             acceptedFormats={acceptedFormats}
             maxSize={maxSize}
             onFileSelect={onFileSelect}
@@ -236,7 +232,42 @@ const InputTypeBase = ({
             label={label}
             required={required}
             error={error}
+            disabled={disabled}
+          />
+        );
+      case 'address':
+        return (
+          <AddressSelect
             value={value}
+            onChange={onChange}
+            placeholder={placeholder}
+            label={label}
+            required={required}
+            error={error}
+            disabled={disabled}
+          />
+        );
+      case 'sending-method':
+        return (
+          <SendingMethodSelect
+            value={value}
+            onChange={onChange}
+            placeholder={placeholder}
+            label={label}
+            required={required}
+            error={error}
+            disabled={disabled}
+          />
+        );
+      case 'supply-range':
+        return (
+          <SupplyRangeSelect
+            value={value}
+            onChange={onChange}
+            placeholder={placeholder}
+            label={label}
+            required={required}
+            error={error}
             disabled={disabled}
           />
         );
