@@ -22,20 +22,21 @@ export default function PhoneNumberInput({ setPhoneNumber, className }) {
     <div>
       <label
         htmlFor="phone-number"
-        className="block text-md font-normal text-right leading-6 text-gray-900"
+        className="block text-sm font-normal text-right leading-6 text-gray-700"
       >
-        لطفا شماره موبایل خود را وارد کنید
+        شماره موبایل
       </label>
-      <div className={`flex flex-row mt-2 rounded-md shadow-sm ${className || ''}`}>
+      <div className={`flex flex-row mt-2 rounded-md  ${className || ''} `}>
         <input
           name="phone-number"
           type="text"
-          placeholder="912999999"
+          placeholder="شماره موبایل را وارد نمایید"
           value={inputValue} // Controlled input
           onChange={handleInputChange} // Updated handler
-          className="w-full placeholder:text-slate-400 text-left text-lg px-3 py-2 focus:outline-none focus:ring-0 focus:border-none border-none"
+          className="w-full placeholder:text-slate-400 text-right text-lg px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-indigo-400 focus:border-indigo-50  leading-tight  text-gray-700 appearance-none focus:border-primary-500 focus:shadow-lg"
         />
       </div>
     </div>
+
   );
 }

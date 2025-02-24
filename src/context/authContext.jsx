@@ -50,9 +50,12 @@ export const AuthProvider = ({ children }) => {
     return cookies[name] || null;
   };
 
-  const handleCode = async ({ mobile }) => {
+  const handleCode = async ({ PhoneNumber }) => {
+    console.log(' mobile ', PhoneNumber);
+
     // const red = await getCode({ PhoneNumber }); ///mona
-    const res = await getCode({ mobile });
+    const res = await getCode({ PhoneNumber });
+    console.log('res in useAuth', res);
 
     if (res?.token) {
       setText(res[0]?.Msg);

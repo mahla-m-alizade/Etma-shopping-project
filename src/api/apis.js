@@ -12,7 +12,8 @@ import {
   getTokenBff,
   handleFormBff,
   handleProductBff,
-  handleProductPricingBff
+  handleProductPricingBff,
+  handleProductSendingMethodBff
 } from './bff';
 import { post } from './fetch';
 import {
@@ -151,17 +152,17 @@ export const sendMessage = async ({ mobile }) => {
     }
   );
 
-  return getCodeBff(result);
+  return handleProductSendingMethodBff(result);
 };
 
-export const getCode = async ({ mobile }) => {
+export const getCode = async ({ PhoneNumber }) => {
   const result = await post(
     `${process.env.NEXT_PUBLIC_API_URL}${handleSendMessageUrl}`,
     {
       ...commonKeys,
       AccountToken: null,
       actcode: 2,
-      Mobile: mobile,
+      Mobile: PhoneNumber,
       Message: 'تست پیامک******',
       TypeMessage: 1,
       DeviceType: 1,
@@ -175,17 +176,17 @@ export const getCode = async ({ mobile }) => {
     }
   );
 
-  return getCodeBff(result);
+  return handleProductSendingMethodBff(result);
 };
 
-export const getToken = async ({ mobile, id, code }) => {
+export const getToken = async ({ PhoneNumber, id, code }) => {
   const result = await post(
     `${process.env.NEXT_PUBLIC_API_URL}${handleSendMessageUrl}`,
     {
       ...commonKeys,
       AccountToken: null,
       actcode: 3,
-      Mobile: mobile,
+      Mobile: PhoneNumber,
       Message: 'تست پیامک******',
       TypeMessage: 1,
       DeviceType: 1,

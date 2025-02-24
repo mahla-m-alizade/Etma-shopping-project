@@ -9,7 +9,8 @@ import { HiOutlineX } from 'react-icons/hi';
 
 export default function Modal({
   children,
-  title,
+  title = "",
+  titleCenter,
   open,
   setOpen
 }) {
@@ -25,22 +26,32 @@ export default function Modal({
             transition
             className="relative transform overflow-hidden !z-[9999] rounded-lg bg-white px-4 pb-4 pt-5 text-left shadow-xl transition-all data-[closed]:translate-y-4 data-[closed]:opacity-0 data-[enter]:duration-300 data-[leave]:duration-200 data-[enter]:ease-out data-[leave]:ease-in sm:my-8 sm:w-full sm:max-w-lg sm:p-6 data-[closed]:sm:translate-y-0 data-[closed]:sm:scale-95"
           >
-            <div className="absolute  hidden pr-0 pt-2 sm:block">
-              <span
-                className="font-medium bg-white text-gray-900 "
-              >
-                <h1 className='text-base font-medium'> {title} </h1>
-              </span>
-            </div>
-            <div className="">
-              <div className="hidden sm:block">
-                <button
-                  type="button"
-                  onClick={() => setOpen(false)}
-                  className="rounded-md bg-white text-gray-400 hover:text-gray-500 p-0"
+            <div className="flex justify-between">
+
+              <div className="  hidden pr-0 pt-2 sm:block">
+                <span
+                  className="font-medium bg-white text-gray-900 "
                 >
-                  <HiOutlineX aria-hidden="true" className="h-6 w-6" />
-                </button>
+                  <h1 className='text-base font-medium'> {title} </h1>
+                </span>
+              </div>
+              <div className="  hidden pr-0 pt-2 sm:block">
+                <span
+                  className="font-medium bg-white text-gray-900 "
+                >
+                  <h1 className='text-base font-medium'> {titleCenter} </h1>
+                </span>
+              </div>
+              <div className="">
+                <div className="hidden sm:block">
+                  <button
+                    type="button"
+                    onClick={() => setOpen(false)}
+                    className="rounded-md bg-white text-gray-400 hover:text-gray-500 p-0"
+                  >
+                    <HiOutlineX aria-hidden="true" className="h-6 w-6" />
+                  </button>
+                </div>
               </div>
             </div>
             <div className="pt-10">

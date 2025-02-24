@@ -21,8 +21,8 @@ const ProductSlider = ({ title, productGroup }) => {
   return (
     <div className="relative my-8 px-8 pt-8 text-xs text-gray-700 border border-1 border-gray-300 rounded-lg shadow w-full">
       <div className="w-full">
-        <div className='flex flex-row mb-4 justify-between'>
-          <div className="flex w-1/12 justify-between">
+        <div className='w-full flex flex-row mb-4 justify-between'>
+          <div className="flex w-12/12 justify-between">
             <h2 className="text-black text-base font-bold md:text-lg pb-2 border-primary border-b-2">{title}</h2>
           </div>
         </div>
