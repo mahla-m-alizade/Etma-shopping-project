@@ -1,10 +1,10 @@
 import { handleProductSendingMethod } from '@/api/apis';
-import TextInput from '@/components/base/input/TextInput';
+import InputTypeBase from '@/components/base/input/InputTypeBase';
 import ButtonLoader from '@/components/base/loaders/ButtonLoader';
 import Modal from '@/components/base/modal/Modal';
+import { useNotification } from '@/context/notificationContext';
 import { useFormik } from 'formik';
 import { useEffect, useState } from 'react';
-import * as Yup from 'yup';
 
 const DeliveringModal = ({
   prevData,
@@ -16,29 +16,30 @@ const DeliveringModal = ({
   businessId
 }) => {
   const [loading, setLoading] = useState(false);
+  const { setError, setText } = useNotification();
 
   const formik = useFormik({
     initialValues: {
-      name: '',
-      periodSending: ''
+      sendingMethodId: null,
+      supplyRangeId: null,
+      addressId: null,
+      periodSending: null,
+      cost: null
     },
-    validationSchema: Yup.object({
-      name: Yup.string().required('نام الزامی است'),
-      periodSending: Yup.number()
-        .required('مدت زمان ارسال الزامی است')
-        .positive('باید مقدار مثبت باشد')
-    }),
     onSubmit: async (values) => {
       setLoading(true);
       const res = await handleProductSendingMethod({
         ...values,
-        id,
         productId,
-        businessId
+        businessId,
+        id
       });
       if (res[0]?.Status === 1) {
         setOpen(false);
         refetch();
+        setText(res[0]?.Meesage);
+      } else {
+        setError(res[0]?.Meesage);
       }
       setLoading(false);
     }
@@ -63,23 +64,66 @@ const DeliveringModal = ({
         onSubmit={formik.handleSubmit}
         className="flex flex-col w-full gap-4"
       >
-        <TextInput
+        <InputTypeBase
+          label="آدرس"
+          name="addressId"
+          type="address"
+          value={formik.values.addressId}
+          onChange={(value) => formik.setFieldValue('addressId', value)}
+          onBlur={formik.handleBlur}
+          error={
+            formik.touched.addressId && formik.errors.addressId
+              ? formik.errors.addressId
+              : ''
+          }
+          required
+        />
+        <InputTypeBase
+          label="روش ارسال"
+          name="sendingMethodId"
+          type="sending-method"
+          value={formik.values.sendingMethodId}
+          onChange={(value) => formik.setFieldValue('sendingMethodId', value)}
+          onBlur={formik.handleBlur}
+          error={
+            formik.touched.sendingMethodId && formik.errors.sendingMethodId
+              ? formik.errors.sendingMethodId
+              : ''
+          }
+          required
+        />
+        <InputTypeBase
+          label="محدوده عرضه"
+          name="supplyRangeId"
+          type="supply-range"
+          value={formik.values.supplyRangeId}
+          onChange={(value) => formik.setFieldValue('supplyRangeId', value)}
+          onBlur={formik.handleBlur}
+          error={
+            formik.touched.supplyRangeId && formik.errors.supplyRangeId
+              ? formik.errors.supplyRangeId
+              : ''
+          }
+          required
+        />
+        <InputTypeBase
           label="قیمت"
-          name="name"
-          value={formik.values.name}
-          onChange={formik.handleChange}
+          name="cost"
+          type="amount"
+          value={formik.values.cost}
+          onChange={(value) => formik.setFieldValue('cost', +value)}
           onBlur={formik.handleBlur}
           error={
             formik.touched.name && formik.errors.name ? formik.errors.name : ''
           }
           required
         />
-        <TextInput
+        <InputTypeBase
           label="مدت زمان ارسال"
           name="periodSending"
           type="number"
           value={formik.values.periodSending}
-          onChange={formik.handleChange}
+          onChange={(value) => formik.setFieldValue('periodSending', +value)}
           onBlur={formik.handleBlur}
           error={
             formik.touched.periodSending && formik.errors.periodSending

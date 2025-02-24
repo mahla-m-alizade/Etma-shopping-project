@@ -8,6 +8,7 @@ import {
   getProductBff,
   getProductPricingBff,
   getProductsBff,
+  getSendingMethodBff,
   getSupplyRangeBff,
   getTokenBff,
   handleFormBff,
@@ -376,7 +377,7 @@ export const deleteProductPricing = async ({
 };
 
 export const getSendingMethod = async ({
-  id
+  id, productId
 }) => {
   const { result } = await post(
     `${process.env.NEXT_PUBLIC_API_URL}${getSendingMethodUrl}`,
@@ -389,7 +390,7 @@ export const getSendingMethod = async ({
       Authorization: `${process.env.NEXT_PUBLIC_API_AUTH_TOKEN}`
     }
   );
-  return result;
+  return getSendingMethodBff(result);
 };
 
 export const getProductSendingMethod = async ({
@@ -417,8 +418,10 @@ export const handleProductSendingMethod = async ({
   sendingMethodId,
   periodSending,
   cost,
-  supplyRangeId
+  supplyRangeId,
+  id
 }) => {
+  console.log({ id })
   const { result } = await post(
     `${process.env.NEXT_PUBLIC_API_URL}${handleProductSendingMethodUrl}`,
     {
@@ -430,7 +433,7 @@ export const handleProductSendingMethod = async ({
       Cost: cost,
       SupplyRangeID: supplyRangeId,
       IsDeleted: null,
-      IdSelected: null,
+      IdSelected: id,
       FormData: null,
       BusinessID: businessId
     },
@@ -460,12 +463,12 @@ export const deleteProductSendingMethod = async ({
   return result;
 };
 
-export const getSupplyRange = async ({ idSelected }) => {
+export const getSupplyRange = async ({ id }) => {
   const { result } = await post(
     `${process.env.NEXT_PUBLIC_API_URL}${getSupplyRangeUrl}`,
     {
       ...commonKeys,
-      IdSelected: idSelected
+      IdSelected: id
     },
     { Authorization: `${process.env.NEXT_PUBLIC_API_AUTH_TOKEN}` }
   );

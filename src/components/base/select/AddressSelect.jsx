@@ -4,8 +4,9 @@ import { useEffect, useRef, useState } from 'react';
 import { HiChevronDown } from 'react-icons/hi';
 
 const AddressSelect = ({
-  title,
+  label,
   id,
+  type,
   error,
   onChange,
   required,
@@ -14,8 +15,6 @@ const AddressSelect = ({
   const { data } = useFetch(getAddress);
   const [isOpen, setIsOpen] = useState(false);
   const dropdownRef = useRef(null);
-
-  console.log(data);
 
   useEffect(() => {
     const handleClickOutside = (event) => {
@@ -34,7 +33,7 @@ const AddressSelect = ({
     <div className="text-right relative w-full" ref={dropdownRef}>
       <div className="flex justify-between">
         <label className="text-base font-semibold text-gray-900 flex gap-1">
-          <span>{title}</span>
+          <span>{label}</span>
           {required && <span className="text-red-500 text-xs">*</span>}
         </label>
         <p className="text-red-500 text-xs font-semibold">{error}</p>
@@ -45,8 +44,7 @@ const AddressSelect = ({
           onClick={() => setIsOpen(!isOpen)}
         >
           <span>
-            {data?.find((item) => item.id === businessId)?.title ||
-              'انتخاب کنید'}
+            {data?.find((item) => item.id === id)?.title || 'انتخاب کنید'}
           </span>
           <span>
             <HiChevronDown
@@ -61,9 +59,11 @@ const AddressSelect = ({
                 key={id}
                 className="p-2 cursor-pointer hover:bg-gray-100 flex justify-between"
                 onClick={() => {
+                  console.log(id);
                   onChange(id);
                   setIsOpen(false);
                 }}
+                type={type}
               >
                 <span>{title}</span>
               </div>

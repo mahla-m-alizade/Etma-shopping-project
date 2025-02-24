@@ -1,4 +1,5 @@
 import React from 'react';
+import AddressSelect from '../select/AddressSelect';
 import SendingMethodSelect from '../select/SendingMethodSelect';
 import SupplyRangeSelect from '../select/SupplyRangeSelect';
 import AmountInput from './AmountInput';
@@ -238,8 +239,9 @@ const InputTypeBase = ({
       case 'address':
         return (
           <AddressSelect
-            value={value}
+            id={value}
             onChange={onChange}
+            type={type}
             placeholder={placeholder}
             label={label}
             required={required}
@@ -250,7 +252,7 @@ const InputTypeBase = ({
       case 'sending-method':
         return (
           <SendingMethodSelect
-            value={value}
+            id={value}
             onChange={onChange}
             placeholder={placeholder}
             label={label}
@@ -262,7 +264,7 @@ const InputTypeBase = ({
       case 'supply-range':
         return (
           <SupplyRangeSelect
-            value={value}
+            id={value}
             onChange={onChange}
             placeholder={placeholder}
             label={label}

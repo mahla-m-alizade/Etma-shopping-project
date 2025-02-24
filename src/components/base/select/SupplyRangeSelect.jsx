@@ -4,14 +4,14 @@ import { useEffect, useRef, useState } from 'react';
 import { HiChevronDown } from 'react-icons/hi';
 
 const SupplyRangeSelect = ({
-  title,
+  label,
   id,
   error,
   onChange,
   required,
   disabled
 }) => {
-  const { data } = useFetch(getSupplyRange);
+  const { data } = useFetch(getSupplyRange, {});
   const [isOpen, setIsOpen] = useState(false);
   const dropdownRef = useRef(null);
 
@@ -32,7 +32,7 @@ const SupplyRangeSelect = ({
     <div className="text-right relative w-full" ref={dropdownRef}>
       <div className="flex justify-between">
         <label className="text-base font-semibold text-gray-900 flex gap-1">
-          <span>{title}</span>
+          <span>{label}</span>
           {required && <span className="text-red-500 text-xs">*</span>}
         </label>
         <p className="text-red-500 text-xs font-semibold">{error}</p>
@@ -43,8 +43,7 @@ const SupplyRangeSelect = ({
           onClick={() => setIsOpen(!isOpen)}
         >
           <span>
-            {data?.find((item) => item.id === businessId)?.title ||
-              'انتخاب کنید'}
+            {data?.find((item) => item.id === id)?.title || 'انتخاب کنید'}
           </span>
           <span>
             <HiChevronDown

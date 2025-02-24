@@ -143,9 +143,24 @@ export const getProductPricingBff = async (data) => {
   return data;
 };
 
-export const getProductSendingMethodBff = async (data) => {
-  return data;
+export const getSendingMethodBff = async (data) => {
+  return data?.map(
+    ({
+      ID,
+      ApplicationID,
+      Name,
+      LimitationCategoryArray,
+      IsDeleted
+    }) => ({
+      id: ID,
+      applicationID: ApplicationID,
+      title: Name,
+      limitationCategoryArray: LimitationCategoryArray,
+      isDeleted: IsDeleted
+    })
+  );
 };
+
 
 export const handleProductSendingMethodBff = async (data) => {
   return data;
@@ -175,7 +190,7 @@ export const getSupplyRangeBff = (data) => {
     }) => ({
       id: ID,
       dateTime: Datetime,
-      name: Name,
+      title: Name,
       isDeleted: IsDeleted,
       countryArray: CountryArray,
       countryArrayName: cleanArrayName(CountryArrayName),
