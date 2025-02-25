@@ -17,6 +17,16 @@ export default function ProductTable({ tableBody }) {
   const endIndex = startIndex + itemsPerPage;
   const currentItems = tableBody?.slice(startIndex, endIndex);
 
+  if (!tableBody || tableBody?.length === 0) {
+    return (
+      <div className="flex justify-center">
+        <div className="font-normal">
+          <h3> موردی جهت نمایش یافت نشد </h3>
+        </div>
+      </div>
+    );
+  }
+
 
   const tableHeader = currentItems?.length
     ? Object.keys(currentItems[0])?.map((key) => ({
@@ -109,12 +119,16 @@ export default function ProductTable({ tableBody }) {
           </tbody>
         </table>
       </div>
-      <div className="w-4/12 mx-auto">
-        <Pagination
-          totalPages={Math.ceil(tableBody?.length / itemsPerPage)}
-          setPageIndex={setPageIndex}
-        />
-      </div>
+      {
+        tableBody?.length > itemsPerPage &&
+
+        <div className="w-4/12 mx-auto">
+          <Pagination
+            totalPages={Math.ceil(tableBody?.length / itemsPerPage)}
+            setPageIndex={setPageIndex}
+          />
+        </div>
+      }
     </div>
   );
 }

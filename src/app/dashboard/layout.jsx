@@ -18,14 +18,15 @@ import {
   HiOutlineBell,
   HiOutlineCalendar,
   HiOutlineCog,
-  HiOutlineFolder,
   HiOutlineHome,
   HiOutlineMenuAlt3,
   HiOutlineUser,
+  HiOutlineMap,
   HiOutlineX
 } from 'react-icons/hi';
 import { BsBoxes } from "react-icons/bs";
-import { HiMagnifyingGlass } from 'react-icons/hi2';
+import { FaMapMarkerAlt } from "react-icons/fa";
+import { HiMagnifyingGlass, HiOutlineMapPin } from 'react-icons/hi2';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation'
 
@@ -44,12 +45,12 @@ const navigation = [
   {
     name: 'آدرس ها',
     href: '/dashboard/address',
-    icon: HiOutlineFolder,
+    icon: FaMapMarkerAlt,
   },
   {
     name: 'محدوه های عرضه',
     href: '/dashboard/supplyRange',
-    icon: HiOutlineCalendar,
+    icon: HiOutlineMap,
   },
   {
     name: 'اطلاعات کاربری',
@@ -134,7 +135,7 @@ export default function Layout({ children }) {
                             className={classNames(
                               item.current
                                 ? 'bg-gray-50 text-primary'
-                                : 'text-gray-400 hover:text-white',
+                                : 'text-gray-400 hover:text-primary',
                               'group flex gap-x-3 rounded-md p-2 text-sm font-semibold leading-6'
                             )}
                           >
@@ -242,7 +243,7 @@ export default function Layout({ children }) {
                             className={classNames(
                               item.current
                                 ? 'text-primary'
-                                : 'text-gray-400 group-hover:text-white',
+                                : `text-gray-400 group-hover:text-white ${isActive ? 'group-hover:text-primary' : ''}`,
                               'h-6 w-6 shrink-0'
                             )}
                           />
@@ -275,7 +276,7 @@ export default function Layout({ children }) {
                           className={classNames(
                             team.current
                               ? 'border-indigo-600 text-primary'
-                              : 'border-gray-200 text-gray-400 group-hover:border-indigo-600 group-hover:text-white',
+                              : 'border-gray-200 text-gray-400 group-hover:border-indigo-600 group-hover:text-primary',
                             'flex h-6 w-6 shrink-0 items-center justify-center rounded-lg border bg-white text-[0.625rem] font-medium'
                           )}
                         >

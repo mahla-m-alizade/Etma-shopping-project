@@ -23,6 +23,16 @@ export default function FinalOrdersTable({ tableBody, tableHeader }) {
     const currentItems = tableBody?.slice(startIndex, endIndex);
 
 
+    if (!tableBody || tableBody?.length === 0) {
+        return (
+            <div className="flex justify-center p-10">
+                <div className="font-normal">
+                    <h3> موردی جهت نمایش یافت نشد </h3>
+                </div>
+            </div>
+        );
+    }
+
 
     return (
         <div className="sm:mx-6 lg:mx-2 py-4 flex flex-col h-full">
@@ -102,11 +112,14 @@ export default function FinalOrdersTable({ tableBody, tableHeader }) {
                     </table>
                 </div>
             </>
+            {
+                tableBody?.length > itemsPerPage &&
+                <Pagination
+                    totalPages={Math.ceil(tableBody?.length / itemsPerPage)}
+                    setPageIndex={setPageIndex}
+                />
+            }
 
-            <Pagination
-                totalPages={Math.ceil(tableBody?.length / itemsPerPage)}
-                setPageIndex={setPageIndex}
-            />
 
             <DeleteModal open={deleteOpen} setOpen={setDeleteOpen} />
             <EditModal open={editOpen} setOpen={setEditOpen}>

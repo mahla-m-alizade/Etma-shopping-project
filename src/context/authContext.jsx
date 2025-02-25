@@ -51,24 +51,24 @@ export const AuthProvider = ({ children }) => {
   };
 
   const handleCode = async ({ PhoneNumber }) => {
-    console.log(' mobile ', PhoneNumber);
 
-    // const red = await getCode({ PhoneNumber }); ///mona
     const res = await getCode({ PhoneNumber });
-    console.log('res in useAuth', res);
 
-    if (res?.token) {
-      setText(res[0]?.Msg);
-      return { id };
+
+    if (res?.result[0]?.ID) {
+      setText(res?.result[0]?.Msg);
+      return res;
     }
     if (res[0]?.Status === 0) {
       setError(res[0]?.Msg);
     }
   };
 
-  const handleLogin = async ({ mobile, id, code }) => {
+  const handleLogin = async ({ PhoneNumber, id, otp }) => {
     try {
-      const res = await getToken({ mobile, id, code });
+      const res = await getToken({ PhoneNumber, id, otp });
+      console.log('const res = await getToken({ PhoneNumber, id, otp });', res);
+
       if (res?.token) {
         document.cookie = `tokens=${res.token}; path=/;`;
         setIsLoggedIn(true);

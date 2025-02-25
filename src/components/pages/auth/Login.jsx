@@ -19,22 +19,27 @@ const Login = ({ setOpen }) => {
 
 
   const handleGetCode = async (PhoneNumber) => {
+
+    console.log('step==>', step);
+
     console.log(' PhoneNumber ', PhoneNumber);
     const phoneRegex = /^09\d{9}$/;
+
     console.log(' phoneRegex ', phoneRegex.test(PhoneNumber));
 
     if (phoneRegex.test(PhoneNumber)) {
-      const response = await handleCode({ PhoneNumber });
 
-      if (!response) {
-        setError('مشکلی در دریافت کد رخ داده است');
-        return;
-      }
+
+      const response = await handleCode({ PhoneNumber });
+      console.log('response = await handleCode({ PhoneNumber }', response);
+
 
       const { result, status } = response;
 
+      console.log('result[0]?.ID', result[0]?.ID);
 
-      if (status === 1) {
+
+      if (status === "DONE") {
         const ID = result[0]?.ID;
         setId(ID);
         setStep(2);
@@ -42,19 +47,26 @@ const Login = ({ setOpen }) => {
     } else {
       setError('شماره تلفن صحیح نمی باشد');
     }
-    console.log('result==>', result);
     console.log('status==>', status);
+    console.log('step==>', step);
+
   };
 
 
 
 
   const handleSubmit = async () => {
+
+    console.log('handleSubmit', PhoneNumber, id, otp);
+
     const res = handleLogin({
       PhoneNumber,
       id,
       otp
     });
+
+    console.log('res in handleSubmit', PhoneNumber, id, otp);
+
     if (res) {
       setOpen(false)
     }
