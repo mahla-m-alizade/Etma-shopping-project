@@ -1,5 +1,9 @@
-import { getProductSendingMethod } from '@/api/apis';
+import {
+  deleteProductSendingMethod,
+  getProductSendingMethod
+} from '@/api/apis';
 import DeliveryCard from '@/components/base/card/DeliveryCard';
+import DeleteModal from '@/components/base/modal/DeleteModal';
 import DeliveringModal from '@/components/pages/addProduct/deliveringStep/DeliveringModal';
 import useFetch from '@/hooks/useFetch';
 import { Button, Spinner } from '@material-tailwind/react';
@@ -13,7 +17,8 @@ const DeliveringStep = ({
   productName,
   ref
 }) => {
-  const [open, setOpen] = useState(false);
+  const [editOpen, setEditOpen] = useState(false);
+  const [deleteOpen, setDeleteOpen] = useState(false);
   const [id, setId] = useState(null);
   const {
     data: sendingMethodProducts,
@@ -35,13 +40,19 @@ const DeliveringStep = ({
     }
   }));
 
-  const handleRefetch = () => {
-    handleOpen(false);
-    handleProductDelivery();
-  };
-
   const handleOpen = (value) => {
     setOpen(value);
+  };
+
+  const onDeleteConfirm = async () => {
+    const res = await deleteProductSendingMethod({ id });
+    if (res?.Status === 1) {
+      setIsSuccess(true);
+      setDeleteOpen(false);
+      refetch();
+    } else {
+      setError(res.Message);
+    }
   };
 
   return (
@@ -71,7 +82,8 @@ const DeliveringStep = ({
                 <DeliveryCard
                   sendingMethodProduct={sendingMethodProduct}
                   key={index}
-                  handleOpen={() => setOpen(true)}
+                  handleEditOpen={() => setEditOpen(true)}
+                  handleDeleteOpen={() => setDeleteOpen(true)}
                   handleDeliveryId={(id) => setId(id)}
                 />
               ))}
@@ -99,14 +111,20 @@ const DeliveringStep = ({
       )}
       <DeliveringModal
         id={id}
-        open={open}
-        setOpen={setOpen}
+        open={editOpen}
+        setOpen={() => setEditOpen(false)}
         productId={productId}
         businessId={businessId}
         sendingMethodProduct={sendingMethodProducts?.find(
           ({ id: sendingMethodProductId }) => sendingMethodProductId === id
         )}
         refetch={refetch}
+      />
+      <DeleteModal
+        open={deleteOpen}
+        setOpen={() => setDeleteOpen(false)}
+        title="قیمت"
+        onConfirm={onDeleteConfirm}
       />
     </>
   );

@@ -1,7 +1,8 @@
-import { amountParser } from "@/utils/utils";
+import { amountParser } from '@/utils/utils';
 
 const DeliveryCard = ({
-  handleOpen,
+  handleEditOpen,
+  handleDeleteOpen,
   handleDeliveryId,
   sendingMethodProduct
 }) => {
@@ -43,14 +44,20 @@ const DeliveryCard = ({
             className="inline-flex justify-center items-center px-3 py-2 text-sm font-medium text-center text-white bg-blue-900 rounded-lg w-full"
             onClick={() => {
               handleDeliveryId(id);
-              handleOpen();
+              handleEditOpen();
             }}
           >
             ویرایش
           </button>
         </div>
         <div className="w-full">
-          <button className="inline-flex justify-center items-center px-3 py-2 text-sm font-medium text-center text-white bg-red-400 rounded-lg w-full">
+          <button
+            className="inline-flex justify-center items-center px-3 py-2 text-sm font-medium text-center text-white bg-red-400 rounded-lg w-full"
+            onClick={() => {
+              handleDeliveryId(id);
+              handleDeleteOpen();
+            }}
+          >
             حذف
           </button>
         </div>

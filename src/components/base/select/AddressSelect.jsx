@@ -15,7 +15,6 @@ const AddressSelect = ({
   const { data } = useFetch(getAddress);
   const [isOpen, setIsOpen] = useState(false);
   const dropdownRef = useRef(null);
-  console.log({ id });
 
   useEffect(() => {
     const handleClickOutside = (event) => {
