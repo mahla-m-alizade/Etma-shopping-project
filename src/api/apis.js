@@ -8,6 +8,7 @@ import {
   getProductBff,
   getProductPricingBff,
   getProductsBff,
+  getProductSendingMethodBff,
   getSendingMethodBff,
   getSupplyRangeBff,
   getTokenBff,
@@ -408,7 +409,7 @@ export const getProductSendingMethod = async ({
       Authorization: `${process.env.NEXT_PUBLIC_API_AUTH_TOKEN}`
     }
   );
-  return result;
+  return getProductSendingMethodBff(result);
 };
 
 export const handleProductSendingMethod = async ({
@@ -421,7 +422,6 @@ export const handleProductSendingMethod = async ({
   supplyRangeId,
   id
 }) => {
-  console.log({ id })
   const { result } = await post(
     `${process.env.NEXT_PUBLIC_API_URL}${handleProductSendingMethodUrl}`,
     {

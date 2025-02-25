@@ -16,15 +16,13 @@ const DeliveringStep = ({
   const [open, setOpen] = useState(false);
   const [id, setId] = useState(null);
   const {
-    data: sendingMethodProductData,
+    data: sendingMethodProducts,
     loading,
     refetch
   } = useFetch(getProductSendingMethod, {
     id,
     productId
   });
-
-  console.log(sendingMethodProductData);
 
   const handleProductDelivery = async () => {
     refetch();
@@ -50,7 +48,7 @@ const DeliveringStep = ({
     <>
       {loading ? (
         <Spinner className="h-16 w-16 text-gray-900/50" />
-      ) : sendingMethodProductData?.length > 0 ? (
+      ) : sendingMethodProducts?.length > 0 ? (
         <div className="flex flex-1 justify-center align-middle h-full w-full">
           <div className="w-full h-full">
             <div className="flex items-center justify-between w-full flex-row">
@@ -69,13 +67,12 @@ const DeliveringStep = ({
               </div>
             </div>
             <div className="row gap-4 grid-cols-3 grid h-96 mt-4 flex-wrap w-full overflow-y-scroll">
-              {sendingMethodProductData.map(({ id, name }, index) => (
+              {sendingMethodProducts.map((sendingMethodProduct, index) => (
                 <DeliveryCard
-                  name={name}
-                  Name={id}
+                  sendingMethodProduct={sendingMethodProduct}
                   key={index}
                   handleOpen={() => setOpen(true)}
-                  handleDeliveryId={() => setId(id)}
+                  handleDeliveryId={(id) => setId(id)}
                 />
               ))}
             </div>
@@ -89,7 +86,7 @@ const DeliveringStep = ({
                 برای این محصول روش ارسالی تعیین نکرده اید.
               </p>
               <Button
-                className="inline-flex items-center px-3 py-3 text-sm font-medium text-center bg-gray-700 text-white border-primary rounded-lg hover:border-primary bg-gray-900"
+                className="inline-flex items-center px-3 py-3 text-sm font-medium text-center bg-gray-700 text-white border-primary rounded-lg hover:border-primary"
                 onClick={() => {
                   setOpen(true);
                 }}
@@ -106,7 +103,9 @@ const DeliveringStep = ({
         setOpen={setOpen}
         productId={productId}
         businessId={businessId}
-        prevData={sendingMethodProductData?.find(({ ID }) => ID === id)}
+        sendingMethodProduct={sendingMethodProducts?.find(
+          ({ id: sendingMethodProductId }) => sendingMethodProductId === id
+        )}
         refetch={refetch}
       />
     </>

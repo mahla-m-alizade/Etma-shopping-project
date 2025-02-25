@@ -7,7 +7,7 @@ import { useFormik } from 'formik';
 import { useEffect, useState } from 'react';
 
 const DeliveringModal = ({
-  prevData,
+  sendingMethodProduct,
   open,
   setOpen,
   id,
@@ -20,9 +20,9 @@ const DeliveringModal = ({
 
   const formik = useFormik({
     initialValues: {
+      addressId: null,
       sendingMethodId: null,
       supplyRangeId: null,
-      addressId: null,
       periodSending: null,
       cost: null
     },
@@ -46,13 +46,18 @@ const DeliveringModal = ({
   });
 
   useEffect(() => {
-    if (prevData) {
+    if (sendingMethodProduct) {
+      const { addressId, sendingMethodId, supplyRangeId, periodSending, cost } =
+        sendingMethodProduct;
       formik.setValues({
-        name: prevData?.name || '',
-        periodSending: prevData?.periodSending || ''
+        addressId,
+        sendingMethodId,
+        supplyRangeId,
+        periodSending,
+        cost
       });
     }
-  }, [prevData]);
+  }, [sendingMethodProduct]);
 
   return (
     <Modal
