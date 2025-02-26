@@ -1,11 +1,13 @@
-import { handleSupplyRange } from '@/api/apis';
-import TextInput from '@/components/base/input/TextInput';
+import { handleProductSendingMethod } from '@/api/apis';
+import InputTypeBase from '@/components/base/input/InputTypeBase';
 import ButtonLoader from '@/components/base/loaders/ButtonLoader';
 import Modal from '@/components/base/modal/Modal';
+import { useNotification } from '@/context/notificationContext';
+import { useFormik } from 'formik';
 import { useEffect, useState } from 'react';
 
 const DeliveringModal = ({
-  prevData,
+  sendingMethodProduct,
   open,
   setOpen,
   id,
@@ -13,66 +15,49 @@ const DeliveringModal = ({
   productId,
   businessId
 }) => {
-  const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
-  // const [cityIds, setCityIds] = useState([]);
-  // const [placeIds, setPlaceIds] = useState([]);
-  // const [provincesId, setProvincesId] = useState(null);
+  const { setError, setText } = useNotification();
 
-  //   {
-  //     ProductId: null,
-  //     SourceAddressID: null,
-  //     SendingMethodID: null,
-  //     PeriodSending: null,
-  //     Cost: null,
-  //     SupplyRangeID: null,
-  //     IsDeleted: null,
-  //     IdSelected: null,
-  //     FormData: null,
-  //     BusinessID: null,
-  // }
-
-  const [data, setData] = useState({
-    name: '',
-    provincesIds: [],
-    cityIds: [],
-    placeIds: []
+  const formik = useFormik({
+    initialValues: {
+      addressId: null,
+      sendingMethodId: null,
+      supplyRangeId: null,
+      periodSending: null,
+      cost: null
+    },
+    onSubmit: async (values) => {
+      setLoading(true);
+      const res = await handleProductSendingMethod({
+        ...values,
+        productId,
+        businessId,
+        id
+      });
+      if (res[0]?.Status === 1) {
+        setOpen(false);
+        refetch();
+        setText(res[0]?.Meesage);
+      } else {
+        setError(res[0]?.Meesage);
+      }
+      setLoading(false);
+    }
   });
 
   useEffect(() => {
-    if (prevData) {
-      setData({
-        name: prevData?.name,
-        provincesIds: prevData?.provinceArray,
-        cityIds: prevData?.cityArray,
-        placeIds: prevData?.placeArray
-      });
-    } else {
-      setData({
-        name: '',
-        provincesIds: [],
-        cityIds: [],
-        placeIds: []
+    if (sendingMethodProduct) {
+      const { addressId, sendingMethodId, supplyRangeId, periodSending, cost } =
+        sendingMethodProduct;
+      formik.setValues({
+        addressId,
+        sendingMethodId,
+        supplyRangeId,
+        periodSending,
+        cost
       });
     }
-  }, [prevData]);
-
-  const handleChange = (key, value) => {
-    setData((prev) => ({
-      ...prev,
-      [key]: value
-    }));
-  };
-
-  const handleSubmit = async () => {
-    setLoading(true);
-    const res = await handleSupplyRange({ ...data, id, productId, businessId });
-    if (res[0]?.Status === 1) {
-      setOpen(false);
-      refetch();
-      setLoading(false);
-    }
-  };
+  }, [sendingMethodProduct]);
 
   return (
     <Modal
@@ -80,29 +65,88 @@ const DeliveringModal = ({
       setOpen={setOpen}
       title={`${id ? 'ثبت' : 'ویرایش'} محدوده عرضه`}
     >
-      <div className="flex flex-col w-full gap-4">
-        <TextInput
-          label="قیمت"
-          value={data.name}
-          onChange={(e) => handleChange('name', e.target.value)}
+      <form
+        onSubmit={formik.handleSubmit}
+        className="flex flex-col w-full gap-4"
+      >
+        <InputTypeBase
+          label="آدرس"
+          name="addressId"
+          type="address"
+          value={formik.values.addressId}
+          onChange={(value) => formik.setFieldValue('addressId', value)}
+          onBlur={formik.handleBlur}
+          error={
+            formik.touched.addressId && formik.errors.addressId
+              ? formik.errors.addressId
+              : ''
+          }
           required
         />
-        <TextInput
+        <InputTypeBase
+          label="روش ارسال"
+          name="sendingMethodId"
+          type="sending-method"
+          value={formik.values.sendingMethodId}
+          onChange={(value) => formik.setFieldValue('sendingMethodId', value)}
+          onBlur={formik.handleBlur}
+          error={
+            formik.touched.sendingMethodId && formik.errors.sendingMethodId
+              ? formik.errors.sendingMethodId
+              : ''
+          }
+          required
+        />
+        <InputTypeBase
+          label="محدوده عرضه"
+          name="supplyRangeId"
+          type="supply-range"
+          value={formik.values.supplyRangeId}
+          onChange={(value) => formik.setFieldValue('supplyRangeId', value)}
+          onBlur={formik.handleBlur}
+          error={
+            formik.touched.supplyRangeId && formik.errors.supplyRangeId
+              ? formik.errors.supplyRangeId
+              : ''
+          }
+          required
+        />
+        <InputTypeBase
+          label="قیمت"
+          name="cost"
+          type="amount"
+          value={formik.values.cost}
+          onChange={(value) => formik.setFieldValue('cost', +value)}
+          onBlur={formik.handleBlur}
+          error={
+            formik.touched.name && formik.errors.name ? formik.errors.name : ''
+          }
+          required
+        />
+        <InputTypeBase
           label="مدت زمان ارسال"
-          value={data.name}
-          onChange={(e) => handleChange('name', e.target.value)}
+          name="periodSending"
+          type="number"
+          value={formik.values.periodSending}
+          onChange={(value) => formik.setFieldValue('periodSending', +value)}
+          onBlur={formik.handleBlur}
+          error={
+            formik.touched.periodSending && formik.errors.periodSending
+              ? formik.errors.periodSending
+              : ''
+          }
           required
         />
         <div className={`mt-8 sm:mt-6 w-full`}>
           <button
-            type="button"
-            onClick={handleSubmit}
+            type="submit"
             className="inline-flex w-full justify-center rounded-md bg-primary text-sm font-semibold text-white shadow-sm hover:bg-primary"
+            disabled={loading}
           >
             {loading ? <ButtonLoader /> : `${id ? 'ثبت' : 'ویرایش'}`}
           </button>
         </div>
-      </div>
+      </form>
     </Modal>
   );
 };
