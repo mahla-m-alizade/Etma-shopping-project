@@ -6,6 +6,7 @@ import { createContext, useCallback, useContext, useState } from 'react';
 const NotificationContext = createContext(null);
 
 export function NotificationProvider({ children }) {
+
   const [notification, setNotification] = useState(null);
 
   const setText = useCallback((message) => {

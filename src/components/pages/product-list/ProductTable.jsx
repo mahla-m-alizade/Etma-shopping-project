@@ -111,12 +111,15 @@ export default function ProductTable({ tableBody, tableHeader }) {
           </tbody>
         </table>
       </div>
-      <div className="w-full md:w-4/12 mx-auto mt-auto">
-        <Pagination
-          totalPages={Math.ceil(tableBody?.length / itemsPerPage)}
-          setPageIndex={setPageIndex}
-        />
-      </div>
+      {
+        tableBody?.length > itemsPerPage &&
+        <div className="w-full md:w-4/12 mx-auto mt-auto">
+          <Pagination
+            totalPages={Math.ceil(tableBody?.length / itemsPerPage)}
+            setPageIndex={setPageIndex}
+          />
+        </div>
+      }
     </div>
   );
 }

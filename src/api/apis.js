@@ -14,7 +14,8 @@ import {
   getTokenBff,
   handleFormBff,
   handleProductBff,
-  handleProductPricingBff
+  handleProductPricingBff,
+  handleProductSendingMethodBff
 } from './bff';
 import { post } from './fetch';
 import {
@@ -44,7 +45,7 @@ const appToken = 'FC7501D5-23CC-4BC7-BB6B-93F3A00076D0';
 const lnID = 1;
 const commonKeys = {
   appToken,
-  accountToken,
+  // accountToken,
   actcode: 1,
   lnID
 };
@@ -134,15 +135,99 @@ export const handleForm = async ({ businessId, productId, formData, id, value, t
   return handleFormBff(result);
 };
 
-export const sendMessage = async ({ mobile }) => {
+
+//mona changes ============================================================================
+
+
+// export const sendMessage = async ({ PhoneNumber }) => {
+//   const result = await post(
+//     `${process.env.NEXT_PUBLIC_API_URL}${handleSendMessageUrl}`,
+//     {
+//       ...commonKeys,
+//       AccountToken: null,
+//       actcode: 1,
+//       Mobile: PhoneNumber,
+//       Message: message,
+//       TypeMessage: 1,
+//       DeviceType: 1,
+//       IdSelected: null,
+//       Param: null,
+//       UserID: null,
+//       LnID: 1
+//     },
+//     {
+//       Authorization: `${process.env.NEXT_PUBLIC_API_AUTH_TOKEN}`
+//     }
+//   );
+//   console.log('apis- sendMessage - result =>', result);
+
+//   return handleProductSendingMethodBff(result);
+// };
+
+// export const getCode = async ({ PhoneNumber }) => {
+//   const result = await post(
+//     `${process.env.NEXT_PUBLIC_API_URL}${handleSendMessageUrl}`,
+//     {
+//       ...commonKeys,
+//       AccountToken: null,
+//       actcode: 2,
+//       Mobile: PhoneNumber,
+//       Message: 'تست پیامک******',
+//       TypeMessage: 1,
+//       DeviceType: 1,
+//       IdSelected: null,
+//       Param: null,
+//       UserID: null,
+//       LnID: 1
+//     },
+//     {
+//       Authorization: `${process.env.NEXT_PUBLIC_API_AUTH_TOKEN}`
+//     }
+
+//   );
+//   console.log('apis- getcode - result =>', result);
+
+
+//   return handleProductSendingMethodBff(result);
+// };
+
+// export const getToken = async ({ PhoneNumber, id, code }) => {
+//   const result = await post(
+//     `${process.env.NEXT_PUBLIC_API_URL}${handleSendMessageUrl}`,
+//     {
+//       ...commonKeys,
+//       AccountToken: null,
+//       actcode: 3,
+//       Mobile: PhoneNumber,
+//       Message: 'تست پیامک******',
+//       TypeMessage: 1,
+//       DeviceType: 1,
+//       IdSelected: id,
+//       Param: code,
+//       UserID: 0,
+//       LnID: 1
+//     },
+//     {
+//       Authorization: `${process.env.NEXT_PUBLIC_API_AUTH_TOKEN}`
+//     }
+//   );
+
+//   return getTokenBff(result);
+// };
+
+//============================================================================================
+
+
+export const sendMessage = async ({ PhoneNumber }) => {
+
   const result = await post(
     `${process.env.NEXT_PUBLIC_API_URL}${handleSendMessageUrl}`,
     {
-      ...commonKeys,
+      // ...commonKeys,
       AccountToken: null,
       actcode: 1,
-      Mobile: mobile,
-      Message: message,
+      Mobile: PhoneNumber,
+      Message: Msg || "پیام تستی پیش‌فرض",
       TypeMessage: 1,
       DeviceType: 1,
       IdSelected: null,
@@ -155,57 +240,101 @@ export const sendMessage = async ({ mobile }) => {
     }
   );
 
-  return getCodeBff(result);
+  return handleProductSendingMethodBff(result);
 };
 
-export const getCode = async ({ mobile }) => {
+
+
+export const getCode = async ({ PhoneNumber }) => {
+
+  const requestBody = {
+    AccountToken: null,
+    actcode: 2,
+    Mobile: PhoneNumber,
+    Message: "کد تأیید شما 123456 است",
+    TypeMessage: 1,
+    DeviceType: 1,
+    IdSelected: null,
+    Param: null,
+    UserID: 0,
+    LnID: 1
+  };
+
+
   const result = await post(
     `${process.env.NEXT_PUBLIC_API_URL}${handleSendMessageUrl}`,
-    {
-      ...commonKeys,
-      AccountToken: null,
-      actcode: 2,
-      Mobile: mobile,
-      Message: 'تست پیامک******',
-      TypeMessage: 1,
-      DeviceType: 1,
-      IdSelected: null,
-      Param: null,
-      UserID: null,
-      LnID: 1
-    },
+    requestBody,
     {
       Authorization: `${process.env.NEXT_PUBLIC_API_AUTH_TOKEN}`
     }
   );
 
-  return getCodeBff(result);
+  return handleProductSendingMethodBff(result);
 };
 
-export const getToken = async ({ mobile, id, code }) => {
+
+export const getToken = async ({ PhoneNumber, id, otp }) => {
+  console.log('📌 PhoneNumber in getToken:', PhoneNumber);
+  console.log('📌 id in getToken:', id);
+  console.log('📌 otp in getToken:', otp);
+
+  const requestBody = {
+    AccountToken: null,
+    actcode: 3,
+    Mobile: PhoneNumber,
+    Message: 'تست پیامک******',
+    TypeMessage: 1,
+    DeviceType: 1,
+    IdSelected: id,
+    Param: otp,
+    UserID: 0,
+    LnID: 1
+  };
+
+  console.log("📌 Request body sent to API:", requestBody);
+
   const result = await post(
     `${process.env.NEXT_PUBLIC_API_URL}${handleSendMessageUrl}`,
-    {
-      ...commonKeys,
-      AccountToken: null,
-      actcode: 3,
-      Mobile: mobile,
-      Message: 'تست پیامک******',
-      TypeMessage: 1,
-      DeviceType: 1,
-      IdSelected: id,
-      Param: code,
-      UserID: 0,
-      LnID: 1
-    },
+    requestBody,
     {
       Authorization: `${process.env.NEXT_PUBLIC_API_AUTH_TOKEN}`
     }
   );
+
+  console.log("📌 Response from getToken API:", result);
 
   return getTokenBff(result);
 };
 
+
+
+// export const getToken = async ({ PhoneNumber, id, code }) => {
+//   console.log('apis- PhoneNumber in getToken - result =>', PhoneNumber);
+
+//   const result = await post(
+//     `${process.env.NEXT_PUBLIC_API_URL}${handleSendMessageUrl}`,
+//     {
+//       // ...commonKeys,
+//       AccountToken: null,
+//       actcode: 3,
+//       Mobile: PhoneNumber,
+//       Message: 'تست پیامک******',
+//       TypeMessage: 1,
+//       DeviceType: 1,
+//       IdSelected: id,
+//       Param: code,
+//       UserID: 0,
+//       LnID: 1
+//     },
+//     {
+//       Authorization: `${process.env.NEXT_PUBLIC_API_AUTH_TOKEN}`
+//     }
+//   );
+
+//   return getTokenBff(result);
+// };
+
+//======================================================================================================================================================
 export const getProducts = async ({
   businessId,
   productId,

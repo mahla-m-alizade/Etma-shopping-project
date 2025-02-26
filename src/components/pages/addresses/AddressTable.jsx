@@ -23,7 +23,7 @@ export default function AddressTable({
 
   if (!tableBody || tableBody?.length === 0) {
     return (
-      <div className="flex justify-center">
+      <div className="h-full flex justify-center items-center">
         <div className="font-normal">
           <h3> موردی جهت نمایش یافت نشد </h3>
         </div>
@@ -117,13 +117,15 @@ export default function AddressTable({
           </tbody>
         </table>
       </div>
-      <div className="w-full md:w-4/12 mx-auto mt-auto">
-        <Pagination
-          totalPages={Math.ceil(tableBody?.length / itemsPerPage)}
-          setPageIndex={setPageIndex}
-        />
-      </div>
-
+      {
+        tableBody?.length > itemsPerPage &&
+        <div className="w-full md:w-4/12 mx-auto mt-auto">
+          <Pagination
+            totalPages={Math.ceil(tableBody?.length / itemsPerPage)}
+            setPageIndex={setPageIndex}
+          />
+        </div>
+      }
     </div>
   );
 }

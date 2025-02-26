@@ -12,9 +12,9 @@ export default function RootLayout({ children }) {
         className={` ${iranSansX.variable} h-full bg-white overflow-y-scroll`}
       >
         <NotificationProvider>
-        <AuthProvider>
-          <NotificationProvider>{children}</NotificationProvider>
-        </AuthProvider>
+          <AuthProvider>
+            {children}
+          </AuthProvider>
         </NotificationProvider>
       </body>
     </html>

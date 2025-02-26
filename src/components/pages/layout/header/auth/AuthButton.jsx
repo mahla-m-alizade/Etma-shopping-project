@@ -13,6 +13,7 @@ const handleSignOut = () => {
   document.cookie = `csrfToken=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/`;
 };
 
+
 const AuthButton = () => {
   const [openMenu, setOpenMenu] = useState(false);
   const [open, setOpen] = useState(false);

@@ -3,9 +3,10 @@ import { useAuth } from '@/context/authContext';
 import React, { useState } from 'react';
 import OTPInput from 'react-otp-input';
 import CountdownTimer from './CountdownTimer';
+import { HiOutlineX } from 'react-icons/hi';
 import Link from 'next/link';
 
-const Login = ({ handleClose }) => {
+const Login = ({ setOpen }) => {
   const [step, setStep] = useState(1);
   const [PhoneNumber, setPhoneNumber] = useState('');
   const [otp, setOtp] = useState('');
@@ -16,11 +17,29 @@ const Login = ({ handleClose }) => {
   const [loading, setLoading] = useState(false);
   const { handleLogin, handleCode } = useAuth();
 
+
   const handleGetCode = async (PhoneNumber) => {
+
+    console.log('step==>', step);
+
+    console.log(' PhoneNumber ', PhoneNumber);
     const phoneRegex = /^09\d{9}$/;
+
+    console.log(' phoneRegex ', phoneRegex.test(PhoneNumber));
+
     if (phoneRegex.test(PhoneNumber)) {
-      const { result, status } = await handleCode({ PhoneNumber });
-      if (status === 1) {
+
+
+      const response = await handleCode({ PhoneNumber });
+      console.log('response = await handleCode({ PhoneNumber }', response);
+
+
+      const { result, status } = response;
+
+      console.log('result[0]?.ID', result[0]?.ID);
+
+
+      if (status === "DONE") {
         const ID = result[0]?.ID;
         setId(ID);
         setStep(2);
@@ -28,25 +47,56 @@ const Login = ({ handleClose }) => {
     } else {
       setError('شماره تلفن صحیح نمی باشد');
     }
+    console.log('status==>', status);
+    console.log('step==>', step);
+
   };
 
+
+
+
   const handleSubmit = async () => {
+
+    console.log('handleSubmit', PhoneNumber, id, otp);
+
     const res = handleLogin({
       PhoneNumber,
       id,
       otp
     });
+
+    console.log('res in handleSubmit', PhoneNumber, id, otp);
+
     if (res) {
-      handleClose();
+      setOpen(false)
     }
   };
 
   return (
-    <div className="w-full flex flex-col justify-center">
+    <div className="w-full flex flex-col justify-center gap-y-4 divide-y divide-gray-200 divide-solid">
+      <div className="pt-4 px-4 sm:hidden flex justify-between">
+        <div className="font-normal">
+          <h3></h3>
+        </div>
+        <div className="font-medium text-sm">
+          <span className='font-semibold text-sm text-gray-700'>  ورود یا ثبت‌نام </span>
+        </div>
+        <div className="">
+          <div className="">
+            <button
+              type="button"
+              onClick={() => setOpen(false)}
+              className="rounded-md bg-white text-gray-400 hover:text-gray-500 p-0"
+            >
+              <HiOutlineX aria-hidden="true" className="h-6 w-6" />
+            </button>
+          </div>
+        </div>
+      </div>
       {step === 1 && (
-        <div className="w-12/12">
+        <div className="w-12/12 p-5">
           <PhoneNumberInput
-            className="w-full p-1 text-lg border border-gray-300 rounded-lg mb-4 text-center"
+            className="w-full p-1 text-lg  rounded-lg mb-4 text-center"
             setPhoneNumber={setPhoneNumber}
           />
           <div
@@ -54,7 +104,7 @@ const Login = ({ handleClose }) => {
           >
             {error}
           </div>
-          <p className="text-xs font-semibold text-gray-500 my-4">
+          <p className="text-center text-xs font-semibold text-gray-500 mt-4">
             با ثبت نام در اتما ,{' '}
             <Link href="#" className="text-indigo-600 hover:underline text-xs">
               قوانین و مقررات
@@ -106,7 +156,7 @@ const Login = ({ handleClose }) => {
           <CountdownTimer text="ارسال مجدد" />
         </div>
       )}
-      <div className={`mt-8 sm:mt-6 w-full`}>
+      <div className={`mt-2 w-full`}>
         {step === 1 && (
           <button
             type="button"

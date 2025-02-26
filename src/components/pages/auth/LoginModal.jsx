@@ -7,7 +7,7 @@ const LoginModal = ({ open, setOpen }) => {
 
   return (
     <Modal
-      title='ورود | ثبت‌نام '
+      titleCenter='ورود یا ثبت‌نام'
       open={open}
       setOpen={setOpen}
     >
