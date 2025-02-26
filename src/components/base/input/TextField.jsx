@@ -1,4 +1,11 @@
-const TextField = ({ label, required, error, value, onChange, disabled }) => {
+const TextField = ({
+  label,
+  required,
+  error,
+  value = '',
+  onChange = () => {},
+  disabled
+}) => {
   return (
     <div className="text-right">
       <div className="flex flex-row justify-between">
@@ -17,7 +24,7 @@ const TextField = ({ label, required, error, value, onChange, disabled }) => {
         variant="outlined"
         className={`bg-gray-50 text-gray-900 w-full rounded-md border-2 active:border-gray-300 hover:border-gray-300 ${disabled ? 'bg-gray-500' : ''}`}
         value={value}
-        onChange={onChange}
+        onChange={(e) => onChange(e.target.value)}
       />
     </div>
   );

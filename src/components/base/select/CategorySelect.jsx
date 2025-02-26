@@ -71,7 +71,7 @@ const CategorySelect = ({
         </div>
         <div className="mt-2 relative">
           <div
-            className={`text-gray-900 w-full rounded-md border-2 px-4 py-2 cursor-pointer flex justify-between items-center h-12 ${disabled ? 'bg-gray-200' : 'bg-gray-50'}`}
+            className={`text-gray-900 w-full rounded-md border-2 px-4 py-2 cursor-pointer flex justify-between items-center h-12 ${disabled || !categoryList ? 'bg-gray-200' : 'bg-gray-50'}`}
             onClick={() => setIsOpen(!isOpen)}
           >
             <span>

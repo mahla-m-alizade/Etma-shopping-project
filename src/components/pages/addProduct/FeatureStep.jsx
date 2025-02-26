@@ -3,7 +3,7 @@ import FromCreator from '@/components/base/form/FromCreator';
 import { useImperativeHandle, useState } from 'react';
 
 const FeatureStep = ({
-  handleLoading,
+  handleLoading, 
   productId,
   businessId,
   handleStep,

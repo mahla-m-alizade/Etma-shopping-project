@@ -10,7 +10,7 @@ const FromCreator = ({
   isEffectiveInPrice = false
 }) => {
   const [id, selectedId] = useState();
-  const { data: filters } = useFetch(getFilters, {
+  const { data: filters, refetch } = useFetch(getFilters, {
     productId
   });
   return (
@@ -28,12 +28,13 @@ const FromCreator = ({
                   items={items}
                   required={!!isNecessary}
                   value={items?.[0]?.ID || ''}
-                  onClick={(e) =>
+                  onClick={(e) => {
                     onChange({
                       values: items,
                       value: +e.target.value
-                    })
-                  }
+                    });
+                    refetch();
+                  }}
                 />
               </div>
             </div>

@@ -22,8 +22,8 @@ const DetailStep = ({
       businessId: null,
       categoryId: null,
       productType: null,
-      productName: null,
-      productMemo: null,
+      productName: '',
+      productMemo: '',
       uploadedFile: null
     },
     validationSchema: Yup.object({
@@ -53,6 +53,8 @@ const DetailStep = ({
       }
     }
   });
+
+  console.log(formik.values.values);
 
   useEffect(() => {
     if (!productId) return;
@@ -112,9 +114,8 @@ const DetailStep = ({
             type="text"
             value={formik.values.productName}
             error={formik.errors.productName}
-            onChange={(e) => {
-              formik.setFieldValue('productName', e.target.value);
-              setProductName(e.target.value);
+            onChange={(value) => {
+              formik.setFieldValue('productName', value);
             }}
             required
           />
@@ -123,9 +124,7 @@ const DetailStep = ({
             type="langText"
             value={formik.values.productMemo}
             error={formik.errors.productMemo}
-            onChange={(e) =>
-              formik.setFieldValue('productMemo', e.target.value)
-            }
+            onChange={(value) => formik.setFieldValue('productMemo', value)}
             required
           />
           <FileUploaderInput
