@@ -28,7 +28,7 @@ export const AuthProvider = ({ children }) => {
 
         if (token) {
           setIsLoggedIn(true);
-          await getProfile();
+          // await getProfile();
         } else {
           setIsLoggedIn(false);
         }
@@ -68,11 +68,12 @@ export const AuthProvider = ({ children }) => {
     try {
       const res = await getToken({ PhoneNumber, id, otp });
       console.log('const res = await getToken({ PhoneNumber, id, otp });', res);
+      console.log('const res = await getToken({ PhoneNumber, id, otp });', res?.result[0]?.RequestBody);
 
-      if (res?.token) {
-        document.cookie = `tokens=${res.token}; path=/;`;
+      if (res?.result[0]?.RequestBody) {
+        document.cookie = `tokens=${res?.result[0]?.RequestBody}; path=/;`;
         setIsLoggedIn(true);
-        setText(res[0]?.Msg || "ورود موفقیت‌آمیز بود");
+        setText(res?.result[0]?.Msg || "ورود موفقیت‌آمیز بود");
       }
       if (res[0]?.Status === 0) {
         setError(res[0]?.Msg);

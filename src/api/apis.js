@@ -45,7 +45,7 @@ const appToken = 'FC7501D5-23CC-4BC7-BB6B-93F3A00076D0';
 const lnID = 1;
 const commonKeys = {
   appToken,
-  // accountToken,
+  accountToken,
   actcode: 1,
   lnID
 };
@@ -246,19 +246,19 @@ export const sendMessage = async ({ PhoneNumber }) => {
 
 
 export const getCode = async ({ PhoneNumber }) => {
+  const { accountToken, ...restOfCommonKeys } = commonKeys;
 
   const requestBody = {
-    AccountToken: null,
+    ...restOfCommonKeys,
     actcode: 2,
     Mobile: PhoneNumber,
-    Message: "کد تأیید شما 123456 است",
+    Message: 'تست پیامک******',
     TypeMessage: 1,
     DeviceType: 1,
     IdSelected: null,
     Param: null,
     UserID: 0,
-    LnID: 1
-  };
+  }
 
 
   const result = await post(
@@ -278,8 +278,10 @@ export const getToken = async ({ PhoneNumber, id, otp }) => {
   console.log('📌 id in getToken:', id);
   console.log('📌 otp in getToken:', otp);
 
+  const { accountToken, ...restOfCommonKeys } = commonKeys;
+
   const requestBody = {
-    AccountToken: null,
+    ...restOfCommonKeys,
     actcode: 3,
     Mobile: PhoneNumber,
     Message: 'تست پیامک******',
@@ -288,7 +290,7 @@ export const getToken = async ({ PhoneNumber, id, otp }) => {
     IdSelected: id,
     Param: otp,
     UserID: 0,
-    LnID: 1
+    // LnID: 1
   };
 
   console.log("📌 Request body sent to API:", requestBody);
@@ -335,6 +337,8 @@ export const getToken = async ({ PhoneNumber, id, otp }) => {
 // };
 
 //======================================================================================================================================================
+
+
 export const getProducts = async ({
   businessId,
   productId,
