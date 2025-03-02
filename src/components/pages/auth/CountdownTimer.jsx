@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from "react";
 
-const CountdownTimer = ({ onRestart, text }) => {
-  const [timeLeft, setTimeLeft] = useState(120); // زمان شروع (دو دقیقه)
+const CountdownTimer = ({ onRestart, text, handleGetCode }) => {
+  const [timeLeft, setTimeLeft] = useState(60); // زمان شروع (دو دقیقه)
   const [isTimerEnded, setIsTimerEnded] = useState(false); // وضعیت اتمام تایمر
 
   useEffect(() => {
@@ -18,10 +18,11 @@ const CountdownTimer = ({ onRestart, text }) => {
   }, [timeLeft]);
 
   const handleRestart = () => {
-    setTimeLeft(120); // ریست تایمر به دو دقیقه
+    setTimeLeft(60); // ریست تایمر به دو دقیقه
     setIsTimerEnded(false);
     if (isTimerEnded && typeof onRestart === "function") {
       onRestart(); // اجرای فانکشن ریستارت پاس‌شده از props
+      handleGetCode()
     }
   };
 

@@ -243,7 +243,7 @@ export default function Layout({ children }) {
                             className={classNames(
                               item.current
                                 ? 'text-primary'
-                                : `text-gray-400 group-hover:text-white ${isActive ? 'group-hover:text-primary' : ''}`,
+                                : `text-gray-400 ${isActive ? 'group-hover:text-primary' : ' group-hover:text-white'}`,
                               'h-6 w-6 shrink-0'
                             )}
                           />

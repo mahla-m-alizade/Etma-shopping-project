@@ -8,7 +8,7 @@ import Link from 'next/link';
 
 
 
-export default function ProductTable({ tableBody, tableHeader }) {
+export default function ProductTable({ tableBody, tableHeader, loading }) {
 
   const [pageIndex, setPageIndex] = useState(1);
   const itemsPerPage = 6;
@@ -19,9 +19,9 @@ export default function ProductTable({ tableBody, tableHeader }) {
   const currentItems = tableBody?.slice(startIndex, endIndex);
 
 
-  if (!tableBody || tableBody?.length === 0) {
+  if (!loading && !tableBody || tableBody?.length === 0) {
     return (
-      <div className="flex justify-center">
+      <div className="flex justify-center h-full items-center">
         <div className="font-normal">
           <h3> موردی جهت نمایش یافت نشد </h3>
         </div>

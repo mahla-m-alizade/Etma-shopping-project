@@ -5,7 +5,6 @@ import Container from '@/components/pages/layout/container/Container';
 import { useState } from 'react';
 
 export default function Page() {
-  // return <div className="text-black">صفحه تنظیمات</div>;
 
   const [editOpen, setEditOpen] = useState(false);
 

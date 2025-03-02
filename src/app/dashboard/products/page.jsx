@@ -9,7 +9,7 @@ import { useRouter } from 'next/navigation';
 export default function Page({ children, title }) {
   const router = useRouter();
   const { value: businessId } = usePersistentState('businessId');
-  const { data: tableBody } = useFetch(getProducts, { businessId });
+  const { data: tableBody, loading } = useFetch(getProducts, { businessId });
 
   const tableHeader = [
     { id: 1, name: 'تصویر', align: 'text-right' },
@@ -33,8 +33,8 @@ export default function Page({ children, title }) {
   ];
 
   return (
-    <Container title="محصولات" headerActions={headerActions}>
-      <ProductTable tableBody={tableBody} tableHeader={tableHeader} />
+    <Container title="محصولات" headerActions={headerActions} loading={loading}>
+      <ProductTable tableBody={tableBody} tableHeader={tableHeader} loading={loading} />
     </Container>
   );
 }

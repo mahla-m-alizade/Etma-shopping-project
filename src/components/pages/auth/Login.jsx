@@ -20,26 +20,19 @@ const Login = ({ setOpen }) => {
 
   const handleGetCode = async (PhoneNumber) => {
 
-    console.log('step==>', step);
-
-    console.log(' PhoneNumber ', PhoneNumber);
     const phoneRegex = /^09\d{9}$/;
 
-    console.log(' phoneRegex ', phoneRegex.test(PhoneNumber));
-
     if (phoneRegex.test(PhoneNumber)) {
-
-
       const response = await handleCode({ PhoneNumber });
-      console.log('response = await handleCode({ PhoneNumber }', response);
 
+      if (!response || !response.result) {
+        setError("مشکلی در دریافت شماره موبایل رخ داده است. لطفاً دوباره تلاش کنید.");
+        return;
+      }
+      const { result } = response;
+      console.log(result);
 
-      const { result, status } = response;
-
-      console.log('result[0]?.ID', result[0]?.ID);
-
-
-      if (status === "DONE") {
+      if (result[0]) {
         const ID = result[0]?.ID;
         setId(ID);
         setStep(2);
@@ -47,25 +40,17 @@ const Login = ({ setOpen }) => {
     } else {
       setError('شماره تلفن صحیح نمی باشد');
     }
-    console.log('status==>', status);
-    console.log('step==>', step);
-
   };
 
 
 
 
   const handleSubmit = async () => {
-
-    console.log('handleSubmit', PhoneNumber, id, otp);
-
     const res = handleLogin({
       PhoneNumber,
       id,
       otp
     });
-
-    console.log('res in handleSubmit', PhoneNumber, id, otp);
 
     if (res) {
       setOpen(false)
@@ -153,7 +138,7 @@ const Login = ({ setOpen }) => {
               shouldAutoFocus
             />
           </div>
-          <CountdownTimer text="ارسال مجدد" />
+          <CountdownTimer text="ارسال مجدد" handleGetCode={handleGetCode(PhoneNumber)} />
         </div>
       )}
       <div className={`mt-2 w-full`}>

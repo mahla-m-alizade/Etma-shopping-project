@@ -23,7 +23,7 @@ export default function OrdersTable({ tableBody, tableHeader }) {
 
     if (!tableBody || tableBody?.length === 0) {
         return (
-            <div className="flex justify-center p-10">
+            <div className="flex justify-center p-10 h-full items-center">
                 <div className="font-normal">
                     <h3> موردی جهت نمایش یافت نشد </h3>
                 </div>

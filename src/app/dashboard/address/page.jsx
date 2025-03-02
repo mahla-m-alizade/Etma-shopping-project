@@ -1,5 +1,6 @@
 'use client';
 import { getAddress, handleAddress } from '@/api/apis';
+import BoxLoader from '@/components/base/loaders/BoxLoader';
 import Container from '@/components/pages/layout/container/Container';
 import useFetch from '@/hooks/useFetch';
 import { usePersistentState } from '@/hooks/usePersistentState';
@@ -26,8 +27,6 @@ export default function Page() {
   } = useFetch(getAddress, { idSelected: null });
 
 
-  console.log('AddressTable===>', tableBody);
-
   const tableHeader = [
     { id: 1, name: 'عنوان', align: 'text-right' },
     { id: 2, name: 'کد پستی', align: 'text-center' },
@@ -38,6 +37,7 @@ export default function Page() {
     { id: 7, name: 'آدرس', align: 'text-center' },
     { id: 8, name: 'عملیات', align: 'pl-8 text-left' }
   ];
+
 
   const handleEdit = (id) => {
     setEditOpen(true);
@@ -80,8 +80,8 @@ export default function Page() {
 
 
   return (
-    <Container title="آدرس ها" headerActions={headerActions}>
-      <Suspense fallback={<h3 className='font-normal'> در حال بارگیری اطلاعات ...</h3>}>
+    <Container title="آدرس ها" headerActions={headerActions} loading={loading}>
+      <Suspense >
         <AddressTable
           tableBody={tableBody}
           tableHeader={tableHeader}
@@ -96,6 +96,7 @@ export default function Page() {
       <Suspense fallback={<div>Loading modal...</div>}>
         <DeleteModal open={deleteOpen} setOpen={setDeleteOpen} title="آدرس" onConfirm={onDeleteConfirm} />
       </Suspense>
+
     </Container>
   );
 }
