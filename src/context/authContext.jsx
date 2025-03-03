@@ -51,9 +51,7 @@ export const AuthProvider = ({ children }) => {
   };
 
   const handleCode = async ({ PhoneNumber }) => {
-
     const res = await getCode({ PhoneNumber });
-
 
     if (res?.result[0]?.ID) {
       setText(res?.result[0]?.Msg);
@@ -67,12 +65,10 @@ export const AuthProvider = ({ children }) => {
   const handleLogin = async ({ PhoneNumber, id, otp }) => {
     try {
       const res = await getToken({ PhoneNumber, id, otp });
-      console.log('const res = await getToken({ PhoneNumber, id, otp });', res);
-
       if (res?.token) {
         document.cookie = `tokens=${res.token}; path=/;`;
         setIsLoggedIn(true);
-        setText(res[0]?.Msg || "ورود موفقیت‌آمیز بود");
+        setText(res[0]?.Msg || 'ورود موفقیت‌آمیز بود');
       }
       if (res[0]?.Status === 0) {
         setError(res[0]?.Msg);
@@ -82,12 +78,10 @@ export const AuthProvider = ({ children }) => {
     }
   };
 
-
   const handleLogout = () => {
     document.cookie = 'tokens=; path=/; expires=Thu, 01 Jan 1970 00:00:00 UTC;';
     setIsLoggedIn(false);
   };
-
 
   const contextValue = useMemo(
     () => ({
@@ -112,7 +106,6 @@ export const AuthProvider = ({ children }) => {
   //     console.error('Error fetching profile:', error);
   //   }
   // };
-
 
   return (
     <AuthContext.Provider value={contextValue}>{children}</AuthContext.Provider>

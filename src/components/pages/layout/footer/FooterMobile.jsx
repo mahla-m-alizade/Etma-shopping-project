@@ -79,9 +79,8 @@ const FooterMobile = () => {
   }, [loginOpen]);
 
   const handleClose = () => {
-    console.log('handleClose is work');
-    setLoginOpen(false)
-  }
+    setLoginOpen(false);
+  };
 
   return (
     <div className="sm:hidden fixed z-50 w-screen">
@@ -108,7 +107,10 @@ const FooterMobile = () => {
           />
         ))}
       </div>
-      <CategoryDrawer open={categoryOpen} handleClose={() => setCategoryOpen(false)} />
+      <CategoryDrawer
+        open={categoryOpen}
+        handleClose={() => setCategoryOpen(false)}
+      />
       <LoginDrawer open={loginOpen} handleClose={handleClose} />
     </div>
   );

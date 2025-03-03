@@ -2,7 +2,6 @@
 import { getAddress, handleAddress } from '@/api/apis';
 import Container from '@/components/pages/layout/container/Container';
 import useFetch from '@/hooks/useFetch';
-import { usePersistentState } from '@/hooks/usePersistentState';
 import { Suspense, lazy, useState } from 'react';
 
 const AddressTable = lazy(
@@ -24,9 +23,6 @@ export default function Page() {
     error,
     refetch
   } = useFetch(getAddress, { idSelected: null });
-
-
-  console.log('AddressTable===>', tableBody);
 
   const tableHeader = [
     { id: 1, name: 'عنوان', align: 'text-right' },
@@ -77,11 +73,11 @@ export default function Page() {
     </button>
   ];
 
-
-
   return (
     <Container title="آدرس ها" headerActions={headerActions}>
-      <Suspense fallback={<h3 className='font-normal'> در حال بارگیری اطلاعات ...</h3>}>
+      <Suspense
+        fallback={<h3 className="font-normal"> در حال بارگیری اطلاعات ...</h3>}
+      >
         <AddressTable
           tableBody={tableBody}
           tableHeader={tableHeader}
@@ -91,10 +87,21 @@ export default function Page() {
         />
       </Suspense>
       <Suspense fallback={<div>Loading modal...</div>}>
-        <RegisterAddressModal prevData={selectedData} open={editOpen} setOpen={setEditOpen} id={id} refetch={refetch} />
+        <RegisterAddressModal
+          prevData={selectedData}
+          open={editOpen}
+          setOpen={setEditOpen}
+          id={id}
+          refetch={refetch}
+        />
       </Suspense>
       <Suspense fallback={<div>Loading modal...</div>}>
-        <DeleteModal open={deleteOpen} setOpen={setDeleteOpen} title="آدرس" onConfirm={onDeleteConfirm} />
+        <DeleteModal
+          open={deleteOpen}
+          setOpen={setDeleteOpen}
+          title="آدرس"
+          onConfirm={onDeleteConfirm}
+        />
       </Suspense>
     </Container>
   );

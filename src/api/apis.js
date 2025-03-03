@@ -45,7 +45,7 @@ const appToken = 'FC7501D5-23CC-4BC7-BB6B-93F3A00076D0';
 const lnID = 1;
 const commonKeys = {
   appToken,
-  // accountToken,
+  accountToken,
   actcode: 1,
   lnID
 };
@@ -159,7 +159,6 @@ export const handleForm = async ({ businessId, productId, formData, id, value, t
 //       Authorization: `${process.env.NEXT_PUBLIC_API_AUTH_TOKEN}`
 //     }
 //   );
-//   console.log('apis- sendMessage - result =>', result);
 
 //   return handleProductSendingMethodBff(result);
 // };
@@ -185,7 +184,6 @@ export const handleForm = async ({ businessId, productId, formData, id, value, t
 //     }
 
 //   );
-//   console.log('apis- getcode - result =>', result);
 
 
 //   return handleProductSendingMethodBff(result);
@@ -274,10 +272,6 @@ export const getCode = async ({ PhoneNumber }) => {
 
 
 export const getToken = async ({ PhoneNumber, id, otp }) => {
-  console.log('📌 PhoneNumber in getToken:', PhoneNumber);
-  console.log('📌 id in getToken:', id);
-  console.log('📌 otp in getToken:', otp);
-
   const requestBody = {
     AccountToken: null,
     actcode: 3,
@@ -290,9 +284,6 @@ export const getToken = async ({ PhoneNumber, id, otp }) => {
     UserID: 0,
     LnID: 1
   };
-
-  console.log("📌 Request body sent to API:", requestBody);
-
   const result = await post(
     `${process.env.NEXT_PUBLIC_API_URL}${handleSendMessageUrl}`,
     requestBody,
@@ -300,16 +291,12 @@ export const getToken = async ({ PhoneNumber, id, otp }) => {
       Authorization: `${process.env.NEXT_PUBLIC_API_AUTH_TOKEN}`
     }
   );
-
-  console.log("📌 Response from getToken API:", result);
-
   return getTokenBff(result);
 };
 
 
 
 // export const getToken = async ({ PhoneNumber, id, code }) => {
-//   console.log('apis- PhoneNumber in getToken - result =>', PhoneNumber);
 
 //   const result = await post(
 //     `${process.env.NEXT_PUBLIC_API_URL}${handleSendMessageUrl}`,

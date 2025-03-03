@@ -54,8 +54,6 @@ const DetailStep = ({
     }
   });
 
-  console.log(formik.values.values);
-
   useEffect(() => {
     if (!productId) return;
     (async () => {

@@ -1,5 +1,5 @@
 import { deleteSupplyRange, getProductPricing } from '@/api/apis';
-import DeliveryCard from '@/components/base/card/PricingCard';
+import PricingCard from '@/components/base/card/PricingCard';
 import DeleteModal from '@/components/base/modal/DeleteModal';
 import { useNotification } from '@/context/notificationContext';
 import useFetch from '@/hooks/useFetch';
@@ -65,11 +65,11 @@ const PricingStep = ({
           <div className="w-full h-full">
             <div className="flex items-center justify-between w-full flex-row">
               <div>
-                <p className="text-base font-bold text-gray-700">{`قیمت های موجود برای ${productName || ''}`}</p>
+                <p className="text-base font-bold">{`قیمت های موجود برای ${productName || ''}`}</p>
               </div>
               <div>
                 <Button
-                  className="inline-flex items-center px-3 py-2 text-sm font-medium text-center rounded-lg bg-gray-700 text-white"
+                  className="inline-flex items-center px-3 py-3 text-sm font-medium text-center text-white border-primary rounded-lg hover:border-primary bg-gray-900"
                   onClick={() => {
                     setEditOpen(true);
                   }}
@@ -78,7 +78,7 @@ const PricingStep = ({
                 </Button>
               </div>
             </div>
-            <div className="flex row gap-4 w-full h-full mt-8 flex-wrap">
+            <div className="row gap-4 grid-cols-3 grid h-52 mt-4 flex-wrap w-full overflow-y-scroll">
               {productPricing.map(
                 (
                   {
@@ -92,7 +92,7 @@ const PricingStep = ({
                   },
                   index
                 ) => (
-                  <DeliveryCard
+                  <PricingCard
                     OrginalPrice={OrginalPrice}
                     Price={Price}
                     ArrayParametrID={ArrayParametrID}
@@ -115,11 +115,11 @@ const PricingStep = ({
         <div className="flex-1 flex items-center">
           <div className="w-full h-full">
             <div className="h-full flex items-center flex-col justify-center gap-4">
-              <p className="text-lg font-semibold text-gray-700">
+              <p className="text-lg font-semibold text-gray-900">
                 برای این محصول قیمتی تعیین نکرده اید.
               </p>
               <Button
-                className="inline-flex items-center px-3 py-2 text-sm font-semibold text-center border-primary rounded-lg hover:border-primary bg-gray-700 text-white"
+                className="inline-flex items-center px-3 py-3 text-sm font-medium text-center text-white border-primary rounded-lg hover:border-primary bg-gray-900"
                 onClick={() => {
                   setOpen(true);
                 }}

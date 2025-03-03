@@ -1,10 +1,10 @@
 import PhoneNumberInput from '@/components/base/input/PhonenumberInput';
 import { useAuth } from '@/context/authContext';
+import Link from 'next/link';
 import React, { useState } from 'react';
+import { HiOutlineX } from 'react-icons/hi';
 import OTPInput from 'react-otp-input';
 import CountdownTimer from './CountdownTimer';
-import { HiOutlineX } from 'react-icons/hi';
-import Link from 'next/link';
 
 const Login = ({ setOpen }) => {
   const [step, setStep] = useState(1);
@@ -17,29 +17,12 @@ const Login = ({ setOpen }) => {
   const [loading, setLoading] = useState(false);
   const { handleLogin, handleCode } = useAuth();
 
-
   const handleGetCode = async (PhoneNumber) => {
-
-    console.log('step==>', step);
-
-    console.log(' PhoneNumber ', PhoneNumber);
     const phoneRegex = /^09\d{9}$/;
-
-    console.log(' phoneRegex ', phoneRegex.test(PhoneNumber));
-
     if (phoneRegex.test(PhoneNumber)) {
-
-
       const response = await handleCode({ PhoneNumber });
-      console.log('response = await handleCode({ PhoneNumber }', response);
-
-
       const { result, status } = response;
-
-      console.log('result[0]?.ID', result[0]?.ID);
-
-
-      if (status === "DONE") {
+      if (status === 'DONE') {
         const ID = result[0]?.ID;
         setId(ID);
         setStep(2);
@@ -47,28 +30,17 @@ const Login = ({ setOpen }) => {
     } else {
       setError('شماره تلفن صحیح نمی باشد');
     }
-    console.log('status==>', status);
-    console.log('step==>', step);
-
   };
 
-
-
-
   const handleSubmit = async () => {
-
-    console.log('handleSubmit', PhoneNumber, id, otp);
-
     const res = handleLogin({
       PhoneNumber,
       id,
       otp
     });
 
-    console.log('res in handleSubmit', PhoneNumber, id, otp);
-
     if (res) {
-      setOpen(false)
+      setOpen(false);
     }
   };
 
@@ -79,7 +51,9 @@ const Login = ({ setOpen }) => {
           <h3></h3>
         </div>
         <div className="font-medium text-sm">
-          <span className='font-semibold text-sm text-gray-700'>  ورود یا ثبت‌نام </span>
+          <span className="font-semibold text-sm text-gray-700">
+            ورود یا ثبت‌نام
+          </span>
         </div>
         <div className="">
           <div className="">
