@@ -47,9 +47,15 @@ const DeliveringStep = ({
     setOpen(value);
   };
 
+  const handleRefetch = () => {
+    refetch();
+    setId(null);
+  };
+
   const onDeleteConfirm = async () => {
     const res = await deleteProductSendingMethod({ id });
     if (res?.Status === 1) {
+      setId(null);
       setIsSuccess(true);
       setDeleteOpen(false);
       refetch();
@@ -122,7 +128,7 @@ const DeliveringStep = ({
         sendingMethodProduct={sendingMethodProducts?.find(
           ({ id: sendingMethodProductId }) => sendingMethodProductId === id
         )}
-        refetch={refetch}
+        refetch={handleRefetch}
       />
       <DeleteModal
         open={deleteOpen}

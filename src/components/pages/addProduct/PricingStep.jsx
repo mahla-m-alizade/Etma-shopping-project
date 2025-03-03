@@ -43,6 +43,7 @@ const PricingStep = ({
   };
 
   const handleRefetch = () => {
+    setId(null);
     handleOpen(false);
     refetch();
   };
@@ -50,6 +51,7 @@ const PricingStep = ({
   const onDeleteConfirm = async () => {
     const res = await deleteSupplyRange({ id: id });
     if (res?.Status === 1) {
+      setId(null);
       setIsSuccess(true);
       setDeleteOpen(false);
       refetch();
