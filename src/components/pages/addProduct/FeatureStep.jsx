@@ -18,7 +18,6 @@ const FeatureStep = ({
       typeInput,
       businessId,
       productId,
-      productName,
       id,
       value
     });

@@ -5,6 +5,7 @@ import Select from '../select/Select';
 
 const FromCreator = ({
   productId,
+  businessId,
   value,
   onChange,
   isEffectiveInPrice = false
@@ -13,13 +14,14 @@ const FromCreator = ({
   const { data: filters, refetch } = useFetch(getFilters, {
     productId
   });
+  console.log({ filters });
   return (
     <div className="flex-1 flex flex-col gap-y-4 w-full">
       {filters
         ?.filter(
           ({ effectiveInPrice }) => effectiveInPrice === isEffectiveInPrice
         )
-        ?.map(({ id, title, items, isNecessary }, index) => {
+        ?.map(({ id, title, items, isNecessary, typeInput }, index) => {
           return (
             <div className="flex flex-row gap-4 justify-center w-full" key={id}>
               <div className="w-full">
@@ -30,8 +32,9 @@ const FromCreator = ({
                   value={items?.[0]?.ID || ''}
                   onClick={(e) => {
                     onChange({
-                      values: items,
-                      value: +e.target.value
+                      value: +e.target.value,
+                      typeInput,
+                      id
                     });
                     refetch();
                   }}

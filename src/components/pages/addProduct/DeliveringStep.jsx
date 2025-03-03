@@ -48,8 +48,10 @@ const DeliveringStep = ({
   };
 
   const handleRefetch = () => {
-    refetch();
     setId(null);
+    if (!id) {
+      refetch();
+    }
   };
 
   const onDeleteConfirm = async () => {
