@@ -8,9 +8,11 @@ const Header = () => {
   return (
     <div className="bg-primary  px-2 xl:px-32 shadow-md">
       <div className="flex items-center  justify-between w-full z-50 h-20 md:h-18">
-        <div className=" sm:w-4/12 flex flex-row justify-between  ">
-          <NavbarBrand />
-          <NavbarManu />
+        <div className="sm:w-4/12 flex justify-center">
+          <div className="w-full flex flex-row justify-between">
+            <NavbarBrand />
+            <NavbarManu />
+          </div>
         </div>
         <div className="w-6/12 sm:w-5/12 flex justify-center">
           <Search />
