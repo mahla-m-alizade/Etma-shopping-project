@@ -25,7 +25,7 @@ export default function Page({ children, title }) {
   const headerActions = [
     <button
       key="add-product"
-      className="bg-primary text-white px-3 py-2 shadow-lg"
+      className={`${tableBody?.length > 0 ? 'bg-primary text-white px-3 py-2 shadow-lg' : 'hidden'} `}
       onClick={() => router.push('/dashboard/products/add-product')}
     >
       محصول جدید

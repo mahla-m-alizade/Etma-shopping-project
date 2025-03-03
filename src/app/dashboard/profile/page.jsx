@@ -20,37 +20,10 @@ export default function Profile() {
 
     const formik = useFormik({
         initialValues: {
-            businessId: null,
-            categoryId: null,
-            productType: null,
-            productName: null,
-            productMemo: null,
             uploadedFile: null
         },
-        // validationSchema: Yup.object({
-        // //   businessId: Yup.string().required('کسب و کار الزامی است'),
-        // //   categoryId: Yup.string().required('دسته بندی الزامی است'),
-        // //   productType: Yup.string().required('نوع الزامی است'),
-        // //   productName: Yup.string().required('عنوان الزامی است'),
-        // //   productMemo: Yup.string().required('توضیحات الزامی است')
-        // }),
         validateOnChange: false,
         validateOnBlur: false,
-        onSubmit: async (values) => {
-            // handleLoading(true);
-            try {
-                const res = await handleProduct(values);
-                if (res.result[0].Status) {
-                    formik.resetForm();
-                    handleProductId(res.result[0].ProductID);
-                    handleStep(2);
-                } else {
-                    formik.setFieldError('general', res.error.message || '');
-                }
-            } catch (error) {
-                console.error('Error registering product:', error);
-            }
-        }
     });
 
 
@@ -81,6 +54,7 @@ export default function Profile() {
     const headerActions = [
         <button
             key="Profile"
+            // className={`${data?.length > 0 ? 'bg-primary text-white px-3 py-2 shadow-lg text-xs sm:text-base' : 'hidden'} `}
             className="bg-primary text-white px-3 py-2 shadow-lg text-xs sm:text-base"
             onClick={handleEdit}
         >

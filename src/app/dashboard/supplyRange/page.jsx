@@ -58,7 +58,7 @@ export default function Page() {
   const headerActions = [
     <button
       key="add-address"
-      className="bg-primary text-white px-3 py-2 shadow-lg"
+      className={`${tableBody?.length > 0 ? 'bg-primary text-white px-3 py-2 shadow-lg' : 'hidden'} `}
       onClick={() => {
         setId(null);
         setEditOpen(true);
