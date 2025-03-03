@@ -17,7 +17,7 @@ const PricingStep = ({
   ref
 }) => {
   const [open, setOpen] = useState(false);
-  const [priceId, setPriceId] = useState(null);
+  const [id, setId] = useState(null);
   const [editOpen, setEditOpen] = useState(false);
   const [deleteOpen, setDeleteOpen] = useState(false);
   const [isSuccess, setIsSuccess] = useState(false);
@@ -48,7 +48,7 @@ const PricingStep = ({
   };
 
   const onDeleteConfirm = async () => {
-    const res = await deleteSupplyRange({ id: priceId });
+    const res = await deleteSupplyRange({ id: id });
     if (res?.Status === 1) {
       setIsSuccess(true);
       setDeleteOpen(false);
@@ -72,6 +72,7 @@ const PricingStep = ({
                   className="inline-flex items-center px-3 py-3 text-sm font-medium text-center text-white border-primary rounded-lg hover:border-primary bg-gray-900"
                   onClick={() => {
                     setEditOpen(true);
+                    setId(null);
                   }}
                 >
                   افزودن قیمت
@@ -103,7 +104,7 @@ const PricingStep = ({
                     key={index}
                     handleEditOpen={() => setEditOpen(true)}
                     handleDeleteOpen={() => setDeleteOpen(true)}
-                    handlePriceId={(value) => setPriceId(value)}
+                    handleId={(value) => setId(value)}
                     priceId={ID}
                   />
                 )
@@ -132,10 +133,11 @@ const PricingStep = ({
       )}
       <PricingModal
         open={editOpen}
+        id={id}
         handleRefetch={handleRefetch}
         productId={productId}
         categoryID={categoryId}
-        productPricing={productPricing?.find(({ ID }) => ID === priceId)}
+        productPricing={productPricing?.find(({ ID }) => ID === id)}
         handleOpen={(value) => setEditOpen(false)}
       />
       <DeleteModal

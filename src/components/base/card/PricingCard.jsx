@@ -6,7 +6,7 @@ const PricingCard = ({
   Price,
   handleEditOpen,
   handleDeleteOpen,
-  handlePriceId
+  handleId
 }) => {
   const titleStyle = 'text-gray-800 text-sm';
   const textStyle = 'text-gray-500 text-sm';
@@ -33,7 +33,7 @@ const PricingCard = ({
           <button
             className="inline-flex justify-center items-center px-3 py-2 text-sm font-medium text-center text-white bg-blue-900 rounded-lg w-full"
             onClick={() => {
-              handlePriceId(priceId);
+              handleId(priceId);
               handleEditOpen();
             }}
           >
@@ -44,7 +44,7 @@ const PricingCard = ({
           <button
             className="inline-flex justify-center items-center px-3 py-2 text-sm font-medium text-center text-white bg-red-400 rounded-lg w-full"
             onClick={() => {
-              handlePriceId(priceId);
+              handleId(priceId);
               handleDeleteOpen();
             }}
           >

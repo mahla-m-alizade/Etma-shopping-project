@@ -29,7 +29,7 @@ const StepperButtonContainer = ({
           onClick={() => {
             handleStepActions(currentStep);
           }}
-          helperText=".ممکن است زمانبر باشد."
+          helperText={currentStep === 1 && '.ممکن است زمانبر باشد.'}
         />
       )}
       {stepperConfig.length === currentStep && (

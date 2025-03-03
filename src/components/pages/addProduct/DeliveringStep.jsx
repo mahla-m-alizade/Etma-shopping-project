@@ -73,7 +73,8 @@ const DeliveringStep = ({
                 <Button
                   className="inline-flex items-center px-3 py-3 text-sm font-medium text-center text-white border-primary rounded-lg hover:border-primary bg-gray-900"
                   onClick={() => {
-                    setOpen(true);
+                    setEditOpen(true);
+                    setId(null);
                   }}
                 >
                   افزودن روش ارسال
@@ -87,7 +88,7 @@ const DeliveringStep = ({
                   key={index}
                   handleEditOpen={() => setEditOpen(true)}
                   handleDeleteOpen={() => setDeleteOpen(true)}
-                  handleDeliveryId={(id) => setId(id)}
+                  handleId={(id) => setId(id)}
                 />
               ))}
             </div>

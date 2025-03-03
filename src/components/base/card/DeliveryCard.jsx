@@ -3,7 +3,7 @@ import { amountParser } from '@/utils/utils';
 const DeliveryCard = ({
   handleEditOpen,
   handleDeleteOpen,
-  handleDeliveryId,
+  handleId,
   sendingMethodProduct
 }) => {
   const {
@@ -43,7 +43,7 @@ const DeliveryCard = ({
           <button
             className="inline-flex justify-center items-center px-3 py-2 text-sm font-medium text-center text-white bg-blue-900 rounded-lg w-full"
             onClick={() => {
-              handleDeliveryId(id);
+              handleId(id);
               handleEditOpen();
             }}
           >
@@ -54,7 +54,7 @@ const DeliveryCard = ({
           <button
             className="inline-flex justify-center items-center px-3 py-2 text-sm font-medium text-center text-white bg-red-400 rounded-lg w-full"
             onClick={() => {
-              handleDeliveryId(id);
+              handleId(id);
               handleDeleteOpen();
             }}
           >
