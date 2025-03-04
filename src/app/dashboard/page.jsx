@@ -1,35 +1,37 @@
 import LineChart from '@/components/base/charts/LineChart';
-import PieChart from '@/components/base/charts/PieChart';
 import { amountFormatter } from '@/utils/utils';
 
+const chartsData = [
+  {
+    label: "هزینه سفارشات ماهانه",
+    dataLabels: ["فروردین", "اردیبهشت", "خرداد", "تیر", "مرداد", "شهریور", "مهر", "آبان", "آذر", "دی", "بهمن", "اسفند"],
+    dataChart: [1000, 2000, 1500, 3000, 2500, 4000, 1000, 2000, 1500, 3000, 2500, 4000],
+    borderColor: "red",
+    labelY: "تومان",
+  },
+  {
+    label: "تعداد سفارشات ماهانه",
+    dataLabels: ["فروردین", "اردیبهشت", "خرداد", "تیر", "مرداد", "شهریور", "مهر", "آبان", "آذر", "دی", "بهمن", "اسفند"],
+    dataChart: [8, 10, 11, 22, 18, 35, 8, 12, 10, 22, 18, 35],
+    borderColor: "blue",
+    labelY: "",
+  },
+  {
+    label: "سود خرید ماهانه",
+    dataLabels: ["فروردین", "اردیبهشت", "خرداد", "تیر", "مرداد", "شهریور", "مهر", "آبان", "آذر", "دی", "بهمن", "اسفند"],
+    dataChart: [200, 800, 500, 800, 700, 500, 200, 800, 500, 800, 700, 500],
+    borderColor: "green",
+    labelY: "تومان",
+  },
+];
+
+
+const orders = [1000, 2000, 1500];
 
 
 
 
 const Dashboard = () => {
-
-  const dataFirstChart = {
-    dataLabels: ["فروردین", "اردیبهشت", "خرداد", "تیر", "مرداد", "شهریور"],
-    label: "درآمد ماهانه",
-    dataChart: [1000, 2000, 1500, 3000, 2500, 4000],
-    borderColor: "red",
-  };
-
-  const dataSecondChart = {
-    dataLabels: ["فروردین", "اردیبهشت", "خرداد", "تیر", "مرداد", "شهریور"],
-    label: "هزینه‌های ماهانه",
-    dataChart: [800, 1200, 1000, 2200, 1800, 3500],
-    borderColor: "blue",
-  };
-
-  const dataThirdChart = {
-    dataLabels: ["فروردین", "اردیبهشت", "خرداد", "تیر", "مرداد", "شهریور"],
-    label: "سود ماهانه",
-    dataChart: [200, 800, 500, 800, 700, 500],
-    borderColor: "green",
-  };
-
-
 
   return (
     <>
@@ -59,58 +61,23 @@ const Dashboard = () => {
       </div> */}
       <div className=" overscroll-none">
         <div className="p-8 px-10 bg-white shadow-lg rounded-lg border border-gray-100 mt-4 w-12/12 h-64">
-          <div className="flex flex-row">
-            <div className="flex-1">
-              <h2>سفارش‌های من</h2>
-            </div>
-          </div>
-          <div className="flex flex-col gap-4 mt-4">
-            <div className="overflow-hidden w-full">
-              <h3 className="text-base font-semibold leading-6 text-gray-900">
-                {`سفارشات شما: ${amountFormatter(1000)} تومان`}
-              </h3>
-            </div>
-            <div className="overflow-hidden w-full">
-              <h3 className="text-base font-semibold leading-6 text-gray-900">
-                {`سفارشات شما: ${amountFormatter(1000)} تومان`}
-              </h3>
-            </div>
-            <div className="overflow-hidden w-full">
-              <h3 className="text-base font-semibold leading-6 text-gray-900">
-                {`سفارشات شما: ${amountFormatter(1000)} تومان`}
-              </h3>
-            </div>
+          <h2 className="flex-1">سفارش‌های من</h2>
+          <div className="flex gap-4 mt-4">
+            {orders.map((amount, index) => (
+              <div key={index} className="overflow-hidden w-full">
+                <h3 className="text-base font-semibold leading-6 text-gray-900">
+                  {`سفارشات شما: ${amountFormatter(amount)} تومان`}
+                </h3>
+              </div>
+            ))}
           </div>
         </div>
-        <div className="flex justify-between ">
-
-          <div className="p-0  bg-white shadow-lg rounded-lg border border-gray-100 mt-4 w-72">
-            {/* <LineChart
-              dataLabels={dataThirdChart.dataLabels}
-              label={dataThirdChart.label}
-              dataChart={dataThirdChart.dataChart}
-              borderColor={dataThirdChart.borderColor}
-            /> */}
-            <PieChart />
-
-          </div>
-          <div className="p-0  bg-white shadow-lg rounded-lg border border-gray-100 mt-4 w-72">
-            <LineChart
-              dataLabels={dataSecondChart.dataLabels}
-              label={dataSecondChart.label}
-              dataChart={dataSecondChart.dataChart}
-              borderColor={dataSecondChart.borderColor}
-            />
-
-          </div>
-          <div className="p-0  bg-white shadow-lg rounded-lg border border-gray-100 mt-4 w-72">
-            <LineChart
-              dataLabels={dataFirstChart.dataChart}
-              label={dataFirstChart.label}
-              dataChart={dataFirstChart.dataChart}
-              borderColor={dataFirstChart.borderColor}
-            />
-          </div>
+        <div className="flex flex-col sm:flex-row justify-center sm:justify-between sm:gap-1 items-center">
+          {chartsData.map((chart, index) => (
+            <div key={index} className="bg-white shadow-lg rounded-lg border border-gray-100 mt-4 w-10/12 sm:w-4/12">
+              <LineChart {...chart} />
+            </div>
+          ))}
         </div>
       </div>
 

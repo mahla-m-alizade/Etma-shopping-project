@@ -1,15 +1,15 @@
-"use client"
+
+"use client";
 import { useEffect, useRef } from "react";
 import Chart from "chart.js/auto";
 
-const LineChart = ({ dataLabels, label, dataChart, borderColor }) => {
-
-
-
+const LineChart = ({ dataLabels, label, dataChart, borderColor, labelX = '', labelY = '' }) => {
     const chartRef = useRef(null);
     const chartInstance = useRef(null);
 
     useEffect(() => {
+        if (!chartRef.current) return;
+
         if (chartInstance.current) {
             chartInstance.current.destroy();
         }
@@ -25,15 +25,38 @@ const LineChart = ({ dataLabels, label, dataChart, borderColor }) => {
                         label: label,
                         data: dataChart,
                         borderColor: borderColor,
-                        backgroundColor: "rgba(0, 0, 255, 0.2)",
+                        backgroundColor: "rgba(255, 99, 132, 0.2)",
                         borderWidth: 1,
+                        pointBackgroundColor: borderColor,
+                        pointRadius: 2,
+                        tension: 0.3,
                     },
-
                 ],
             },
             options: {
                 responsive: true,
                 maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        display: true,
+                        position: "top",
+                    },
+                },
+                scales: {
+                    x: {
+                        title: {
+                            display: true,
+                            text: labelX,
+                        },
+                    },
+                    y: {
+                        title: {
+                            display: true,
+                            text: labelY,
+                        },
+                        beginAtZero: true,
+                    },
+                },
             },
         });
 
@@ -42,9 +65,9 @@ const LineChart = ({ dataLabels, label, dataChart, borderColor }) => {
                 chartInstance.current.destroy();
             }
         };
-    }, []);
+    }, [dataLabels, label, dataChart, borderColor]);
 
-    return <canvas ref={chartRef} className="m-4" />;
+    return <canvas ref={chartRef} className="mx-2 my-6 w-full h-[200px]" />;
 };
 
 export default LineChart;
