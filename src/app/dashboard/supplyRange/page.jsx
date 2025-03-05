@@ -1,5 +1,6 @@
 'use client';
 import { deleteSupplyRange, getSupplyRange } from '@/api/apis';
+import BoxLoader from '@/components/base/loaders/BoxLoader';
 import Container from '@/components/pages/layout/container/Container';
 import SupplyRangeModal from '@/components/pages/supplyRange/SupplyRangeModal';
 import SupplyRangeTable from '@/components/pages/supplyRange/supplyRangeTable';
@@ -21,6 +22,7 @@ export default function Page() {
   const [selectedData, setSelectedData] = useState(null);
   const {
     data: tableBody,
+    loading,
     error,
     refetch
   } = useFetch(getSupplyRange, { idSelected: null });
@@ -56,7 +58,7 @@ export default function Page() {
   const headerActions = [
     <button
       key="add-address"
-      className="bg-primary text-white px-3 py-2 shadow-lg"
+      className={`${tableBody?.length > 0 ? 'bg-primary text-white px-3 py-2 shadow-lg' : 'hidden'} `}
       onClick={() => {
         setId(null);
         setEditOpen(true);
@@ -68,8 +70,8 @@ export default function Page() {
   ];
 
   return (
-    <Container title="محدوده های عرضه" headerActions={headerActions}>
-      <Suspense fallback={<h3 className='font-normal'> در حال بارگیری اطلاعات ...</h3>}>
+    <Container title="محدوده های عرضه" headerActions={headerActions} loading={loading}>
+      <Suspense fallback={<BoxLoader className='w-full h-full' />}>
         <SupplyRangeTable
           tableBody={tableBody}
           tableHeader={tableHeader}
@@ -94,6 +96,7 @@ export default function Page() {
           onConfirm={onDeleteConfirm}
         />
       </Suspense>
+
     </Container>
   );
 }

@@ -5,7 +5,6 @@ import Container from '@/components/pages/layout/container/Container';
 import { useState } from 'react';
 
 export default function Page() {
-  // return <div className="text-black">صفحه تنظیمات</div>;
 
   const [editOpen, setEditOpen] = useState(false);
 
@@ -21,6 +20,7 @@ export default function Page() {
   const headerActions = [
     <button
       key="Profile"
+      // className={`${data?.length > 0 ? 'bg-primary text-white px-3 py-2 shadow-lg text-xs sm:text-base' : 'hidden'} `}
       className="bg-primary text-white px-3 py-2 shadow-lg text-xs sm:text-base"
       onClick={handleEdit}
     >

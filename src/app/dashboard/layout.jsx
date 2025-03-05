@@ -11,7 +11,7 @@ import {
   TransitionChild
 } from '@headlessui/react';
 import Image from 'next/image';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 
 import {
   HiChevronDown,
@@ -76,6 +76,10 @@ export default function Layout({ children }) {
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const pathname = usePathname()
 
+  useEffect(() => {
+    setSidebarOpen(false);
+  }, [pathname]);
+
 
   return (
     <div className=" h-full inset-y-0 left-0">
@@ -93,21 +97,20 @@ export default function Layout({ children }) {
             transition
             className="relative flex w-full max-w-md flex-1 transform transition duration-300 ease-in-out data-[closed]:-translate-x-full"
           >
-            {/* <TransitionChild>
-              <div className="absolute left-full top-0 flex w-16 justify-center pt-5 duration-300 ease-in-out data-[closed]:opacity-0">
+            <TransitionChild>
+              <div className="absolute left-0 top-0 flex w-16 justify-center pt-5 duration-300 ease-in-out data-[closed]:opacity-0">
                 <button
                   type="button"
                   onClick={() => setSidebarOpen(false)}
                   className="-m-2.5 p-2.5"
                 >
-                  <span className="sr-only">Close sidebar</span>
                   <HiOutlineX
                     aria-hidden="true"
-                    className="h-6 w-6 bg-red-700 text-white"
+                    className="h-6 w-6  text-white"
                   />
                 </button>
               </div>
-            </TransitionChild> */}
+            </TransitionChild>
             {/* Sidebar component, swap this element with another sidebar if you like */}
             <div className="flex flex-col grow gap-y-5 overflow-y-auto bg-gray-900 px-6 pb-4">
               {/* Logo Section */}
@@ -128,30 +131,32 @@ export default function Layout({ children }) {
                   {/* Main Navigation Items */}
                   <li>
                     <ul role="list" className="-mx-2 space-y-1">
-                      {navigation.map((item, index) => (
-                        <li key={index}>
-                          <Link
-                            href={item.href}
-                            className={classNames(
-                              item.current
-                                ? 'bg-gray-50 text-primary'
-                                : 'text-gray-400 hover:text-primary',
-                              'group flex gap-x-3 rounded-md p-2 text-sm font-semibold leading-6'
-                            )}
-                          >
-                            <item.icon
-                              aria-hidden="true"
+                      {navigation.map((item, index) => {
+                        const isActive = pathname === item.href;
+                        return (
+                          <li key={index}>
+                            <Link
+                              href={item.href}
                               className={classNames(
-                                item.current
-                                  ? 'text-primary'
-                                  : 'text-gray-400 group-hover:text-white',
-                                'h-6 w-6 shrink-0'
+                                isActive
+                                  ? 'bg-gray-50 text-primary'
+                                  : 'text-gray-400 hover:text-white',
+                                'group flex gap-x-3 rounded-md p-2 text-sm font-semibold leading-6'
                               )}
-                            />
-                            {item.name}
-                          </Link>
-                        </li>
-                      ))}
+                            >
+                              <item.icon
+                                aria-hidden="true"
+                                className={classNames(
+                                  item.current
+                                    ? 'text-primary'
+                                    : `text-gray-400 ${isActive ? 'group-hover:text-primary' : ' group-hover:text-white'}`, 'h-6 w-6 shrink-0'
+                                )}
+                              />
+                              {item.name}
+                            </Link>
+                          </li>
+                        )
+                      })}
                     </ul>
                   </li>
 
@@ -243,7 +248,7 @@ export default function Layout({ children }) {
                             className={classNames(
                               item.current
                                 ? 'text-primary'
-                                : `text-gray-400 group-hover:text-white ${isActive ? 'group-hover:text-primary' : ''}`,
+                                : `text-gray-400 ${isActive ? 'group-hover:text-primary' : ' group-hover:text-white'}`,
                               'h-6 w-6 shrink-0'
                             )}
                           />

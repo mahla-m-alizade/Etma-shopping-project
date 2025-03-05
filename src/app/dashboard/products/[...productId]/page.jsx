@@ -67,7 +67,7 @@ export default function Page({ params }) {
   };
 
   return (
-    <Container title="لیست محصولات">
+    <Container title="لیست محصولات" loading={loading}>
       <div className="flex flex-col justify-center items-center h-full flex-1 gap-4">
         <div className="w-full md:w-auto mx-auto">
           <Stepper

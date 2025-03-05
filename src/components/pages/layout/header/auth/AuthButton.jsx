@@ -3,21 +3,15 @@ import LoginModal from '@/components/pages/auth/LoginModal';
 import { useAuth } from '@/context/authContext';
 import { Button, Menu, MenuHandler, MenuList } from '@material-tailwind/react';
 import Link from 'next/link';
+import Image from 'next/image';
 import { useState } from 'react';
 import { HiOutlineUserCircle } from 'react-icons/hi';
-
-const handleSignOut = () => {
-  document.cookie = `tokens=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/`;
-  document.cookie = `authToken=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/`;
-  document.cookie = `sessionId=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/`;
-  document.cookie = `csrfToken=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/`;
-};
 
 
 const AuthButton = () => {
   const [openMenu, setOpenMenu] = useState(false);
   const [open, setOpen] = useState(false);
-  const { isLoggedIn } = useAuth();
+  const { isLoggedIn, handleLogout } = useAuth();
 
   return (
     <div className="w-full h-full flex max-sm:hidden gap-4">
@@ -26,9 +20,12 @@ const AuthButton = () => {
           <Menu open={openMenu} handler={setOpenMenu} placement="bottom">
             <MenuHandler>
               <div>
-                <HiOutlineUserCircle
-                  size={35}
-                  className="h-auto text-gray-100 hover:text-white mt-2"
+                <Image
+                  alt=""
+                  width={50}
+                  height={50}
+                  src="/images/user/user.png"
+                  className="h-8 w-8 rounded-full bg-gray-50"
                 />
               </div>
             </MenuHandler>
@@ -42,7 +39,7 @@ const AuthButton = () => {
                     <p
                       className="max-h-4 mt-2"
                       onClick={() => {
-                        handleSignOut();
+                        handleLogout()
                       }}
                     >
                       خروج

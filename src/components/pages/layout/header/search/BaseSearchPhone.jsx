@@ -2,37 +2,6 @@ import SearchResultContent from "./SearchResultContent"
 import { FaArrowRight } from "react-icons/fa6";
 
 
-
-// export const BaseSearchPhone = ({ closeDrawer }) => {
-//     return (
-//         <div className="relative">
-//             <div className="flex flex-col gap-y-4">
-//                 <div className="relative">
-//                     <input
-//                         type="search"
-//                         id="default-search"
-//                         className="p-3 pr-10 w-full text-sm placeholder-gray-400 placeholder- text-gray-600 bg-gray-100 lg:text-base font-medium rounded-xl border-0 focus:ring-0 "
-//                         placeholder="جستجو در همه کالاها"
-//                         autoComplete="off"
-//                         required
-//                         title="لطفا عبارت موردنظر خود را تایپ کنید"
-//                     />
-//                     <FaArrowRight
-//                         onClick={closeDrawer}
-//                         className="absolute right-3 top-1/2 transform -translate-y-1/2 text-gray-400"
-//                         size={20}
-
-//                     />
-//                 </div>
-//                 <div>
-//                     <SearchResultContent />
-//                 </div>
-//             </div>
-//         </div>
-//     );
-// };
-
-
 export const BaseSearchPhone = ({ closeDrawer }) => {
     return (
         <div className="relative h-screen flex flex-col">

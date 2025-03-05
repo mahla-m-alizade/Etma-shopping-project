@@ -1,5 +1,6 @@
 'use client';
 
+import Link from 'next/link';
 import { MdDelete, MdEdit } from 'react-icons/md';
 
 export default function SupplyRangeTable({
@@ -13,9 +14,10 @@ export default function SupplyRangeTable({
     return text.length > maxLength ? `${text.slice(0, maxLength)}...` : text;
   };
 
+
   if (!tableBody || tableBody?.length === 0) {
     return (
-      <div className="flex justify-center">
+      <div className="flex justify-center h-full items-center">
         <div className="font-normal">
           <h3> موردی جهت نمایش یافت نشد </h3>
         </div>
@@ -63,20 +65,22 @@ export default function SupplyRangeTable({
                       </td>
                     )
                   )}
-                  <td className="px-3 text-sm text-left">
+                  <td className="py-2 px-3 text-sm text-left">
                     <div className="flex justify-end gap-4">
-                      <button
+                      <Link
+                        href="#"
                         className="text-primary hover:text-indigo-900"
                         onClick={() => handleEdit(id)}
                       >
                         <MdEdit size={22} />
-                      </button>
-                      <button
+                      </Link>
+                      <Link
+                        href="#"
                         className="text-primary hover:text-indigo-900"
                         onClick={() => handleDelete(id)}
                       >
                         <MdDelete size={22} />
-                      </button>
+                      </Link>
                     </div>
                   </td>
                 </tr>

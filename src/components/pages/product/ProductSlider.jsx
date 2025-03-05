@@ -1,5 +1,5 @@
 'use client';
-import ProductSliderItem from '@/components/pages/product/ProductSliderItem';
+
 import { useEffect, useState } from 'react';
 import {
   MdOutlineKeyboardArrowLeft,
@@ -7,9 +7,13 @@ import {
 } from 'react-icons/md';
 import { Navigation, Pagination } from 'swiper/modules';
 import { Swiper, SwiperSlide } from 'swiper/react';
+import ProductSliderItem from '@/components/pages/product/ProductSliderItem';
 
 const ProductSlider = ({ title, productGroup }) => {
+
+
   const [swiperRef, setSwiperRef] = useState(null);
+  const uniqueId = `slider-${Math.random().toString(36).substr(2, 9)}`;
 
   useEffect(() => {
     if (swiperRef) {
@@ -26,47 +30,30 @@ const ProductSlider = ({ title, productGroup }) => {
             <h2 className="text-black text-base font-bold md:text-lg pb-2 border-primary border-b-2">{title}</h2>
           </div>
         </div>
-        <div className="custom-prev text-primary hover:text-white bg-white hover:bg-primary border rounded-full w-8 h-8 md:w-12 md:h-12 flex justify-center items-center absolute left-2 top-1/2 transform -translate-y-1/2 z-20 cursor-pointer">
+        <div id={`${uniqueId}-prev`} className="text-primary hover:text-white bg-white hover:bg-primary border rounded-full w-8 h-8 md:w-12 md:h-12 flex justify-center items-center absolute left-2 top-1/2 transform -translate-y-1/2 z-20 cursor-pointer">
           <MdOutlineKeyboardArrowLeft size={32} />
         </div>
-        <div className="custom-next text-primary hover:text-white bg-white hover:bg-primary border rounded-full w-8 h-8 md:w-12 md:h-12  flex justify-center items-center absolute right-2 top-1/2 transform -translate-y-1/2 z-20 cursor-pointer">
+        <div id={`${uniqueId}-next`} className="text-primary hover:text-white bg-white hover:bg-primary border rounded-full w-8 h-8 md:w-12 md:h-12 flex justify-center items-center absolute right-2 top-1/2 transform -translate-y-1/2 z-20 cursor-pointer">
           <MdOutlineKeyboardArrowRight size={32} />
         </div>
+
         <Swiper
           onSwiper={setSwiperRef}
           centeredSlides={true}
           loop={true}
           navigation={{
-            prevEl: '.custom-prev',
-            nextEl: '.custom-next'
+            prevEl: `#${uniqueId}-prev`,
+            nextEl: `#${uniqueId}-next`
           }}
           modules={[Pagination, Navigation]}
           className="mySwiper h-36 my-2 divide-x divide-gray-500"
           breakpoints={{
-            320: {
-              slidesPerView: 1,
-              spaceBetween: 5
-            },
-            480: {
-              slidesPerView: 1.5,
-              spaceBetween: 10
-            },
-            640: {
-              slidesPerView: 2,
-              spaceBetween: 15
-            },
-            768: {
-              slidesPerView: 3,
-              spaceBetween: 20
-            },
-            1024: {
-              slidesPerView: 4,
-              spaceBetween: 25
-            },
-            1440: {
-              slidesPerView: 5,
-              spaceBetween: 30
-            }
+            320: { slidesPerView: 1, spaceBetween: 5 },
+            480: { slidesPerView: 1.5, spaceBetween: 10 },
+            640: { slidesPerView: 2, spaceBetween: 15 },
+            768: { slidesPerView: 3, spaceBetween: 20 },
+            1024: { slidesPerView: 4, spaceBetween: 25 },
+            1440: { slidesPerView: 5, spaceBetween: 30 }
           }}
         >
           {productGroup?.map(({ MainPhotoLink, Name, ID, PriceMemu }) => (
@@ -76,7 +63,6 @@ const ProductSlider = ({ title, productGroup }) => {
                 title={Name}
                 PriceMemu={PriceMemu}
                 url={`/category/product/${ID}`}
-                key={ID}
               />
             </SwiperSlide>
           ))}
@@ -87,3 +73,4 @@ const ProductSlider = ({ title, productGroup }) => {
 };
 
 export default ProductSlider;
+

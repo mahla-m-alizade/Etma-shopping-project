@@ -19,7 +19,7 @@ export default function ProductTable({ tableBody }) {
 
   if (!tableBody || tableBody?.length === 0) {
     return (
-      <div className="flex justify-center">
+      <div className="flex justify-center h-full items-center">
         <div className="font-normal">
           <h3> موردی جهت نمایش یافت نشد </h3>
         </div>

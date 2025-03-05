@@ -18,17 +18,22 @@ const Login = ({ setOpen }) => {
   const { handleLogin, handleCode } = useAuth();
 
   const handleGetCode = async (PhoneNumber) => {
+
     const phoneRegex = /^09\d{9}$/;
+
     if (phoneRegex.test(PhoneNumber)) {
       const response = await handleCode({ PhoneNumber });
-      const { result, status } = response;
-      if (status === 'DONE') {
-        const ID = result[0]?.ID;
-        setId(ID);
-        setStep(2);
+
+      if (response) {
+        const { result } = response;
+        console.log("result in log in ==>>", result);
+
+        if (result[0]) {
+          const ID = result[0]?.ID;
+          setId(ID);
+          setStep(2);
+        }
       }
-    } else {
-      setError('شماره تلفن صحیح نمی باشد');
     }
   };
 
@@ -68,7 +73,7 @@ const Login = ({ setOpen }) => {
         </div>
       </div>
       {step === 1 && (
-        <div className="w-12/12 p-5">
+        <div className="w-12/12 p-6">
           <PhoneNumberInput
             className="w-full p-1 text-lg  rounded-lg mb-4 text-center"
             setPhoneNumber={setPhoneNumber}
@@ -88,15 +93,16 @@ const Login = ({ setOpen }) => {
         </div>
       )}
       {step === 2 && (
-        <div className=" flex flex-col items-center space-y-4">
+        <div className=" flex flex-col items-center space-y-4 p-4">
           <div>
             <p>{`کد ارسال شده به موبایل ${PhoneNumber} را وارد کنید `}</p>
           </div>
           <div>
-            <p
+            <button
               className="text-primary text-base font-medium"
               onClick={() => setStep(1)}
-            >{`تغییر شماره تلفن`}</p>
+            >{`تغییر شماره تلفن`}
+            </button>
           </div>
           <div className="flex items-center justify-start space-x-2">
             <OTPInput
@@ -127,7 +133,10 @@ const Login = ({ setOpen }) => {
               shouldAutoFocus
             />
           </div>
-          <CountdownTimer text="ارسال مجدد" />
+          <CountdownTimer
+            text="ارسال مجدد کد"
+            handleGetCode={() => handleGetCode(PhoneNumber)}
+          />
         </div>
       )}
       <div className={`mt-2 w-full`}>
