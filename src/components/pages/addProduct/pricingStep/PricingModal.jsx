@@ -16,6 +16,7 @@ import * as Yup from 'yup';
 
 const PricingModal = ({
   open,
+  id,
   handleRefetch,
   handleOpen,
   productId,
@@ -71,7 +72,7 @@ const PricingModal = ({
   });
 
   useEffect(() => {
-    // formik.resetForm();
+    formik.resetForm();
     if (productPricing?.ID) {
       const {
         ID,
@@ -96,7 +97,7 @@ const PricingModal = ({
         businessId: businessId
       });
     }
-  }, [productPricing]);
+  }, [id]);
 
   const handleChangeParameter = ({ values, value }) => {
     const ids = values.map(({ id }) => String(id));
@@ -107,10 +108,7 @@ const PricingModal = ({
   return (
     <Dialog
       open={open}
-      handler={(value) => {
-        handleOpen(false);
-        formik.resetForm();
-      }}
+      handler={handleOpen}
       className="sm:w-[26rem] max-sm:w-11/12"
     >
       <form onSubmit={formik.handleSubmit}>

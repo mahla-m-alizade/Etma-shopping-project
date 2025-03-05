@@ -21,7 +21,6 @@ const InputTypeBase = ({
   onFileSelect,
   disabled
 }) => {
-  console.log(value);
   const renderInput = () => {
     switch (type) {
       case 'text':

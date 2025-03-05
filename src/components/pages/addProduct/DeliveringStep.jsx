@@ -1,3 +1,4 @@
+'use client';
 import {
   deleteProductSendingMethod,
   getProductSendingMethod
@@ -7,6 +8,7 @@ import DeleteModal from '@/components/base/modal/DeleteModal';
 import DeliveringModal from '@/components/pages/addProduct/deliveringStep/DeliveringModal';
 import useFetch from '@/hooks/useFetch';
 import { Button, Spinner } from '@material-tailwind/react';
+import { useRouter } from 'next/navigation';
 import { useImperativeHandle, useState } from 'react';
 
 const DeliveringStep = ({
@@ -17,6 +19,7 @@ const DeliveringStep = ({
   productName,
   ref
 }) => {
+  const router = useRouter();
   const [editOpen, setEditOpen] = useState(false);
   const [deleteOpen, setDeleteOpen] = useState(false);
   const [id, setId] = useState(null);
@@ -35,7 +38,7 @@ const DeliveringStep = ({
 
   useImperativeHandle(ref, () => ({
     handleDelivering() {
-      handleStep(4);
+      router.push('/dashboard/products');
       handleLoading(true);
     }
   }));
@@ -44,9 +47,17 @@ const DeliveringStep = ({
     setOpen(value);
   };
 
+  const handleRefetch = () => {
+    setId(null);
+    if (!id) {
+      refetch();
+    }
+  };
+
   const onDeleteConfirm = async () => {
     const res = await deleteProductSendingMethod({ id });
     if (res?.Status === 1) {
+      setId(null);
       setIsSuccess(true);
       setDeleteOpen(false);
       refetch();
@@ -64,13 +75,14 @@ const DeliveringStep = ({
           <div className="w-full h-full">
             <div className="flex items-center justify-between w-full flex-row">
               <div>
-                <p className="text-base font-bold">{`روش های ارسال ${productName}`}</p>
+                <p className="text-base font-bold text-gray-900">{`روش های ارسال ${productName}`}</p>
               </div>
               <div>
                 <Button
                   className="inline-flex items-center px-3 py-3 text-sm font-medium text-center text-white border-primary rounded-lg hover:border-primary bg-gray-900"
                   onClick={() => {
-                    setOpen(true);
+                    setEditOpen(true);
+                    setId(null);
                   }}
                 >
                   افزودن روش ارسال
@@ -84,7 +96,7 @@ const DeliveringStep = ({
                   key={index}
                   handleEditOpen={() => setEditOpen(true)}
                   handleDeleteOpen={() => setDeleteOpen(true)}
-                  handleDeliveryId={(id) => setId(id)}
+                  handleId={(id) => setId(id)}
                 />
               ))}
             </div>
@@ -94,11 +106,11 @@ const DeliveringStep = ({
         <div className="flex-1 flex items-center">
           <div className="w-full h-full">
             <div className="h-full flex items-center flex-col justify-center">
-              <p className="text-base font-medium">
+              <p className="text-base font-medium text-gray-900">
                 برای این محصول روش ارسالی تعیین نکرده اید.
               </p>
               <Button
-                className="inline-flex items-center px-3 py-3 text-sm font-medium text-center bg-gray-700 text-white border-primary rounded-lg hover:border-primary"
+                className="inline-flex items-center px-3 py-3 text-sm font-medium text-center bg-gray-900 text-white border-primary rounded-lg hover:border-primary"
                 onClick={() => {
                   setOpen(true);
                 }}
@@ -118,7 +130,7 @@ const DeliveringStep = ({
         sendingMethodProduct={sendingMethodProducts?.find(
           ({ id: sendingMethodProductId }) => sendingMethodProductId === id
         )}
-        refetch={refetch}
+        refetch={handleRefetch}
       />
       <DeleteModal
         open={deleteOpen}

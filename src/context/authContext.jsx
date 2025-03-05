@@ -52,7 +52,6 @@ export const AuthProvider = ({ children }) => {
   };
 
   const handleCode = async ({ PhoneNumber }) => {
-
     const res = await getCode({ PhoneNumber });
 
     if (res?.result[0]?.ID) {
@@ -87,12 +86,10 @@ export const AuthProvider = ({ children }) => {
     }
   };
 
-
   const handleLogout = () => {
     document.cookie = 'tokens=; path=/; expires=Thu, 01 Jan 1970 00:00:00 UTC;';
     setIsLoggedIn(false);
   };
-
 
   const contextValue = useMemo(
     () => ({
@@ -117,7 +114,6 @@ export const AuthProvider = ({ children }) => {
   //     console.error('Error fetching profile:', error);
   //   }
   // };
-
 
   return (
     <AuthContext.Provider value={contextValue}>{children}</AuthContext.Provider>

@@ -15,6 +15,7 @@ const DeliveringModal = ({
   productId,
   businessId
 }) => {
+  console.log(id);
   const [loading, setLoading] = useState(false);
   const { setError, setText } = useNotification();
 
@@ -44,8 +45,8 @@ const DeliveringModal = ({
       setLoading(false);
     }
   });
-
   useEffect(() => {
+    formik.resetForm();
     if (sendingMethodProduct) {
       const { addressId, sendingMethodId, supplyRangeId, periodSending, cost } =
         sendingMethodProduct;
@@ -57,13 +58,13 @@ const DeliveringModal = ({
         cost
       });
     }
-  }, [sendingMethodProduct]);
+  }, [id]);
 
   return (
     <Modal
       open={open}
       setOpen={setOpen}
-      title={`${id ? 'ثبت' : 'ویرایش'} محدوده عرضه`}
+      title={`${id ? 'ثبت' : 'ویرایش'} روش ارسال`}
     >
       <form
         onSubmit={formik.handleSubmit}

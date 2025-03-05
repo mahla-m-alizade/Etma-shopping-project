@@ -1,10 +1,10 @@
 import PhoneNumberInput from '@/components/base/input/PhonenumberInput';
 import { useAuth } from '@/context/authContext';
+import Link from 'next/link';
 import React, { useState } from 'react';
+import { HiOutlineX } from 'react-icons/hi';
 import OTPInput from 'react-otp-input';
 import CountdownTimer from './CountdownTimer';
-import { HiOutlineX } from 'react-icons/hi';
-import Link from 'next/link';
 
 const Login = ({ setOpen }) => {
   const [step, setStep] = useState(1);
@@ -33,11 +33,9 @@ const Login = ({ setOpen }) => {
           setId(ID);
           setStep(2);
         }
-
       }
     }
   };
-
 
   const handleSubmit = async () => {
     const res = handleLogin({
@@ -47,7 +45,7 @@ const Login = ({ setOpen }) => {
     });
 
     if (res) {
-      setOpen(false)
+      setOpen(false);
     }
   };
 
@@ -58,7 +56,9 @@ const Login = ({ setOpen }) => {
           <h3></h3>
         </div>
         <div className="font-medium text-sm">
-          <span className='font-semibold text-sm text-gray-700'>  ورود یا ثبت‌نام </span>
+          <span className="font-semibold text-sm text-gray-700">
+            ورود یا ثبت‌نام
+          </span>
         </div>
         <div className="">
           <div className="">

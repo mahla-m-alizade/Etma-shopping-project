@@ -17,8 +17,7 @@ const Select = ({ title, items, value, onClick, required, error }) => {
         <select
           className={`rounded border-2 appearance-none bg-gray-50 text-gray-900 border-gray-200 py-2 focus:outline-none pl-2 pr-8 font-medium text-sm w-full active:border-gray-300 hover:border-gray-300`}
           onChange={onClick}
-          value={value}
-          defaultValue={items?.[0].id}
+          value={value || items?.[0].id}
         >
           {items?.map(({ title, id }) => (
             <option className="py-1" value={id} key={id}>

@@ -59,7 +59,6 @@ const AddressSelect = ({
                 key={id}
                 className="p-2 cursor-pointer hover:bg-gray-100 flex justify-between"
                 onClick={() => {
-                  console.log(id);
                   onChange(id);
                   setIsOpen(false);
                 }}
