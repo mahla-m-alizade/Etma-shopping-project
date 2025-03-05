@@ -1,6 +1,17 @@
+'use client';
+
 import Link from 'next/link';
+// import { usePathname } from 'next/navigation';
 
 const NavbarManuItem = ({ title, href, active }) => {
+
+  // const Pathname = usePathname()
+
+  // if( Pathname === href ){
+  //   active
+  // }
+
+
   return (
     <Link
       href={href}
