@@ -1,8 +1,7 @@
-
-
-
 import Modal from '@/components/base/modal/Modal';
 import Login from './Login';
+
+
 const LoginModal = ({ open, setOpen }) => {
 
   return (

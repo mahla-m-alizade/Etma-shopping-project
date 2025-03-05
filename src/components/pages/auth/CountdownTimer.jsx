@@ -2,7 +2,7 @@
 import React, { useEffect, useState } from "react";
 
 const CountdownTimer = ({ onRestart, text, handleGetCode }) => {
-  const [timeLeft, setTimeLeft] = useState(30);
+  const [timeLeft, setTimeLeft] = useState(60);
   const [isTimerEnded, setIsTimerEnded] = useState(false);
 
   useEffect(() => {
@@ -19,7 +19,7 @@ const CountdownTimer = ({ onRestart, text, handleGetCode }) => {
   }, [timeLeft]);
 
   const handleRestart = () => {
-    setTimeLeft(30);
+    setTimeLeft(60);
     setIsTimerEnded(false);
 
     if (typeof onRestart === "function") {
