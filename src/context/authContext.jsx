@@ -55,13 +55,14 @@ export const AuthProvider = ({ children }) => {
 
     const res = await getCode({ PhoneNumber });
 
-
     if (res?.result[0]?.ID) {
-      setText(res?.result[0]?.Msg);
+      setText(res?.result[0]?.Msg || 'پیام ارسال شد');
+
       return res;
     }
-    if (res[0]?.Status === 0) {
-      setError(res[0]?.Msg);
+    if (res?.result[0]?.Status === 0) {
+      setError(res?.result[0]?.Msg);
+
     }
   };
 
@@ -69,16 +70,18 @@ export const AuthProvider = ({ children }) => {
     try {
       const res = await getToken({ PhoneNumber, id, otp });
       console.log('const res = await getToken({ PhoneNumber, id, otp });', res);
-      console.log('const res = await getToken({ PhoneNumber, id, otp });', res?.result[0]?.RequestBody);
+      console.log('const res = await getToken({ PhoneNumber, id, otp });', res?.result[0]?.Msg);
 
       if (res?.result[0]?.RequestBody) {
         document.cookie = `tokens=${res?.result[0]?.RequestBody}; path=/;`;
         setIsLoggedIn(true);
         setText(res?.result[0]?.Msg || "ورود موفقیت‌آمیز بود");
+
       }
-      if (res[0]?.Status === 0) {
-        setError(res[0]?.Msg);
+      if (res?.result[0]?.Status === 0) {
+        setError(res?.result[0]?.Msg);
       }
+
     } catch (error) {
       console.error('Error fetching token:', error);
     }

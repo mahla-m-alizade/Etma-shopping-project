@@ -1,6 +1,6 @@
 'use client';
 import { getCategories } from '@/api/apis';
-import Drawer from '@/components/base/drawer/Drawer';
+import { Drawer } from '@material-tailwind/react';
 import useFetch from '@/hooks/useFetch';
 import { usePersistentState } from '@/hooks/usePersistentState';
 import { categorySlice } from '@/utils/utils';
@@ -21,8 +21,15 @@ const CategoryDrawer = ({ open, handleClose }) => {
   );
 
   return (
-    <Drawer open={open} handleClose={handleClose}>
-      <ul className="text-center flex flex-col gap-1 -z-10">
+    <Drawer
+      placement="bottom"
+      open={open}
+      onClose={handleClose}
+      className={` bg-white  mb-0 mt-6  ${open ? '!max-h-[50vh] !h-[50vh] fixed  rounded-t-xl' : 'hidden'} sm:hidden overflow-y-scroll `}
+      overlayProps={{
+        className: ' fixed z-50'
+      }}>
+      <ul className="text-center flex flex-col gap-1 z-10">
         {parentIds.length > 0 && (
           <Link
             className="w-full flex flex-row gap-2 cursor-pointer hover:text-primary"

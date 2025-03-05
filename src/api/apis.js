@@ -171,7 +171,8 @@ export const getCode = async ({ PhoneNumber }) => {
     ...restOfCommonKeys,
     actcode: 2,
     Mobile: PhoneNumber,
-    Message: 'تست پیامک******',
+    // Message: 'کد  ورود به اتما******',
+    Message: `اتما\ncode:******\nبرای دیگران نفرستید.`,
     TypeMessage: 1,
     DeviceType: 1,
     IdSelected: null,
@@ -209,7 +210,6 @@ export const getToken = async ({ PhoneNumber, id, otp }) => {
     // LnID: 1
   };
 
-  console.log("📌 Request body sent to API:", requestBody);
 
   const result = await post(
     `${process.env.NEXT_PUBLIC_API_URL}${handleSendMessageUrl}`,
@@ -219,7 +219,6 @@ export const getToken = async ({ PhoneNumber, id, otp }) => {
     }
   );
 
-  console.log("📌 Response from getToken API:", result);
 
   return getTokenBff(result);
 };
