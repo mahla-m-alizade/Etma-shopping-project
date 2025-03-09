@@ -26,7 +26,6 @@ const Login = ({ setOpen }) => {
 
       if (response) {
         const { result } = response;
-        console.log("result in log in ==>>", result);
 
         if (result[0]) {
           const ID = result[0]?.ID;

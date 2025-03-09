@@ -11,6 +11,8 @@ export default function Page({ children, title }) {
   const { value: businessId } = usePersistentState('businessId');
   const { data: tableBody, loading } = useFetch(getProducts, { businessId });
 
+
+
   const tableHeader = [
     { id: 1, name: 'تصویر', align: 'text-right' },
     { id: 2, name: 'عنوان', align: 'text-right' },
@@ -31,6 +33,7 @@ export default function Page({ children, title }) {
       محصول جدید
     </button>
   ];
+
 
   return (
     <Container title="محصولات" headerActions={headerActions} loading={loading}>

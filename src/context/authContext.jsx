@@ -68,8 +68,6 @@ export const AuthProvider = ({ children }) => {
   const handleLogin = async ({ PhoneNumber, id, otp }) => {
     try {
       const res = await getToken({ PhoneNumber, id, otp });
-      console.log('const res = await getToken({ PhoneNumber, id, otp });', res);
-      console.log('const res = await getToken({ PhoneNumber, id, otp });', res?.result[0]?.Msg);
 
       if (res?.result[0]?.RequestBody) {
         document.cookie = `tokens=${res?.result[0]?.RequestBody}; path=/;`;

@@ -63,9 +63,9 @@ export default function Profile() {
     ];
 
     return (
-        <Container title="پروفایل" headerActions={headerActions} >
+        <Container title="پروفایل" headerActions={headerActions} action={false} >
             <div className="p-1 h-full w-full">
-                <div className="h-full w-full bg-white shadow-lg rounded-lg p-3 flex flex-col gap-y-2 items-center">
+                <div className="h-full w-full  p-3 flex flex-col gap-y-2 items-center">
                     <Image
                         src="/images/user/user.png"
                         width={100}

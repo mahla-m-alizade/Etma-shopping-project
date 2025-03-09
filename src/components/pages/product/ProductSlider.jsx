@@ -49,11 +49,11 @@ const ProductSlider = ({ title, productGroup }) => {
           className="mySwiper h-36 my-2 divide-x divide-gray-500"
           breakpoints={{
             320: { slidesPerView: 1, spaceBetween: 5 },
-            480: { slidesPerView: 1.5, spaceBetween: 10 },
-            640: { slidesPerView: 2, spaceBetween: 15 },
-            768: { slidesPerView: 3, spaceBetween: 20 },
-            1024: { slidesPerView: 4, spaceBetween: 25 },
-            1440: { slidesPerView: 5, spaceBetween: 30 }
+            480: { slidesPerView: 1.5, spaceBetween: 5 },
+            640: { slidesPerView: 2.5, spaceBetween: 3 },
+            768: { slidesPerView: 3.5, spaceBetween: 3 },
+            1024: { slidesPerView: 4.5, spaceBetween: 5 },
+            1440: { slidesPerView: 5.5, spaceBetween: 5 }
           }}
         >
           {productGroup?.map(({ MainPhotoLink, Name, ID, PriceMemu }) => (
