@@ -1,6 +1,6 @@
 import { handleSupplyRange } from '@/api/apis';
 import MultiSelectGeoFilter from '@/components/base/filters/MultiSelectGeoFilter';
-import TextInput from '@/components/base/input/TextInput';
+import InputTypeBase from '@/components/base/input/InputTypeBase';
 import ButtonLoader from '@/components/base/loaders/ButtonLoader';
 import Modal from '@/components/base/modal/Modal';
 import { useEffect, useState } from 'react';
@@ -67,10 +67,11 @@ const SupplyRangeModal = ({ prevData, open, setOpen, id, refetch }) => {
       title={`${id ? 'ثبت' : 'ویرایش'} محدوده عرضه`}
     >
       <div className="flex flex-col w-full gap-4">
-        <TextInput
+        <InputTypeBase
           label="نام"
+          type="text"
           value={data.name}
-          onChange={(e) => handleChange('name', e.target.value)}
+          onChange={(e) => handleChange('name', value)}
           required
         />
         <MultiSelectGeoFilter
