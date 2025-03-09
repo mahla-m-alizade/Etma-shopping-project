@@ -2,6 +2,7 @@
 import { getAddress, handleAddress } from '@/api/apis';
 import BoxLoader from '@/components/base/loaders/BoxLoader';
 import Container from '@/components/pages/layout/container/Container';
+import { useNotification } from '@/context/notificationContext';
 import useFetch from '@/hooks/useFetch';
 import { Suspense, lazy, useState } from 'react';
 
@@ -18,6 +19,7 @@ export default function Page() {
   const [deleteOpen, setDeleteOpen] = useState(false);
   const [id, setId] = useState(null);
   const [selectedData, setSelectedData] = useState(null);
+  const { setError, setText } = useNotification();
   const {
     data: tableBody,
     loading,
@@ -56,9 +58,12 @@ export default function Page() {
       selectedID: id,
       isDeleted: 1
     });
-    if (res[0].Status === 1) {
+    if (res.Status === 1) {
       refetch();
       setDeleteOpen(false);
+      setText(res.Meesage);
+    } else {
+      setError(res.Meesage);
     }
   };
 

@@ -179,7 +179,7 @@ export const getCode = async ({ PhoneNumber }) => {
     DeviceType: 1,
     IdSelected: null,
     Param: null,
-    UserID: 0,
+    UserID: 0
   }
 
 
@@ -208,7 +208,7 @@ export const getToken = async ({ PhoneNumber, id, otp }) => {
     DeviceType: 1,
     IdSelected: id,
     Param: otp,
-    UserID: 0,
+    UserID: 0
     // LnID: 1
   };
 
@@ -490,6 +490,7 @@ export const getSupplyRange = async ({ id }) => {
     },
     { Authorization: `${process.env.NEXT_PUBLIC_API_AUTH_TOKEN}` }
   );
+  console.log({ result })
   return getSupplyRangeBff(result);
 }
 
@@ -545,7 +546,7 @@ export const getGeo = async ({ actCode, IdSelected, businessId, parentId }) => {
     {
       ...commonKeys,
       businessId,
-      actCode,
+      actcode: actCode,
       IdSelected,
       parentId
     },
@@ -602,5 +603,5 @@ export const handleAddress = async ({
       Authorization: `${process.env.NEXT_PUBLIC_API_AUTH_TOKEN}`
     }
   );
-  return result;
+  return result?.[0];
 };

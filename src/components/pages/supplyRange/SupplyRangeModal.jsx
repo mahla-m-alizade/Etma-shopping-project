@@ -18,7 +18,7 @@ const SupplyRangeModal = ({ prevData, open, setOpen, id, refetch }) => {
   useEffect(() => {
     if (prevData) {
       setData({
-        name: prevData?.name,
+        name: prevData?.title,
         provincesIds: prevData?.provinceArray,
         cityIds: prevData?.cityArray,
         placeIds: prevData?.placeArray
