@@ -1,23 +1,18 @@
-
 import { Drawer } from '@material-tailwind/react';
 import { useEffect, useState } from 'react';
 import { IoIosSearch } from 'react-icons/io';
 import { BaseSearchPhone } from './BaseSearchPhone';
 
-
-
-//function
 export default function PhoneSearch() {
   const [open, setOpen] = useState(false);
-  const [searchValue, setSearchValue] = useState('')
-
+  const [searchValue, setSearchValue] = useState('');
 
   const openDrawer = () => setOpen(true);
   const closeDrawer = () => setOpen(false);
 
   const searchHandler = (e) => {
-    setSearchValue(e.target.value)
-  }
+    setSearchValue(e.target.value);
+  };
 
   useEffect(() => {
     if (open) {
@@ -29,7 +24,6 @@ export default function PhoneSearch() {
       document.body.classList.remove('overflow-hidden');
     };
   }, [open]);
-
 
   return (
     <div className="sm:hidden">

@@ -8,12 +8,11 @@ const TextInput = ({
   className = '',
   disabled = false
 }) => {
-  // Handle numeric formatting safely
   const handleChange = (e) => {
     let newValue = e.target.value;
 
     if (type === 'number') {
-      newValue = newValue.replace(/,/g, ''); // Remove formatting to store raw number
+      newValue = newValue.replace(/,/g, '');
       if (!isNaN(newValue) && newValue !== '') {
         newValue = Number(newValue);
       }

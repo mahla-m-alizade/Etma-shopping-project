@@ -109,7 +109,7 @@ export const getProductsBff = async (data) => {
       accountSubmitID: AccountSubmitID,
       mainPhoto: MainPhotoLink,
       price: PriceMemu,
-      discount: DiscountMemu, // Mapped DiscountMemu to discount
+      discount: DiscountMemu,
       statusApprovalName: StatusApprovalName,
       isDeleted: IsDeleted,
       statusSeller: StatusSeller
@@ -238,7 +238,6 @@ export const getSupplyRangeBff = (data) => {
     })
   );
 
-  console.log(supplyRangeData); // Debugging output
   return supplyRangeData;
 };
 

@@ -29,8 +29,6 @@ export default function Page() {
     refetch
   } = useFetch(getSupplyRange, { idSelected: null });
 
-  console.log({ tableBody });
-
   const tableHeader = [
     { id: 1, name: 'عنوان', align: 'text-right' },
     { id: 3, name: 'استان ها', align: 'text-right' },

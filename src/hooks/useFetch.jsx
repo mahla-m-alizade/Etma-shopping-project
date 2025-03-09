@@ -23,7 +23,7 @@ const useFetch = (fetchFunction, params = {}) => {
     if (isNotMount.current) {
       fetchData();
     }
-  }, [JSON.stringify(params)]); // Ensure dependency tracking
+  }, [JSON.stringify(params)]);
 
   const refetch = () => {
     fetchData();

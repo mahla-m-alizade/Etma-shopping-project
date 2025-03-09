@@ -13,49 +13,47 @@ import {
 import Image from 'next/image';
 import { useEffect, useState } from 'react';
 
+import Link from 'next/link';
+import { usePathname } from 'next/navigation';
+import { BsBoxes } from 'react-icons/bs';
+import { FaMapMarkerAlt } from 'react-icons/fa';
 import {
   HiChevronDown,
   HiOutlineBell,
-  HiOutlineCalendar,
   HiOutlineCog,
   HiOutlineHome,
+  HiOutlineMap,
   HiOutlineMenuAlt3,
   HiOutlineUser,
-  HiOutlineMap,
   HiOutlineX
 } from 'react-icons/hi';
-import { BsBoxes } from "react-icons/bs";
-import { FaMapMarkerAlt } from "react-icons/fa";
-import { HiMagnifyingGlass, HiOutlineMapPin } from 'react-icons/hi2';
-import Link from 'next/link';
-import { usePathname } from 'next/navigation'
-
+import { HiMagnifyingGlass } from 'react-icons/hi2';
 
 const navigation = [
   {
     name: 'پیشخوان',
     href: '/dashboard',
-    icon: HiOutlineHome,
+    icon: HiOutlineHome
   },
   {
     name: 'محصولات',
     href: '/dashboard/products',
-    icon: BsBoxes,
+    icon: BsBoxes
   },
   {
     name: 'آدرس ها',
     href: '/dashboard/address',
-    icon: FaMapMarkerAlt,
+    icon: FaMapMarkerAlt
   },
   {
     name: 'محدوه های عرضه',
     href: '/dashboard/supplyRange',
-    icon: HiOutlineMap,
+    icon: HiOutlineMap
   },
   {
     name: 'اطلاعات کاربری',
     href: '/dashboard/profile',
-    icon: HiOutlineUser,
+    icon: HiOutlineUser
   }
 ];
 const teams = [
@@ -71,15 +69,12 @@ function classNames(...classes) {
 }
 
 export default function Layout({ children }) {
-
-
   const [sidebarOpen, setSidebarOpen] = useState(false);
-  const pathname = usePathname()
+  const pathname = usePathname();
 
   useEffect(() => {
     setSidebarOpen(false);
   }, [pathname]);
-
 
   return (
     <div className=" h-full inset-y-0 left-0">
@@ -149,20 +144,23 @@ export default function Layout({ children }) {
                                 className={classNames(
                                   item.current
                                     ? 'text-primary'
-                                    : `text-gray-400 ${isActive ? 'group-hover:text-primary' : ' group-hover:text-white'}`, 'h-6 w-6 shrink-0'
+                                    : `text-gray-400 ${isActive ? 'group-hover:text-primary' : ' group-hover:text-white'}`,
+                                  'h-6 w-6 shrink-0'
                                 )}
                               />
                               {item.name}
                             </Link>
                           </li>
-                        )
+                        );
                       })}
                     </ul>
                   </li>
 
                   {/* Team Section */}
                   <li>
-                    <div className="text-xs font-semibold leading-6 text-gray-400">تیم ما</div>
+                    <div className="text-xs font-semibold leading-6 text-gray-400">
+                      تیم ما
+                    </div>
                     <ul role="list" className="-mx-2 mt-2 space-y-1">
                       {teams.map((team, index) => (
                         <li key={index}>
@@ -229,7 +227,6 @@ export default function Layout({ children }) {
             <ul role="list" className="flex flex-1 flex-col gap-y-7">
               <li>
                 <ul role="list" className="-mx-2 space-y-1">
-
                   {navigation.map((item, index) => {
                     const isActive = pathname === item.href;
                     return (
@@ -255,10 +252,8 @@ export default function Layout({ children }) {
                           {item.name}
                         </Link>
                       </li>
-                    )
-
-                  }
-                  )}
+                    );
+                  })}
                 </ul>
               </li>
               <li>

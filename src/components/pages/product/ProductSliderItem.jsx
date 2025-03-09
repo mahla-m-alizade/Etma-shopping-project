@@ -16,13 +16,6 @@ const ProductSliderItem = ({ imageUrl, title, url, PriceMemu }) => {
           />
         </div>
         <div className=" m-4 ml-4 sm:ml-0 sm:mt-4 p-1 pt-2 flex flex-col gap-y-4">
-          {/* <div className="text-right mb-2">
-            {
-              categories.map((categoryId) => {
-                <span className="bg-red-100 text-red-800 text-sm font-medium me-2 px-2.5 py-0.5 rounded dark:bg-red-900 dark:text-red-300">{categoryId}</span>
-              })
-            }
-          </div> */}
           <div className="text-right">
             <h3 className="text-xs font-normal text-gray-600">
               {textShortener(title, 75)}

@@ -115,9 +115,6 @@ export const getFilters = async ({ categoryId, productId }) => {
 };
 
 export const handleForm = async ({ businessId, productId, id, value, typeInput }) => {
-  console.log({ businessId, productId, id, value, typeInput })
-  // when what to send whole data use formData 
-  // formData should be 1 for additional information for account ,2 for productFeature , 3 formCreator
   const result = await post(
     `${process.env.NEXT_PUBLIC_API_URL}${handleFormUrl}`,
     {
@@ -173,7 +170,6 @@ export const getCode = async ({ PhoneNumber }) => {
     ...restOfCommonKeys,
     actcode: 2,
     Mobile: PhoneNumber,
-    // Message: 'کد  ورود به اتما******',
     Message: `اتما\ncode:******\nبرای دیگران نفرستید.`,
     TypeMessage: 1,
     DeviceType: 1,
@@ -209,7 +205,6 @@ export const getToken = async ({ PhoneNumber, id, otp }) => {
     IdSelected: id,
     Param: otp,
     UserID: 0
-    // LnID: 1
   };
 
   const result = await post(
@@ -285,26 +280,7 @@ export const getProduct = async ({ businessId, productId }) => {
 };
 
 export const handleProduct = async ({ businessId, categoryId, productType, productName, productMemo, mainPhotoLink, idSelected }) => {
-  /*
-  just to last step could be Edit
-      //   {
-      //     "status": "DONE",
-      //     "result": [
-      //         {
-      //             "Status": 1,
-      //             "Meesage": null,
-      //             "ProductID": 505
-      //         }
-      //     ]
-      // }
-      //   {
-      //     "status": "FAILED",
-      //     "error": {
-      //         "code": "SERVICE_CALL_ERROR",
-      //         "message": "خطای پردازش سرور : Cannot insert the value NULL into column 'Name', table 'SalesManagement.dbo.Tbl4_Product';"
-      //     }
-      // }
-  */
+
   const result = await post(
     `${process.env.NEXT_PUBLIC_API_URL}${handleProductUrl}`,
     {
@@ -490,7 +466,6 @@ export const getSupplyRange = async ({ id }) => {
     },
     { Authorization: `${process.env.NEXT_PUBLIC_API_AUTH_TOKEN}` }
   );
-  console.log({ result })
   return getSupplyRangeBff(result);
 }
 

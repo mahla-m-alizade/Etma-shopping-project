@@ -18,7 +18,6 @@ const Login = ({ setOpen }) => {
   const { handleLogin, handleCode } = useAuth();
 
   const handleGetCode = async (PhoneNumber) => {
-
     const phoneRegex = /^09\d{9}$/;
 
     if (phoneRegex.test(PhoneNumber)) {
@@ -26,7 +25,6 @@ const Login = ({ setOpen }) => {
 
       if (response) {
         const { result } = response;
-        console.log("result in log in ==>>", result);
 
         if (result[0]) {
           const ID = result[0]?.ID;
@@ -101,7 +99,8 @@ const Login = ({ setOpen }) => {
             <button
               className="text-primary text-base font-medium"
               onClick={() => setStep(1)}
-            >{`تغییر شماره تلفن`}
+            >
+              {`تغییر شماره تلفن`}
             </button>
           </div>
           <div className="flex items-center justify-start space-x-2">

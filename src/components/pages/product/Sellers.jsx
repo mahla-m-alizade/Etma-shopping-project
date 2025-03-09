@@ -13,10 +13,6 @@ const Sellers = ({
 }) => {
   const [showAll, setShowAll] = useState();
   const sellersItems = showAll ? sellers : sellers?.slice(0, 1);
-  // const sellersItems = showAll ? sellers ?? [] : sellers?.slice(0, 1) ?? [];
-
-
-
 
   return (
     sellers?.length > 0 && (

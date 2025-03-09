@@ -35,10 +35,3 @@ export default function Home() {
     </div>
   );
 }
-
-// export const metadata = {
-//   title: {
-//     template: '%s | محصولات ما',
-//     default: 'محصولات ما'
-//   }
-// };

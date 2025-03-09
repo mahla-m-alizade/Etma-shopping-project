@@ -14,7 +14,6 @@ const FromCreator = ({
   const { data: filters, refetch } = useFetch(getFilters, {
     productId
   });
-  console.log({ filters });
   return (
     <div className="flex-1 flex flex-col gap-y-4 w-full">
       {filters

@@ -99,7 +99,7 @@ const MultiSelectGeoFilter = ({
 
   function countCommonElements(array1, array2) {
     const commonElements = array2?.filter((item) => array1?.includes(item));
-    return commonElements.length; // Returns the count of common elements
+    return commonElements.length; 
   }
 
   function idsExtractor(array) {
