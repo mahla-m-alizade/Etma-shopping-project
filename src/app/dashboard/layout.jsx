@@ -76,18 +76,26 @@ export default function Layout({ children }) {
   const router = useRouter()
   const [isAuthChecked, setIsAuthChecked] = useState(false);
 
+  console.log('document.cookie', document.cookie);
+
+  console.log('document.cookie ==>', document.cookie = 'tokens=; path=/; expires=Thu, 01 Jan 1970 00:00:00 UTC;');
+
+
+
   useEffect(() => {
+
     if (isLoggedIn === undefined || isLoggedIn === null) {
       setIsAuthChecked(false);
     } else {
       setIsAuthChecked(true);
       if (!isLoggedIn) {
-        router.push('/category');
+        router.push('/inaccessibility');
       }
     }
 
     if (isLoggedIn) {
       router.push('/dashboard');
+
     }
 
   }, [isLoggedIn, router]);

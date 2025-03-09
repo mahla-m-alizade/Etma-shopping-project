@@ -14,8 +14,6 @@ const AuthButton = () => {
   const { isLoggedIn, handleLogout } = useAuth();
 
 
-  console.log('isLoggedIn in store==>', isLoggedIn);
-
   return (
     <div className="w-full h-full flex max-sm:hidden gap-4">
       {isLoggedIn ? (

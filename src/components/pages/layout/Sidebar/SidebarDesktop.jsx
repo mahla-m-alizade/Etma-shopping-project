@@ -65,9 +65,9 @@ function SidebarDesktop({ sidebarOpen, setSidebarOpen, pathname, navigation, tea
                                     width={100}
                                     height={100}
                                     src="/images/logo/logo.png"
-                                    className="h-16 w-auto"
+                                    className="h-12 w-auto"
                                 />
-                                <p className="text-white">سامانه جامع فروشگاهی اتما</p>
+                                <p className="text-white text-sm">سامانه جامع فروشگاهی اتما</p>
                             </div>
 
                             {/* Navigation */}
@@ -160,15 +160,15 @@ function SidebarDesktop({ sidebarOpen, setSidebarOpen, pathname, navigation, tea
             <div className="hidden lg:fixed lg:inset-y-0 lg:z-50 lg:flex lg:w-72 lg:flex-col min-h-full">
                 {/* Sidebar component, swap this element with another sidebar if you like */}
                 <div className="py-10 flex grow flex-col gap-y-5 overflow-y-auto border-r border-gray-200 bg-gray-900 px-6 pb-4">
-                    <div className="flex h-16 flex-col gap-4 text-white shrink-0 items-center justify-center mb-4">
+                    <div className="flex h-16 flex-col gap-4 text-white shrink-0 items-center justify-center mb-8 mt-4">
                         <Image
                             alt="Your Company"
                             width={50}
                             height={50}
                             src="/images/logo/logo.png"
-                            className="h-16 w-auto"
+                            className="h-14 w-auto"
                         />
-                        <p>سامانه جامع فروشگاهی اتما</p>
+                        <p className="text-white text-sm">سامانه جامع فروشگاهی اتما</p>
                     </div>
                     <nav className="flex flex-1 flex-col">
                         <ul role="list" className="flex flex-1 flex-col gap-y-7">

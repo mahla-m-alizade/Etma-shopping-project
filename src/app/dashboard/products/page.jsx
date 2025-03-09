@@ -24,6 +24,7 @@ export default function Page({ children, title }) {
     { id: 9, name: 'عملیات', align: 'pl-8 text-left' }
   ];
 
+
   const headerActions = [
     <button
       key="add-product"
