@@ -4,7 +4,7 @@ import { HiCloudUpload } from 'react-icons/hi';
 const FileUploaderInput = ({
   label,
   acceptedFormats = 'image/svg+xml, image/png, image/jpeg, image/gif',
-  maxSize = 800 * 400, // 800x400 pixels
+  maxSize = 800 * 400,
   onFileSelect,
   error = '',
   required = false,

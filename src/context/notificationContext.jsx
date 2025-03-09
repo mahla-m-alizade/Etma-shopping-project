@@ -6,7 +6,6 @@ import { createContext, useCallback, useContext, useState } from 'react';
 const NotificationContext = createContext(null);
 
 export function NotificationProvider({ children }) {
-
   const [notification, setNotification] = useState(null);
 
   const setText = useCallback((message) => {
@@ -16,8 +15,6 @@ export function NotificationProvider({ children }) {
     }
     setNotification({ message, isSuccess: true });
     setTimeout(() => setNotification(null), 3000);
-
-    // setTimeout(() => setNotification(null), 3000);
   }, []);
 
   const setError = useCallback((message) => {

@@ -13,6 +13,7 @@ import {
   HiChevronDown,
   HiOutlineBell,
   HiOutlineHome,
+  HiOutlineMap,
   HiOutlineMenuAlt3,
   HiOutlineUser,
   HiOutlineMap,
@@ -27,32 +28,31 @@ import { useRouter } from 'next/navigation'
 import SidebarDesktop from '@/components/pages/layout/Sidebar/SidebarDesktop';
 
 
-
 const navigation = [
   {
     name: 'پیشخوان',
     href: '/dashboard',
-    icon: HiOutlineHome,
+    icon: HiOutlineHome
   },
   {
     name: 'محصولات',
     href: '/dashboard/products',
-    icon: BsBoxes,
+    icon: BsBoxes
   },
   {
     name: 'آدرس ها',
     href: '/dashboard/address',
-    icon: FaMapMarkerAlt,
+    icon: FaMapMarkerAlt
   },
   {
     name: 'محدوه های عرضه',
     href: '/dashboard/supplyRange',
-    icon: HiOutlineMap,
+    icon: HiOutlineMap
   },
   {
     name: 'اطلاعات کاربری',
     href: '/dashboard/profile',
-    icon: HiOutlineUser,
+    icon: HiOutlineUser
   }
 ];
 const teams = [
@@ -79,7 +79,6 @@ export default function Layout({ children }) {
   console.log('document.cookie', document.cookie);
 
   console.log('document.cookie ==>', document.cookie = 'tokens=; path=/; expires=Thu, 01 Jan 1970 00:00:00 UTC;');
-
 
 
   useEffect(() => {

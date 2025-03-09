@@ -1,9 +1,6 @@
-// import Drawer from '@/components/base/drawer/Drawer'
 import { Drawer } from '@material-tailwind/react';
-import React from 'react'
-import Login from './Login'
-
-
+import React from 'react';
+import Login from './Login';
 
 const LoginDrawer = ({ open, handleClose }) => {
   return (
@@ -18,7 +15,7 @@ const LoginDrawer = ({ open, handleClose }) => {
     >
       <Login setOpen={handleClose} />
     </Drawer>
-  )
-}
+  );
+};
 
-export default LoginDrawer
+export default LoginDrawer;

@@ -14,13 +14,6 @@ const AuthContext = createContext();
 export const AuthProvider = ({ children }) => {
   const [isLoggedIn, setIsLoggedIn] = useState(false);
   const { setError, setText } = useNotification();
-  // const [profile, setProfile] = useState({
-  //   name: '',
-  //   region: '',
-  //   address: '',
-  //   address_id: ''
-  // });
-
 
   useEffect(() => {
     const checkAuthToken = async () => {
@@ -29,7 +22,6 @@ export const AuthProvider = ({ children }) => {
 
         if (token) {
           setIsLoggedIn(true);
-          // await getProfile();
         } else {
           setIsLoggedIn(false);
         }
@@ -61,7 +53,6 @@ export const AuthProvider = ({ children }) => {
     }
     if (res?.result[0]?.Status === 0) {
       setError(res?.result[0]?.Msg);
-
     }
   };
 
@@ -72,13 +63,11 @@ export const AuthProvider = ({ children }) => {
       if (res?.result[0]?.RequestBody) {
         document.cookie = `tokens=${res?.result[0]?.RequestBody}; path=/;`;
         setIsLoggedIn(true);
-        setText(res?.result[0]?.Msg || "ورود موفقیت‌آمیز بود");
-
+        setText(res?.result[0]?.Msg || 'ورود موفقیت‌آمیز بود');
       }
       if (res?.result[0]?.Status === 0) {
         setError(res?.result[0]?.Msg);
       }
-
     } catch (error) {
       console.error('Error fetching token:', error);
     }
@@ -100,20 +89,6 @@ export const AuthProvider = ({ children }) => {
     }),
     [isLoggedIn]
   );
-
-  // const getProfile = async () => {
-  //   try {
-  //     const res = await getInfo();
-  //     setProfile({
-  //       name: res.name,
-  //       address: res.address,
-  //       region: res.region,
-  //       address_id: res.address_id
-  //     });
-  //   } catch (error) {
-  //     console.error('Error fetching profile:', error);
-  //   }
-  // };
 
   return (
     <AuthContext.Provider value={contextValue}>{children}</AuthContext.Provider>

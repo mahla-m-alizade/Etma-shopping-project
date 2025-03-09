@@ -4,6 +4,7 @@ import BoxLoader from '@/components/base/loaders/BoxLoader';
 import Container from '@/components/pages/layout/container/Container';
 import SupplyRangeModal from '@/components/pages/supplyRange/SupplyRangeModal';
 import SupplyRangeTable from '@/components/pages/supplyRange/supplyRangeTable';
+import { useNotification } from '@/context/notificationContext';
 import useFetch from '@/hooks/useFetch';
 import { Suspense, lazy, useState } from 'react';
 
@@ -20,6 +21,7 @@ export default function Page() {
   const [deleteOpen, setDeleteOpen] = useState(false);
   const [id, setId] = useState(null);
   const [selectedData, setSelectedData] = useState(null);
+  const { setError, setText } = useNotification();
   const {
     data: tableBody,
     loading,
@@ -52,6 +54,9 @@ export default function Page() {
     if (res?.Status === 1) {
       setDeleteOpen(false);
       refetch();
+      setText(res.Message);
+    } else {
+      setError(res.Message);
     }
   };
 
@@ -70,11 +75,15 @@ export default function Page() {
   ];
 
   return (
-    <Container title="محدوده های عرضه" headerActions={headerActions} loading={loading}>
-      <Suspense fallback={<BoxLoader className='w-full h-full' />}>
+    <Container
+      title="محدوده های عرضه"
+      headerActions={headerActions}
+      loading={loading}
+    >
+      <Suspense fallback={<BoxLoader className="w-full h-full" />}>
         <SupplyRangeTable
-          tableBody={tableBody}
           tableHeader={tableHeader}
+          tableBody={tableBody}
           handleEdit={handleEdit}
           handleDelete={handleDelete}
         />
@@ -96,7 +105,6 @@ export default function Page() {
           onConfirm={onDeleteConfirm}
         />
       </Suspense>
-
     </Container>
   );
 }

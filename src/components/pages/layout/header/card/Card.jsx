@@ -1,23 +1,20 @@
 'use client';
 import CardIcon from '@/components/base/icons/CartIcon';
-// import Drawer from '@/components/common/Drawer';
 import { Drawer, Menu, MenuHandler, MenuList } from '@material-tailwind/react';
 import { useEffect, useState } from 'react';
 import CardContent from './CardContent';
 import CardCount from './CardCount';
 
 const Card = () => {
-
   const [open, setOpen] = useState(false);
   const [openMenu, setOpenMenu] = useState(false);
 
   const openDrawer = () => {
     setOpen(true);
-
-  }
+  };
   const closeDrawer = () => {
-    setOpen(false)
-  }
+    setOpen(false);
+  };
 
   useEffect(() => {
     if (open) {
@@ -30,9 +27,8 @@ const Card = () => {
     };
   }, [open]);
 
-
   return (
-    <div className='w-full z-50'>
+    <div className="w-full z-50">
       <div className="md:p-3">
         <div className="flex h-0 justify-center">
           <div className="relative top-0 ">
@@ -64,7 +60,10 @@ const Card = () => {
                 </MenuHandler>
                 <MenuList className="h-auto  !z-[9999] min-w-[500px] shadow-2xl !top-[97px]  ">
                   <div className="w-full z-50 px-1 focus-visible:outline-none">
-                    <CardContent openMenu={openMenu} setOpenMenu={setOpenMenu} />
+                    <CardContent
+                      openMenu={openMenu}
+                      setOpenMenu={setOpenMenu}
+                    />
                   </div>
                 </MenuList>
               </Menu>
@@ -83,9 +82,13 @@ const Card = () => {
           className: ' !z-[9999] '
         }}
       >
-        <CardContent openMenu={openMenu} setOpenMenu={setOpenMenu} open={open} setOpen={setOpen} />
+        <CardContent
+          openMenu={openMenu}
+          setOpenMenu={setOpenMenu}
+          open={open}
+          setOpen={setOpen}
+        />
       </Drawer>
-
     </div>
   );
 };

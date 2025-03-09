@@ -15,7 +15,6 @@ const DeliveringModal = ({
   productId,
   businessId
 }) => {
-  console.log(id);
   const [loading, setLoading] = useState(false);
   const { setError, setText } = useNotification();
 

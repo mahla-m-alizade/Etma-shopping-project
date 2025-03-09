@@ -109,7 +109,7 @@ export const getProductsBff = async (data) => {
       accountSubmitID: AccountSubmitID,
       mainPhoto: MainPhotoLink,
       price: PriceMemu,
-      discount: DiscountMemu, // Mapped DiscountMemu to discount
+      discount: DiscountMemu,
       statusApprovalName: StatusApprovalName,
       isDeleted: IsDeleted,
       statusSeller: StatusSeller
@@ -206,38 +206,41 @@ export const getSupplyRangeBff = (data) => {
     return value.replace(/^\[|\]$/g, '').replace(/"/g, '').split(',').join(', ');
   };
 
-  return data?.map(
+  const supplyRangeData = data?.map(
     ({
       ID,
       Datetime,
       Name,
       IsDeleted,
-      CountryArray,
-      CountryArrayName,
-      ProvinceArray,
-      ProvinceArrayName,
-      CityArray,
-      CityArrayName,
-      PlaceArray,
-      PlaceArrayName,
+      CountryArray = [],
+      CountryArrayName = '',
+      ProvinceArray = [],
+      ProvinceArrayName = '',
+      CityArray = [],
+      CityArrayName = '',
+      PlaceArray = [],
+      PlaceArrayName = '',
       AccountToken
     }) => ({
       id: ID,
       dateTime: Datetime,
       title: Name,
       isDeleted: IsDeleted,
-      countryArray: CountryArray,
+      countryArray: JSON.parse(CountryArray),
       countryArrayName: cleanArrayName(CountryArrayName),
-      provinceArray: ProvinceArray,
+      provinceArray: JSON.parse(ProvinceArray),
       provinceArrayName: cleanArrayName(ProvinceArrayName),
-      cityArray: CityArray,
+      cityArray: JSON.parse(CityArray),
       cityArrayName: cleanArrayName(CityArrayName),
-      placeArray: PlaceArray,
+      placeArray: JSON.parse(PlaceArray),
       placeArrayName: cleanArrayName(PlaceArrayName),
       accountToken: AccountToken
     })
   );
+
+  return supplyRangeData;
 };
+
 
 
 export const handleProductSupplyRangeBff = async (data) => {
