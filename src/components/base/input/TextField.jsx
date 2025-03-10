@@ -3,7 +3,7 @@ const TextField = ({
   required,
   error,
   value = '',
-  onChange = () => {},
+  onChange = () => { },
   disabled
 }) => {
   return (
@@ -25,6 +25,7 @@ const TextField = ({
         className={`bg-gray-50 text-gray-900 w-full rounded-md border-2 active:border-gray-300 hover:border-gray-300 ${disabled ? 'bg-gray-500' : ''}`}
         value={value}
         onChange={(e) => onChange(e.target.value)}
+
       />
     </div>
   );
