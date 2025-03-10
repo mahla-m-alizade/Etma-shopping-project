@@ -3,10 +3,7 @@ import Drawer from '../../../base/drawer/Drawer';
 
 const SidebarDrawer = ({ isDrawerOpen, handleIsDrawerOpen }) => {
   return (
-    <Drawer
-      open={isDrawerOpen}
-      // onClose={closeDrawer}
-    >
+    <Drawer open={isDrawerOpen}>
       <Sidebar
         sidebarOpen={isDrawerOpen}
         handleIsDrawerOpen={handleIsDrawerOpen}

@@ -1,5 +1,6 @@
 'use client';
 
+import Link from 'next/link';
 import { MdDelete, MdEdit } from 'react-icons/md';
 
 export default function SupplyRangeTable({
@@ -12,6 +13,26 @@ export default function SupplyRangeTable({
     if (!text) return '';
     return text.length > maxLength ? `${text.slice(0, maxLength)}...` : text;
   };
+
+
+  if (!tableBody || tableBody?.length === 0) {
+    return (
+      <div className="flex flex-col gap-y-8 justify-center h-full items-center">
+        <div className="font-normal">
+          <h3> موردی جهت نمایش یافت نشد </h3>
+        </div>
+        <div className="">
+          <button
+            key="add-product"
+            className="bg-primary text-white px-3 py-2 shadow-lg"
+            onClick={() => router.push('/dashboard/products/add-product')}
+          >
+            افزودن محدوده عرضه
+          </button>
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div className="sm:mx-6 lg:mx-2 py-4 flex flex-col h-full overflow-x-auto z-[99999996999]">
@@ -53,20 +74,22 @@ export default function SupplyRangeTable({
                       </td>
                     )
                   )}
-                  <td className="px-3 text-sm text-left">
+                  <td className="py-2 px-3 text-sm text-left">
                     <div className="flex justify-end gap-4">
-                      <button
+                      <Link
+                        href="#"
                         className="text-primary hover:text-indigo-900"
                         onClick={() => handleEdit(id)}
                       >
                         <MdEdit size={22} />
-                      </button>
-                      <button
+                      </Link>
+                      <Link
+                        href="#"
                         className="text-primary hover:text-indigo-900"
                         onClick={() => handleDelete(id)}
                       >
                         <MdDelete size={22} />
-                      </button>
+                      </Link>
                     </div>
                   </td>
                 </tr>

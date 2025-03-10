@@ -5,12 +5,13 @@ import Select from '../select/Select';
 
 const FromCreator = ({
   productId,
+  businessId,
   value,
   onChange,
   isEffectiveInPrice = false
 }) => {
   const [id, selectedId] = useState();
-  const { data: filters } = useFetch(getFilters, {
+  const { data: filters, refetch } = useFetch(getFilters, {
     productId
   });
   return (
@@ -19,7 +20,7 @@ const FromCreator = ({
         ?.filter(
           ({ effectiveInPrice }) => effectiveInPrice === isEffectiveInPrice
         )
-        ?.map(({ id, title, items, isNecessary }, index) => {
+        ?.map(({ id, title, items, isNecessary, typeInput }, index) => {
           return (
             <div className="flex flex-row gap-4 justify-center w-full" key={id}>
               <div className="w-full">
@@ -28,12 +29,14 @@ const FromCreator = ({
                   items={items}
                   required={!!isNecessary}
                   value={items?.[0]?.ID || ''}
-                  onClick={(e) =>
+                  onClick={(e) => {
                     onChange({
-                      values: items,
-                      value: +e.target.value
-                    })
-                  }
+                      value: +e.target.value,
+                      typeInput,
+                      id
+                    });
+                    refetch();
+                  }}
                 />
               </div>
             </div>

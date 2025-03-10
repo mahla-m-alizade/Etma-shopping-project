@@ -1,7 +1,5 @@
+import { FiMoon, FiSun } from 'react-icons/fi';
 import useColorMode from '../../hooks/useColorMode';
-//icons
-import { FiSun } from 'react-icons/fi';
-import { FiMoon } from 'react-icons/fi';
 
 const DarkModeSwitcher = () => {
   const [colorMode, setColorMode] = useColorMode();

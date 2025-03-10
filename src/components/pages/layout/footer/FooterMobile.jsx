@@ -1,3 +1,4 @@
+
 'use client';
 import { useRouter } from 'next/navigation';
 import { useEffect, useState } from 'react';
@@ -10,41 +11,82 @@ import {
 import LoginDrawer from '../../auth/LoginDrawer';
 import CategoryDrawer from '../../category/CategoryDrawer';
 import FooterManuItem from './footerMobile/FooterManuItem';
+import { useAuth } from '@/context/authContext';
+import { Menu, MenuHandler, MenuList } from '@material-tailwind/react';
+import Link from 'next/link';
+import Image from 'next/image';
+import { Button } from "@material-tailwind/react";
 
 const FooterMobile = () => {
   const router = useRouter();
   const [loginOpen, setLoginOpen] = useState(false);
+  const [openMenu, setOpenMenu] = useState(false);
   const [categoryOpen, setCategoryOpen] = useState(false);
+  const { isLoggedIn, handleLogout } = useAuth();
+
+  const AccountLogin = () => (
+    <div className="flex flex-row cursor-pointer truncate rounded h-auto">
+      <Menu open={openMenu} handler={setOpenMenu} placement="top">
+        <MenuHandler>
+          <div>
+            <Image
+              alt="User Avatar"
+              width={50}
+              height={50}
+              src="/images/user/user.png"
+              className="h-6 w-6 rounded-full bg-gray-50"
+            />
+          </div>
+        </MenuHandler>
+        <MenuList className="min-h-24 min-w-[200px] shadow-xl  ml-5  z-50">
+          <div className="w-full px-4 focus-visible:outline-none">
+            <div className="flex w-full items-center justify-start gap-2 flex-col text-gray-600">
+              <Link href="/dashboard" className="max-h-4 mt-2 text-gray-900">
+                حساب کاربری
+              </Link>
+              <button
+                className="max-h-4 mt-2 text-left"
+                onClick={handleLogout}
+              >
+                خروج
+              </button>
+            </div>
+          </div>
+        </MenuList>
+      </Menu>
+
+    </div>
+  );
+
   const menuItems = [
     {
       id: 1,
       title: 'فروشگاه',
-      icon: <HiOutlineHome size={24} />
+      icon: <HiOutlineHome size={24} />,
+      link: '/'
     },
     {
       id: 2,
       title: 'گروه',
-      icon: <HiOutlineViewGrid size={24} />
+      icon: <HiOutlineViewGrid size={24} />,
+      link: '/category'
     },
     {
       id: 3,
       title: 'دسته بندی',
-      icon: <HiOutlineViewList size={24} />
+      icon: <HiOutlineViewList size={24} />,
+      link: '/category'
     },
     {
       id: 4,
-      title: 'ورود',
-      icon: <HiOutlineLogin size={24} />
+      title: isLoggedIn ? 'حساب کاربری' : 'ورود',
+      icon: isLoggedIn ? <AccountLogin /> : <HiOutlineLogin size={24} />
     }
   ];
 
   useEffect(() => {
     const handleResize = () => {
-      if (window.innerWidth < 640) {
-        document.body.style.paddingBottom = `100px`;
-      } else {
-        document.body.style.paddingBottom = '0px';
-      }
+      document.body.style.paddingBottom = window.innerWidth < 640 ? '100px' : '0px';
     };
 
     handleResize();
@@ -52,23 +94,12 @@ const FooterMobile = () => {
 
     return () => {
       window.removeEventListener('resize', handleResize);
-      document.body.style.paddingBottom = '0px'; // Reset padding on unmount
+      document.body.style.paddingBottom = '0px';
     };
   }, []);
 
-  // useEffect(() => {
-  //   if (open !== '') {
-  //     document.body.classList.add('overflow-hidden');
-  //   } else {
-  //     document.body.classList.remove('overflow-hidden');
-  //   }
-  //   return () => {
-  //     document.body.classList.remove('overflow-hidden');
-  //   };
-  // }, [open]);
-
   useEffect(() => {
-    if (loginOpen !== '') {
+    if (loginOpen) {
       document.body.classList.add('overflow-hidden');
     } else {
       document.body.classList.remove('overflow-hidden');
@@ -77,6 +108,11 @@ const FooterMobile = () => {
       document.body.classList.remove('overflow-hidden');
     };
   }, [loginOpen]);
+
+
+  const handleClose = () => {
+    setLoginOpen(false);
+  };
 
   return (
     <div className="sm:hidden fixed z-50 w-screen">
@@ -97,14 +133,17 @@ const FooterMobile = () => {
                 setCategoryOpen(true);
               }
               if (item.id === 4) {
-                setLoginOpen(true);
+                isLoggedIn ? setLoginOpen(false) : setLoginOpen(true);
               }
             }}
           />
         ))}
       </div>
-      <CategoryDrawer open={categoryOpen} handleClose={() => setCategoryOpen(false)} />
-      <LoginDrawer open={loginOpen} handleClose={() => setLoginOpen(false)} />
+      <CategoryDrawer
+        open={categoryOpen}
+        handleClose={() => setCategoryOpen(false)}
+      />
+      <LoginDrawer open={loginOpen} handleClose={handleClose} />
     </div>
   );
 };

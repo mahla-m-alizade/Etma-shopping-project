@@ -1,31 +1,37 @@
+
 import React, { useEffect, useState } from "react";
 
-const CountdownTimer = ({ onRestart, text }) => {
-  const [timeLeft, setTimeLeft] = useState(120); // زمان شروع (دو دقیقه)
-  const [isTimerEnded, setIsTimerEnded] = useState(false); // وضعیت اتمام تایمر
+const CountdownTimer = ({ onRestart, text, handleGetCode }) => {
+  const [timeLeft, setTimeLeft] = useState(60);
+  const [isTimerEnded, setIsTimerEnded] = useState(false);
 
   useEffect(() => {
     if (timeLeft === 0) {
       setIsTimerEnded(true);
-      return; // وقتی زمان تمام شد، تایمر متوقف می‌شود
+      return;
     }
 
     const timer = setInterval(() => {
       setTimeLeft((prev) => prev - 1);
     }, 1000);
 
-    return () => clearInterval(timer); // پاک کردن تایمر هنگام آن‌مانت
+    return () => clearInterval(timer);
   }, [timeLeft]);
 
   const handleRestart = () => {
-    setTimeLeft(120); // ریست تایمر به دو دقیقه
+    setTimeLeft(60);
     setIsTimerEnded(false);
-    if (isTimerEnded && typeof onRestart === "function") {
-      onRestart(); // اجرای فانکشن ریستارت پاس‌شده از props
+
+    if (typeof onRestart === "function") {
+      onRestart();
     }
+
+    if (typeof handleGetCode === "function") {
+      handleGetCode();
+    }
+
   };
 
-  // تبدیل ثانیه‌ها به دقیقه و ثانیه
   const formatTime = (seconds) => {
     const minutes = Math.floor(seconds / 60);
     const secs = seconds % 60;
@@ -35,9 +41,11 @@ const CountdownTimer = ({ onRestart, text }) => {
   return (
     <div>
       {isTimerEnded ? (
-        <button onClick={handleRestart} className="text-base">{text}</button>
+        <button onClick={handleRestart} className="text-base text-blue-600">
+          {text}
+        </button>
       ) : (
-        <h2 className="text-base">{formatTime(timeLeft)}</h2>
+        <h2 className="text-base text-gray-700">{formatTime(timeLeft)}</h2>
       )}
     </div>
   );

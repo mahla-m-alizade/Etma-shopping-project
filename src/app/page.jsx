@@ -2,6 +2,8 @@
 import Services from '@/components/pages/services/Services';
 import Image from 'next/image';
 
+
+
 export default function Home() {
 
 
@@ -35,10 +37,3 @@ export default function Home() {
     </div>
   );
 }
-
-// export const metadata = {
-//   title: {
-//     template: '%s | محصولات ما',
-//     default: 'محصولات ما'
-//   }
-// };

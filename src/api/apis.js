@@ -8,11 +8,14 @@ import {
   getProductBff,
   getProductPricingBff,
   getProductsBff,
+  getProductSendingMethodBff,
+  getSendingMethodBff,
   getSupplyRangeBff,
   getTokenBff,
   handleFormBff,
   handleProductBff,
-  handleProductPricingBff
+  handleProductPricingBff,
+  handleProductSendingMethodBff
 } from './bff';
 import { post } from './fetch';
 import {
@@ -23,14 +26,16 @@ import {
   getGeoUrl,
   getGroupsUrl,
   getPricingUrl,
+  getProductSendingMethodUrl,
   getProductsUrl,
   getProductUrl,
+  getSendingMethodUrl,
   getSupplyRangeUrl,
   handleAddressUrl,
   handleFormUrl,
   handlePricingUrl,
+  handleProductSendingMethodUrl,
   handleProductUrl,
-  handleSendingMethodUrl,
   handleSendMessageUrl,
   handleSupplyRangeUrl
 } from './urls';
@@ -109,17 +114,16 @@ export const getFilters = async ({ categoryId, productId }) => {
   return getFiltersBff(result);
 };
 
-export const handleForm = async ({ businessId, productId, formData, id, value, typeInput }) => {
-  // when what to send whole data use formData 
+export const handleForm = async ({ businessId, productId, id, value, typeInput }) => {
   const result = await post(
     `${process.env.NEXT_PUBLIC_API_URL}${handleFormUrl}`,
     {
       ...commonKeys,
-      formType: typeInput,
+      formType: 2,
       businessId,
       relationID: productId,
       formDetailID: id,
-      selectedValues: [+value],
+      selectedValues: value + '',
       FormData: null
     },
     {
@@ -130,15 +134,18 @@ export const handleForm = async ({ businessId, productId, formData, id, value, t
   return handleFormBff(result);
 };
 
-export const sendMessage = async ({ mobile }) => {
+
+
+export const sendMessage = async ({ PhoneNumber }) => {
+
   const result = await post(
     `${process.env.NEXT_PUBLIC_API_URL}${handleSendMessageUrl}`,
     {
       ...commonKeys,
       AccountToken: null,
       actcode: 1,
-      Mobile: mobile,
-      Message: message,
+      Mobile: PhoneNumber,
+      Message: Msg || "پیام تستی پیش‌فرض",
       TypeMessage: 1,
       DeviceType: 1,
       IdSelected: null,
@@ -151,49 +158,58 @@ export const sendMessage = async ({ mobile }) => {
     }
   );
 
-  return getCodeBff(result);
+  return handleProductSendingMethodBff(result);
 };
 
-export const getCode = async ({ mobile }) => {
+
+
+export const getCode = async ({ PhoneNumber }) => {
+  const { accountToken, ...restOfCommonKeys } = commonKeys;
+
+  const requestBody = {
+    ...restOfCommonKeys,
+    actcode: 2,
+    Mobile: PhoneNumber,
+    Message: `اتما\ncode:******\nبرای دیگران نفرستید.`,
+    TypeMessage: 1,
+    DeviceType: 1,
+    IdSelected: null,
+    Param: null,
+    UserID: 0
+  }
+
+
   const result = await post(
     `${process.env.NEXT_PUBLIC_API_URL}${handleSendMessageUrl}`,
-    {
-      ...commonKeys,
-      AccountToken: null,
-      actcode: 2,
-      Mobile: mobile,
-      Message: 'تست پیامک******',
-      TypeMessage: 1,
-      DeviceType: 1,
-      IdSelected: null,
-      Param: null,
-      UserID: null,
-      LnID: 1
-    },
+    requestBody,
     {
       Authorization: `${process.env.NEXT_PUBLIC_API_AUTH_TOKEN}`
     }
   );
 
-  return getCodeBff(result);
+  return handleProductSendingMethodBff(result);
 };
 
-export const getToken = async ({ mobile, id, code }) => {
+
+export const getToken = async ({ PhoneNumber, id, otp }) => {
+
+  const { accountToken, ...restOfCommonKeys } = commonKeys;
+
+  const requestBody = {
+    ...restOfCommonKeys,
+    actcode: 3,
+    Mobile: PhoneNumber,
+    Message: 'تست پیامک******',
+    TypeMessage: 1,
+    DeviceType: 1,
+    IdSelected: id,
+    Param: otp,
+    UserID: 0
+  };
+
   const result = await post(
     `${process.env.NEXT_PUBLIC_API_URL}${handleSendMessageUrl}`,
-    {
-      ...commonKeys,
-      AccountToken: null,
-      actcode: 3,
-      Mobile: mobile,
-      Message: 'تست پیامک******',
-      TypeMessage: 1,
-      DeviceType: 1,
-      IdSelected: id,
-      Param: code,
-      UserID: 0,
-      LnID: 1
-    },
+    requestBody,
     {
       Authorization: `${process.env.NEXT_PUBLIC_API_AUTH_TOKEN}`
     }
@@ -201,6 +217,7 @@ export const getToken = async ({ mobile, id, code }) => {
 
   return getTokenBff(result);
 };
+
 
 export const getProducts = async ({
   businessId,
@@ -263,26 +280,7 @@ export const getProduct = async ({ businessId, productId }) => {
 };
 
 export const handleProduct = async ({ businessId, categoryId, productType, productName, productMemo, mainPhotoLink, idSelected }) => {
-  /*
-  just to last step could be Edit
-      //   {
-      //     "status": "DONE",
-      //     "result": [
-      //         {
-      //             "Status": 1,
-      //             "Meesage": null,
-      //             "ProductID": 505
-      //         }
-      //     ]
-      // }
-      //   {
-      //     "status": "FAILED",
-      //     "error": {
-      //         "code": "SERVICE_CALL_ERROR",
-      //         "message": "خطای پردازش سرور : Cannot insert the value NULL into column 'Name', table 'SalesManagement.dbo.Tbl4_Product';"
-      //     }
-      // }
-  */
+
   const result = await post(
     `${process.env.NEXT_PUBLIC_API_URL}${handleProductUrl}`,
     {
@@ -373,40 +371,85 @@ export const deleteProductPricing = async ({
   return result?.[0];
 };
 
+export const getSendingMethod = async ({
+  id, productId
+}) => {
+  const { result } = await post(
+    `${process.env.NEXT_PUBLIC_API_URL}${getSendingMethodUrl}`,
+    {
+      ...commonKeys,
+      idSelected: id,
+      ProductID: productId
+    },
+    {
+      Authorization: `${process.env.NEXT_PUBLIC_API_AUTH_TOKEN}`
+    }
+  );
+  return getSendingMethodBff(result);
+};
+
+export const getProductSendingMethod = async ({
+  id,
+  productId
+}) => {
+  const { result } = await post(
+    `${process.env.NEXT_PUBLIC_API_URL}${getProductSendingMethodUrl}`,
+    {
+      ...commonKeys,
+      ProductId: productId,
+      IdSelected: id
+    },
+    {
+      Authorization: `${process.env.NEXT_PUBLIC_API_AUTH_TOKEN}`
+    }
+  );
+  return getProductSendingMethodBff(result);
+};
+
 export const handleProductSendingMethod = async ({
   businessId,
   productId,
-  sourceAddressID,
-  sendingMethodID,
+  addressId,
+  sendingMethodId,
   periodSending,
   cost,
-  supplyRangeID,
-  isDeleted,
-  formData
+  supplyRangeId,
+  id
 }) => {
-  /*
-   act1 - normal massage
-    required: deviceType + massage + appToken
-   act2 -otp
-   ct3 - token
-   */
   const { result } = await post(
-    `${process.env.NEXT_PUBLIC_API_URL}${handleSendingMethodUrl}`,
+    `${process.env.NEXT_PUBLIC_API_URL}${handleProductSendingMethodUrl}`,
     {
       ...commonKeys,
-      BusinessID: businessId,
-      ProductId: productId,
-      SourceAddressID: sourceAddressID,
-      SendingMethodID: sendingMethodID,
+      productId,
+      SourceAddressID: addressId,
+      SendingMethodID: sendingMethodId,
       PeriodSending: periodSending,
       Cost: cost,
-      SupplyRangeID: supplyRangeID,
-      IsDeleted: isDeleted,
-      FormData: formData
+      SupplyRangeID: supplyRangeId,
+      IsDeleted: null,
+      IdSelected: id,
+      FormData: null,
+      BusinessID: businessId
+    },
+    {
+      Authorization: `${process.env.NEXT_PUBLIC_API_AUTH_TOKEN}`
+    }
+  );
+  return result;
+};
+
+export const deleteProductSendingMethod = async ({
+  id
+}) => {
+  const { result } = await post(
+    `${process.env.NEXT_PUBLIC_API_URL}${handleProductSendingMethodUrl}`,
+    {
+      ...commonKeys,
+      actId: 10,
+      IdSelected: id
     },
     {
       headers: {
-        'Content-Type': 'application/json',
         Authorization: `${process.env.NEXT_PUBLIC_API_AUTH_TOKEN}`
       }
     }
@@ -414,12 +457,12 @@ export const handleProductSendingMethod = async ({
   return result;
 };
 
-export const getSupplyRange = async ({ idSelected }) => {
+export const getSupplyRange = async ({ id }) => {
   const { result } = await post(
     `${process.env.NEXT_PUBLIC_API_URL}${getSupplyRangeUrl}`,
     {
       ...commonKeys,
-      IdSelected: idSelected
+      IdSelected: id
     },
     { Authorization: `${process.env.NEXT_PUBLIC_API_AUTH_TOKEN}` }
   );
@@ -478,7 +521,7 @@ export const getGeo = async ({ actCode, IdSelected, businessId, parentId }) => {
     {
       ...commonKeys,
       businessId,
-      actCode,
+      actcode: actCode,
       IdSelected,
       parentId
     },
@@ -535,5 +578,5 @@ export const handleAddress = async ({
       Authorization: `${process.env.NEXT_PUBLIC_API_AUTH_TOKEN}`
     }
   );
-  return result;
+  return result?.[0];
 };

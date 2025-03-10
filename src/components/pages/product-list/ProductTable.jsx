@@ -4,17 +4,44 @@ import React, { useState } from "react";
 import Image from "next/image";
 import { MdEdit, MdDelete } from "react-icons/md";
 import Pagination from "@/components/base/pagination/Pagination";
+import { useRouter } from 'next/navigation';
+import Link from 'next/link';
 
 
-export default function ProductTable({ tableBody, tableHeader }) {
 
+export default function ProductTable({ tableBody, tableHeader, loading }) {
+
+
+  const router = useRouter();
   const [pageIndex, setPageIndex] = useState(1);
-  const itemsPerPage = 6;
-
+  const itemsPerPage = 5;
 
   const startIndex = (pageIndex - 1) * itemsPerPage;
   const endIndex = startIndex + itemsPerPage;
   const currentItems = tableBody?.slice(startIndex, endIndex);
+
+
+  if (!loading && !tableBody || tableBody?.length === 0) {
+    return (
+      <div className="flex flex-col gap-y-8 justify-center h-full items-center">
+        <div className="font-normal">
+          <h3> موردی جهت نمایش یافت نشد </h3>
+        </div>
+        <div className="">
+          <button
+            key="add-product"
+            className="bg-primary text-white px-3 py-2 shadow-lg"
+            onClick={() => router.push('/dashboard/products/add-product')}
+          >
+            افزودن محصول
+          </button>
+        </div>
+      </div>
+    );
+  }
+
+
+
 
   return (
     <div className="sm:mx-6 lg:mx-2 py-4 flex flex-col h-full">
@@ -62,19 +89,23 @@ export default function ProductTable({ tableBody, tableHeader }) {
                     </div>
                   </td>
                   <td className="px-3 py-2 text-sm text-center text-gray-500">
-                    <div className="text-right">
-                      <div className="font-medium text-gray-900">{name}</div>
-                      <div className="text-gray-500 text-sm">{id}</div>
+                    <div className="text-right flex">
+                      <div className="text-gray-500 text-sm">{id} </div>
+                      <div className="font-medium text-gray-900">    - {name} </div>
                     </div>
                   </td>
                   <td className="px-3 py-2 text-sm text-center text-gray-500">
                     {dateTime}
                   </td>
-                  <td className="px-3 py-2 text-sm text-center text-gray-500">
-                    {statusSeller}
+                  <td className="px-1 py-2 text-sm text-center">
+                    <span className={`inline-flex items-center rounded-md  px-2 py-1   ring-1  ring-inset ${statusSeller === 1 ? "bg-green-50 text-green-700 ring-1 ring-green-600/20 text-xs" : "bg-yellow-50 text-yellow-700 ring-1 ring-yellow-600/20 text-[11px]"}`}>
+                      {statusSeller === 1 ? 'ثبت شد' : 'در حال بررسی'}
+                    </span>
                   </td>
                   <td className="px-3 py-2 text-sm text-center text-gray-500">
-                    {statusApprovalName}
+                    <span className={`inline-flex items-center rounded-md  px-2 py-1   ring-1  ring-inset ${statusApprovalName === "تائید شده" ? "bg-green-50 text-green-700 ring-1 ring-green-600/20 text-xs" : "bg-yellow-50 text-yellow-700 ring-1 ring-yellow-600/20 text-[11px]"}`}>
+                      {statusApprovalName}
+                    </span>
                   </td>
                   <td className="px-3 py-2 text-sm text-center text-gray-500">
                     {price}
@@ -84,12 +115,12 @@ export default function ProductTable({ tableBody, tableHeader }) {
                   </td>
                   <td className="py-2 px-3 text-sm text-left">
                     <div className="flex justify-end gap-4">
-                      <a href="#" className="text-primary hover:text-indigo-900">
+                      <Link href="#" className="text-primary hover:text-indigo-900">
                         <MdEdit size={22} />
-                      </a>
-                      <a href="#" className="text-primary hover:text-indigo-900">
+                      </Link>
+                      <Link href="#" className="text-primary hover:text-indigo-900">
                         <MdDelete size={22} />
-                      </a>
+                      </Link>
                     </div>
                   </td>
                 </tr>
@@ -98,12 +129,15 @@ export default function ProductTable({ tableBody, tableHeader }) {
           </tbody>
         </table>
       </div>
-      <div className="w-full md:w-4/12 mx-auto mt-auto">
-        <Pagination
-          totalPages={Math.ceil(tableBody?.length / itemsPerPage)}
-          setPageIndex={setPageIndex}
-        />
-      </div>
+      {
+        tableBody?.length > itemsPerPage &&
+        <div className="w-full md:w-4/12 mx-auto mt-auto">
+          <Pagination
+            totalPages={Math.ceil(tableBody?.length / itemsPerPage)}
+            setPageIndex={setPageIndex}
+          />
+        </div>
+      }
     </div>
   );
 }

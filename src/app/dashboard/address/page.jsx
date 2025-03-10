@@ -1,8 +1,9 @@
 'use client';
 import { getAddress, handleAddress } from '@/api/apis';
+import BoxLoader from '@/components/base/loaders/BoxLoader';
 import Container from '@/components/pages/layout/container/Container';
+import { useNotification } from '@/context/notificationContext';
 import useFetch from '@/hooks/useFetch';
-import { usePersistentState } from '@/hooks/usePersistentState';
 import { Suspense, lazy, useState } from 'react';
 
 const AddressTable = lazy(
@@ -18,15 +19,13 @@ export default function Page() {
   const [deleteOpen, setDeleteOpen] = useState(false);
   const [id, setId] = useState(null);
   const [selectedData, setSelectedData] = useState(null);
+  const { setError, setText } = useNotification();
   const {
     data: tableBody,
     loading,
     error,
     refetch
   } = useFetch(getAddress, { idSelected: null });
-
-
-  console.log('AddressTable===>', tableBody);
 
   const tableHeader = [
     { id: 1, name: 'عنوان', align: 'text-right' },
@@ -38,6 +37,7 @@ export default function Page() {
     { id: 7, name: 'آدرس', align: 'text-center' },
     { id: 8, name: 'عملیات', align: 'pl-8 text-left' }
   ];
+
 
   const handleEdit = (id) => {
     setEditOpen(true);
@@ -51,22 +51,26 @@ export default function Page() {
     setDeleteOpen(true);
   };
 
+
   const onDeleteConfirm = async () => {
     const res = await handleAddress({
       ...selectedData,
       selectedID: id,
       isDeleted: 1
     });
-    if (res[0].Status === 1) {
+    if (res.Status === 1) {
       refetch();
       setDeleteOpen(false);
+      setText(res.Meesage);
+    } else {
+      setError(res.Meesage);
     }
   };
 
   const headerActions = [
     <button
       key="add-address"
-      className="bg-primary text-white px-3 py-2 shadow-lg"
+      className={`${tableBody?.length > 0 ? 'bg-primary text-white px-3 py-2 shadow-lg' : 'hidden'} `}
       onClick={() => {
         setId(null);
         setEditOpen(true);
@@ -78,8 +82,9 @@ export default function Page() {
   ];
 
   return (
-    <Container title="آدرس ها" headerActions={headerActions}>
-      <Suspense fallback={<div>Loading table...</div>}>
+    <Container title="آدرس ها" headerActions={headerActions} loading={loading}>
+      <Suspense >
+
         <AddressTable
           tableBody={tableBody}
           tableHeader={tableHeader}
@@ -89,11 +94,23 @@ export default function Page() {
         />
       </Suspense>
       <Suspense fallback={<div>Loading modal...</div>}>
-        <RegisterAddressModal prevData={selectedData} open={editOpen} setOpen={setEditOpen} id={id} refetch={refetch} />
+        <RegisterAddressModal
+          prevData={selectedData}
+          open={editOpen}
+          setOpen={setEditOpen}
+          id={id}
+          refetch={refetch}
+        />
       </Suspense>
       <Suspense fallback={<div>Loading modal...</div>}>
-        <DeleteModal open={deleteOpen} setOpen={setDeleteOpen} title="آدرس" onConfirm={onDeleteConfirm} />
+        <DeleteModal
+          open={deleteOpen}
+          setOpen={setDeleteOpen}
+          title="آدرس"
+          onConfirm={onDeleteConfirm}
+        />
       </Suspense>
+
     </Container>
   );
 }

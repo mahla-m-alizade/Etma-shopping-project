@@ -4,6 +4,7 @@ const StepperButtonContainer = ({
   loading,
   stepperConfig,
   currentStep,
+  handleStepActions,
   disabled = false,
   handleStep
 }) => {
@@ -16,7 +17,7 @@ const StepperButtonContainer = ({
           label="قبلی"
           disabled={disabled}
           onClick={() => {
-            handleStep(currentStep > 0 ? currentStep - 1 : currentStep);
+            handleStep((prev) => prev - 1);
           }}
         />
       )}
@@ -26,11 +27,9 @@ const StepperButtonContainer = ({
           loading={loading}
           disabled={disabled}
           onClick={() => {
-            handleStep(
-              stepperConfig.length > currentStep ? currentStep : currentStep - 1
-            );
+            handleStepActions(currentStep);
           }}
-          helperText=".ممکن است زمانبر باشد."
+          helperText={currentStep === 1 && '.ممکن است زمانبر باشد.'}
         />
       )}
       {stepperConfig.length === currentStep && (
@@ -39,7 +38,7 @@ const StepperButtonContainer = ({
           loading={loading}
           disabled={disabled}
           onClick={() => {
-            handleStep(currentStep);
+            handleStepActions(currentStep);
           }}
         />
       )}

@@ -26,7 +26,7 @@ export default function Page({ params }) {
   const [productName, setProductName] = useState('محصول 1');
   const [productId, setProductId] = useState(null);
   const [businessId, setBusinessId] = useState(1);
-  const [currentStep, setCurrentStep] = useState(4);
+  const [currentStep, setCurrentStep] = useState(3);
   const childRef = useRef(null);
   const stepperRef = useRef(null);
 
@@ -63,14 +63,11 @@ export default function Page({ params }) {
         childRef.current.handleDelivering?.();
         break;
       default:
-        console.warn('No action for this step');
     }
-
-    setCurrentStep(currentStep);
   };
 
   return (
-    <Container title="لیست محصولات">
+    <Container title="لیست محصولات" loading={loading}>
       <div className="flex flex-col justify-center items-center h-full flex-1 gap-4">
         <div className="w-full md:w-auto mx-auto">
           <Stepper
@@ -79,11 +76,15 @@ export default function Page({ params }) {
             ref={childRef}
           />
         </div>
-        <div className="w-8/12 flex justify-center flex-1">
-          <Suspense fallback={<div>Loading...</div>}>
+        <div className="w-8/12 md:w-6/12 flex justify-center flex-1">
+          <Suspense
+            fallback={
+              <h3 className="font-normal"> در حال بارگیری اطلاعات ...</h3>
+            }
+          >
             {currentStep === 1 && (
               <DetailStep
-                handleStep={handleStepActions}
+                handleStep={(value) => setCurrentStep(value)}
                 productId={productId}
                 handleProductId={(id) => setProductId(id)}
                 handleBusinessId={(id) => setBusinessId(id)}
@@ -94,7 +95,7 @@ export default function Page({ params }) {
             )}
             {currentStep === 2 && (
               <FeatureStep
-                handleStep={handleStepActions}
+                handleStep={(value) => setCurrentStep(value)}
                 productId={productId}
                 businessId={businessId}
                 handleLoading={handleLoading}
@@ -104,7 +105,7 @@ export default function Page({ params }) {
             )}
             {currentStep === 3 && (
               <PricingStep
-                handleStep={handleStepActions}
+                handleStep={(value) => setCurrentStep(value)}
                 productName={productName}
                 productId={productId}
                 businessId={businessId}
@@ -114,7 +115,7 @@ export default function Page({ params }) {
             )}
             {currentStep === 4 && (
               <DeliveringStep
-                handleStep={handleStepActions}
+                handleStep={(value) => setCurrentStep(value)}
                 productName={productName}
                 productId={productId}
                 businessId={businessId}
@@ -124,12 +125,13 @@ export default function Page({ params }) {
             )}
           </Suspense>
         </div>
-        <div className="w-8/12 mt-4">
+        <div className="w-8/12 md:w-6/12 mt-4">
           <StepperButtonContainer
+            handleStep={(value) => setCurrentStep(value)}
             loading={loading}
             stepperConfig={stepperConfig}
             currentStep={currentStep}
-            handleStep={handleStepActions}
+            handleStepActions={handleStepActions}
           />
         </div>
       </div>

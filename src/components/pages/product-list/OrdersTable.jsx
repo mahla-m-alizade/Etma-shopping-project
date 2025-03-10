@@ -20,6 +20,19 @@ export default function OrdersTable({ tableBody, tableHeader }) {
     const endIndex = startIndex + itemsPerPage;
     const currentItems = tableBody?.slice(startIndex, endIndex);
 
+
+    if (!tableBody || tableBody?.length === 0) {
+        return (
+            <div className="flex justify-center p-10 h-full items-center">
+                <div className="font-normal">
+                    <h3> موردی جهت نمایش یافت نشد </h3>
+                </div>
+            </div>
+        );
+    }
+
+
+
     return (
         <div className="sm:mx-6 lg:mx-2 py-4 flex flex-col h-full">
             <div className="w-full overflow-x-auto rounded-lg border border-gray-300 shadow-md">
@@ -101,11 +114,13 @@ export default function OrdersTable({ tableBody, tableHeader }) {
                     </tbody>
                 </table>
             </div>
-
-            <Pagination
-                totalPages={Math.ceil(tableBody?.length / itemsPerPage)}
-                setPageIndex={setPageIndex}
-            />
+            {
+                tableBody?.length > itemsPerPage &&
+                <Pagination
+                    totalPages={Math.ceil(tableBody?.length / itemsPerPage)}
+                    setPageIndex={setPageIndex}
+                />
+            }
 
             <DeleteModal open={deleteOpen} setOpen={setDeleteOpen} />
             <EditModal open={editOpen} setOpen={setEditOpen}>

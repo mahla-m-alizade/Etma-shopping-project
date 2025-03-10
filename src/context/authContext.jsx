@@ -7,18 +7,13 @@ import React, {
   useMemo,
   useState
 } from 'react';
+import { useNotification } from './notificationContext';
 
 const AuthContext = createContext();
 
 export const AuthProvider = ({ children }) => {
   const [isLoggedIn, setIsLoggedIn] = useState(false);
   const { setError, setText } = useNotification();
-  const [profile, setProfile] = useState({
-    name: '',
-    region: '',
-    address: '',
-    address_id: ''
-  });
 
   useEffect(() => {
     const checkAuthToken = async () => {
@@ -27,7 +22,6 @@ export const AuthProvider = ({ children }) => {
 
         if (token) {
           setIsLoggedIn(true);
-          await getProfile();
         } else {
           setIsLoggedIn(false);
         }
@@ -49,27 +43,30 @@ export const AuthProvider = ({ children }) => {
     return cookies[name] || null;
   };
 
-  const handleCode = async ({ mobile }) => {
-    const red = await getCode({ PhoneNumber });
-    if (res.token) {
-      setText(res[0]?.Msg);
-      return { id };
+  const handleCode = async ({ PhoneNumber }) => {
+    const res = await getCode({ PhoneNumber });
+
+    if (res?.result[0]?.ID) {
+      setText(res?.result[0]?.Msg || 'پیام ارسال شد');
+
+      return res;
     }
-    if (res[0]?.Status === 0) {
-      setError(res[0]?.Msg);
+    if (res?.result[0]?.Status === 0) {
+      setError(res?.result[0]?.Msg);
     }
   };
 
-  const handleLogin = async ({ mobile, id, code }) => {
+  const handleLogin = async ({ PhoneNumber, id, otp }) => {
     try {
-      const res = await getToken({ mobile, id, code });
-      if (res.token) {
-        document.cookie = `tokens=${res.token}; path=/;`;
+      const res = await getToken({ PhoneNumber, id, otp });
+
+      if (res?.result[0]?.RequestBody) {
+        document.cookie = `tokens=${res?.result[0]?.RequestBody}; path=/;`;
         setIsLoggedIn(true);
-        setText(res[0]?.Msg);
+        setText(res?.result[0]?.Msg || 'ورود موفقیت‌آمیز بود');
       }
-      if (res[0]?.Status === 0) {
-        setError(res[0]?.Msg);
+      if (res?.result[0]?.Status === 0) {
+        setError(res?.result[0]?.Msg);
       }
     } catch (error) {
       console.error('Error fetching token:', error);
@@ -84,25 +81,14 @@ export const AuthProvider = ({ children }) => {
   const contextValue = useMemo(
     () => ({
       isLoggedIn,
+      handleCode,
       handleLogin,
-      handleLogout
+      handleLogout,
+      getCookie
+
     }),
     [isLoggedIn]
   );
-
-  // const getProfile = async () => {
-  //   try {
-  //     const res = await getInfo();
-  //     setProfile({
-  //       name: res.name,
-  //       address: res.address,
-  //       region: res.region,
-  //       address_id: res.address_id
-  //     });
-  //   } catch (error) {
-  //     console.error('Error fetching profile:', error);
-  //   }
-  // };
 
   return (
     <AuthContext.Provider value={contextValue}>{children}</AuthContext.Provider>

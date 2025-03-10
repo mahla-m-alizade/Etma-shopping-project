@@ -30,13 +30,6 @@ const ProductLoading = () => {
                                     <BoxLoader className="h-32 w-4/12 hidden sm:block" />
                                 </div>
                             </div>
-                            {/* <div className="hidden sm:block">
-                                <div className='flex flex-row gap-2'>
-                                    <BoxLoader className="h-32 w-4/12" />
-                                    <BoxLoader className="h-32 w-4/12" />
-                                    <BoxLoader className="h-32 w-4/12" />
-                                </div>
-                            </div> */}
                             <BoxLoader className="h-32 w-full" />
                         </div>
                     </div>
@@ -45,10 +38,6 @@ const ProductLoading = () => {
                 </div>
                 <BoxLoader className="h-60 w-3/12 hidden md:block  mt-10" />
             </div>
-            {/* <BoxLoader className="h-14 w-full" />
-            <BoxLoader className="h-32 md:h-64 w-full my-4" /> */}
-            {/* <BoxLoader className="h-32 md:h-64 w-full my-4" /> */}
-            {/* <BoxLoader className="h-32 md:h-64 w-full my-4" /> */}
         </div>
     )
 }

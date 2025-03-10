@@ -22,7 +22,6 @@ const CategorySelect = ({
 
   const dropdownRef = useRef(null);
 
-  // Close dropdown when clicking outside
   useEffect(() => {
     const handleClickOutside = (event) => {
       if (dropdownRef.current && !dropdownRef.current.contains(event.target)) {
@@ -71,7 +70,7 @@ const CategorySelect = ({
         </div>
         <div className="mt-2 relative">
           <div
-            className={`text-gray-900 w-full rounded-md border-2 px-4 py-2 cursor-pointer flex justify-between items-center h-12 ${disabled ? 'bg-gray-200' : 'bg-gray-50'}`}
+            className={`text-gray-900 w-full rounded-md border-2 px-4 py-2 cursor-pointer flex justify-between items-center h-12 ${disabled || !categoryList ? 'bg-gray-200' : 'bg-gray-50'}`}
             onClick={() => setIsOpen(!isOpen)}
           >
             <span>
@@ -85,7 +84,6 @@ const CategorySelect = ({
           </div>
           {!disabled && isOpen && categoryList && (
             <div className="absolute w-full bg-white border border-gray-200 rounded-lg shadow-lg mt-2 p-2 max-h-60 overflow-auto z-40">
-              {/* Level 1 */}
               {categorySlice(categoryList, 1, 0).map(
                 ({ title: titleOne, id: idOne }) => (
                   <div className="flex flex-col w-full" key={idOne}>
@@ -103,7 +101,6 @@ const CategorySelect = ({
                       <span>{titleOne}</span>
                     </div>
                     <div className="w-fit mr-6">
-                      {/* Level 2 */}
                       {selectedValues[0] === idOne &&
                         categorySlice(categoryList, 2, selectedValues[0]).map(
                           ({ title: titleTwo, id: idTwo }) => (
@@ -121,7 +118,6 @@ const CategorySelect = ({
                                 </span>
                                 <span>{titleTwo}</span>
                               </div>
-                              {/* Level 3 */}
                               <div className="w-fit mr-8">
                                 {selectedValues[1] === idTwo &&
                                   categorySlice(

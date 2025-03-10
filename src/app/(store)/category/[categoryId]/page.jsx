@@ -62,20 +62,6 @@ export default function Products() {
                 {
                   loading ? <BoxLoader size='filterList' /> : <FiltersComponent />
                 }
-
-                {/* {isFilterOpen && (
-                  <FilterProductSection
-                    productsFilter={productsFilter}
-                    handleProductsFilter={(key, value) =>
-                      setProductsFilter((prev) => ({
-                        ...prev,
-                        [key]: value
-                      }))
-                    }
-                    filters={filter
-                    s}
-                  />
-                )} */}
               </div>
               <div className="flex-1">
                 <div className="bg-white">
@@ -93,19 +79,6 @@ export default function Products() {
           </section>
         </div>
       </div>
-      {/* {isFilterOpen && (
-        <FilterProductDialog
-          productsFilter={productsFilter}
-          handleProductsFilter={(key, value) =>
-            setProductsFilter((prev) => ({
-              ...prev,
-              [key]: value
-            }))
-          }
-          filters={filters}
-          handleOpenDialog={() => setFilterProductDialogOpen(false)}
-        />
-      )} */}
     </div>
   );
 }

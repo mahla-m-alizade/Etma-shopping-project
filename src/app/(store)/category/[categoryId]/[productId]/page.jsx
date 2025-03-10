@@ -3,13 +3,11 @@ import { getProduct } from '@/api/apis';
 import Breadcrumb from '@/components/base/breadcrumb/Breadcrumb';
 import ProductLoading from '@/components/base/loaders/ProductLoading';
 import BestSeller from '@/components/pages/product/BestSeller';
-import ProductDescription from '@/components/pages/product/ProductDescription';
 import ProductDetailGrid from '@/components/pages/product/ProductDetailGrid';
 import ProductFilter from '@/components/pages/product/ProductFilter';
 import ProductGalleries from '@/components/pages/product/ProductGalleries';
 import ProductInfo from '@/components/pages/product/ProductInfo';
 import ProductRelatedDesktop from '@/components/pages/product/ProductRelatedDesktop';
-import ProductRelated from '@/components/pages/product/ProductRelatedDesktop';
 import ProductRelatedMobile from '@/components/pages/product/ProductRelatedMobile';
 import ProductTabs from '@/components/pages/product/ProductTabs';
 import Sellers from '@/components/pages/product/Sellers';
@@ -21,9 +19,6 @@ import { isEffectiveInPriceProductParameter } from '@/utils/utils';
 import { useParams } from 'next/navigation';
 import { useMemo, useState } from 'react';
 
-
-
-
 export default function Store() {
   const { productId } = useParams();
   const { value: businessId } = usePersistentState('businessId');
@@ -34,7 +29,6 @@ export default function Store() {
   const [productsFilter, setProductsFilter] = useState([]);
   const [sellers, setSellers] = useState([]);
   const [hasFilterSeller, setHasFilterSeller] = useState(true);
-
 
   useMemo(() => {
     const selectedIds = productsFilter
@@ -53,76 +47,71 @@ export default function Store() {
     setSellers(filteredSellers);
   }, [productsFilter, product, hasFilterSeller]);
 
-
-
-
   return (
     <>
-      {
-        loading ? <ProductLoading /> : (
-          <div className="w-12/12  mx-2 flex flex-col justify-center  mt-5 md:mt-6 min-h-96 mb-20">
-            <RoutesMain />
-            <div className="flex flex-col lg:flex-row gap-4 mt-8 mx-6">
-              <div className="w-12/12 lg:w-9/12">
-                <div className="w-12/12 flex flex-col lg:flex-row gap-4">
-                  <div className="w-full lg:w-4/12 flex flex-col items-center h-auto text-center">
-                    <ProductGalleries
-                      main={product?.productMaster?.MainPhotoLink}
-                    />
-                  </div>
-                  <div className="w-full lg:w-8/12 flex flex-col gap-y-4">
-                    <Breadcrumb />
-                    <ProductInfo
-                      name={product?.productMaster?.Name}
-                      id={product?.productMaster?.ID}
-                      isAvailable={product?.sellerDetail?.length && sellers?.length > 0}
-                    />
-                    <ProductFilter
-                      product={product}
-                      productsFilter={productsFilter}
-                      handleFilter={(items) => setProductsFilter(items)}
-                    />
-                    <ProductDetailGrid
-                      noneEffectiveParameter={isEffectiveInPriceProductParameter(
-                        product?.productParameter,
-                        false
-                      )}
-                    />
-                    {/* <ProductDescription description={product?.productMaster?.Memo} /> */}
-                  </div>
+      {loading ? (
+        <ProductLoading />
+      ) : (
+        <div className="w-12/12  mx-2 flex flex-col justify-center  mt-5 md:mt-6 min-h-96 mb-20">
+          <RoutesMain />
+          <div className="flex flex-col lg:flex-row gap-4 mt-8 mx-6">
+            <div className="w-12/12 lg:w-9/12">
+              <div className="w-12/12 flex flex-col lg:flex-row gap-4">
+                <div className="w-full lg:w-4/12 flex flex-col items-center h-auto text-center">
+                  <ProductGalleries
+                    main={product?.productMaster?.MainPhotoLink}
+                  />
                 </div>
-                <Sellers
-                  // main={product?.productMaster?.MainPhotoLink}
-                  main={`/images/brand/images.jpg`}
-                  sellers={sellers}
-                  hasFilterSeller={hasFilterSeller}
-                  handleFilterSeller={() => setHasFilterSeller((prev) => !prev)}
-                />
-                <ProductTabs
-                  memo={product?.productMaster?.Memo}
-                  description={product?.productMaster?.Memo}
-                  noneEffectiveParameter={isEffectiveInPriceProductParameter(
-                    product?.productParameter,
-                    false
-                  )}
-                />
+                <div className="w-full lg:w-8/12 flex flex-col gap-y-4">
+                  <Breadcrumb />
+                  <ProductInfo
+                    name={product?.productMaster?.Name}
+                    id={product?.productMaster?.ID}
+                    isAvailable={
+                      product?.sellerDetail?.length && sellers?.length > 0
+                    }
+                  />
+                  <ProductFilter
+                    product={product}
+                    productsFilter={productsFilter}
+                    handleFilter={(items) => setProductsFilter(items)}
+                  />
+                  <ProductDetailGrid
+                    noneEffectiveParameter={isEffectiveInPriceProductParameter(
+                      product?.productParameter,
+                      false
+                    )}
+                  />
+                </div>
               </div>
-              {sellers?.length > 0 && (
-                <BestSeller
-                  // main={product?.productMaster?.MainPhotoLink}  //need data from back for shopping
-                  main={`/images/brand/images.jpg`}
-                  bestSeller={sellers?.[0]}
-                  sellers={sellers}
-
-                />
-              )}
+              <Sellers
+                main={`/images/brand/images.jpg`}
+                sellers={sellers}
+                hasFilterSeller={hasFilterSeller}
+                handleFilterSeller={() => setHasFilterSeller((prev) => !prev)}
+              />
+              <ProductTabs
+                memo={product?.productMaster?.Memo}
+                description={product?.productMaster?.Memo}
+                noneEffectiveParameter={isEffectiveInPriceProductParameter(
+                  product?.productParameter,
+                  false
+                )}
+              />
             </div>
-            <ShoppingFacilities />
-            <ProductRelatedDesktop product={product} />
-            <ProductRelatedMobile product={product} />
+            {sellers?.length > 0 && (
+              <BestSeller
+                main={`/images/brand/images.jpg`}
+                bestSeller={sellers?.[0]}
+                sellers={sellers}
+              />
+            )}
           </div>
-        )
-      }
+          <ShoppingFacilities />
+          <ProductRelatedDesktop product={product} />
+          <ProductRelatedMobile product={product} />
+        </div>
+      )}
     </>
   );
 }

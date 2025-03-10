@@ -1,8 +1,14 @@
-import { getSupplyRange } from '@/api/apis';
+'use client';
+import {
+  deleteProductSendingMethod,
+  getProductSendingMethod
+} from '@/api/apis';
 import DeliveryCard from '@/components/base/card/DeliveryCard';
+import DeleteModal from '@/components/base/modal/DeleteModal';
 import DeliveringModal from '@/components/pages/addProduct/deliveringStep/DeliveringModal';
 import useFetch from '@/hooks/useFetch';
 import { Button, Spinner } from '@material-tailwind/react';
+import { useRouter } from 'next/navigation';
 import { useImperativeHandle, useState } from 'react';
 
 const DeliveringStep = ({
@@ -13,15 +19,17 @@ const DeliveringStep = ({
   productName,
   ref
 }) => {
-  const [open, setOpen] = useState(false);
+  const router = useRouter();
+  const [editOpen, setEditOpen] = useState(false);
+  const [deleteOpen, setDeleteOpen] = useState(false);
   const [id, setId] = useState(null);
   const {
-    data: deliveryData,
+    data: sendingMethodProducts,
     loading,
     refetch
-  } = useFetch(getSupplyRange, {
-    productId,
-    businessId
+  } = useFetch(getProductSendingMethod, {
+    id,
+    productId
   });
 
   const handleProductDelivery = async () => {
@@ -30,36 +38,51 @@ const DeliveringStep = ({
 
   useImperativeHandle(ref, () => ({
     handleDelivering() {
-      handleStep(4);
+      router.push('/dashboard/products');
       handleLoading(true);
     }
   }));
 
-  const handleRefetch = () => {
-    handleOpen(false);
-    handleProductDelivery();
-  };
-
   const handleOpen = (value) => {
     setOpen(value);
+  };
+
+  const handleRefetch = () => {
+    setId(null);
+    if (!id) {
+      refetch();
+    }
+  };
+
+  const onDeleteConfirm = async () => {
+    const res = await deleteProductSendingMethod({ id });
+    if (res?.Status === 1) {
+      setId(null);
+      setIsSuccess(true);
+      setDeleteOpen(false);
+      refetch();
+    } else {
+      setError(res.Message);
+    }
   };
 
   return (
     <>
       {loading ? (
         <Spinner className="h-16 w-16 text-gray-900/50" />
-      ) : deliveryData?.length > 0 ? (
+      ) : sendingMethodProducts?.length > 0 ? (
         <div className="flex flex-1 justify-center align-middle h-full w-full">
           <div className="w-full h-full">
             <div className="flex items-center justify-between w-full flex-row">
               <div>
-                <p className="text-base font-bold">{`روش های ارسال ${productName}`}</p>
+                <p className="text-base font-bold text-gray-900">{`روش های ارسال ${productName}`}</p>
               </div>
               <div>
                 <Button
                   className="inline-flex items-center px-3 py-3 text-sm font-medium text-center text-white border-primary rounded-lg hover:border-primary bg-gray-900"
                   onClick={() => {
-                    setOpen(true);
+                    setEditOpen(true);
+                    setId(null);
                   }}
                 >
                   افزودن روش ارسال
@@ -67,13 +90,13 @@ const DeliveringStep = ({
               </div>
             </div>
             <div className="row gap-4 grid-cols-3 grid h-96 mt-4 flex-wrap w-full overflow-y-scroll">
-              {deliveryData.map(({ id, name }, index) => (
+              {sendingMethodProducts.map((sendingMethodProduct, index) => (
                 <DeliveryCard
-                  name={name}
-                  Name={id}
+                  sendingMethodProduct={sendingMethodProduct}
                   key={index}
-                  handleOpen={() => setOpen(true)}
-                  handleDeliveryId={() => setId(id)}
+                  handleEditOpen={() => setEditOpen(true)}
+                  handleDeleteOpen={() => setDeleteOpen(true)}
+                  handleId={(id) => setId(id)}
                 />
               ))}
             </div>
@@ -83,11 +106,11 @@ const DeliveringStep = ({
         <div className="flex-1 flex items-center">
           <div className="w-full h-full">
             <div className="h-full flex items-center flex-col justify-center">
-              <p className="text-base font-medium">
+              <p className="text-base font-medium text-gray-900">
                 برای این محصول روش ارسالی تعیین نکرده اید.
               </p>
               <Button
-                className="inline-flex items-center px-3 py-3 text-sm font-medium text-center bg-gray-700 text-white border-primary rounded-lg hover:border-primary bg-gray-900"
+                className="inline-flex items-center px-3 py-3 text-sm font-medium text-center bg-gray-900 text-white border-primary rounded-lg hover:border-primary"
                 onClick={() => {
                   setOpen(true);
                 }}
@@ -100,12 +123,20 @@ const DeliveringStep = ({
       )}
       <DeliveringModal
         id={id}
-        open={open}
-        setOpen={setOpen}
+        open={editOpen}
+        setOpen={() => setEditOpen(false)}
         productId={productId}
         businessId={businessId}
-        prevData={deliveryData?.find(({ ID }) => ID === id)}
-        refetch={refetch}
+        sendingMethodProduct={sendingMethodProducts?.find(
+          ({ id: sendingMethodProductId }) => sendingMethodProductId === id
+        )}
+        refetch={handleRefetch}
+      />
+      <DeleteModal
+        open={deleteOpen}
+        setOpen={() => setDeleteOpen(false)}
+        title="قیمت"
+        onConfirm={onDeleteConfirm}
       />
     </>
   );

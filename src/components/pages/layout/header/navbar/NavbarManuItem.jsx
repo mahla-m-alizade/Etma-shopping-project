@@ -1,6 +1,7 @@
 import Link from 'next/link';
 
 const NavbarManuItem = ({ title, href, active }) => {
+
   return (
     <Link
       href={href}

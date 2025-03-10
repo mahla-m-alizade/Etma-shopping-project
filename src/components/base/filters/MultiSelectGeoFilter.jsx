@@ -23,6 +23,8 @@ const MultiSelectGeoFilter = ({
   const [provincesId, setProvincesId] = useState(null);
   const [placeId, setPlaceId] = useState(null);
 
+  console.log({ cityIds, provincesIds, placeIds });
+
   useEffect(() => {
     const fetchCities = async () => {
       const provincesData = await getGeo({
@@ -99,7 +101,7 @@ const MultiSelectGeoFilter = ({
 
   function countCommonElements(array1, array2) {
     const commonElements = array2?.filter((item) => array1?.includes(item));
-    return commonElements.length; // Returns the count of common elements
+    return commonElements.length;
   }
 
   function idsExtractor(array) {
@@ -134,208 +136,224 @@ const MultiSelectGeoFilter = ({
         <div className="space-y-1 mt-2 h-48 overflow-y-scroll">
           <ul className="list-none text-gray-800 text-sm">
             {fuzzySearch(provinces, search, !provincesId)?.map(
-              ({ name: provinceNameItem, id: provinceIdItem }) => (
-                <li
-                  key={provinceIdItem}
-                  className="cursor-pointer mt-1 font-medium"
-                >
-                  <div className="flex items-center mb-4 gap-2">
-                    <div>
-                      {provincesId && provinceIdItem === provincesId ? (
-                        <TiMinus />
-                      ) : (
-                        <TiPlus />
-                      )}
-                    </div>
-                    <p
-                      onClick={() => {
-                        setSearchPlaceHolder(
-                          provincesId ? '' : `استان ${provinceNameItem}`
-                        );
-                        setProvincesId((prev) =>
-                          prev === provinceIdItem ? '' : provinceIdItem
-                        );
-                      }}
-                    >
-                      {provinceNameItem}
-                    </p>
-                  </div>
-                  {provincesId && provincesId === provinceIdItem && (
-                    <ul className="mr-4">
-                      <div className="flex items-center mb-4 gap-2">
-                        <input
-                          type="checkbox"
-                          checked={
-                            cityIds.length > 0 &&
-                            cities.every((city) => cityIds?.includes(city.id))
-                          }
-                          onChange={(e) => {
-                            const { checked } = e.target;
-                            const currentCityIds = cities?.map(
-                              (city) => city.id
-                            );
-                            handleCityIds(
-                              checked
-                                ? [...new Set([...cityIds, ...currentCityIds])]
-                                : cityIds?.filter(
-                                    (id) => !currentCityIds?.includes(id)
-                                  )
-                            );
-                            toggleItem(
-                              handleProvincesIds,
-                              provincesIds,
-                              provinceIdItem,
-                              checked
-                            );
-                          }}
-                          className="w-4 h-4 bg-gray-100 border-gray-300 rounded"
-                        />
-                        <p>{`انتخاب کل ${provinceNameItem}`}</p>
+              ({ name: provinceNameItem, id: provinceIdItem }) => {
+                const allProvincesSelected =
+                  cityIds.length > 0 &&
+                  cities.every((city) => cityIds?.includes(city.id));
+                return (
+                  <li
+                    key={provinceIdItem}
+                    className="cursor-pointer mt-1 font-medium"
+                  >
+                    <div className="flex items-center mb-4 gap-2">
+                      <div>
+                        {provincesId && provinceIdItem === provincesId ? (
+                          <TiMinus />
+                        ) : (
+                          <TiPlus />
+                        )}
                       </div>
-                      {fuzzySearch(
-                        cities,
-                        search,
-                        !!provincesId && !cityId && !placeId
-                      )?.map(({ name: cityNameItem, id: cityIdItem }) => (
-                        <li
-                          className="mt-1"
-                          key={`${provinceIdItem}${cityIdItem}`}
-                        >
-                          <div className="flex items-center mb-4 gap-2">
-                            <div>
-                              {cityId && cityIdItem === cityId ? (
-                                <TiMinus />
-                              ) : (
-                                <TiPlus />
-                              )}
-                            </div>
-                            <p
-                              onClick={() => {
-                                setSearchPlaceHolder(
-                                  cityId ? '' : `شهر ${cityNameItem}`
-                                );
-                                setCityId((prev) =>
-                                  prev === cityIdItem ? '' : cityIdItem
-                                );
-                              }}
-                            >
-                              {cityNameItem}
-                            </p>
-                          </div>
-                          {cityId && cityId === cityIdItem && (
-                            <ul className="mr-4">
-                              <div className="flex items-center mb-4 gap-2">
-                                <input
-                                  type="checkbox"
-                                  checked={
-                                    (places.length === 0 &&
-                                      cityIds?.includes(cityIdItem)) ||
-                                    (placeIds.length > 0 &&
-                                      places.every((place) =>
-                                        placeIds?.includes(place.id)
-                                      ))
-                                  }
-                                  onChange={(e) => {
-                                    const { checked } = e.target;
-                                    const currentPlacesIds = places?.map(
-                                      (place) => place.id
-                                    );
-                                    const finalIds = checked
-                                      ? [
-                                          ...new Set([
-                                            ...placeIds,
-                                            ...currentPlacesIds
-                                          ])
-                                        ]
-                                      : placeIds?.filter(
-                                          (id) =>
-                                            !currentPlacesIds?.includes(id)
-                                        );
-                                    handlePlaceIds(finalIds);
-                                    toggleItem(
-                                      handleProvincesIds,
-                                      provincesIds,
-                                      provinceIdItem,
-                                      checked
-                                    );
-                                    toggleItem(
-                                      handleCityIds,
-                                      cityIds,
-                                      cityIdItem,
-                                      checked
-                                    );
-                                  }}
-                                  className="w-4 h-4 bg-gray-100 border-gray-300 rounded"
-                                />
-                                <p>{`انتخاب کل ${cityNameItem}`}</p>
-                              </div>
-                              {fuzzySearch(
-                                places,
-                                search,
-                                provincesId && cityIds && !placeId
-                              )?.map(
-                                ({ name: placeNameItem, id: placeIdItem }) => (
-                                  <li
-                                    className="mt-1"
-                                    key={`${provinceIdItem}${cityIdItem}${placeIdItem}`}
+                      <p
+                        onClick={() => {
+                          setSearchPlaceHolder(
+                            provincesId ? '' : `استان ${provinceNameItem}`
+                          );
+                          setProvincesId((prev) =>
+                            prev === provinceIdItem ? '' : provinceIdItem
+                          );
+                        }}
+                      >
+                        {provinceNameItem}
+                      </p>
+                    </div>
+                    {provincesId && provincesId === provinceIdItem && (
+                      <ul className="mr-4">
+                        <div className="flex items-center mb-4 gap-2">
+                          <input
+                            type="checkbox"
+                            checked={allProvincesSelected}
+                            onChange={(e) => {
+                              const { checked } = e.target;
+                              const currentCityIds = cities?.map(
+                                (city) => city.id
+                              );
+                              handleCityIds(
+                                checked
+                                  ? [
+                                      ...new Set([
+                                        ...cityIds,
+                                        ...currentCityIds
+                                      ])
+                                    ]
+                                  : cityIds?.filter(
+                                      (id) => !currentCityIds?.includes(id)
+                                    )
+                              );
+                              toggleItem(
+                                handleProvincesIds,
+                                provincesIds,
+                                provinceIdItem,
+                                checked
+                              );
+                            }}
+                            className="w-4 h-4 bg-gray-100 border-gray-300 rounded"
+                          />
+                          <p>{`انتخاب کل ${provinceNameItem}`}</p>
+                        </div>
+                        {!allProvincesSelected &&
+                          fuzzySearch(
+                            cities,
+                            search,
+                            !!provincesId && !cityId && !placeId
+                          )?.map(({ name: cityNameItem, id: cityIdItem }) => {
+                            const allCitiesSelected =
+                              (placeIds?.includes(0) &&
+                                cityIds?.includes(cityIdItem)) ||
+                              (placeIds.length > 0 &&
+                                places.every((place) =>
+                                  placeIds?.includes(place.id)
+                                ));
+                            return (
+                              <li
+                                className="mt-1"
+                                key={`${provinceIdItem}${cityIdItem}`}
+                              >
+                                <div className="flex items-center mb-4 gap-2">
+                                  <div>
+                                    {cityId && cityIdItem === cityId ? (
+                                      <TiMinus />
+                                    ) : (
+                                      <TiPlus />
+                                    )}
+                                  </div>
+                                  <p
+                                    onClick={() => {
+                                      setSearchPlaceHolder(
+                                        cityId ? '' : `شهر ${cityNameItem}`
+                                      );
+                                      setCityId((prev) =>
+                                        prev === cityIdItem ? '' : cityIdItem
+                                      );
+                                    }}
                                   >
+                                    {cityNameItem}
+                                  </p>
+                                </div>
+                                {cityId && cityId === cityIdItem && (
+                                  <ul className="mr-4">
                                     <div className="flex items-center mb-4 gap-2">
                                       <input
                                         type="checkbox"
-                                        checked={placeIds?.includes(
-                                          placeIdItem
-                                        )}
+                                        checked={allCitiesSelected}
                                         onChange={(e) => {
                                           const { checked } = e.target;
-                                          const commonCount =
-                                            countCommonElements(
-                                              idsExtractor(places),
-                                              placeIds
-                                            );
+                                          const currentPlacesIds = places?.map(
+                                            (place) => place.id
+                                          );
+                                          const finalIds = checked
+                                            ? [
+                                                ...new Set([
+                                                  ...placeIds,
+                                                  ...currentPlacesIds
+                                                ])
+                                              ]
+                                            : placeIds?.filter(
+                                                (id) =>
+                                                  !currentPlacesIds?.includes(
+                                                    id
+                                                  )
+                                              );
+                                          handlePlaceIds(finalIds);
                                           toggleItem(
                                             handleProvincesIds,
                                             provincesIds,
                                             provinceIdItem,
-                                            commonCount > 1 || checked
+                                            checked
                                           );
                                           toggleItem(
                                             handleCityIds,
                                             cityIds,
                                             cityIdItem,
-                                            commonCount > 1 || checked
-                                          );
-                                          toggleItem(
-                                            handlePlaceIds,
-                                            placeIds,
-                                            placeIdItem,
                                             checked
                                           );
                                         }}
                                         className="w-4 h-4 bg-gray-100 border-gray-300 rounded"
                                       />
-                                      <p
-                                        onClick={() =>
-                                          setPlaceId((prev) =>
-                                            prev === placeIdItem
-                                              ? ''
-                                              : placeIdItem
-                                          )
-                                        }
-                                      >
-                                        {placeNameItem}
-                                      </p>
+                                      <p>{`انتخاب کل ${cityNameItem}`}</p>
                                     </div>
-                                  </li>
-                                )
-                              )}
-                            </ul>
-                          )}
-                        </li>
-                      ))}
-                    </ul>
-                  )}
-                </li>
-              )
+                                    {!allCitiesSelected &&
+                                      fuzzySearch(
+                                        places,
+                                        search,
+                                        provincesId && cityIds && !placeId
+                                      )?.map(
+                                        ({
+                                          name: placeNameItem,
+                                          id: placeIdItem
+                                        }) => (
+                                          <li
+                                            className="mt-1"
+                                            key={`${provinceIdItem}${cityIdItem}${placeIdItem}`}
+                                          >
+                                            <div className="flex items-center mb-4 gap-2">
+                                              <input
+                                                type="checkbox"
+                                                checked={placeIds?.includes(
+                                                  placeIdItem
+                                                )}
+                                                onChange={(e) => {
+                                                  const { checked } = e.target;
+                                                  const commonCount =
+                                                    countCommonElements(
+                                                      idsExtractor(places),
+                                                      placeIds
+                                                    );
+                                                  toggleItem(
+                                                    handleProvincesIds,
+                                                    provincesIds,
+                                                    provinceIdItem,
+                                                    commonCount > 1 || checked
+                                                  );
+                                                  toggleItem(
+                                                    handleCityIds,
+                                                    cityIds,
+                                                    cityIdItem,
+                                                    commonCount > 1 || checked
+                                                  );
+                                                  toggleItem(
+                                                    handlePlaceIds,
+                                                    placeIds,
+                                                    placeIdItem,
+                                                    checked
+                                                  );
+                                                }}
+                                                className="w-4 h-4 bg-gray-100 border-gray-300 rounded"
+                                              />
+                                              <p
+                                                onClick={() =>
+                                                  setPlaceId((prev) =>
+                                                    prev === placeIdItem
+                                                      ? ''
+                                                      : placeIdItem
+                                                  )
+                                                }
+                                              >
+                                                {placeNameItem}
+                                              </p>
+                                            </div>
+                                          </li>
+                                        )
+                                      )}
+                                  </ul>
+                                )}
+                              </li>
+                            );
+                          })}
+                      </ul>
+                    )}
+                  </li>
+                );
+              }
             )}
           </ul>
         </div>
