@@ -83,7 +83,9 @@ export const AuthProvider = ({ children }) => {
       isLoggedIn,
       handleCode,
       handleLogin,
-      handleLogout
+      handleLogout,
+      getCookie
+
     }),
     [isLoggedIn]
   );

@@ -13,6 +13,7 @@ const AuthButton = () => {
   const [open, setOpen] = useState(false);
   const { isLoggedIn, handleLogout } = useAuth();
 
+
   return (
     <div className="w-full h-full flex max-sm:hidden gap-4">
       {isLoggedIn ? (
@@ -32,7 +33,7 @@ const AuthButton = () => {
             <MenuList className="min-h-24 min-w-[200px] shadow-xl !top-[97px]">
               <div className="w-full px-4 focus-visible:outline-none">
                 <div className="flex w-full align-center justify-start gap-2 flex-col text-gray-600">
-                  <Link href={`/dashboard`}>
+                  <Link href={`/dashboard/profile`}>
                     <p className="max-h-4 mt-2">حساب کاربری</p>
                   </Link>
                   <Link href="#">

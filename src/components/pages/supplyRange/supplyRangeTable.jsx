@@ -17,9 +17,18 @@ export default function SupplyRangeTable({
 
   if (!tableBody || tableBody?.length === 0) {
     return (
-      <div className="flex justify-center h-full items-center">
+      <div className="flex flex-col gap-y-8 justify-center h-full items-center">
         <div className="font-normal">
           <h3> موردی جهت نمایش یافت نشد </h3>
+        </div>
+        <div className="">
+          <button
+            key="add-product"
+            className="bg-primary text-white px-3 py-2 shadow-lg"
+            onClick={() => router.push('/dashboard/products/add-product')}
+          >
+            افزودن محدوده عرضه
+          </button>
         </div>
       </div>
     );
