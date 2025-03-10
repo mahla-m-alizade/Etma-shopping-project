@@ -15,8 +15,7 @@ import {
   HiOutlineHome,
   HiOutlineMap,
   HiOutlineMenuAlt3,
-  HiOutlineUser,
-  HiOutlineMap,
+  HiOutlineUser
 } from 'react-icons/hi';
 import { BsBoxes } from "react-icons/bs";
 import { FaMapMarkerAlt } from "react-icons/fa";
@@ -26,6 +25,7 @@ import { usePathname } from 'next/navigation'
 import { useAuth } from '@/context/authContext';
 import { useRouter } from 'next/navigation'
 import SidebarDesktop from '@/components/pages/layout/Sidebar/SidebarDesktop';
+
 
 
 const navigation = [
@@ -76,10 +76,6 @@ export default function Layout({ children }) {
   const router = useRouter()
   const [isAuthChecked, setIsAuthChecked] = useState(false);
 
-  console.log('document.cookie', document.cookie);
-
-  console.log('document.cookie ==>', document.cookie = 'tokens=; path=/; expires=Thu, 01 Jan 1970 00:00:00 UTC;');
-
 
   useEffect(() => {
 
@@ -103,7 +99,6 @@ export default function Layout({ children }) {
 
   if (isAuthChecked && !isLoggedIn) return <h3 className='flex h-full justify-center items-center'>در حال بررسی اطلاعات ...</h3>;
 
-  console.log('isLoggedIn in dashboard==>', isLoggedIn);
 
   return (
     <div className=" h-full inset-y-0 left-0">
