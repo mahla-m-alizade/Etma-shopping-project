@@ -1,32 +1,20 @@
 'use client';
 
-import EditModal from '@/components/base/modal/EditModal';
+import InputTypeBase from '@/components/base/input/InputTypeBase';
 import Container from '@/components/pages/layout/container/Container';
 import { useState } from 'react';
 
 export default function Page() {
-  const [editOpen, setEditOpen] = useState(false);
 
-  const handleEdit = () => {
-    setEditOpen(true);
-  };
-
-  const headerActions = [
-    <button
-      key="Profile"
-      className="bg-primary text-white px-3 py-2 shadow-lg text-xs sm:text-base"
-      onClick={handleEdit}
-    >
-      ویرایش تنظیمات
-    </button>
-  ];
+  const [StoreName, setStoreName] = useState('')
 
   return (
-    <Container title="تنظیمات" headerActions={headerActions}>
-      <div className="p-1 h-full w-full">جزییات تنظیمات</div>
-      <EditModal title="پروفایل" open={editOpen} setOpen={setEditOpen}>
-        <div className="w-12/12">تنظیمات ویرایش</div>
-      </EditModal>
+    <Container title="تنظیمات" >
+      <div className="">
+        <div className="">
+          <InputTypeBase value={StoreName} onChange={e => setStoreName(e.target.value)} placeholder={"نام فروشگاه خود را وارد کنید ..."} label={"نام فروشگاه"} type="text" />
+        </div>
+      </div>
     </Container>
   );
 }
