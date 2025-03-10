@@ -18,7 +18,6 @@ const AddressModal = ({ prevData, open, setOpen, id, refetch }) => {
     zipCode: ''
   });
 
-
   useEffect(() => {
     if (prevData) {
       setData({
@@ -29,7 +28,7 @@ const AddressModal = ({ prevData, open, setOpen, id, refetch }) => {
         address: prevData?.address,
         additionalAddress: prevData?.additionalAddress,
         zipCode: prevData?.zipCode
-      })
+      });
     } else {
       setData({
         name: '',
@@ -39,10 +38,9 @@ const AddressModal = ({ prevData, open, setOpen, id, refetch }) => {
         address: '',
         additionalAddress: '',
         zipCode: ''
-      })
+      });
     }
-  }, [prevData])
-
+  }, [prevData]);
 
   const handleChange = (key, value) => {
     setData((prev) => ({
@@ -67,12 +65,16 @@ const AddressModal = ({ prevData, open, setOpen, id, refetch }) => {
     if (res[0].Status === 1) {
       setOpen(false);
       refetch();
-      setLoading(false)
+      setLoading(false);
     }
   };
 
   return (
-    <Modal open={open} setOpen={setOpen} title={`${id ? 'ویرایش' : 'ثبت'} آدرس`}>
+    <Modal
+      open={open}
+      setOpen={setOpen}
+      title={`${id ? 'ویرایش' : 'ثبت'} آدرس`}
+    >
       <div className="flex flex-col w-full gap-4">
         <TextInput
           label="نام"
@@ -114,9 +116,7 @@ const AddressModal = ({ prevData, open, setOpen, id, refetch }) => {
             onClick={handleSubmit}
             className="inline-flex w-full justify-center rounded-md bg-primary text-sm font-semibold text-white shadow-sm hover:bg-primary"
           >
-            {
-              loading ? <ButtonLoader /> : 'ثبت آدرس'
-            }
+            {loading ? <ButtonLoader /> : 'ثبت آدرس'}
           </button>
         </div>
       </div>

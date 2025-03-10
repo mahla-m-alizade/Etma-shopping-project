@@ -5,14 +5,13 @@ import { MdArrowBackIos, MdOutlineKeyboardArrowLeft } from 'react-icons/md';
 const ProductDetailGrid = ({ noneEffectiveParameter }) => {
   const lessDetails = textFilterArray(noneEffectiveParameter, 10);
 
-
   return (
     <div className="container mx-auto p-4">
       <div className="w-full">
         <div className="break-words py-3">
           <div className="flex justify-between items-center">
             <p className="flex  text-sm lg:text-base text-gray-900">
-              <span className="relative">  ویژگی ها </span>
+              <span className="relative"> ویژگی ها </span>
             </p>
             <div className=" sm:hidden flex  text-xs lg:text-base items-center">
               <span className=" text-gray-800 text-xs "> مشاهده همه </span>
@@ -49,12 +48,16 @@ const ProductDetailGrid = ({ noneEffectiveParameter }) => {
             })}
         </ul>
       </div>
-      <div className={`${noneEffectiveParameter?.length < 5 ? 'hidden' : 'hidden sm:flex xs:block justify-center items-center gap-4 mt-4 '}`}>
+      <div
+        className={`${noneEffectiveParameter?.length < 5 ? 'hidden' : 'hidden sm:flex xs:block justify-center items-center gap-4 mt-4 '}`}
+      >
         <hr className="w-3/12" />
         <div className="relative flex items-center user-select-none text-button-2 rounded-md border border-gray-300">
           <div className="flex items-center justify-center relative grow p-2 my-2 ">
             <div className="flex flex-row items-center">
-              <div className="text-center text-xs font-semibold ">مشاهده همه ویژگی‌ها</div>
+              <div className="text-center text-xs font-semibold ">
+                مشاهده همه ویژگی‌ها
+              </div>
               <Link
                 href="/"
                 style={{

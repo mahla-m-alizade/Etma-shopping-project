@@ -26,7 +26,7 @@ export default function Page({ params }) {
   const [productName, setProductName] = useState('محصول 1');
   const [productId, setProductId] = useState(null);
   const [businessId, setBusinessId] = useState(1);
-  const [currentStep, setCurrentStep] = useState(3);
+  const [currentStep, setCurrentStep] = useState(4);
   const childRef = useRef(null);
   const stepperRef = useRef(null);
 

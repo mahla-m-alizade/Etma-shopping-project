@@ -14,7 +14,6 @@ export default function SupplyRangeTable({
     return text.length > maxLength ? `${text.slice(0, maxLength)}...` : text;
   };
 
-
   if (!tableBody || tableBody?.length === 0) {
     return (
       <div className="flex flex-col gap-y-8 justify-center h-full items-center">

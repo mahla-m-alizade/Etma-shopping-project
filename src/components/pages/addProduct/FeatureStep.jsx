@@ -1,6 +1,7 @@
 import { handleForm } from '@/api/apis';
 import FromCreator from '@/components/base/form/FromCreator';
-import { useImperativeHandle, useState } from 'react';
+import { useNotification } from '@/context/notificationContext';
+import { useImperativeHandle } from 'react';
 
 const FeatureStep = ({
   handleLoading,
@@ -10,17 +11,22 @@ const FeatureStep = ({
   productName,
   ref
 }) => {
-  const [error, setError] = useState('');
+  const { setText, setError } = useNotification();
 
   const handleChangeParameter = async ({ typeInput, id, value }) => {
     handleLoading(true);
-    await handleForm({
+    const res = await handleForm({
       typeInput,
       businessId,
       productId,
       id,
       value
     });
+    if (res.Status === 1) {
+      setText(res.result[0].Meesage);
+    } else {
+      setError(res.result[0].Meesage);
+    }
     handleLoading(false);
   };
 
@@ -39,7 +45,6 @@ const FeatureStep = ({
       </div>
       <div className="flex flex-1 justify-center align-middle h-full w-full">
         <div className="w-full">
-          <p className="text-primary my-4">{error}</p>
           <FromCreator
             onChange={handleChangeParameter}
             isEffectiveInPrice={false}

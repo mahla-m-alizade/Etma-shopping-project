@@ -59,7 +59,7 @@ export default function Profile() {
   ];
 
   return (
-    <Container title="پروفایل" headerActions={headerActions} >
+    <Container title="پروفایل" headerActions={headerActions}>
       <div className="p-1 h-full w-full">
         <div className="h-full w-full  p-3 flex flex-col gap-y-2 items-center">
           <Image
@@ -86,7 +86,6 @@ export default function Profile() {
           </div>
         </div>
       </div>
-
 
       <EditModal
         title="پروفایل"
