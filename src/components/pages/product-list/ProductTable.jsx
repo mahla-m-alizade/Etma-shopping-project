@@ -115,7 +115,7 @@ export default function ProductTable({ tableBody, tableHeader, loading }) {
                   <td className="py-2 px-3 text-sm text-left">
                     <div className="flex justify-end gap-4">
                       <Link
-                        href="#"
+                        href={`/dashboard/products/${id}`}
                         className="text-primary hover:text-indigo-900"
                       >
                         <MdEdit size={22} />
