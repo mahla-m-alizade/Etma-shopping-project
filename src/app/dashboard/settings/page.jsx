@@ -7,6 +7,7 @@ import * as yup from 'yup';
 
 const validationSchema = yup.object({
   storeName: yup.string().required('نام فروشگاه الزامی است'),
+  storeDisc: yup.string().required('توضیحات  فروشگاه الزامی است'),
   FristThemeOptions: yup.array().min(1, 'حداقل یک گزینه را انتخاب کنید').max(1, 'حداکثر یک گزینه را انتخاب کنید'),
   SecondThemeOptions: yup.array().min(1, 'حداقل یک گزینه را انتخاب کنید').max(1, 'حداکثر یک گزینه را انتخاب کنید'),
   FristTextOptions: yup.array().min(1, 'حداقل یک گزینه را انتخاب کنید').max(1, 'حداکثر یک گزینه را انتخاب کنید'),
@@ -17,6 +18,7 @@ export default function Page() {
   const formik = useFormik({
     initialValues: {
       storeName: '',
+      storeDisc: '',
       FristThemeOptions: [],
       SecondThemeOptions: [],
       FristTextOptions: [],
@@ -54,9 +56,19 @@ export default function Page() {
           name="storeName"
           error={formik.touched.storeName && formik.errors.storeName}
         />
+        <InputTypeBase
+          label="توضیحات فروشگاه"
+          type="date"
+          value={formik.values.storeDisc}
+          onChange={(value) => formik.setFieldValue('storeDisc', value)}
+          placeholder="..."
+          onBlur={formik.handleBlur}
+          name="storeName"
+          error={formik.touched.storeDisc && formik.errors.storeDisc}
+        />
 
         {themeLables.map(({ name, label }) => (
-          <div key={name} className='pt-4' >
+          <div key={name} className='pt-1 flex w-6/12' >
             <div className="flex items-center w-full justify-between">
 
               <label className="text-sm font-medium text-gray-700">{label}</label>
@@ -64,7 +76,7 @@ export default function Page() {
                 <span className="mt-2 text-red-500 text-xs font-semibold">{formik.errors[name]}</span>
               )}
             </div>
-            <div className="flex justify-between w-6/12 space-x-4 mt-6">
+            <div className="flex  justify-between space-x-4 mt-3 gap-4">
               {themeOptions.map((option) => (
                 <div key={option.value} className="flex items-center justify-between">
                   <input
@@ -86,7 +98,7 @@ export default function Page() {
           </div>
         ))}
 
-        <div className="w-full text-left pt-6">
+        <div className="w-full text-left pt-1">
           <button type="submit" className="bg-primary text-white px-4 py-2  rounded-md hover:bg-blue-700">
             ثبت تغییرات
           </button>

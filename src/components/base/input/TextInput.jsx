@@ -36,7 +36,7 @@ const TextInput = ({
       </div>
       <input
         id="text-input"
-        className={`bg-gray-50 text-gray-900 w-full rounded-md border-2 border-gray-200 active:border-gray-300 hover:border-gray-300 ${disabled ? 'bg-gray-500 cursor-not-allowed' : ''
+        className={`bg-gray-50 mt-2 text-gray-900 w-full rounded-md border-2 border-gray-200 active:border-gray-300 hover:border-gray-300 ${disabled ? 'bg-gray-500 cursor-not-allowed' : ''
           }`}
         value={
           type === 'number' && !isNaN(value) && value !== ''

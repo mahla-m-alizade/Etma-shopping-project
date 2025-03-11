@@ -22,7 +22,7 @@ const TextField = ({
         label={label}
         name="text-field"
         variant="outlined"
-        className={`bg-gray-50 text-gray-900 w-full rounded-md border-2 active:border-gray-300 hover:border-gray-300 ${disabled ? 'bg-gray-500' : ''}`}
+        className={`bg-gray-50 mt-2 text-gray-900 w-full rounded-md border-2 active:border-gray-300 hover:border-gray-300 ${disabled ? 'bg-gray-500' : ''}`}
         value={value}
         onChange={(e) => onChange(e.target.value)}
 
