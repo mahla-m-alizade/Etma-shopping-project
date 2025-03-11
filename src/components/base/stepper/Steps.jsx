@@ -18,7 +18,9 @@ const Steps = ({ label, completed, step, isFirstItem }) => {
         <span className="flex justify-center items-center">{label}</span>
       </div>
       {!isFirstItem && (
-        <span className="flex justify-center items-center font-black px-2">/</span>
+        <span className="flex justify-center items-center font-black px-2">
+          /
+        </span>
       )}
     </li>
   );

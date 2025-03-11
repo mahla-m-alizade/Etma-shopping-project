@@ -1,4 +1,3 @@
-
 'use client';
 import { getGroups } from '@/api/apis';
 import BoxLoader from '@/components/base/loaders/BoxLoader';
@@ -10,7 +9,6 @@ import { usePersistentState } from '@/hooks/usePersistentState';
 export default function Store() {
   const { value: businessId } = usePersistentState('businessId') || {};
   const { data: groups, loading } = useFetch(getGroups, { businessId });
-
 
   return (
     <div className="flex flex-col justify-center w-full">
@@ -26,7 +24,11 @@ export default function Store() {
             <CategoryLoading />
           ) : groups?.length > 0 ? (
             groups?.map(({ Name, ProductGroup }) => (
-              <ProductSlider title={Name} productGroup={ProductGroup} key={Name} />
+              <ProductSlider
+                title={Name}
+                productGroup={ProductGroup}
+                key={Name}
+              />
             ))
           ) : (
             <p className="text-gray-500">هیچ گروهی یافت نشد.</p>

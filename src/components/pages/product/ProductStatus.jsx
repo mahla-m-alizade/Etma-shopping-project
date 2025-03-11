@@ -1,4 +1,3 @@
-
 const ProductStatus = ({ isAvailable }) => {
   return (
     <div className="flex justify-center md:justify-start gap-2">

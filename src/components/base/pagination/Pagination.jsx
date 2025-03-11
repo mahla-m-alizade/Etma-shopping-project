@@ -1,8 +1,5 @@
-
-
-
 import React, { useEffect, useState } from 'react';
-import { IoIosArrowBack, IoIosArrowForward } from "react-icons/io";
+import { IoIosArrowBack, IoIosArrowForward } from 'react-icons/io';
 
 export default function PaginationComponent({ totalPages, setPageIndex }) {
   const [currentPage, setCurrentPage] = useState(1);
@@ -23,9 +20,10 @@ export default function PaginationComponent({ totalPages, setPageIndex }) {
       pages = Array.from({ length: totalPages }, (_, index) => index + 1);
     } else {
       pages = [1, 2];
-      if (currentPage > 3) pages.push("...");
-      if (currentPage > 2 && currentPage < totalPages - 1) pages.push(currentPage);
-      if (currentPage < totalPages - 2) pages.push("...");
+      if (currentPage > 3) pages.push('...');
+      if (currentPage > 2 && currentPage < totalPages - 1)
+        pages.push(currentPage);
+      if (currentPage < totalPages - 2) pages.push('...');
       pages.push(totalPages - 1, totalPages);
     }
     return pages;

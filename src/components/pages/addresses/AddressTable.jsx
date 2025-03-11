@@ -13,8 +13,6 @@ export default function AddressTable({
   handleDelete,
   loading
 }) {
-
-
   const [pageIndex, setPageIndex] = useState(1);
   const itemsPerPage = 6;
   const startIndex = (pageIndex - 1) * itemsPerPage;
@@ -40,12 +38,9 @@ export default function AddressTable({
     );
   }
 
-
   return (
     <div className="sm:mx-6 lg:mx-2 py-4 flex flex-col h-full">
-
       <div className="w-full overflow-x-auto">
-
         <table className="min-w-full divide-y divide-gray-300">
           <thead>
             <tr>
@@ -126,15 +121,14 @@ export default function AddressTable({
           </tbody>
         </table>
       </div>
-      {
-        tableBody?.length > itemsPerPage &&
+      {tableBody?.length > itemsPerPage && (
         <div className="w-full md:w-4/12 mx-auto mt-auto">
           <Pagination
             totalPages={Math.ceil(tableBody?.length / itemsPerPage)}
             setPageIndex={setPageIndex}
           />
         </div>
-      }
+      )}
     </div>
   );
 }

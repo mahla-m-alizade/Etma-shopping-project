@@ -50,6 +50,7 @@ export default function Profile() {
   const headerActions = [
     <button
       key="Profile"
+      // className={`${data?.length > 0 ? 'bg-primary text-white px-3 py-2 shadow-lg text-xs sm:text-base' : 'hidden'} `}
       className="bg-primary text-white px-3 py-2 shadow-lg text-xs sm:text-base"
       onClick={handleEdit}
     >
@@ -57,44 +58,25 @@ export default function Profile() {
     </button>
   ];
 
-    const headerActions = [
-        <button
-            key="Profile"
-            // className={`${data?.length > 0 ? 'bg-primary text-white px-3 py-2 shadow-lg text-xs sm:text-base' : 'hidden'} `}
-            className="bg-primary text-white px-3 py-2 shadow-lg text-xs sm:text-base"
-            onClick={handleEdit}
-        >
-            ویرایش اطلاعات کاربری
-        </button>
-    ];
-
-    return (
-        <Container title="پروفایل" headerActions={headerActions} >
-            <div className="p-1 h-full w-full">
-                <div className="h-full w-full  p-3 flex flex-col gap-y-2 items-center">
-                    <Image
-                        src="/images/user/user.png"
-                        width={100}
-                        height={100}
-                        alt="Profile Picture"
-                        className="w-20 h-20 rounded-full border-2 shadow-md m-1"
-                    />
-                    <div className=" w-full h-full border border-gray-200 rounded-md p-4 m-5 flex flex-col">
-                        {HeaderProfile.map((item) => (
-                            <div
-                                key={item.key}
-                                className=" flex flex-grow items-center border-b last:border-b-0 py-2"
-                            >
-                                <div className=" text-gray-600 text-xs sm:text-sm font-semibold text-right pr-4 w-1/2">
-                                    {`${item.label} : `}
-                                </div>
-                                <div className=" text-gray-900 text-xs sm:text-sm text-right w-1/2">
-                                    {formData[item.key]}
-                                </div>
-                            </div>
-                        ))}
-                    </div>
-
+  return (
+    <Container title="پروفایل" headerActions={headerActions}>
+      <div className="p-1 h-full w-full">
+        <div className="h-full w-full  p-3 flex flex-col gap-y-2 items-center">
+          <Image
+            src="/images/user/user.png"
+            width={100}
+            height={100}
+            alt="Profile Picture"
+            className="w-20 h-20 rounded-full border-2 shadow-md m-1"
+          />
+          <div className=" w-full h-full border border-gray-200 rounded-md p-4 m-5 flex flex-col">
+            {HeaderProfile.map((item) => (
+              <div
+                key={item.key}
+                className=" flex flex-grow items-center border-b last:border-b-0 py-2"
+              >
+                <div className=" text-gray-600 text-xs sm:text-sm font-semibold text-right pr-4 w-1/2">
+                  {`${item.label} : `}
                 </div>
                 <div className=" text-gray-900 text-xs sm:text-sm text-right w-1/2">
                   {formData[item.key]}

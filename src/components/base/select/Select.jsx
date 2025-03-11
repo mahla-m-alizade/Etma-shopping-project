@@ -1,6 +1,8 @@
+import { useState } from 'react';
 import { FiChevronDown } from 'react-icons/fi';
 
 const Select = ({ title, items, value, onClick, required, error }) => {
+  const [selectedItem, setSelectedItem] = useState(null);
   return (
     <div className="text-right gap-4">
       <div className="flex flex-row justify-between">
@@ -16,8 +18,11 @@ const Select = ({ title, items, value, onClick, required, error }) => {
       <div className={`relative w-full mt-2`}>
         <select
           className={`rounded border-2 appearance-none bg-gray-50 text-gray-900 border-gray-200 py-2 focus:outline-none pl-2 pr-8 font-medium text-sm w-full active:border-gray-300 hover:border-gray-300`}
-          onChange={onClick}
-          value={value || items?.[0].id}
+          onChange={(e) => {
+            onClick(e);
+            setSelectedItem(e.target.value);
+          }}
+          value={value || selectedItem || items?.[0].id}
         >
           {items?.map(({ title, id }) => (
             <option className="py-1" value={id} key={id}>

@@ -10,7 +10,6 @@ import { HiOutlineChevronDown } from 'react-icons/hi';
 import MegaMnuSection from './MegaMnuSection';
 
 const MegaManu = () => {
-
   const [selectedCategoryId, setSelectedCategoryId] = useState();
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const { value: businessId } = usePersistentState('businessId');
@@ -33,8 +32,9 @@ const MegaManu = () => {
             دسته بندی
             <HiOutlineChevronDown
               strokeWidth={2.5}
-              className={` transition-transform cursor-pointer ${isMenuOpen ? 'rotate-180' : ''
-                }`}
+              className={` transition-transform cursor-pointer ${
+                isMenuOpen ? 'rotate-180' : ''
+              }`}
             />
           </div>
         </MenuHandler>

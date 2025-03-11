@@ -1,4 +1,3 @@
-
 'use client';
 import { useRouter } from 'next/navigation';
 import { useEffect, useState } from 'react';
@@ -15,7 +14,7 @@ import { useAuth } from '@/context/authContext';
 import { Menu, MenuHandler, MenuList } from '@material-tailwind/react';
 import Link from 'next/link';
 import Image from 'next/image';
-import { Button } from "@material-tailwind/react";
+import { Button } from '@material-tailwind/react';
 
 const FooterMobile = () => {
   const router = useRouter();
@@ -44,17 +43,13 @@ const FooterMobile = () => {
               <Link href="/dashboard" className="max-h-4 mt-2 text-gray-900">
                 حساب کاربری
               </Link>
-              <button
-                className="max-h-4 mt-2 text-left"
-                onClick={handleLogout}
-              >
+              <button className="max-h-4 mt-2 text-left" onClick={handleLogout}>
                 خروج
               </button>
             </div>
           </div>
         </MenuList>
       </Menu>
-
     </div>
   );
 
@@ -86,7 +81,8 @@ const FooterMobile = () => {
 
   useEffect(() => {
     const handleResize = () => {
-      document.body.style.paddingBottom = window.innerWidth < 640 ? '100px' : '0px';
+      document.body.style.paddingBottom =
+        window.innerWidth < 640 ? '100px' : '0px';
     };
 
     handleResize();
@@ -108,7 +104,6 @@ const FooterMobile = () => {
       document.body.classList.remove('overflow-hidden');
     };
   }, [loginOpen]);
-
 
   const handleClose = () => {
     setLoginOpen(false);

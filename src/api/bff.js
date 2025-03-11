@@ -14,7 +14,6 @@ export const getBusinessBff = async (data) => {
 };
 
 export const getCategoriesBff = async (data) => {
-
   const categoryData = data?.map(
     ({
       ID,
@@ -51,18 +50,29 @@ export const getGroupsBff = async (data) => {
 };
 
 export const getFiltersBff = async (data) => {
-  const filterData = data.map(({ ID, Title, SetDetail, SelectableValues, TypeInput, EffectiveInPrice }) => ({
-    id: ID,
-    title: Title || 'عنوان پیدا نشد',
-    effectiveInPrice: EffectiveInPrice || false,
-    selectableValues: JSON.parse(SelectableValues),
-    items: JSON.parse(SetDetail)?.map(({ Name, ID }) => ({ title: Name, id: ID })),
-    typeInput: TypeInput || 'default'
-  }));
+  const filterData = data.map(
+    ({
+      ID,
+      Title,
+      SetDetail,
+      SelectableValues,
+      TypeInput,
+      EffectiveInPrice
+    }) => ({
+      id: ID,
+      title: Title || 'عنوان پیدا نشد',
+      effectiveInPrice: EffectiveInPrice || false,
+      selectableValues: JSON.parse(SelectableValues),
+      items: JSON.parse(SetDetail)?.map(({ Name, ID }) => ({
+        title: Name,
+        id: ID
+      })),
+      typeInput: TypeInput || 'default'
+    })
+  );
 
   return filterData;
 };
-
 
 export const handleFormBff = async (data) => {
   return data;
@@ -122,7 +132,9 @@ export const getProductBff = async (data) => {
     ({ ProductMaster, ProductParametr, SallerDetail, GroupDetail }) => {
       return {
         productMaster: ProductMaster ? JSON.parse(ProductMaster)[0] : null,
-        productParameter: ProductParametr ? JSON.parse(ProductParametr) || [] : null,
+        productParameter: ProductParametr
+          ? JSON.parse(ProductParametr) || []
+          : null,
         sellerDetail: SallerDetail ? JSON.parse(SallerDetail) : null,
         groupDetail: GroupDetail ? JSON.parse(GroupDetail) : null
       };
@@ -145,13 +157,7 @@ export const getProductPricingBff = async (data) => {
 
 export const getSendingMethodBff = async (data) => {
   return data?.map(
-    ({
-      ID,
-      ApplicationID,
-      Name,
-      LimitationCategoryArray,
-      IsDeleted
-    }) => ({
+    ({ ID, ApplicationID, Name, LimitationCategoryArray, IsDeleted }) => ({
       id: ID,
       applicationID: ApplicationID,
       title: Name,
@@ -195,7 +201,6 @@ export const getProductSendingMethodBff = async (data) => {
   );
 };
 
-
 export const handleProductSendingMethodBff = async (data) => {
   return data;
 };
@@ -203,7 +208,11 @@ export const handleProductSendingMethodBff = async (data) => {
 export const getSupplyRangeBff = (data) => {
   const cleanArrayName = (value) => {
     if (typeof value !== 'string' || !value.startsWith('[')) return value;
-    return value.replace(/^\[|\]$/g, '').replace(/"/g, '').split(',').join(', ');
+    return value
+      .replace(/^\[|\]$/g, '')
+      .replace(/"/g, '')
+      .split(',')
+      .join(', ');
   };
 
   const supplyRangeData = data?.map(
@@ -240,8 +249,6 @@ export const getSupplyRangeBff = (data) => {
 
   return supplyRangeData;
 };
-
-
 
 export const handleProductSupplyRangeBff = async (data) => {
   return data;
