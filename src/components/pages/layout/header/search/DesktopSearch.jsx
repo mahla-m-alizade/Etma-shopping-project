@@ -1,5 +1,5 @@
 'use client';
-import ModalSearchDesktop from '@/components/base/modal/modalSearchDesktop';
+import ModalSearchDesktop from '@/components/base/modal/ModalSearchDesktop';
 import { useState } from 'react';
 import { IoIosSearch } from 'react-icons/io';
 

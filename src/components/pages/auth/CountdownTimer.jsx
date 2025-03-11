@@ -1,5 +1,4 @@
-
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useState } from 'react';
 
 const CountdownTimer = ({ onRestart, text, handleGetCode }) => {
   const [timeLeft, setTimeLeft] = useState(60);
@@ -22,20 +21,19 @@ const CountdownTimer = ({ onRestart, text, handleGetCode }) => {
     setTimeLeft(60);
     setIsTimerEnded(false);
 
-    if (typeof onRestart === "function") {
+    if (typeof onRestart === 'function') {
       onRestart();
     }
 
-    if (typeof handleGetCode === "function") {
+    if (typeof handleGetCode === 'function') {
       handleGetCode();
     }
-
   };
 
   const formatTime = (seconds) => {
     const minutes = Math.floor(seconds / 60);
     const secs = seconds % 60;
-    return `${minutes}:${secs < 10 ? "0" : ""}${secs}`;
+    return `${minutes}:${secs < 10 ? '0' : ''}${secs}`;
   };
 
   return (

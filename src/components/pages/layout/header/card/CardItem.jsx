@@ -34,14 +34,19 @@ const NavbarCardItem = ({ src, itemTitle, priceItem }) => {
             <button
               className="p-1 cursor-pointer"
               onClick={() => setCount(count - 1)}
-
             >
-              {count > 1 ? <HiMinus className="text-white" /> : <HiOutlineTrash className="text-white mb-[4px]" />}
+              {count > 1 ? (
+                <HiMinus className="text-white" />
+              ) : (
+                <HiOutlineTrash className="text-white mb-[4px]" />
+              )}
             </button>
           </div>
           <div className="flex gap-1">
-            <p className="max-h-4 text-gray-800">{amountFormatter(priceItem * count)} </p>
-            <p className='font-light text-[10px]' > تومان </p>
+            <p className="max-h-4 text-gray-800">
+              {amountFormatter(priceItem * count)}{' '}
+            </p>
+            <p className="font-light text-[10px]"> تومان </p>
           </div>
         </div>
       </div>

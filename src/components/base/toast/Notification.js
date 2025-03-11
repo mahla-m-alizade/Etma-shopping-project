@@ -11,7 +11,7 @@ export default function Notification({ message, isSuccess }) {
             setShow(true)
             const timer = setTimeout(() => {
                 setShow(false)
-            }, 30000)
+            }, 3000)
             return () => clearTimeout(timer)
         }
     }, [message, isSuccess])

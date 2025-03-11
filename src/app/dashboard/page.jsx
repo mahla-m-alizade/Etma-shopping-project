@@ -3,36 +3,72 @@ import { amountFormatter } from '@/utils/utils';
 
 const chartsData = [
   {
-    label: "هزینه سفارشات ماهانه",
-    dataLabels: ["فروردین", "اردیبهشت", "خرداد", "تیر", "مرداد", "شهریور", "مهر", "آبان", "آذر", "دی", "بهمن", "اسفند"],
-    dataChart: [1000, 2000, 1500, 3000, 2500, 4000, 1000, 2000, 1500, 3000, 2500, 4000],
-    borderColor: "red",
-    labelY: "تومان",
+    label: 'هزینه سفارشات ماهانه',
+    dataLabels: [
+      'فروردین',
+      'اردیبهشت',
+      'خرداد',
+      'تیر',
+      'مرداد',
+      'شهریور',
+      'مهر',
+      'آبان',
+      'آذر',
+      'دی',
+      'بهمن',
+      'اسفند'
+    ],
+    dataChart: [
+      1000, 2000, 1500, 3000, 2500, 4000, 1000, 2000, 1500, 3000, 2500, 4000
+    ],
+    borderColor: 'red',
+    labelY: 'تومان'
   },
   {
-    label: "تعداد سفارشات ماهانه",
-    dataLabels: ["فروردین", "اردیبهشت", "خرداد", "تیر", "مرداد", "شهریور", "مهر", "آبان", "آذر", "دی", "بهمن", "اسفند"],
+    label: 'تعداد سفارشات ماهانه',
+    dataLabels: [
+      'فروردین',
+      'اردیبهشت',
+      'خرداد',
+      'تیر',
+      'مرداد',
+      'شهریور',
+      'مهر',
+      'آبان',
+      'آذر',
+      'دی',
+      'بهمن',
+      'اسفند'
+    ],
     dataChart: [8, 10, 11, 22, 18, 35, 8, 12, 10, 22, 18, 35],
-    borderColor: "blue",
-    labelY: "",
+    borderColor: 'blue',
+    labelY: ''
   },
   {
-    label: "سود خرید ماهانه",
-    dataLabels: ["فروردین", "اردیبهشت", "خرداد", "تیر", "مرداد", "شهریور", "مهر", "آبان", "آذر", "دی", "بهمن", "اسفند"],
+    label: 'سود خرید ماهانه',
+    dataLabels: [
+      'فروردین',
+      'اردیبهشت',
+      'خرداد',
+      'تیر',
+      'مرداد',
+      'شهریور',
+      'مهر',
+      'آبان',
+      'آذر',
+      'دی',
+      'بهمن',
+      'اسفند'
+    ],
     dataChart: [200, 800, 500, 800, 700, 500, 200, 800, 500, 800, 700, 500],
-    borderColor: "green",
-    labelY: "تومان",
-  },
+    borderColor: 'green',
+    labelY: 'تومان'
+  }
 ];
-
 
 const orders = [1000, 2000, 1500];
 
-
-
-
 const Dashboard = () => {
-
   return (
     <div className="h-full">
       <div className="flex flex-row gap-4 mb-10">
@@ -75,6 +111,10 @@ const Dashboard = () => {
 
         <div className="flex flex-col sm:flex-row justify-center sm:justify-between sm:gap-1 items-center h-1/3 min-h-[40vh]">
           {chartsData.map((chart, index) => (
+            <div
+              key={index}
+              className="bg-white shadow-lg rounded-lg border border-gray-100 mt-4 w-10/12 sm:w-4/12"
+            >
             <div key={index} className=" h-full bg-white shadow-lg rounded-lg border border-gray-100 mt-4 w-10/12 sm:w-4/12">
               <LineChart {...chart} />
             </div>

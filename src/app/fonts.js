@@ -1,6 +1,5 @@
 import localFont from 'next/font/local';
 
-
 export const iranSansX = localFont({
   src: [
     {
@@ -36,4 +35,4 @@ export const iranSansX = localFont({
   ],
   variable: '--font-iranSansX',
   display: 'swap'
-})
+});

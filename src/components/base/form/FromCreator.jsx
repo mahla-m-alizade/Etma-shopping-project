@@ -1,6 +1,5 @@
 import { getFilters } from '@/api/apis';
 import useFetch from '@/hooks/useFetch';
-import { useState } from 'react';
 import Select from '../select/Select';
 
 const FromCreator = ({
@@ -10,10 +9,14 @@ const FromCreator = ({
   onChange,
   isEffectiveInPrice = false
 }) => {
-  const [id, selectedId] = useState();
   const { data: filters, refetch } = useFetch(getFilters, {
     productId
   });
+
+  const selectedValue = (items) => {
+    return value?.find((v) => items?.map((item) => item.ID).includes(v));
+  };
+
   return (
     <div className="flex-1 flex flex-col gap-y-4 w-full">
       {filters
@@ -28,12 +31,11 @@ const FromCreator = ({
                   title={title}
                   items={items}
                   required={!!isNecessary}
-                  value={items?.[0]?.ID || ''}
                   onClick={(e) => {
                     onChange({
-                      value: +e.target.value,
-                      typeInput,
-                      id
+                      values: items,
+                      id: +e.target.value,
+                      typeInput
                     });
                     refetch();
                   }}

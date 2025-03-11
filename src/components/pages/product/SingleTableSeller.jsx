@@ -1,48 +1,38 @@
 import { amountFormatter } from '@/utils/utils';
 import Image from 'next/image';
 import { BiCartAdd } from 'react-icons/bi';
-import { RiShoppingBag3Line } from "react-icons/ri";
-import { AiOutlineCheckCircle } from "react-icons/ai";
+import { RiShoppingBag3Line } from 'react-icons/ri';
+import { AiOutlineCheckCircle } from 'react-icons/ai';
 import { useState } from 'react';
-import { CgSpinner } from "react-icons/cg";
-import { RiDeleteBin6Line } from "react-icons/ri";
-import { GoPlus } from "react-icons/go";
-
-
-
-
-
-
-
-
+import { CgSpinner } from 'react-icons/cg';
+import { RiDeleteBin6Line } from 'react-icons/ri';
+import { GoPlus } from 'react-icons/go';
 
 const SingleTableSeller = ({ main, seller, index }) => {
-
-
-
-  const [isLoading, setIsLoading] = useState(false)
-  const [isDeleting, setIsDeleting] = useState(false)
-  const [number, setNumber] = useState(null)
+  const [isLoading, setIsLoading] = useState(false);
+  const [isDeleting, setIsDeleting] = useState(false);
+  const [number, setNumber] = useState(null);
 
   const handleAddCard = () => {
-    setIsLoading(true)
+    setIsLoading(true);
     setTimeout(() => {
-      setIsLoading(false)
-      setNumber(1)
+      setIsLoading(false);
+      setNumber(1);
     }, 2000);
   };
 
   const handleDeleteCard = () => {
-    setIsDeleting(true)
+    setIsDeleting(true);
     setTimeout(() => {
-      setIsDeleting(false)
-      setNumber(null)
+      setIsDeleting(false);
+      setNumber(null);
     }, 2000);
   };
 
-
   return (
-    (<div className={`h-24  flex text-gray-300 px-4 justify-between ${index % 2 === 0 ? 'bg-gray-100' : 'bg-gray-50'}`}>
+    <div
+      className={`h-24  flex text-gray-300 px-4 justify-between ${index % 2 === 0 ? 'bg-gray-100' : 'bg-gray-50'}`}
+    >
       <div className="w-3/12 flex justify-start items-center gap-4">
         <div className=" aspect-square w-9 h-9 rounded-lg  flex flex-row items-center gap-4">
           <Image
@@ -55,24 +45,20 @@ const SingleTableSeller = ({ main, seller, index }) => {
         </div>
         <div className="w-full flex flex-col text-right justify-start items-center gap-2">
           <div className="w-full flex justify-start text-right ">
-            <p className=" text-base text-right font-medium text-gray-700">اتما شاپ</p>
+            <p className=" text-base text-right font-medium text-gray-700">
+              اتما شاپ
+            </p>
           </div>
           <div className="w-full flex justify-start gap-2">
             <div className="flex justify-between text-right gap-1 border-l border-gray-300 pl-2 ">
-              <p className='text-green-600 text-xs'>
-                99.5%
-              </p>
-              <p className='text-xs  text-gray-500  font-medium'>
+              <p className="text-green-600 text-xs">99.5%</p>
+              <p className="text-xs  text-gray-500  font-medium">
                 رضایت از کالا
               </p>
             </div>
             <div className="flex justify-between text-right gap-1 ">
-              <p className="text-xs  text-gray-500  font-medium ">
-                عملکرد
-              </p>
-              <p className='text-green-600 text-xs'>
-                عالی
-              </p>
+              <p className="text-xs  text-gray-500  font-medium ">عملکرد</p>
+              <p className="text-green-600 text-xs">عالی</p>
             </div>
           </div>
         </div>
@@ -83,7 +69,7 @@ const SingleTableSeller = ({ main, seller, index }) => {
           <div className="aspect-square w-6 h-6 rounded-lg">
             <RiShoppingBag3Line size={window.innerWidth < 1024 ? 16 : 24} />
           </div>
-          <div className='flex  items-center'>
+          <div className="flex  items-center">
             <p className="text-xs md:text-[10px] lg:text-xs  text-primary flex justify-center items-center">{`${seller?.Count}     عدد باقی مانده در انبار `}</p>
           </div>
         </div>
@@ -91,8 +77,10 @@ const SingleTableSeller = ({ main, seller, index }) => {
           <div className="aspect-square w-6 h-6 rounded-lg">
             <AiOutlineCheckCircle size={window.innerWidth < 1024 ? 16 : 20} />
           </div>
-          <div className='flex items-center'>
-            <p className="text-xs md:text-[10px] lg:text-xs ">{seller?.ArrayParametrName}</p>
+          <div className="flex items-center">
+            <p className="text-xs md:text-[10px] lg:text-xs ">
+              {seller?.ArrayParametrName}
+            </p>
           </div>
         </div>
       </div>
@@ -112,10 +100,11 @@ const SingleTableSeller = ({ main, seller, index }) => {
         </div>
         <div className="flex w-auto items-center text-center">
           <button
-            className={`flex justify-between items-center gap-1 py-2 px-2 w-full rounded-lg text-center ${isLoading || isDeleting
-              ? "bg-gray-300 text-gray-500"
-              : "bg-primary text-white"
-              } min-h-[48px] min-w-[120px]`}
+            className={`flex justify-between items-center gap-1 py-2 px-2 w-full rounded-lg text-center ${
+              isLoading || isDeleting
+                ? 'bg-gray-300 text-gray-500'
+                : 'bg-primary text-white'
+            } min-h-[48px] min-w-[120px]`}
             onClick={!number ? handleAddCard : undefined}
           >
             {(isLoading || isDeleting) && (
@@ -145,9 +134,8 @@ const SingleTableSeller = ({ main, seller, index }) => {
           </button>
         </div>
       </div>
-    </div>)
+    </div>
   );
 };
 
 export default SingleTableSeller;
-

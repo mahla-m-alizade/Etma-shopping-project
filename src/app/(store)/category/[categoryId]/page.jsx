@@ -11,8 +11,6 @@ import { usePathname } from 'next/navigation';
 import { useEffect, useState } from 'react';
 import { FaFilter } from 'react-icons/fa';
 
-
-
 export default function Products() {
 
   const pathname = usePathname()
@@ -54,7 +52,7 @@ export default function Products() {
   }, []);
 
   return (
-    <div className='w-full'>
+    <div className="w-full">
       <div className="flex flex-col justify-center mx-4 md:mx-6">
         <div className="w-full">
           <div className="flex items-baseline justify-between  md:pb-6 md:pt-12 pt-8 pb-2">
@@ -65,9 +63,11 @@ export default function Products() {
           <section aria-labelledby="products-heading" className="md:pt-6 pt-1">
             <div className="flex flex-row gap-4">
               <div className={`hidden lg:block w-64`}>
-                {
-                  loading ? <BoxLoader size='filterList' /> : <FiltersComponent />
-                }
+                {loading ? (
+                  <BoxLoader size="filterList" />
+                ) : (
+                  <FiltersComponent />
+                )}
               </div>
               <div className="flex-1">
                 <div className="bg-white">

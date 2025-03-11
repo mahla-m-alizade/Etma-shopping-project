@@ -23,8 +23,6 @@ const MultiSelectGeoFilter = ({
   const [provincesId, setProvincesId] = useState(null);
   const [placeId, setPlaceId] = useState(null);
 
-  console.log({ cityIds, provincesIds, placeIds });
-
   useEffect(() => {
     const fetchCities = async () => {
       const provincesData = await getGeo({

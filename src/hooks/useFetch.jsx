@@ -7,9 +7,9 @@ const useFetch = (fetchFunction, params = {}) => {
   const [loading, setLoading] = useState(true);
   const isNotMount = useRef(true);
 
-  const fetchData = async () => {
+  const fetchData = async (body) => {
     try {
-      const result = await fetchFunction(params);
+      const result = await fetchFunction(body);
       setData(result);
     } catch (err) {
       setError(err);
@@ -21,12 +21,12 @@ const useFetch = (fetchFunction, params = {}) => {
 
   useEffect(() => {
     if (isNotMount.current) {
-      fetchData();
+      fetchData(params);
     }
   }, [JSON.stringify(params)]);
 
   const refetch = () => {
-    fetchData();
+    fetchData(params);
   };
 
   return { data, loading, error, refetch };

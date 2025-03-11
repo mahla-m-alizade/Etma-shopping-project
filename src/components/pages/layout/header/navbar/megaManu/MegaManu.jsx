@@ -16,7 +16,8 @@ import Link from 'next/link';
 
 const MegaManu = () => {
 
-  // const [selectedCategoryId, setSelectedCategoryId] = useState(0);// خالی بود صفر رو بهش اضافه کردم
+
+  // const [selectedCategoryId, setSelectedCategoryId] = useState(0);
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   // const { value: businessId } = usePersistentState('businessId');
   // const { data: categoryList } = useFetch(getCategories, { businessId });
@@ -58,7 +59,10 @@ const MegaManu = () => {
             دسته بندی
             <HiOutlineChevronDown
               strokeWidth={2.5}
-              className={` transition-transform cursor-pointer ${isMenuOpen ? 'rotate-180' : ''}`}
+              className={` transition-transform cursor-pointer ${
+                isMenuOpen ? 'rotate-180' : ''
+              }`}
+
             />
           </div>
         </MenuHandler>

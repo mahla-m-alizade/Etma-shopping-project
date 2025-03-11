@@ -1,12 +1,6 @@
 'use client';
 
-
-import {
-  Menu,
-  MenuButton,
-  MenuItem,
-  MenuItems,
-} from '@headlessui/react';
+import { Menu, MenuButton, MenuItem, MenuItems } from '@headlessui/react';
 import Image from 'next/image';
 import { useEffect, useState } from 'react';
 import {
@@ -14,18 +8,16 @@ import {
   HiOutlineBell,
   HiOutlineHome,
   HiOutlineMenuAlt3,
-  HiOutlineUser,
-  HiOutlineMap,
+  HiOutlineUser
 } from 'react-icons/hi';
-import { BsBoxes } from "react-icons/bs";
-import { FaMapMarkerAlt } from "react-icons/fa";
+import { BsBoxes } from 'react-icons/bs';
+import { FaMapMarkerAlt } from 'react-icons/fa';
 import { HiMagnifyingGlass } from 'react-icons/hi2';
 import Link from 'next/link';
-import { usePathname } from 'next/navigation'
+import { usePathname } from 'next/navigation';
 import { useAuth } from '@/context/authContext';
-import { useRouter } from 'next/navigation'
+import { useRouter } from 'next/navigation';
 import SidebarDesktop from '@/components/pages/layout/Sidebar/SidebarDesktop';
-
 
 
 const navigation = [
@@ -74,17 +66,13 @@ function classNames(...classes) {
 }
 
 export default function Layout({ children }) {
-
-
   const { isLoggedIn, handleLogout } = useAuth();
   const [sidebarOpen, setSidebarOpen] = useState(false);
-  const pathname = usePathname()
-  const router = useRouter()
+  const pathname = usePathname();
+  const router = useRouter();
   const [isAuthChecked, setIsAuthChecked] = useState(false);
 
-
   // useEffect(() => {
-
   //   if (isLoggedIn === undefined || isLoggedIn === null) {
   //     setIsAuthChecked(false);
   //   } else {
@@ -96,13 +84,22 @@ export default function Layout({ children }) {
 
   //   if (isLoggedIn) {
   //     router.push('/dashboard');
-
   //   }
   // }, [isLoggedIn, router]);
 
-  // if (!isAuthChecked) return <h3 className='flex h-full justify-center items-center'>در حال بررسی اطلاعات ...</h3>;
-  // if (isAuthChecked && !isLoggedIn) return <h3 className='flex h-full justify-center items-center'>در حال بررسی اطلاعات ...</h3>;
+  // if (!isAuthChecked)
+  //   return (
+  //     <h3 className="flex h-full justify-center items-center">
+  //       در حال بررسی اطلاعات ...
+  //     </h3>
+  //   );
 
+  // if (isAuthChecked && !isLoggedIn)
+  //   return (
+  //     <h3 className="flex h-full justify-center items-center">
+  //       در حال بررسی اطلاعات ...
+  //     </h3>
+  //   );
 
   const LogoutHandle = () => {
     router.push('/')
@@ -111,7 +108,13 @@ export default function Layout({ children }) {
 
   return (
     <div className=" h-full inset-y-0 left-0">
-      <SidebarDesktop sidebarOpen={sidebarOpen} setSidebarOpen={setSidebarOpen} pathname={pathname} navigation={navigation} teams={teams} />
+      <SidebarDesktop
+        sidebarOpen={sidebarOpen}
+        setSidebarOpen={setSidebarOpen}
+        pathname={pathname}
+        navigation={navigation}
+        teams={teams}
+      />
       <div className="lg:pr-72 h-full">
         <div className="sticky top-0 z-40 lg:mx-auto lg:px-8">
           <div className="flex h-16 items-center gap-x-4 border-b border-gray-300 bg-white px-4 shadow-sm sm:gap-x-6 sm:px-6 lg:px-0 lg:shadow-none">
@@ -182,7 +185,6 @@ export default function Layout({ children }) {
                   className="hidden lg:block lg:h-6 lg:w-px lg:bg-gray-200"
                 />
 
-
                 {/* Profile dropdown */}
                 <Menu as="div" className="relative">
                   <MenuButton className="-m-1.5 flex items-center gap-2 p-1.5">
@@ -210,7 +212,6 @@ export default function Layout({ children }) {
                     transition
                     className="absolute left-2 z-10 mt-2.5 w-32 origin-top-right rounded-md bg-white py-2 shadow-lg ring-1 ring-gray-900/5 transition focus:outline-none data-[closed]:scale-95 data-[closed]:transform data-[closed]:opacity-0 data-[enter]:duration-100 data-[leave]:duration-75 data-[enter]:ease-out data-[leave]:ease-in"
                   >
-
                     {userNavigation.map((item, index) => (
                       <MenuItem key={index}>
                         {item.name === 'خروج' ? (
@@ -230,10 +231,8 @@ export default function Layout({ children }) {
                         )}
                       </MenuItem>
                     ))}
-
                   </MenuItems>
                 </Menu>
-
               </div>
             </div>
           </div>
@@ -247,4 +246,3 @@ export default function Layout({ children }) {
     </div>
   );
 }
-

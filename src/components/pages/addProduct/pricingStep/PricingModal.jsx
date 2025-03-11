@@ -1,6 +1,7 @@
 import { handleProductPricing } from '@/api/apis';
 import FromCreator from '@/components/base/form/FromCreator';
 import InputTypeBase from '@/components/base/input/InputTypeBase';
+import { useNotification } from '@/context/notificationContext';
 import { updateFinalArrayByIds } from '@/utils/utils';
 import {
   Button,
@@ -24,6 +25,7 @@ const PricingModal = ({
   productPricing
 }) => {
   const [loading, setLoading] = useState(false);
+  const { setText, setError } = useNotification();
 
   const formik = useFormik({
     initialValues: {
@@ -56,11 +58,12 @@ const PricingModal = ({
         const res = await handleProductPricing({
           ...values
         });
-        if (res?.error) {
-          setFieldError('general', res?.error.message);
-        } else {
-          handleRefetch();
+        if (res.result[0].Status) {
+          setText(res.result[0].Meesage);
           handleOpen(false);
+          handleRefetch();
+        } else {
+          setError(res.result[0].Meesage);
         }
       } catch (error) {
         setFieldError('general', 'An unexpected error occurred.');
@@ -99,10 +102,11 @@ const PricingModal = ({
     }
   }, [id]);
 
-  const handleChangeParameter = ({ values, value }) => {
-    const ids = values.map(({ id }) => String(id));
+  const handleChangeParameter = ({ values, id }) => {
+    const ids = values.map(({ id }) => +id);
     const prev = formik.values.parameters;
-    formik.setFieldValue('parameters', updateFinalArrayByIds(ids, value, prev));
+    const updatedValue = updateFinalArrayByIds({ ids, id, prev });
+    formik.setFieldValue('parameters', updatedValue);
   };
 
   return (
@@ -168,7 +172,7 @@ const PricingModal = ({
             type="langText"
             value={formik.values.memo}
             error={formik.errors.memo}
-            onChange={(e) => formik.setFieldValue('memo', e.target.value)}
+            onChange={(value) => formik.setFieldValue('memo', value)}
             required
           />
         </DialogBody>

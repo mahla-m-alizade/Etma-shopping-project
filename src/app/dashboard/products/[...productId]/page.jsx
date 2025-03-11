@@ -21,18 +21,18 @@ const DeliveringStep = dynamic(
 
 export default function Page({ params }) {
   const unwrappedParams = use(params);
-  const { productsId } = unwrappedParams;
+  const { productId: id } = unwrappedParams;
   const [loading, setLoading] = useState(false);
   const [productName, setProductName] = useState('محصول 1');
-  const [productId, setProductId] = useState(null);
+  const [productId, setProductId] = useState(14);
   const [businessId, setBusinessId] = useState(1);
-  const [currentStep, setCurrentStep] = useState(3);
+  const [currentStep, setCurrentStep] = useState(1);
   const childRef = useRef(null);
   const stepperRef = useRef(null);
 
   useEffect(() => {
-    setProductId(isNaN(productsId) ? 14 : productsId);
-  }, [productsId]);
+    setProductId(+id[0]);
+  }, [id]);
 
   const stepperConfig = [
     { step: 1, title: 'مشخصات', icon: <FaInfoCircle /> },
@@ -76,7 +76,7 @@ export default function Page({ params }) {
             ref={childRef}
           />
         </div>
-        <div className="w-8/12 md:w-6/12 flex justify-center flex-1">
+        <div className="w-8/12 md:8/12 2xl:w-6/12 flex justify-center flex-1">
           <Suspense
             fallback={
               <h3 className="font-normal"> در حال بارگیری اطلاعات ...</h3>
@@ -125,7 +125,7 @@ export default function Page({ params }) {
             )}
           </Suspense>
         </div>
-        <div className="w-8/12 md:w-6/12 mt-4">
+        <div className="w-8/12 md:w-8/12 2xl:w-6/12 mt-4">
           <StepperButtonContainer
             handleStep={(value) => setCurrentStep(value)}
             loading={loading}

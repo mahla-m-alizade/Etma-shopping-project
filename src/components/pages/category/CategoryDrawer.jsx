@@ -20,10 +20,6 @@ const CategoryDrawer = ({ open, handleClose }) => {
     activeId
   );
 
-  // console.log('FooterMobile', categoryList, parentIds.length + 1, activeId);
-  // console.log('FooterMobile', filteredCategoryList);
-
-
 
   return (
     <Drawer

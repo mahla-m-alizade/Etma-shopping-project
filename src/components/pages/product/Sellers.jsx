@@ -3,7 +3,6 @@ import { useState } from 'react';
 import ToggleFilter from '../../base/filters/ToggleFilter';
 import SellersItem from './SellersItem';
 
-
 const Sellers = ({
   main,
   sellers,
@@ -38,20 +37,17 @@ const Sellers = ({
           )}
         </div>
         <div className="inline-block min-w-full shadow-lg rounded-lg mt-4 content-center overflow-x-auto">
-          {
-            sellersItems?.map((seller, index) => (
-              <SellersItem
-                main={main}
-                seller={seller}
-                key={index}
-                index={index}
-              />
-            ))
-          }
-
+          {sellersItems?.map((seller, index) => (
+            <SellersItem
+              main={main}
+              seller={seller}
+              key={index}
+              index={index}
+            />
+          ))}
         </div>
         {sellers?.length > 1 && (
-          <div className='flex justify-center items-center mt-3'>
+          <div className="flex justify-center items-center mt-3">
             <button
               className="bg-blue-500 hover:bg-green-500 text-white py-2 px-4 w-full sm:w-64 text-sm font-medium rounded-lg"
               onClick={() => setShowAll((prev) => !prev)}
@@ -66,4 +62,3 @@ const Sellers = ({
 };
 
 export default Sellers;
-
