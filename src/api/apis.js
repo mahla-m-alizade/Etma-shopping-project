@@ -267,8 +267,8 @@ export const getProduct = async ({ businessId, productId }) => {
     `${process.env.NEXT_PUBLIC_API_URL}${getProductUrl}`,
     {
       ...commonKeys,
-      BusinessID: businessId,
-      ProductId: productId
+      businessId,
+      productId
     },
     { Authorization: `${process.env.NEXT_PUBLIC_API_AUTH_TOKEN}` }
   );
@@ -283,8 +283,9 @@ export const handleProduct = async ({
   productName,
   productMemo,
   mainPhotoLink,
-  idSelected
+  id
 }) => {
+  console.log({ id })
   const result = await post(
     `${process.env.NEXT_PUBLIC_API_URL}${handleProductUrl}`,
     {
@@ -295,7 +296,7 @@ export const handleProduct = async ({
       productName,
       productMemo,
       mainPhotoLink,
-      idSelected
+      idSelected: id
     },
     {
       Authorization: `${process.env.NEXT_PUBLIC_API_AUTH_TOKEN}`

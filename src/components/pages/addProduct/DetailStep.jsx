@@ -21,6 +21,7 @@ const DetailStep = ({
   const { data: product, loading: productLoading } = useFetch(getProduct, {
     productId
   });
+
   const formik = useFormik({
     initialValues: {
       businessId: null,
@@ -42,7 +43,7 @@ const DetailStep = ({
     onSubmit: async (values) => {
       handleLoading(true);
       try {
-        const res = await handleProduct(values);
+        const res = await handleProduct({ ...values, id: productId });
         if (res.result[0].Status) {
           formik.resetForm();
           handleProductId(res.result[0].ProductID);
@@ -82,7 +83,6 @@ const DetailStep = ({
       });
 
       setProductName(Name);
-      handleProductId(productMaster.ProductID);
       handleBusinessId(productMaster.BusinessID);
     }
   }, [product]);

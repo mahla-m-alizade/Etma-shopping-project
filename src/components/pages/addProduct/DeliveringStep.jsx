@@ -110,7 +110,8 @@ const DeliveringStep = ({
               <Button
                 className="inline-flex items-center px-3 py-3 text-sm font-medium text-center bg-gray-900 text-white border-primary rounded-lg hover:border-primary"
                 onClick={() => {
-                  setOpen(true);
+                  setEditOpen(true);
+                  setId(null);
                 }}
               >
                 افزودن روش ارسال

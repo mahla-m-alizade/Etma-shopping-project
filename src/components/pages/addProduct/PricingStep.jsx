@@ -126,7 +126,8 @@ const PricingStep = ({
               <Button
                 className="inline-flex items-center px-3 py-3 text-sm font-medium text-center text-white border-primary rounded-lg hover:border-primary bg-gray-900"
                 onClick={() => {
-                  setOpen(true);
+                  setEditOpen(true);
+                  setId(null);
                 }}
               >
                 افزودن قیمت

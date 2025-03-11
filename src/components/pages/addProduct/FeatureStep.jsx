@@ -30,6 +30,11 @@ const FeatureStep = ({
     handleLoading(false);
   };
 
+  console.log({
+    businessId,
+    productId
+  });
+
   useImperativeHandle(ref, () => ({
     handleFeature() {
       handleStep(3);
