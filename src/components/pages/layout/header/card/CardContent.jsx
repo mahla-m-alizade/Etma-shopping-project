@@ -74,12 +74,14 @@ const CardContent = ({ openMenu, setOpenMenu, open, setOpen }) => {
           <p>جمع کل:</p>
           <p>{`${amountFormatter(totalPrice)} تومان`}</p>
         </div>
-        <button
-          onClick={handleCheckout}
-          className={`transition-all duration-300 font-semibold py-2 px-4 border  bg-primary  hover:bg-blue-600 hover:border-transparent rounded mt-4 text-white`}
-        >
-          تسویه حساب
-        </button>
+        <div className="w-12/12 flex justify-center items-center">
+          <button
+            onClick={handleCheckout}
+            className={`w-6/12 transition-all duration-300 font-semibold py-3 px-6 border  bg-primary  hover:bg-blue-600 hover:border-transparent rounded mt-4 text-white`}
+          >
+            تسویه حساب
+          </button>
+        </div>
       </div>
     </div>
   );

@@ -7,7 +7,6 @@ import {
   HiChevronDown,
   HiOutlineBell,
   HiOutlineHome,
-  HiOutlineMap,
   HiOutlineMenuAlt3,
   HiOutlineUser
 } from 'react-icons/hi';
@@ -20,31 +19,32 @@ import { useAuth } from '@/context/authContext';
 import { useRouter } from 'next/navigation';
 import SidebarDesktop from '@/components/pages/layout/Sidebar/SidebarDesktop';
 
+
 const navigation = [
   {
     name: 'پیشخوان',
     href: '/dashboard',
-    icon: HiOutlineHome
+    icon: HiOutlineHome,
   },
   {
     name: 'محصولات',
     href: '/dashboard/products',
-    icon: BsBoxes
+    icon: BsBoxes,
   },
   {
     name: 'آدرس ها',
     href: '/dashboard/address',
-    icon: FaMapMarkerAlt
+    icon: FaMapMarkerAlt,
   },
   {
     name: 'محدوه های عرضه',
     href: '/dashboard/supplyRange',
-    icon: HiOutlineMap
+    icon: HiOutlineMap,
   },
   {
     name: 'اطلاعات کاربری',
     href: '/dashboard/profile',
-    icon: HiOutlineUser
+    icon: HiOutlineUser,
   }
 ];
 const teams = [
@@ -54,6 +54,12 @@ const userNavigation = [
   { name: 'پروفایل', href: '/dashboard/profile' },
   { name: 'خروج', href: '#' }
 ];
+
+const userNotifications = [
+  { name: 'آیتم اول', href: '#' },
+  { name: 'آیتم دوم', href: '#' }
+]
+
 
 function classNames(...classes) {
   return classes.filter(Boolean).join(' ');
@@ -94,6 +100,11 @@ export default function Layout({ children }) {
   //       در حال بررسی اطلاعات ...
   //     </h3>
   //   );
+
+  const LogoutHandle = () => {
+    router.push('/')
+    handleLogout()
+  }
 
   return (
     <div className=" h-full inset-y-0 left-0">
@@ -145,13 +156,28 @@ export default function Layout({ children }) {
                 </form>
               </div>
               <div className="flex items-center gap-x-4 lg:gap-x-6">
-                <button
-                  type="button"
-                  className="-m-2.5 p-2.5 text-gray-400 hover:text-gray-600"
-                >
-                  <span className="sr-only">View notifications</span>
-                  <HiOutlineBell aria-hidden="true" className="h-6 w-6" />
-                </button>
+                {/* Notifaction dropdown */}
+                <Menu as="div" className="relative">
+                  <MenuButton className=" flex items-center text-gray-400 hover:text-gray-600 ">
+                    <HiOutlineBell aria-hidden="true" className="h-6 w-6" />
+                  </MenuButton>
+                  <MenuItems
+                    transition
+                    className="absolute left-2 z-10 mt-2.5 w-32 origin-top-right rounded-md bg-white py-2 shadow-lg ring-1 ring-gray-900/5 transition focus:outline-none data-[closed]:scale-95 data-[closed]:transform data-[closed]:opacity-0 data-[enter]:duration-100 data-[leave]:duration-75 data-[enter]:ease-out data-[leave]:ease-in"
+                  >
+                    {userNotifications.map((item, index) => (
+                      <MenuItem key={index}>
+                        <Link
+                          href={item.href}
+                          className="block px-3 py-1 text-sm leading-6 text-gray-500 data-[focus]:bg-gray-50"
+                        >
+                          {item.name}
+                        </Link>
+                      </MenuItem>
+                    ))}
+
+                  </MenuItems>
+                </Menu>
 
                 {/* Separator */}
                 <div
@@ -162,7 +188,6 @@ export default function Layout({ children }) {
                 {/* Profile dropdown */}
                 <Menu as="div" className="relative">
                   <MenuButton className="-m-1.5 flex items-center gap-2 p-1.5">
-                    <span className="sr-only">Open user menu</span>
                     <Image
                       alt=""
                       width={50}
@@ -191,7 +216,7 @@ export default function Layout({ children }) {
                       <MenuItem key={index}>
                         {item.name === 'خروج' ? (
                           <button
-                            onClick={handleLogout}
+                            onClick={LogoutHandle}
                             className="block px-3 py-1 text-sm leading-6 text-red-500 data-[focus]:bg-gray-50"
                           >
                             {item.name}

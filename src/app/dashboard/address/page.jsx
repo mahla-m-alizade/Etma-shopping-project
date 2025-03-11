@@ -88,6 +88,9 @@ export default function Page() {
           handleEdit={handleEdit}
           handleDelete={handleDelete}
           loading={loading}
+          setId={setId}
+          setEditOpen={setEditOpen}
+          setSelectedData={setSelectedData}
         />
       </Suspense>
       <Suspense fallback={<div>Loading modal...</div>}>

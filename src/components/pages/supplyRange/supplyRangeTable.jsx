@@ -7,7 +7,10 @@ export default function SupplyRangeTable({
   tableBody,
   tableHeader,
   handleEdit,
-  handleDelete
+  handleDelete,
+  setId,
+  setEditOpen,
+  setSelectedData
 }) {
   const truncateText = (text, maxLength = 40) => {
     if (!text) return '';
@@ -22,10 +25,13 @@ export default function SupplyRangeTable({
         </div>
         <div className="">
           <button
-            key="add-product"
+            key="add-address"
             className="bg-primary text-white px-3 py-2 shadow-lg"
-            onClick={() => router.push('/dashboard/products/add-product')}
-          >
+            onClick={() => {
+              setId(null);
+              setEditOpen(true);
+              setSelectedData(null);
+            }}          >
             افزودن محدوده عرضه
           </button>
         </div>

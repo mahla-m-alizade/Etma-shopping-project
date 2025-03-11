@@ -11,7 +11,10 @@ export default function AddressTable({
   tableHeader,
   handleEdit,
   handleDelete,
-  loading
+  loading,
+  setId,
+  setEditOpen,
+  setSelectedData,
 }) {
   const [pageIndex, setPageIndex] = useState(1);
   const itemsPerPage = 6;
@@ -27,9 +30,13 @@ export default function AddressTable({
         </div>
         <div className="">
           <button
-            key="add-product"
+            key="add-address"
             className="bg-primary text-white px-3 py-2 shadow-lg"
-            onClick={() => router.push('/dashboard/products/add-product')}
+            onClick={() => {
+              setId(null);
+              setEditOpen(true);
+              setSelectedData(null);
+            }}
           >
             افزودن آدرس
           </button>

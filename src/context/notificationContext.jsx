@@ -14,7 +14,7 @@ export function NotificationProvider({ children }) {
       return;
     }
     setNotification({ message, isSuccess: true });
-    setTimeout(() => setNotification(null), 3000);
+    setTimeout(() => setNotification(null), 30000);
   }, []);
 
   const setError = useCallback((message) => {
@@ -23,7 +23,7 @@ export function NotificationProvider({ children }) {
       return;
     }
     setNotification({ message, isSuccess: false });
-    setTimeout(() => setNotification(null), 3000);
+    setTimeout(() => setNotification(null), 30000);
   }, []);
 
   return (

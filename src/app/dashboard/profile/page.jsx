@@ -47,6 +47,8 @@ export default function Profile() {
 
   const handleFileSelect = (file) => formik.setFieldValue('uploadedFile', file);
 
+
+
   const headerActions = [
     <button
       key="Profile"
@@ -84,8 +86,13 @@ export default function Profile() {
               </div>
             ))}
           </div>
+
         </div>
+        {/* <div className=" text-gray-900 text-xs sm:text-sm text-right w-1/2">
+          {formData[item.key]}
+        </div> */}
       </div>
+
 
       <EditModal
         title="پروفایل"

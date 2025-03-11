@@ -8,12 +8,39 @@ import { Menu, MenuHandler, MenuList } from '@material-tailwind/react';
 import { useState } from 'react';
 import { HiOutlineChevronDown } from 'react-icons/hi';
 import MegaMnuSection from './MegaMnuSection';
+//-----------------
+import { HiOutlineChevronLeft, HiOutlineChevronRight } from 'react-icons/hi';
+import Link from 'next/link';
+
+
 
 const MegaManu = () => {
-  const [selectedCategoryId, setSelectedCategoryId] = useState();
+
+
+  // const [selectedCategoryId, setSelectedCategoryId] = useState(0);
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  // const { value: businessId } = usePersistentState('businessId');
+  // const { data: categoryList } = useFetch(getCategories, { businessId });
+  //---------------------
+  const [parentIds, setParentIds] = useState([]);
+  const [clickedTitle, setClickedTitle] = useState('');
+  const [activeId, setActiveId] = useState(0);
   const { value: businessId } = usePersistentState('businessId');
   const { data: categoryList } = useFetch(getCategories, { businessId });
+  const filteredCategoryList = categorySlice(
+    categoryList,
+    parentIds.length + 1,
+    activeId
+  );
+
+  console.log('headerDesktop==categoryList===>', categoryList);
+  console.log('headerDesktop== categorySlice ===>', categorySlice(categoryList, 1, 0));
+  console.log('headerDesktop== parentIds.length ===>', parentIds.length + 1);
+  // console.log('headerDesktop== filteredCategoryList ===>', categorySlice(categoryList, 2, 20));
+  console.log('headerDesktop== filteredCategoryList ===>', filteredCategoryList);
+
+
+
 
   return (
     <div
@@ -35,15 +62,60 @@ const MegaManu = () => {
               className={` transition-transform cursor-pointer ${
                 isMenuOpen ? 'rotate-180' : ''
               }`}
+
             />
           </div>
         </MenuHandler>
-        <MenuList className="!top-[97px] w-8/12 max-xl:w-9/12 max-lg:w-full max-sm:hidden p-0 focus:border-none shadow-xl rounded-md !z-[999]">
+        <MenuList className="!top-[97px] w-8/12 max-xl:w-9/12 max-lg:w-full max-sm:hidden p-0 focus:border-none shadow-xl rounded-md !z-[9999]">
           <div
             className="flex flex-row w-full min-h-96 hover:border-none active:border-none !z-50"
             tabIndex={1}
           >
-            <div className="w-1/5 max-lg:w-2/6 bg-primary p-5 rounded-r-md z-50">
+            <ul className="text-center flex flex-col gap-1 z-10">
+              {parentIds.length > 0 && (
+                <Link
+                  className="w-full flex flex-row gap-2 cursor-pointer hover:text-primary"
+                  onClick={() => {
+                    setParentIds((prevIds) => [...prevIds.slice(0, -1)]);
+                    setActiveId(parentIds[parentIds.length - 1] || 0);
+                  }}
+                  href={`/category/${activeId}`}
+                >
+                  <div className="h-4 w-4 mt-1 text-gray-500">
+                    <HiOutlineChevronRight />
+                  </div>
+                  <Link href={``} className="text-thin text-gray-500">
+                    {clickedTitle}
+                  </Link>
+                </Link>
+              )}
+              {filteredCategoryList?.map(({ title, id, parentId }) => (
+                <li
+                  className="cursor-pointer"
+                  key={id}
+                  onClick={(event) => {
+                    if (parentIds.length > 1) {
+                    } else {
+                      event.stopPropagation();
+                      setParentIds((prevIds) => [...prevIds, +parentId]);
+                      setActiveId(id);
+                      setClickedTitle(title);
+                    }
+                  }}
+                >
+                  <Link
+                    href={`/category/${id}`}
+                    className="text-right flex align-middle items-start text-black hover:text-primary cursor-pointer justify-between"
+                  >
+                    <p className="text-sm hover:text-primary">{title}</p>
+                    <div className="w-3 mt-2 ml-2">
+                      <HiOutlineChevronLeft />
+                    </div>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+            {/* <div className="w-1/5 max-lg:w-2/6 bg-primary p-5 rounded-r-md z-50">
               <ul
                 className="gap-y-10 pt-500"
                 aria-labelledby="mega-menu-dropdown-button"
@@ -77,7 +149,7 @@ const MegaManu = () => {
                   />
                 )
               )}
-            </div>
+            </div> */}
           </div>
         </MenuList>
       </Menu>

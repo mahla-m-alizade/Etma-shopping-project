@@ -9,7 +9,7 @@ import TextInput from './TextInput';
 
 const InputTypeBase = ({
   value,
-  onChange = () => {},
+  onChange = () => { },
   placeholder,
   label,
   required,
@@ -49,7 +49,7 @@ const InputTypeBase = ({
             value={value}
             rows={length}
             disabled={disabled}
-          ></TextField>
+          />
         );
       case 'number':
         return (
