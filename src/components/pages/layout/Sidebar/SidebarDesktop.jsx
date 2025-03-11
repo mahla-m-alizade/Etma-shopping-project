@@ -60,13 +60,15 @@ function SidebarDesktop({ sidebarOpen, setSidebarOpen, pathname, navigation, tea
                         <div className="flex flex-col grow gap-y-5 overflow-y-auto bg-gray-900 px-6 pb-4">
                             {/* Logo Section */}
                             <div className="flex flex-col gap-y-4 items-center justify-center h-32 shrink-0 pt-8">
-                                <Image
-                                    alt="Your Company"
-                                    width={100}
-                                    height={100}
-                                    src="/images/logo/logo.png"
-                                    className="h-12 w-auto"
-                                />
+                                <Link href="/" className="cursor-pointer">
+                                    <Image
+                                        alt="Your Company"
+                                        width={100}
+                                        height={100}
+                                        src="/images/logo/logo.png"
+                                        className="h-12 w-auto"
+                                    />
+                                </Link>
                                 <p className="text-white text-sm">سامانه جامع فروشگاهی اتما</p>
                             </div>
 
@@ -161,13 +163,15 @@ function SidebarDesktop({ sidebarOpen, setSidebarOpen, pathname, navigation, tea
                 {/* Sidebar component, swap this element with another sidebar if you like */}
                 <div className="py-10 flex grow flex-col gap-y-5 overflow-y-auto border-r border-gray-200 bg-gray-900 px-6 pb-4">
                     <div className="flex h-16 flex-col gap-4 text-white shrink-0 items-center justify-center mb-8 mt-4">
-                        <Image
-                            alt="Your Company"
-                            width={50}
-                            height={50}
-                            src="/images/logo/logo.png"
-                            className="h-14 w-auto"
-                        />
+                        <Link href="/" className="cursor-pointer">
+                            <Image
+                                alt="Your Company"
+                                width={50}
+                                height={50}
+                                src="/images/logo/logo.png"
+                                className="h-14 w-auto"
+                            />
+                        </Link>
                         <p className="text-white text-sm">سامانه جامع فروشگاهی اتما</p>
                     </div>
                     <nav className="flex flex-1 flex-col">

@@ -67,7 +67,7 @@ const LineChart = ({ dataLabels, label, dataChart, borderColor, labelX = '', lab
         };
     }, [dataLabels, label, dataChart, borderColor]);
 
-    return <canvas ref={chartRef} className="mx-2 my-6 w-full h-[200px]" />;
+    return <canvas ref={chartRef} className="mx-2 my-6 w-full h-full" />;
 };
 
 export default LineChart;

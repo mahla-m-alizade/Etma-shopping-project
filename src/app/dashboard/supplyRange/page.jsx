@@ -86,6 +86,9 @@ export default function Page() {
           tableBody={tableBody}
           handleEdit={handleEdit}
           handleDelete={handleDelete}
+          setId={setId}
+          setEditOpen={setEditOpen}
+          setSelectedData={setSelectedData}
         />
       </Suspense>
       <Suspense fallback={<div>Loading modal...</div>}>

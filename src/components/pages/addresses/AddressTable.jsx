@@ -11,7 +11,10 @@ export default function AddressTable({
   tableHeader,
   handleEdit,
   handleDelete,
-  loading
+  loading,
+  setId,
+  setEditOpen,
+  setSelectedData,
 }) {
 
 
@@ -29,9 +32,13 @@ export default function AddressTable({
         </div>
         <div className="">
           <button
-            key="add-product"
+            key="add-address"
             className="bg-primary text-white px-3 py-2 shadow-lg"
-            onClick={() => router.push('/dashboard/products/add-product')}
+            onClick={() => {
+              setId(null);
+              setEditOpen(true);
+              setSelectedData(null);
+            }}
           >
             افزودن آدرس
           </button>
@@ -43,9 +50,7 @@ export default function AddressTable({
 
   return (
     <div className="sm:mx-6 lg:mx-2 py-4 flex flex-col h-full">
-
       <div className="w-full overflow-x-auto">
-
         <table className="min-w-full divide-y divide-gray-300">
           <thead>
             <tr>

@@ -54,7 +54,7 @@ export default function Modal({
                 </div>
               </div>
             </div>
-            <div className="pt-10">
+            <div className="pt-5">
               <div className="w-full flex justify-center">{children}</div>
             </div>
           </DialogPanel>
