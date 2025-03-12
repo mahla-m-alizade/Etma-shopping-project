@@ -13,13 +13,15 @@ const PromotionalSlider = ({ ImagesBanner, SlidesNumber }) => {
   const newImagesBanner = ImagesBanner?.slice(0, SlidesNumber);
 
   return (
-    <div className="w-full top-0">
+    <div className="w-full h-auto top-0">
       <Swiper
         style={{
           '--swiper-navigation-color': '#fff',
           '--swiper-pagination-color': '#fff',
           maxWidth: '100%',
           height: 'auto'
+
+          //   height: '250px'
         }}
         lazy="true"
         loop={true}
@@ -37,7 +39,7 @@ const PromotionalSlider = ({ ImagesBanner, SlidesNumber }) => {
                 src={image?.src}
                 width={2000}
                 height={2000}
-                className="w-full h-full inline-block object-cover "
+                className="w-full h-full object-cover "
                 alt={`Slide ${index}`}
               />
             </div>
