@@ -13,10 +13,8 @@ const ImagesBanner = [
   { id: 1, src: img },
   { id: 2, src: img },
   { id: 3, src: img },
-  { id: 4, src: img },
-
+  { id: 4, src: img }
 ]
-
 
 
 export default function Store() {

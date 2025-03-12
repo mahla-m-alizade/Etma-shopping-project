@@ -53,13 +53,14 @@ export default function Products() {
     };
   }, []);
 
+
   return (
     <div className='w-full'>
       <div className="flex flex-col justify-center mx-4 md:mx-6">
         <div className="w-full">
           <div className="flex items-baseline justify-between  md:pb-6 md:pt-12 pt-8 pb-2">
             <h1 className="text-lg md:text-2xl font-bold tracking-tight text-primary mt-0">
-              محصولات بخش :  {ProductsID}
+              محصولات بخش  :  {ProductsID}
             </h1>
           </div>
           <section aria-labelledby="products-heading" className="md:pt-6 pt-1">
