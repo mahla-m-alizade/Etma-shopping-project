@@ -1,8 +1,14 @@
 'use client';
 
+import SidebarDesktop from '@/components/pages/layout/Sidebar/SidebarDesktop';
+import { useAuth } from '@/context/authContext';
 import { Menu, MenuButton, MenuItem, MenuItems } from '@headlessui/react';
 import Image from 'next/image';
-import { useEffect, useState } from 'react';
+import Link from 'next/link';
+import { usePathname, useRouter } from 'next/navigation';
+import { useState } from 'react';
+import { BsBoxes } from 'react-icons/bs';
+import { FaMapMarkerAlt } from 'react-icons/fa';
 import {
   HiChevronDown,
   HiOutlineBell,
@@ -10,41 +16,33 @@ import {
   HiOutlineMenuAlt3,
   HiOutlineUser
 } from 'react-icons/hi';
-import { BsBoxes } from 'react-icons/bs';
-import { FaMapMarkerAlt } from 'react-icons/fa';
 import { HiMagnifyingGlass } from 'react-icons/hi2';
-import Link from 'next/link';
-import { usePathname } from 'next/navigation';
-import { useAuth } from '@/context/authContext';
-import { useRouter } from 'next/navigation';
-import SidebarDesktop from '@/components/pages/layout/Sidebar/SidebarDesktop';
-
 
 const navigation = [
   {
     name: 'پیشخوان',
     href: '/dashboard',
-    icon: HiOutlineHome,
+    icon: HiOutlineHome
   },
   {
     name: 'محصولات',
     href: '/dashboard/products',
-    icon: BsBoxes,
+    icon: BsBoxes
   },
   {
     name: 'آدرس ها',
     href: '/dashboard/address',
-    icon: FaMapMarkerAlt,
+    icon: FaMapMarkerAlt
   },
   {
     name: 'محدوه های عرضه',
     href: '/dashboard/supplyRange',
-    icon: HiOutlineMap,
+    icon: HiOutlineMap
   },
   {
     name: 'اطلاعات کاربری',
     href: '/dashboard/profile',
-    icon: HiOutlineUser,
+    icon: HiOutlineUser
   }
 ];
 const teams = [
@@ -58,8 +56,7 @@ const userNavigation = [
 const userNotifications = [
   { name: 'آیتم اول', href: '#' },
   { name: 'آیتم دوم', href: '#' }
-]
-
+];
 
 function classNames(...classes) {
   return classes.filter(Boolean).join(' ');
@@ -102,9 +99,9 @@ export default function Layout({ children }) {
   //   );
 
   const LogoutHandle = () => {
-    router.push('/')
-    handleLogout()
-  }
+    router.push('/');
+    handleLogout();
+  };
 
   return (
     <div className=" h-full inset-y-0 left-0">
@@ -175,7 +172,6 @@ export default function Layout({ children }) {
                         </Link>
                       </MenuItem>
                     ))}
-
                   </MenuItems>
                 </Menu>
 

@@ -76,7 +76,7 @@ export default function Page({ params }) {
             ref={childRef}
           />
         </div>
-        <div className="w-8/12 md:8/12 2xl:w-6/12 flex justify-center flex-1">
+        <div className="w-8/12 md:w-8/12 flex justify-center flex-1">
           <Suspense
             fallback={
               <h3 className="font-normal"> در حال بارگیری اطلاعات ...</h3>
@@ -125,7 +125,7 @@ export default function Page({ params }) {
             )}
           </Suspense>
         </div>
-        <div className="w-8/12 md:w-8/12 2xl:w-6/12 mt-4">
+        <div className="w-8/12 md:w-8/12 mt-4">
           <StepperButtonContainer
             handleStep={(value) => setCurrentStep(value)}
             loading={loading}
