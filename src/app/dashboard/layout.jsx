@@ -13,6 +13,7 @@ import {
   HiChevronDown,
   HiOutlineBell,
   HiOutlineHome,
+  HiOutlineMap,
   HiOutlineMenuAlt3,
   HiOutlineUser
 } from 'react-icons/hi';

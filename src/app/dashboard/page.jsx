@@ -95,7 +95,7 @@ const Dashboard = () => {
           </div>
         </div>
       </div> */}
-      <div className=" overscroll-none">
+      <div className="overscroll-none">
         <div className="p-8 px-10 bg-white shadow-lg rounded-lg border border-gray-100 mt-4 w-12/12 h-2/3 min-h-[40vh]">
           <h2 className="flex-1">سفارش‌های من</h2>
           <div className="flex gap-4 mt-4">
@@ -113,9 +113,8 @@ const Dashboard = () => {
           {chartsData.map((chart, index) => (
             <div
               key={index}
-              className="bg-white shadow-lg rounded-lg border border-gray-100 mt-4 w-10/12 sm:w-4/12"
+              className="bg-white shadow-lg rounded-lg border border-gray-100 mt-4 w-10/12 sm:w-4/12 h-full"
             >
-            <div key={index} className=" h-full bg-white shadow-lg rounded-lg border border-gray-100 mt-4 w-10/12 sm:w-4/12">
               <LineChart {...chart} />
             </div>
           ))}
