@@ -18,10 +18,10 @@ const PromotionalSlider = ({ ImagesBanner, SlidesNumber }) => {
         style={{
           '--swiper-navigation-color': '#fff',
           '--swiper-pagination-color': '#fff',
+          zIndex: '0',
           maxWidth: '100%',
           height: 'auto'
-
-          //   height: '250px'
+          // height: '250px'
         }}
         lazy="true"
         loop={true}

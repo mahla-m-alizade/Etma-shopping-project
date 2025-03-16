@@ -2,7 +2,6 @@ import Image from 'next/image';
 
 const PromotionalGrid = ({ ImagesGridBanner, SlidesNumber, height }) => {
   const newImagesBanner = ImagesGridBanner?.slice(0, SlidesNumber);
-  console.log(newImagesBanner?.length);
 
   return (
     <div className="px-2 py-4 w-full">
