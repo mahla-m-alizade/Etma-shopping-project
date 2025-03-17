@@ -1,9 +1,9 @@
 'use client';
+import Container from '@/components/pages/layout/container/Container';
 import Stepper from '@/components/pages/updateProduct/stepper/Stepper';
 import StepperButtonContainer from '@/components/pages/updateProduct/stepper/StepperButtonContainer';
-import Container from '@/components/pages/layout/container/Container';
 import dynamic from 'next/dynamic';
-import { Suspense, use, useEffect, useRef, useState } from 'react';
+import { Suspense, use, useRef, useState } from 'react';
 import { FaInfoCircle } from 'react-icons/fa';
 
 const PricingStep = dynamic(
@@ -15,20 +15,15 @@ const DeliveringStep = dynamic(
 
 export default function Page({ params }) {
   const unwrappedParams = use(params);
-  const { productId: id } = unwrappedParams;
+  const { productId } = unwrappedParams;
   const [loading, setLoading] = useState(false);
   const [productName, setProductName] = useState('محصول 1');
-  const [productId, setProductId] = useState(14);
   const [businessId, setBusinessId] = useState(1);
   const [currentStep, setCurrentStep] = useState(1);
   const childRef = useRef(null);
   const stepperRef = useRef(null);
 
-  useEffect(() => {
-    if (id) {
-      setProductId(+id[0]);
-    }
-  }, [id]);
+  console.log(productId);
 
   const stepperConfig = [
     { step: 1, title: 'قیمت گذاری', icon: <FaInfoCircle /> },

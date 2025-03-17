@@ -35,7 +35,7 @@ const PricingStep = ({
 
   useImperativeHandle(ref, () => ({
     handlePricing() {
-      handleStep(4);
+      handleStep(2);
     }
   }));
 
