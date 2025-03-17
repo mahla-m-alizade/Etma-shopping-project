@@ -35,6 +35,5 @@ export default function PhoneNumberInput({ setPhoneNumber, className }) {
         />
       </div>
     </div>
-
   );
 }

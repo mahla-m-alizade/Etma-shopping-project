@@ -256,27 +256,12 @@ import { HiOutlineChevronLeft, HiOutlineChevronRight } from 'react-icons/hi';
 import Link from 'next/link';
 
 const MegaManu = () => {
-  // const [selectedCategoryId, setSelectedCategoryId] = useState(20);
+  // const [selectedCategoryId, setSelectedCategoryId] = useState(20);// خالی بود صفر رو بهش اضافه کردم
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [parentIds, setParentIds] = useState([]);
   const [activeId, setActiveId] = useState(0);
   const { value: businessId } = usePersistentState('businessId');
   const { data: categoryList } = useFetch(getCategories, { businessId });
-
-  // console.log('headerDesktop==categoryList===>', categoryList);
-  // console.log(
-  //   'headerDesktop== categorySlice(categoryList, 1, 0) ===>',
-  //   categorySlice(categoryList, 1, 0)
-  // );
-  console.log(
-    'headerDesktop== categorySlice(categoryList,parentIds.length + 1 ,  activeId) ===>',
-    categorySlice(categoryList, 2, activeId)
-  );
-  console.log(
-    '========================================================================================'
-  );
-  console.log('activeId', activeId);
-  console.log('parentIds', parentIds);
 
   return (
     <div
@@ -297,10 +282,7 @@ const MegaManu = () => {
         <MenuHandler>
           <div className="w-full flex cursor-pointer text-xs lg:text-md items-center py-1 px-2 gap-1 h-10">
             دسته بندی
-            <HiOutlineChevronDown
-              strokeWidth={2.5}
-              className={` transition-transform cursor-pointer ${isMenuOpen ? 'rotate-180' : ''}`}
-            />
+            <HiOutlineChevronDown strokeWidth={2.5} />
           </div>
         </MenuHandler>
         <MenuList className="!top-[85px] w-8/12 max-xl:w-9/12 max-lg:w-full max-sm:hidden p-0 focus:border-none shadow-2xl rounded-md !z-[9999]">

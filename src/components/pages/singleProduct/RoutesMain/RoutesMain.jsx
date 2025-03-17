@@ -16,8 +16,16 @@ const RoutesMain = () => {
             <li aria-current="page" key={title}>
               <Link href="/category/product">
                 <div className="flex items-center">
-                  <div className="text-gray-400 mx-1" style={{ fontSize: '8px' }} >{icon}</div>
-                  <span className="text-xs font-normal sm:font-medium text-gray-400  " style={{ fontSize: '10px' }}>
+                  <div
+                    className="text-gray-400 mx-1"
+                    style={{ fontSize: '8px' }}
+                  >
+                    {icon}
+                  </div>
+                  <span
+                    className="text-xs font-normal sm:font-medium text-gray-400  "
+                    style={{ fontSize: '10px' }}
+                  >
                     {title}
                   </span>
                 </div>

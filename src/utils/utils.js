@@ -88,7 +88,9 @@ export function textShortener(str, num) {
 
 export function textFilterArray(arr, num) {
   if (arr) {
-    return arr?.filter((item) => item.SelectedValues?.split(/\s+/).length < num);
+    return arr?.filter(
+      (item) => item.SelectedValues?.split(/\s+/).length < num
+    );
   }
   return arr;
 }
@@ -96,7 +98,6 @@ export function textFilterArray(arr, num) {
 export function amountParser(number) {
   return number.toLocaleString('en-US');
 }
-
 
 export function toggleId(array, id) {
   const index = array.indexOf(id);
@@ -109,19 +110,11 @@ export function toggleId(array, id) {
   return array;
 }
 
-
-export function updateFinalArrayByIds(ids, id, finalArray) {
-  if (finalArray.includes(id)) {
-    return finalArray;
+export function updateFinalArrayByIds({ ids, id, prev }) {
+  const hasCommonIds = prev.some((item) => ids.includes(item));
+  if (hasCommonIds) {
+    const filteredPrev = prev.filter((item) => !ids.includes(item));
+    return [...filteredPrev, id];
   }
-  const existingIndex = finalArray.findIndex((item) => ids.includes(item.toString()));
-  if (existingIndex !== -1) {
-    finalArray.splice(existingIndex, 1, id);
-  } else {
-    finalArray.push(id);
-  }
-
-  return finalArray;
-
+  return [...prev, id];
 }
-

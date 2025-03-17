@@ -13,20 +13,20 @@ const PricingCard = ({
   return (
     <div className="h-84 max-w-sm p-6 bg-white border border-gray-200 rounded-lg shadow :border-gray-700 flex flex-col">
       <div className="flex w-full row justify-between flex-1">
-        <p>کد محصول</p>
-        <p className="font-normal text-gray-700">{AccountProductCode || '-'}</p>
+        <p className={titleStyle}>کد محصول</p>
+        <p className={textStyle}>{AccountProductCode || '-'}</p>
       </div>
       <div className="flex w-full row justify-between flex-1">
-        <p>تعداد</p>
-        <p className="font-normal text-gray-700">{Count || '-'}</p>
+        <p className={titleStyle}>تعداد</p>
+        <p className={textStyle}>{Count || '-'}</p>
       </div>
       <div className="flex w-full row justify-between flex-1">
-        <p>قیمت</p>
-        <p className="font-normal text-gray-700">{OrginalPrice || '-'} تومن</p>
+        <p className={titleStyle}>قیمت</p>
+        <p className={textStyle}>{OrginalPrice || '-'} تومن</p>
       </div>
       <div className="flex w-full row justify-between flex-1">
-        <p className="w-fit">قیمت با تخفیف</p>
-        <p className="font-normal text-gray-700">{Price || '-'} تومن</p>
+        <p className={titleStyle}>قیمت با تخفیف</p>
+        <p className={textStyle}>{Price || '-'} تومن</p>
       </div>
       <div className="justify-between mt-4 gap-2 grid-cols-2 grid">
         <div className="w-full">

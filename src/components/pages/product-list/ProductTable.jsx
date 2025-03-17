@@ -1,11 +1,13 @@
 'use client';
 
+
 import React, { useState } from 'react';
 import Image from 'next/image';
 import { MdEdit, MdDelete } from 'react-icons/md';
 import Pagination from '@/components/base/pagination/Pagination';
 import { useRouter } from 'next/navigation';
 import Link from 'next/link';
+
 
 export default function ProductTable({ tableBody, tableHeader, loading }) {
   const router = useRouter();
@@ -115,7 +117,8 @@ export default function ProductTable({ tableBody, tableHeader, loading }) {
                   <td className="py-2 px-3 text-sm text-left">
                     <div className="flex justify-end gap-4">
                       <Link
-                        href="#"
+
+                        href={`/dashboard/products/${id}`}
                         className="text-primary hover:text-indigo-900"
                       >
                         <MdEdit size={22} />

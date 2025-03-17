@@ -22,7 +22,8 @@ const PricingStep = ({
   const [deleteOpen, setDeleteOpen] = useState(false);
   const [isSuccess, setIsSuccess] = useState(false);
   const [message, setMessage] = useState('');
-  const { setError } = useNotification();
+  const { setText, setError } = useNotification();
+
   const { data: productPricing, refetch } = useFetch(getProductPricing, {
     productId,
     businessId
@@ -55,6 +56,7 @@ const PricingStep = ({
       setIsSuccess(true);
       setDeleteOpen(false);
       refetch();
+      setText(res.Message);
     } else {
       setError(res.Message);
     }
@@ -124,7 +126,8 @@ const PricingStep = ({
               <Button
                 className="inline-flex items-center px-3 py-3 text-sm font-medium text-center text-white border-primary rounded-lg hover:border-primary bg-gray-900"
                 onClick={() => {
-                  setOpen(true);
+                  setEditOpen(true);
+                  setId(null);
                 }}
               >
                 افزودن قیمت

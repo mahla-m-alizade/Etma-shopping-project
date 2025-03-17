@@ -21,7 +21,7 @@ const Header = () => {
           <div>
             <AuthButton />
           </div>
-          <div >
+          <div>
             <Card />
           </div>
         </div>

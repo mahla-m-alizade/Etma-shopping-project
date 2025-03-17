@@ -52,9 +52,9 @@ const AddressSelect = ({
             />
           </span>
         </div>
-        {isOpen && data.length && (
+        {isOpen && data?.length && (
           <div className="absolute w-full bg-white border border-gray-200 rounded-lg shadow-lg mt-2 p-2 z-50">
-            {data.map(({ title, id }) => (
+            {data?.map(({ title, id }) => (
               <div
                 key={id}
                 className="p-2 cursor-pointer hover:bg-gray-100 flex justify-between"
