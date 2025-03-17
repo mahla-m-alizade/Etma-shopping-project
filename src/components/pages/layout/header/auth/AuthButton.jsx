@@ -7,12 +7,10 @@ import Image from 'next/image';
 import { useState } from 'react';
 import { HiOutlineUserCircle } from 'react-icons/hi';
 
-
 const AuthButton = () => {
   const [openMenu, setOpenMenu] = useState(false);
   const [open, setOpen] = useState(false);
   const { isLoggedIn, handleLogout } = useAuth();
-
 
   return (
     <div className="w-full h-full flex max-sm:hidden gap-4">
@@ -40,7 +38,7 @@ const AuthButton = () => {
                     <p
                       className="max-h-4 mt-2"
                       onClick={() => {
-                        handleLogout()
+                        handleLogout();
                       }}
                     >
                       خروج

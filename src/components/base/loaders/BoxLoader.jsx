@@ -1,4 +1,4 @@
-import { title } from "process";
+import { title } from 'process';
 
 const BoxLoader = ({ size, className }) => {
   const sizes = {

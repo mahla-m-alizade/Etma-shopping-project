@@ -2,7 +2,9 @@ const StepperButton = ({ loading, label, onClick, disabled, helperText }) => (
   <div className="flex flex-col justify-center text-center w-40">
     {helperText && (
       <div className="flex flex-row gap-2 mb-2">
-        <p className="text-gray-600 text-sm">{loading ? 'در حال ثبت': helperText}</p>
+        <p className="text-gray-600 text-sm">
+          {loading ? 'در حال ثبت' : helperText}
+        </p>
       </div>
     )}
     <div className="flex justify-center text-center min:w-full">

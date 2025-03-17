@@ -1,5 +1,3 @@
-
-
 'use client';
 
 import Image from 'next/image';
@@ -17,11 +15,6 @@ import { GalleryDesktop } from '../layout/GalleryProducts/GalleryDesktop';
 import { GalleryPhone } from '../layout/GalleryProducts/GalleryPhone';
 
 const ProductGalleries = ({ main }) => {
-
-
-
-
-
   const Images = [
     { id: 1, name: 'image-1', src: `${main}` },
     { id: 2, name: 'image-2', src: `${main}` },
@@ -36,11 +29,6 @@ const ProductGalleries = ({ main }) => {
     { id: 6, name: 'image-6', src: `${main}` }
   ];
 
-
-
-
-
-
   return (
     <div className="w-full text-center">
       <GalleryDesktop Images={Images} />
@@ -50,5 +38,3 @@ const ProductGalleries = ({ main }) => {
 };
 
 export default ProductGalleries;
-
-

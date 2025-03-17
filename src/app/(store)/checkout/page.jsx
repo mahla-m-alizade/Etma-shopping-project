@@ -1,13 +1,13 @@
-"use client";
-import { useRouter } from "next/navigation";
-import { useEffect } from "react";
+'use client';
+import { useRouter } from 'next/navigation';
+import { useEffect } from 'react';
 
 export default function CheckoutPage() {
-    const router = useRouter();
+  const router = useRouter();
 
-    useEffect(() => {
-        router.replace("/checkout/stepOne");
-    }, []);
+  useEffect(() => {
+    router.replace('/checkout/stepOne');
+  }, []);
 
-    return <p>در حال هدایت...</p>;
+  return <p>در حال هدایت...</p>;
 }

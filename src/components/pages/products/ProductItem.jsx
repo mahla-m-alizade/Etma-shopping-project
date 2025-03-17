@@ -1,12 +1,11 @@
-
 import { amountFormatter, textShortener } from '@/utils/utils';
 import Image from 'next/image';
 import Link from 'next/link';
 
 const ProductItem = ({ id, name, price, mainPhoto, discount }) => {
-
-  const [minPrice, maxPrice] = price?.includes("تا" || "از") ? price?.split("تا" || 'از') : [price, null];
-
+  const [minPrice, maxPrice] = price?.includes('تا' || 'از')
+    ? price?.split('تا' || 'از')
+    : [price, null];
 
   return (
     <Link href={`/category/product/${id}`}>
@@ -28,14 +27,18 @@ const ProductItem = ({ id, name, price, mainPhoto, discount }) => {
           </div>
 
           <div className="sm:mt-10 w-full">
-            {discount > "0" ? (
+            {discount > '0' ? (
               <>
                 <div className="flex justify-end text-gray-800 font-normal">
-                  <span className="ml-1 text-sm">{amountFormatter(minPrice)}</span>
+                  <span className="ml-1 text-sm">
+                    {amountFormatter(minPrice)}
+                  </span>
                   <span className="text-xs">تومان</span>
                 </div>
                 <div className="flex justify-end text-gray-400 font-light mt-1">
-                  <span className="ml-1 text-sm">تا {amountFormatter(maxPrice)}</span>
+                  <span className="ml-1 text-sm">
+                    تا {amountFormatter(maxPrice)}
+                  </span>
                   <span className="text-xs">تومان</span>
                 </div>
               </>
@@ -46,9 +49,7 @@ const ProductItem = ({ id, name, price, mainPhoto, discount }) => {
               </div>
             )}
           </div>
-
         </div>
-
       </div>
     </Link>
   );

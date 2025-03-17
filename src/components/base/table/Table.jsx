@@ -7,11 +7,8 @@ import { MdDelete, MdEdit } from 'react-icons/md';
 import Link from 'next/link';
 
 export default function ProductTable({ tableBody }) {
-
-
   const [pageIndex, setPageIndex] = useState(1);
   const itemsPerPage = 6;
-
 
   const startIndex = (pageIndex - 1) * itemsPerPage;
   const endIndex = startIndex + itemsPerPage;
@@ -27,14 +24,13 @@ export default function ProductTable({ tableBody }) {
     );
   }
 
-
   const tableHeader = currentItems?.length
     ? Object.keys(currentItems[0])?.map((key) => ({
-      name: key,
-      key: key,
-      textAlign:
-        key === 'image' || key === 'actions' ? 'text-center' : 'text-left'
-    }))
+        name: key,
+        key: key,
+        textAlign:
+          key === 'image' || key === 'actions' ? 'text-center' : 'text-left'
+      }))
     : [];
 
   return (
@@ -119,16 +115,14 @@ export default function ProductTable({ tableBody }) {
           </tbody>
         </table>
       </div>
-      {
-        tableBody?.length > itemsPerPage &&
-
+      {tableBody?.length > itemsPerPage && (
         <div className="w-4/12 mx-auto">
           <Pagination
             totalPages={Math.ceil(tableBody?.length / itemsPerPage)}
             setPageIndex={setPageIndex}
           />
         </div>
-      }
+      )}
     </div>
   );
 }

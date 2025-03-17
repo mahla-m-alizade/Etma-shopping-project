@@ -4,6 +4,7 @@ import InputTypeBase from '@/components/base/input/InputTypeBase';
 import BusinessSelect from '@/components/base/select/BusinessSelect';
 import CategorySelect from '@/components/base/select/CategorySelect';
 import ProductTypeSelect from '@/components/base/select/PorductTypeSelect';
+import useFetch from '@/hooks/useFetch';
 import { useFormik } from 'formik';
 import { useEffect, useImperativeHandle } from 'react';
 import * as Yup from 'yup';
@@ -17,6 +18,10 @@ const DetailStep = ({
   setProductName,
   ref
 }) => {
+  const { data: product, loading: productLoading } = useFetch(getProduct, {
+    productId
+  });
+
   const formik = useFormik({
     initialValues: {
       businessId: null,
@@ -38,7 +43,7 @@ const DetailStep = ({
     onSubmit: async (values) => {
       handleLoading(true);
       try {
-        const res = await handleProduct(values);
+        const res = await handleProduct({ ...values, id: productId });
         if (res.result[0].Status) {
           formik.resetForm();
           handleProductId(res.result[0].ProductID);
@@ -55,11 +60,34 @@ const DetailStep = ({
   });
 
   useEffect(() => {
-    if (!productId) return;
-    (async () => {
-      const productData = await getProduct({ ProductID: productId });
-    })();
-  }, [productId]);
+    if (!product) return;
+    const { productMaster } = product || {};
+
+    if (productMaster) {
+      const {
+        BusinessID,
+        CategoryIDLevel3,
+        ProductType,
+        Name,
+        Memo,
+        MainPhotoLink
+      } = productMaster;
+
+      formik.setValues({
+        businessId: BusinessID,
+        categoryId: CategoryIDLevel3,
+        productType: ProductType,
+        productName: Name,
+        productMemo: Memo,
+        uploadedFile: MainPhotoLink
+      });
+
+      setProductName(Name);
+      handleBusinessId(productMaster.BusinessID);
+    }
+  }, [product]);
+
+  console.log(formik.values);
 
   useImperativeHandle(ref, () => ({
     handleInfo: formik.handleSubmit

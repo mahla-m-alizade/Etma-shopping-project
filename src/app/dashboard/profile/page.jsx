@@ -47,15 +47,7 @@ export default function Profile() {
 
   const handleFileSelect = (file) => formik.setFieldValue('uploadedFile', file);
 
-  // const headerActions = [
-  //   <button
-  //     key="Profile"
-  //     className="bg-primary text-white px-3 py-2 shadow-lg text-xs sm:text-base"
-  //     onClick={handleEdit}
-  //   >
-  //     ویرایش اطلاعات کاربری
-  //   </button>
-  // ];
+
 
   const headerActions = [
     <button

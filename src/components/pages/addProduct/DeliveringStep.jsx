@@ -6,6 +6,7 @@ import {
 import DeliveryCard from '@/components/base/card/DeliveryCard';
 import DeleteModal from '@/components/base/modal/DeleteModal';
 import DeliveringModal from '@/components/pages/addProduct/deliveringStep/DeliveringModal';
+import { useNotification } from '@/context/notificationContext';
 import useFetch from '@/hooks/useFetch';
 import { Button, Spinner } from '@material-tailwind/react';
 import { useRouter } from 'next/navigation';
@@ -19,6 +20,7 @@ const DeliveringStep = ({
   productName,
   ref
 }) => {
+  const { setText, setError } = useNotification();
   const router = useRouter();
   const [editOpen, setEditOpen] = useState(false);
   const [deleteOpen, setDeleteOpen] = useState(false);
@@ -28,13 +30,8 @@ const DeliveringStep = ({
     loading,
     refetch
   } = useFetch(getProductSendingMethod, {
-    id,
     productId
   });
-
-  const handleProductDelivery = async () => {
-    refetch();
-  };
 
   useImperativeHandle(ref, () => ({
     handleDelivering() {
@@ -49,7 +46,7 @@ const DeliveringStep = ({
 
   const handleRefetch = () => {
     setId(null);
-    if (!id) {
+    if (id) {
       refetch();
     }
   };
@@ -60,9 +57,10 @@ const DeliveringStep = ({
       setId(null);
       setIsSuccess(true);
       setDeleteOpen(false);
+      setText(res.Meesage);
       refetch();
     } else {
-      setError(res.Message);
+      setError(res.Meesage);
     }
   };
 
@@ -112,7 +110,8 @@ const DeliveringStep = ({
               <Button
                 className="inline-flex items-center px-3 py-3 text-sm font-medium text-center bg-gray-900 text-white border-primary rounded-lg hover:border-primary"
                 onClick={() => {
-                  setOpen(true);
+                  setEditOpen(true);
+                  setId(null);
                 }}
               >
                 افزودن روش ارسال

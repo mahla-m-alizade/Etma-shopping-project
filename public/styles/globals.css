@@ -20,7 +20,6 @@
   font-feature-settings: 'ss01' on;
   font-variant-numeric: proportional-nums !important;
   direction: rtl;
-
 }
 
 html,
@@ -177,7 +176,6 @@ textarea:focus {
 
 /* ------------ slider  --------------*/
 
-
 .swiper {
   width: 100%;
   height: 300px;
@@ -194,7 +192,6 @@ textarea:focus {
   border-radius: 50px;
   align-items: center;
   width: 1.5rem;
-
 }
 
 .scrollbar-track {
@@ -273,7 +270,6 @@ textarea:focus {
 }
 
 @keyframes show {
-
   0%,
   49.99% {
     opacity: 0;
