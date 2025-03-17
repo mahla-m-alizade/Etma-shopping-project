@@ -20,6 +20,15 @@ const CategoryDrawer = ({ open, handleClose }) => {
     activeId
   );
 
+  console.log('ّfooter==categoryList===>', categoryList);
+  // console.log(
+  //   'ّfooter==== categorySlice ===>',
+  //   categorySlice(categoryList, 1, 0)
+  // );
+  console.log(' parentIds =========>', parentIds);
+  console.log(' parentIds.length + 1 =========>', parentIds.length + 1);
+  console.log(' activeId  =========>', activeId);
+
   return (
     <Drawer
       placement="bottom"

@@ -171,76 +171,7 @@
 // };
 
 // export default MegaManu;
-
-// ==============================================================================================================
-
-// import { useState, useEffect, useRef } from 'react';
-// import { getCategories } from '@/api/apis';
-// import CategoryItem from '@/components/pages/category/CategoryListItem';
-// import useFetch from '@/hooks/useFetch';
-// import { usePersistentState } from '@/hooks/usePersistentState';
-// import { categorySlice } from '@/utils/utils';
-// import { Menu, MenuHandler, MenuList } from '@material-tailwind/react';
-// import { HiOutlineChevronDown } from 'react-icons/hi';
-// import MegaMnuSection from './MegaMnuSection';
-
-// const MegaManu = () => {
-//   const [selectedCategoryId, setSelectedCategoryId] = useState(0);
-//   const [isMenuOpen, setIsMenuOpen] = useState(false);
-//   const { value: businessId } = usePersistentState('businessId');
-//   const { data: categoryList } = useFetch(getCategories, { businessId });
-
-//   const menuRef = useRef(null);
-
-//   useEffect(() => {
-//     const handleClickOutside = (event) => {
-//       if (menuRef.current && !menuRef.current.contains(event.target)) {
-//         setIsMenuOpen(false);
-//       }
-//     };
-
-//     document.addEventListener('mousedown', handleClickOutside);
-//     return () => {
-//       document.removeEventListener('mousedown', handleClickOutside);
-//     };
-//   }, []);
-
-//   return (
-//     <div ref={menuRef} className="relative">
-//       <div
-//         className="flex cursor-pointer text-xs lg:text-md items-center py-1 px-2 gap-1 h-10 bg-gray-200 rounded-md"
-//         onClick={() => setIsMenuOpen((prev) => !prev)} // ✅ کنترل باز و بسته شدن
-//       >
-//         دسته بندی
-//         <HiOutlineChevronDown
-//           strokeWidth={2.5}
-//           className={`transition-transform cursor-pointer ${isMenuOpen ? 'rotate-180' : ''}`}
-//         />
-//       </div>
-
-//       {isMenuOpen && ( // ✅ فقط وقتی باز است نمایش داده شود
-//         <div className="absolute top-full left-0 w-80 bg-white shadow-lg rounded-md z-50">
-//           <ul className="p-4">
-//             {categorySlice(categoryList, 1, 0)?.map(({ title, id }) => (
-//               <li
-//                 key={id}
-//                 className="p-2 hover:bg-gray-100 cursor-pointer"
-//                 onClick={(e) => e.stopPropagation()} // ✅ جلوگیری از بسته شدن منو
-//               >
-//                 {title}
-//               </li>
-//             ))}
-//           </ul>
-//         </div>
-//       )}
-//     </div>
-//   );
-// };
-
-// export default MegaManu;
-
-// =======================================================================================================================================
-
+// =================================================================================================================================
 'use client';
 import { getCategories } from '@/api/apis';
 import CategoryItem from '@/components/pages/category/CategoryListItem';
@@ -249,85 +180,74 @@ import { usePersistentState } from '@/hooks/usePersistentState';
 import { categorySlice } from '@/utils/utils';
 import { Menu, MenuHandler, MenuList } from '@material-tailwind/react';
 import { useState } from 'react';
-import { HiOutlineChevronDown } from 'react-icons/hi';
-import MegaMnuSection from './MegaMnuSection';
-//---------------------------------------------------------------------------------------
-import { HiOutlineChevronLeft, HiOutlineChevronRight } from 'react-icons/hi';
+import { HiOutlineChevronDown, HiOutlineChevronLeft } from 'react-icons/hi';
 import Link from 'next/link';
 
-const MegaManu = () => {
-  // const [selectedCategoryId, setSelectedCategoryId] = useState(20);// خالی بود صفر رو بهش اضافه کردم
-  const [isMenuOpen, setIsMenuOpen] = useState(false);
+const MegaMenu = () => {
   const [parentIds, setParentIds] = useState([]);
   const [activeId, setActiveId] = useState(0);
   const { value: businessId } = usePersistentState('businessId');
   const { data: categoryList } = useFetch(getCategories, { businessId });
 
+  const step1Categories = categoryList?.filter((cat) => cat.step === 1);
+  const step2Categories = categoryList?.filter((cat) => cat.step === 2);
+  const step3Categories = categoryList?.filter((cat) => cat.step === 3);
+
+  const nestedCategories = step2Categories?.map((cat) => ({
+    ...cat,
+    subCategories: step3Categories?.filter((sub) => sub.parentId === cat.id)
+  }));
+
   return (
-    <div
-      id="mega-menu"
-      className="items-center  hidden w-full sm:flex gap-2 sm:w-auto sm:order-1 h-10"
-    >
+    <div className="hidden sm:flex items-center w-full gap-2 h-10">
       <Menu
-        dismiss={{
-          itemPress: false
-        }}
-        animate={{
-          mount: { y: 0 },
-          unmount: { y: 25 }
-        }}
+        dismiss={{ itemPress: false }}
+        animate={{ mount: { y: 0 }, unmount: { y: 25 } }}
         placement="bottom-end"
         lockScroll={true}
       >
         <MenuHandler>
-          <div className="w-full flex cursor-pointer text-xs lg:text-md items-center py-1 px-2 gap-1 h-10">
-            دسته بندی
+          <div className="cursor-pointer flex items-center text-xs lg:text-md py-1 px-2 gap-1 h-10">
+            دسته‌بندی
             <HiOutlineChevronDown strokeWidth={2.5} />
           </div>
         </MenuHandler>
-        <MenuList className="!top-[85px] w-8/12 max-xl:w-9/12 max-lg:w-full max-sm:hidden p-0 focus:border-none shadow-2xl rounded-md !z-[9999]">
-          <div
-            className="flex flex-row w-full min-h-96 hover:border-none active:border-none !z-50"
-            tabIndex={1}
-          >
-            <div className="w-1/5 max-lg:w-2/6 bg-primary p-5 rounded-r-md z-50">
-              <ul
-                className="gap-y-10 pt-500"
-                aria-labelledby="mega-menu-dropdown-button"
-              >
-                {categorySlice(categoryList, 1, 0)?.map(
-                  ({ title, id, parentId }, key) => (
-                    <CategoryItem
-                      key={key}
-                      title={title}
-                      id={id}
-                      isIconAfter={true}
-                      onClick={() => {
-                        setParentIds((prevIds) => [...prevIds, +parentId]);
-                        setActiveId(id);
-                        setClickedTitle(title);
-                      }}
-                    />
-                  )
-                )}
-              </ul>
+        <MenuList className="w-8/12 max-xl:w-9/12 max-lg:w-full p-0 shadow-2xl rounded-md !z-[9999]">
+          <div className="flex flex-row w-full min-h-96 z-50">
+            <div className="w-1/5 max-lg:w-2/6 bg-primary text-gray-200 p-5 rounded-r-md z-50">
+              {step1Categories?.map((cat) => (
+                <div
+                  key={cat.id}
+                  className={`cursor-pointer p-2 ${
+                    activeId === cat.id ? 'bg-gray-200 text-primary ' : ''
+                  }`}
+                  onMouseEnter={() => setActiveId(cat.id)}
+                >
+                  {cat.title}
+                </div>
+              ))}
             </div>
-            <div
-              id=""
-              className="flex-1 grid grid-cols-4 md:grid-cols-6 bg-white rounded-l-md hover:border-none active:border-none z-50"
-            >
-              {/* <ul>
-                {categorySlice(categoryList, 2, selectedCategoryId)?.map(
-                  ({ title, id }) => (
-                    <MegaMnuSection
-                      id={id}
-                      title={title}
-                      key={id}
-                      categoryList={categoryList}
-                    />
-                  )
-                )}
-              </ul> */}
+
+            <div className="flex-1 grid grid-cols-4 md:grid-cols-6 bg-white rounded-l-md z-50 p-5">
+              {nestedCategories
+                ?.filter((cat) => cat.parentId === activeId)
+                ?.map((cat) => (
+                  <div key={cat.id} className="p-2">
+                    <h4 className="font-bold">{cat.title}</h4>
+                    <ul className="text-sm text-gray-800 mt-2">
+                      {cat.subCategories.map((sub) => (
+                        <Link
+                          href={`/category/${sub.id}`}
+                          className="text-gray-600 text-sm"
+                        >
+                          <li key={sub.id} className="mt-1 hover:text-black">
+                            {sub.title}
+                          </li>
+                        </Link>
+                      ))}
+                    </ul>
+                  </div>
+                ))}
             </div>
           </div>
         </MenuList>
@@ -336,149 +256,4 @@ const MegaManu = () => {
   );
 };
 
-export default MegaManu;
-
-// [
-//   {
-//     id: 5,
-//     businessId: 1,
-//     iconLink: 'https://iconplanet.app/preview/png/64/car--9903.png',
-//     title: 'سواری',
-//     orderBy: 0,
-//     parentId: 0,
-//     profileFormId: 1,
-//     step: 1
-//   },
-//   {
-//     id: 6,
-//     businessId: 1,
-//     iconLink:
-//       'https://static.etma.ir/UserFiles/etmashop/Images/Banner/202311131419284802.png?w=70&h=70',
-//     title: 'کامیون و تریلی',
-//     orderBy: 0,
-//     parentId: 0,
-//     profileFormId: null,
-//     step: 1
-//   },
-//   {
-//     id: 8,
-//     businessId: 1,
-//     iconLink:
-//       'https://static.etma.ir/UserFiles/etmashop/Images/Banner/202311131419284802.png?w=70&h=70',
-//     title: 'موتور سیکلت',
-//     orderBy: 0,
-//     parentId: 0,
-//     profileFormId: null,
-//     step: 1
-//   },
-//   {
-//     id: 10,
-//     businessId: 1,
-//     iconLink:
-//       'https://static.etma.ir/UserFiles/etmashop/Images/Banner/202311131419284802.png?w=70&h=70',
-//     title: 'ماشین آلات صنعتی',
-//     orderBy: 0,
-//     parentId: 0,
-//     profileFormId: null,
-//     step: 1
-//   },
-//   {
-//     id: 11,
-//     businessId: 1,
-//     iconLink:
-//       'https://static.etma.ir/UserFiles/etmashop/Images/Banner/202311131419284802.png?w=70&h=70',
-//     title: 'ماشین آلان دریانوردی',
-//     orderBy: 0,
-//     parentId: 0,
-//     profileFormId: null,
-//     step: 1
-//   },
-//   {
-//     id: 12,
-//     businessId: 1,
-//     iconLink:
-//       'https://static.etma.ir/UserFiles/etmashop/Images/Banner/202311131419284802.png?w=70&h=70',
-//     title: 'وانت و نیسان',
-//     orderBy: 0,
-//     parentId: 0,
-//     profileFormId: null,
-//     step: 1
-//   },
-//   {
-//     id: 13,
-//     businessId: 1,
-//     iconLink:
-//       'https://static.etma.ir/UserFiles/etmashop/Images/Banner/202311131419284802.png?w=70&h=70',
-//     title: 'فروش',
-//     orderBy: 0,
-//     parentId: 5,
-//     profileFormId: 2,
-//     step: 2
-//   },
-//   {
-//     id: 14,
-//     businessId: 1,
-//     iconLink:
-//       'https://static.etma.ir/UserFiles/etmashop/Images/Banner/202311131419284802.png?w=70&h=70',
-//     title: 'اجاره',
-//     orderBy: 0,
-//     parentId: 5,
-//     profileFormId: null,
-//     step: 2
-//   },
-//   {
-//     id: 15,
-//     businessId: 1,
-//     iconLink:
-//       'https://static.etma.ir/UserFiles/etmashop/Images/Banner/202311131419284802.png?w=70&h=70',
-//     title: 'خدمات',
-//     orderBy: 0,
-//     parentId: 5,
-//     profileFormId: null,
-//     step: 2
-//   },
-//   {
-//     id: 16,
-//     businessId: 1,
-//     iconLink:
-//       'https://static.etma.ir/UserFiles/etmashop/Images/Banner/202311131419284802.png?w=70&h=70',
-//     title: 'لوارم یدکی',
-//     orderBy: 0,
-//     parentId: 5,
-//     profileFormId: null,
-//     step: 2
-//   },
-//   {
-//     id: 17,
-//     businessId: 1,
-//     iconLink:
-//       'https://static.etma.ir/UserFiles/etmashop/Images/Banner/202311131419284802.png?w=70&h=70',
-//     title: 'تعمیرگاه',
-//     orderBy: 0,
-//     parentId: 5,
-//     profileFormId: null,
-//     step: 2
-//   },
-//   {
-//     id: 18,
-//     businessId: 1,
-//     iconLink:
-//       'https://static.etma.ir/UserFiles/etmashop/Images/Banner/202311131419284802.png?w=70&h=70',
-//     title: 'پزو',
-//     orderBy: 0,
-//     parentId: 13,
-//     profileFormId: 3,
-//     step: 3
-//   },
-//   {
-//     id: 19,
-//     businessId: 1,
-//     iconLink:
-//       'https://static.etma.ir/UserFiles/etmashop/Images/Banner/202311131419284802.png?w=70&h=70',
-//     title: 'بنز',
-//     orderBy: 0,
-//     parentId: 13,
-//     profileFormId: 3,
-//     step: 3
-//   }
-// ];
+export default MegaMenu;
