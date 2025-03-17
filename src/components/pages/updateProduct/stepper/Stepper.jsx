@@ -1,14 +1,9 @@
 import React, { useImperativeHandle, useState } from 'react';
+import { FaDollarSign, FaShippingFast } from 'react-icons/fa';
 import Steps from './Steps';
-import { AiOutlineProfile } from 'react-icons/ai';
-import { BiDetail } from 'react-icons/bi';
-import { FaDollarSign } from 'react-icons/fa';
-import { FaShippingFast } from 'react-icons/fa';
 
 const Stepper = ({ currentStep, setCurrentStep, ref }) => {
   const [steps, setSteps] = useState([
-    { label: 'مشخصات', icon: <AiOutlineProfile />, completed: true },
-    { label: 'ویژگی', icon: <BiDetail />, completed: false },
     { label: 'قیمت گذاری', icon: <FaDollarSign />, completed: false },
     { label: 'روش ارسال', icon: <FaShippingFast />, completed: false }
   ]);

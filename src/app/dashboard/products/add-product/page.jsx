@@ -1,7 +1,7 @@
 'use client';
-import Container from '@/components/pages/layout/container/Container';
 import Stepper from '@/components/pages/addProduct/stepper/Stepper';
 import StepperButtonContainer from '@/components/pages/addProduct/stepper/StepperButtonContainer';
+import Container from '@/components/pages/layout/container/Container';
 import dynamic from 'next/dynamic';
 import { Suspense, use, useEffect, useRef, useState } from 'react';
 import { FaInfoCircle } from 'react-icons/fa';
@@ -20,7 +20,7 @@ export default function Page({ params }) {
   const [productName, setProductName] = useState('محصول 1');
   const [productId, setProductId] = useState(14);
   const [businessId, setBusinessId] = useState(1);
-  const [currentStep, setCurrentStep] = useState(1);
+  const [currentStep, setCurrentStep] = useState(2);
   const childRef = useRef(null);
   const stepperRef = useRef(null);
 

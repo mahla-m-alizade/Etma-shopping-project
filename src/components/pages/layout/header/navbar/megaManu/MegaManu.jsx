@@ -7,7 +7,6 @@ import { categorySlice } from '@/utils/utils';
 import { Menu, MenuHandler, MenuList } from '@material-tailwind/react';
 import { useState } from 'react';
 import { HiOutlineChevronDown } from 'react-icons/hi';
-//---------------------------------------------------------------------------------------
 
 const MegaManu = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);

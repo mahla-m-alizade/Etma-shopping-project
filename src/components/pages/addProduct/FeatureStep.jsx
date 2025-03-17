@@ -1,6 +1,7 @@
 import { handleForm } from '@/api/apis';
 import FromCreator from '@/components/base/form/FromCreator';
 import { useNotification } from '@/context/notificationContext';
+import { useRouter } from 'next/navigation';
 import { useImperativeHandle } from 'react';
 
 const FeatureStep = ({
@@ -12,6 +13,7 @@ const FeatureStep = ({
   ref
 }) => {
   const { setText, setError } = useNotification();
+  const router = useRouter();
 
   const handleChangeParameter = async ({ typeInput, id, value }) => {
     handleLoading(true);
@@ -32,7 +34,8 @@ const FeatureStep = ({
 
   useImperativeHandle(ref, () => ({
     handleFeature() {
-      handleStep(3);
+      router.push('/dashboard/products');
+      handleLoading(true);
     }
   }));
 
