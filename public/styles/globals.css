@@ -13,60 +13,6 @@
   --custom-inactive-color: rgba(255, 255, 255, 0.3);
 }
 
-/* 
-@font-face {
-  font-family: 'IRANSansX';
-  src:
-    url('/fonts/woff2/IRANSansX-Black.woff2') format('woff2'),
-    url('/fonts/woff/IRANSansX-Black.woff') format('woff');
-  font-weight: 900;
-  font-style: normal;
-}
-
-@font-face {
-  font-family: 'IRANSansX';
-  src:
-    url('/fonts/woff2/IRANSansX-Bold.woff2') format('woff2'),
-    url('/fonts/woff/IRANSansX-Bold.woff') format('woff');
-  font-weight: bold;
-  font-style: normal;
-}
-
-@font-face {
-  font-family: 'IRANSansX';
-  src:
-    url('/fonts/woff2/IRANSansX-Regular.woff2') format('woff2'),
-    url('/fonts/woff/IRANSansX-Regular.woff') format('woff');
-  font-weight: normal;
-  font-style: normal;
-}
-
-@font-face {
-  font-family: 'IRANSansX';
-  src:
-    url('/fonts/woff2/IRANSansX-Thin.woff2') format('woff2'),
-    url('/fonts/woff/IRANSansX-Thin.woff') format('woff');
-  font-weight: 100;
-  font-style: normal;
-}
-
-@font-face {
-  font-family: 'IRANSansX';
-  src:
-    url('/fonts/woff2/IRANSansX-Medium.woff2') format('woff2'),
-    url('/fonts/woff/IRANSansX-Medium.woff') format('woff');
-  font-weight: 500;
-  font-style: normal;
-}
-
-@font-face {
-  font-family: 'IRANSansX';
-  src:
-    url('/fonts/woff2/IRANSansX-Light.woff2') format('woff2'),
-    url('/fonts/woff/IRANSansX-Light.woff') format('woff');
-  font-weight: 300;
-  font-style: normal;
-} */
 
 * {
   font-family: var(--font-iranSansX);
@@ -240,7 +186,7 @@ textarea:focus {
 .swiper-pagination {
   display: flex;
   justify-content: center;
-  background-color: #333333be;
+  /* background-color: #333333be; */
   height: 1.25rem;
   overflow: hidden;
   border-radius: 50px;

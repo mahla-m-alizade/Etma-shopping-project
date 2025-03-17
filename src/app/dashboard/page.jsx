@@ -109,11 +109,11 @@ const Dashboard = () => {
           </div>
         </div>
 
-        <div className="flex flex-col sm:flex-row justify-center sm:justify-between sm:gap-1 items-center h-1/3 min-h-[40vh]">
+        <div className="flex flex-col sm:flex-row justify-center sm:justify-between sm:gap-1 items-center h-auto">
           {chartsData.map((chart, index) => (
             <div
               key={index}
-              className="bg-white shadow-lg rounded-lg border border-gray-100 mt-4 w-10/12 sm:w-4/12 h-full"
+              className="h-full bg-white shadow-lg rounded-lg border border-gray-100 mt-4 w-10/12 sm:w-4/12"
             >
               <LineChart {...chart} />
             </div>

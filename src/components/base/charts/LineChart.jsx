@@ -1,6 +1,8 @@
 'use client';
-import Chart from 'chart.js/auto';
+
 import { useEffect, useRef } from 'react';
+import Chart from 'chart.js/auto';
+
 
 const LineChart = ({
   dataLabels,
@@ -73,7 +75,7 @@ const LineChart = ({
     };
   }, [dataLabels, label, dataChart, borderColor]);
 
-    return <canvas ref={chartRef} className="mx-2 my-6 w-full h-full" />;
+  return <canvas ref={chartRef} className="mx-2 my-4 w-full h-[200px] " />;
 };
 
 export default LineChart;

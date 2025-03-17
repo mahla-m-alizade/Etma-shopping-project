@@ -63,7 +63,7 @@ export default function Profile() {
   return (
     <Container title="پروفایل" headerActions={headerActions}>
       <div className="p-1 h-full w-full">
-        <div className="h-full w-full  p-3 flex flex-col gap-y-2 items-center">
+        <div className="h-full w-full  py-4  px-12 flex flex-col gap-y-2 items-center">
           <Image
             src="/images/user/user.png"
             width={100}
@@ -86,13 +86,11 @@ export default function Profile() {
               </div>
             ))}
           </div>
-
         </div>
         {/* <div className=" text-gray-900 text-xs sm:text-sm text-right w-1/2">
           {formData[item.key]}
         </div> */}
       </div>
-
 
       <EditModal
         title="پروفایل"
