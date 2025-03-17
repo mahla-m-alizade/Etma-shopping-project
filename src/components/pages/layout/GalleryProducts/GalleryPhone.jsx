@@ -28,7 +28,8 @@ export const GalleryPhone = ({ Images }) => {
       <Swiper
         style={{
           '--swiper-navigation-color': '#fff',
-          '--swiper-pagination-color': '#fff'
+          '--swiper-pagination-color': '#fff',
+          zIndex: '0'
         }}
         lazy="true"
         pagination={{ clickable: true }}

@@ -20,7 +20,6 @@ const CategoryDrawer = ({ open, handleClose }) => {
     activeId
   );
 
-
   return (
     <Drawer
       placement="bottom"
@@ -29,7 +28,8 @@ const CategoryDrawer = ({ open, handleClose }) => {
       className={` bg-white  mb-0 mt-6  ${open ? '!max-h-[50vh] !h-[50vh] fixed z-50  rounded-t-xl' : 'hidden'} sm:hidden overflow-y-scroll `}
       overlayProps={{
         className: 'fixed z-50'
-      }}>
+      }}
+    >
       <ul className="text-center flex flex-col gap-1 z-10">
         {parentIds.length > 0 && (
           <Link
