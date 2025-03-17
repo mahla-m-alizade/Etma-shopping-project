@@ -1,25 +1,18 @@
 import { handleProductPricing } from '@/api/apis';
 import FromCreator from '@/components/base/form/FromCreator';
 import InputTypeBase from '@/components/base/input/InputTypeBase';
+import Modal from '@/components/base/modal/Modal';
 import { useNotification } from '@/context/notificationContext';
 import { updateFinalArrayByIds } from '@/utils/utils';
-import {
-  Button,
-  Dialog,
-  DialogBody,
-  DialogFooter,
-  DialogHeader,
-  Typography
-} from '@material-tailwind/react';
 import { useFormik } from 'formik';
 import { useEffect, useState } from 'react';
 import * as Yup from 'yup';
 
 const PricingModal = ({
   open,
+  setOpen,
   id,
   handleRefetch,
-  handleOpen,
   productId,
   businessId,
   productPricing
@@ -110,91 +103,79 @@ const PricingModal = ({
   };
 
   return (
-    <Dialog
+    <Modal
       open={open}
-      handler={handleOpen}
-      className="sm:w-[26rem] max-sm:w-11/12"
+      setOpen={setOpen}
+      title={`${id ? 'ثبت' : 'ویرایش'} روش ارسال`}
     >
-      <form onSubmit={formik.handleSubmit}>
-        <DialogHeader>
-          <Typography variant="h5" className="text-gray-700 text-base">
-            {`${productId ? 'ویرایش' : 'جدید'} قیمت گذاری`}
-          </Typography>
-        </DialogHeader>
-        <DialogBody divider className="grid place-items-center gap-4 h-auto">
-          {formik.errors.general && (
-            <p className="text-primary text-xs">{formik.errors.general}</p>
-          )}
-          <InputTypeBase
-            label="کد محصول"
-            type="text"
-            value={formik.values.code}
-            onChange={(value) => formik.setFieldValue('code', value)}
-            className="w-full"
-            error={formik.errors.code}
+      {formik.errors.general && (
+        <p className="text-primary text-xs">{formik.errors.general}</p>
+      )}
+      <form
+        onSubmit={formik.handleSubmit}
+        className="flex flex-col w-full gap-4"
+      >
+        <InputTypeBase
+          label="کد محصول"
+          type="text"
+          value={formik.values.code}
+          onChange={(value) => formik.setFieldValue('code', value)}
+          className="w-full"
+          error={formik.errors.code}
+        />
+        {!productPricing?.id && (
+          <FromCreator
+            onChange={handleChangeParameter}
+            isEffectiveInPrice={true}
+            productId={productId}
           />
-          {!productPricing?.id && (
-            <FromCreator
-              onChange={handleChangeParameter}
-              isEffectiveInPrice={true}
-              productId={productId}
-            />
-          )}
-          <InputTypeBase
-            label="موجودی"
-            type="amount"
-            value={formik.values.count}
-            onChange={(value) => formik.setFieldValue('count', value)}
-            className="w-full"
-            error={formik.errors.count}
-            required
-          />
-          <InputTypeBase
-            label="قیمت"
-            type="amount"
-            value={formik.values.originalPrice}
-            onChange={(value) => formik.setFieldValue('originalPrice', value)}
-            className="w-full"
-            error={formik.errors.originalPrice}
-            required
-          />
-          <InputTypeBase
-            label="قیمت بدون تخفیف"
-            type="amount"
-            value={formik.values.price}
-            onChange={(value) => formik.setFieldValue('price', value)}
-            className="w-full"
-            error={formik.errors.price}
-            required
-          />
-          <InputTypeBase
-            label="توضیحات"
-            type="langText"
-            value={formik.values.memo}
-            error={formik.errors.memo}
-            onChange={(value) => formik.setFieldValue('memo', value)}
-            required
-          />
-        </DialogBody>
-        <DialogFooter className="space-x-2 gap-4">
-          <Button
-            variant="text"
-            className="border-2 border-primary text-primary"
-            onClick={() => handleOpen(false)}
-          >
-            بستن
-          </Button>
-          <Button
+        )}
+        <InputTypeBase
+          label="موجودی"
+          type="amount"
+          value={formik.values.count}
+          onChange={(value) => formik.setFieldValue('count', value)}
+          className="w-full"
+          error={formik.errors.count}
+          required
+        />
+        <InputTypeBase
+          label="قیمت"
+          type="amount"
+          value={formik.values.originalPrice}
+          onChange={(value) => formik.setFieldValue('originalPrice', value)}
+          className="w-full"
+          error={formik.errors.originalPrice}
+          required
+        />
+        <InputTypeBase
+          label="قیمت بدون تخفیف"
+          type="amount"
+          value={formik.values.price}
+          onChange={(value) => formik.setFieldValue('price', value)}
+          className="w-full"
+          error={formik.errors.price}
+          required
+        />
+        <InputTypeBase
+          label="توضیحات"
+          type="langText"
+          value={formik.values.memo}
+          error={formik.errors.memo}
+          onChange={(value) => formik.setFieldValue('memo', value)}
+          required
+        />
+        <div className={`mt-8 sm:mt-6 w-full`}>
+          <button
             type="submit"
-            className="bg-primary disabled:bg-gray-600"
-            disabled={formik.isSubmitting && formik.errors.length}
-            loading={formik.isSubmitting}
+            className="inline-flex w-full justify-center rounded-md bg-primary text-sm font-semibold text-white shadow-sm hover:bg-primary"
+            disabled={loading}
           >
-            ثبت
-          </Button>
-        </DialogFooter>
+            {loading ? <ButtonLoader /> : `${id ? 'ثبت' : 'ویرایش'}`}
+          </button>
+        </div>
       </form>
-    </Dialog>
+    </Modal>
   );
 };
 

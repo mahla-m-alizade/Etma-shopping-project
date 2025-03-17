@@ -143,7 +143,7 @@ const PricingStep = ({
         productId={productId}
         categoryID={categoryId}
         productPricing={productPricing?.find(({ ID }) => ID === id)}
-        handleOpen={(value) => setEditOpen(false)}
+        setOpen={() => setEditOpen(false)}
       />
       <DeleteModal
         open={deleteOpen}
