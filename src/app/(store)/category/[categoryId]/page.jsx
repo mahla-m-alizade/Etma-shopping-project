@@ -1,19 +1,25 @@
 'use client';
 
-import { getFilters } from '@/api/apis';
+import { getCategories, getFilters } from '@/api/apis';
 import BoxLoader from '@/components/base/loaders/BoxLoader';
 import FiltersComponent from '@/components/pages/product-list/FiltersComponent';
 import ProductList from '@/components/pages/products/ProductList';
 import useFetch from '@/hooks/useFetch';
+import { usePersistentState } from '@/hooks/usePersistentState';
 import { usePathname } from 'next/navigation';
 import { useEffect, useState } from 'react';
 
 export default function Products() {
   const pathname = usePathname();
-  const ProductsID = pathname.split('/').pop();
-
+  const categoryId = pathname.split('/').pop();
+  const { value: businessId } = usePersistentState('businessId');
   const [isFilterOpen, setFilterProductDialogOpen] = useState(true);
   const { data: filters, loading } = useFetch(getFilters);
+  const { data: categoryList, refetch } = useFetch(getCategories, {
+    businessId,
+    categoryId
+  });
+
   const [productsFilter, setProductsFilter] = useState({
     selectedItems: [],
     minPrice: null,
@@ -52,7 +58,7 @@ export default function Products() {
         <div className="w-full">
           <div className="flex items-baseline justify-between  md:pb-6 md:pt-12 pt-8 pb-2">
             <h1 className="text-lg md:text-2xl font-bold tracking-tight text-primary mt-0">
-              محصولات بخش : {ProductsID}
+              محصولات بخش : {categoryList?.[0]?.title}
             </h1>
           </div>
           <section aria-labelledby="products-heading" className="md:pt-6 pt-1">

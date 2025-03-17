@@ -67,8 +67,8 @@ export const getCategories = async ({ businessId, categoryId }) => {
     `${process.env.NEXT_PUBLIC_API_URL}${getCategoriesUrl}`,
     {
       ...commonKeys,
-      BusinessID: businessId,
-      CategoryID: categoryId
+      businessID: businessId,
+      idSelected: +categoryId
     },
     {
       Authorization: `${process.env.NEXT_PUBLIC_API_AUTH_TOKEN}`
