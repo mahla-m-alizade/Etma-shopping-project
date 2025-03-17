@@ -40,8 +40,8 @@ import {
   handleSupplyRangeUrl
 } from './urls';
 
-const accountToken = 'B81273F4-026B-4AEC-A876-BE8FB8013718';
-const appToken = 'FC7501D5-23CC-4BC7-BB6B-93F3A00076D0';
+const appToken = 'BCDF8644-6970-47A8-AA59-B7083EFAF2F5';
+const accountToken = '3CF5111E-1B36-4665-92F7-D570D44D1A3B';
 const lnID = 1;
 const commonKeys = {
   appToken,
@@ -251,7 +251,7 @@ export const getProducts = async ({
       Param: search,
       PageSelected: pageIndex,
       PageSize: pageCount,
-      ExistStatus: +isExist,
+      ExistStatus: +isExist ? 1 : 0,
       CountryArray: country,
       Province: province,
       CityArray: city,
@@ -285,7 +285,6 @@ export const handleProduct = async ({
   mainPhotoLink,
   id
 }) => {
-  console.log({ id })
   const result = await post(
     `${process.env.NEXT_PUBLIC_API_URL}${handleProductUrl}`,
     {

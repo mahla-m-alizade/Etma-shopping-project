@@ -1,22 +1,16 @@
 'use client';
-import Stepper from '@/components/base/stepper/Stepper';
-import StepperButtonContainer from '@/components/base/stepper/StepperButtonContainer';
+import Stepper from '@/components/pages/updateProduct/stepper/Stepper';
+import StepperButtonContainer from '@/components/pages/updateProduct/stepper/StepperButtonContainer';
 import Container from '@/components/pages/layout/container/Container';
 import dynamic from 'next/dynamic';
 import { Suspense, use, useEffect, useRef, useState } from 'react';
 import { FaInfoCircle } from 'react-icons/fa';
 
-const DetailStep = dynamic(
-  () => import('@/components/pages/addProduct/DetailStep')
-);
-const FeatureStep = dynamic(
-  () => import('@/components/pages/addProduct/FeatureStep')
-);
 const PricingStep = dynamic(
-  () => import('@/components/pages/addProduct/PricingStep')
+  () => import('@/components/pages/updateProduct/PricingStep')
 );
 const DeliveringStep = dynamic(
-  () => import('@/components/pages/addProduct/DeliveringStep')
+  () => import('@/components/pages/updateProduct/DeliveringStep')
 );
 
 export default function Page({ params }) {
@@ -31,14 +25,14 @@ export default function Page({ params }) {
   const stepperRef = useRef(null);
 
   useEffect(() => {
-    setProductId(+id[0]);
+    if (id) {
+      setProductId(+id[0]);
+    }
   }, [id]);
 
   const stepperConfig = [
-    { step: 1, title: 'مشخصات', icon: <FaInfoCircle /> },
-    { step: 2, title: 'ویژگی', icon: <FaInfoCircle /> },
-    { step: 3, title: 'قیمت گذاری', icon: <FaInfoCircle /> },
-    { step: 4, title: 'روش ارسال', icon: <FaInfoCircle /> }
+    { step: 1, title: 'قیمت گذاری', icon: <FaInfoCircle /> },
+    { step: 2, title: 'روش ارسال', icon: <FaInfoCircle /> }
   ];
 
   const handleLoading = (value) => setLoading(value);
@@ -51,15 +45,9 @@ export default function Page({ params }) {
 
     switch (currentStep) {
       case 1:
-        childRef.current.handleInfo?.();
-        break;
-      case 2:
-        childRef.current.handleFeature?.();
-        break;
-      case 3:
         childRef.current.handlePricing?.();
         break;
-      case 4:
+      case 2:
         childRef.current.handleDelivering?.();
         break;
       default:
@@ -83,27 +71,6 @@ export default function Page({ params }) {
             }
           >
             {currentStep === 1 && (
-              <DetailStep
-                handleStep={(value) => setCurrentStep(value)}
-                productId={productId}
-                handleProductId={(id) => setProductId(id)}
-                handleBusinessId={(id) => setBusinessId(id)}
-                handleLoading={handleLoading}
-                setProductName={setProductName}
-                ref={childRef}
-              />
-            )}
-            {currentStep === 2 && (
-              <FeatureStep
-                handleStep={(value) => setCurrentStep(value)}
-                productId={productId}
-                businessId={businessId}
-                handleLoading={handleLoading}
-                productName={productName}
-                ref={childRef}
-              />
-            )}
-            {currentStep === 3 && (
               <PricingStep
                 handleStep={(value) => setCurrentStep(value)}
                 productName={productName}
@@ -113,7 +80,7 @@ export default function Page({ params }) {
                 ref={childRef}
               />
             )}
-            {currentStep === 4 && (
+            {currentStep === 2 && (
               <DeliveringStep
                 handleStep={(value) => setCurrentStep(value)}
                 productName={productName}

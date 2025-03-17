@@ -5,7 +5,7 @@ import { useNotification } from '@/context/notificationContext';
 import useFetch from '@/hooks/useFetch';
 import { Button } from '@material-tailwind/react';
 import { useEffect, useImperativeHandle, useState } from 'react';
-import PricingModal from './pricingStep/PricingModal';
+import PricingModal from '../updateProduct/pricingStep/PricingModal';
 
 const PricingStep = ({
   handleLoading,

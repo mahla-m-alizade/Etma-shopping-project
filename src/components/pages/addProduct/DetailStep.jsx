@@ -87,8 +87,6 @@ const DetailStep = ({
     }
   }, [product]);
 
-  console.log(formik.values);
-
   useImperativeHandle(ref, () => ({
     handleInfo: formik.handleSubmit
   }));

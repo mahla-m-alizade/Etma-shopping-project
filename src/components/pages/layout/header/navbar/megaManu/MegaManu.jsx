@@ -1,27 +1,19 @@
 'use client';
 import { getCategories } from '@/api/apis';
-import CategoryItem from '@/components/pages/category/CategoryListItem';
 import useFetch from '@/hooks/useFetch';
 import { usePersistentState } from '@/hooks/usePersistentState';
 import { categorySlice } from '@/utils/utils';
 import { Menu, MenuHandler, MenuList } from '@material-tailwind/react';
-import { useState } from 'react';
-import { HiOutlineChevronDown } from 'react-icons/hi';
-import MegaMnuSection from './MegaMnuSection';
-//-----------------
-import { HiOutlineChevronLeft, HiOutlineChevronRight } from 'react-icons/hi';
 import Link from 'next/link';
-
-
+import { useState } from 'react';
+import {
+  HiOutlineChevronDown,
+  HiOutlineChevronLeft,
+  HiOutlineChevronRight
+} from 'react-icons/hi';
 
 const MegaManu = () => {
-
-
-  // const [selectedCategoryId, setSelectedCategoryId] = useState(0);
   const [isMenuOpen, setIsMenuOpen] = useState(false);
-  // const { value: businessId } = usePersistentState('businessId');
-  // const { data: categoryList } = useFetch(getCategories, { businessId });
-  //---------------------
   const [parentIds, setParentIds] = useState([]);
   const [clickedTitle, setClickedTitle] = useState('');
   const [activeId, setActiveId] = useState(0);
@@ -32,15 +24,6 @@ const MegaManu = () => {
     parentIds.length + 1,
     activeId
   );
-
-  console.log('headerDesktop==categoryList===>', categoryList);
-  console.log('headerDesktop== categorySlice ===>', categorySlice(categoryList, 1, 0));
-  console.log('headerDesktop== parentIds.length ===>', parentIds.length + 1);
-  // console.log('headerDesktop== filteredCategoryList ===>', categorySlice(categoryList, 2, 20));
-  console.log('headerDesktop== filteredCategoryList ===>', filteredCategoryList);
-
-
-
 
   return (
     <div
@@ -62,7 +45,6 @@ const MegaManu = () => {
               className={` transition-transform cursor-pointer ${
                 isMenuOpen ? 'rotate-180' : ''
               }`}
-
             />
           </div>
         </MenuHandler>
