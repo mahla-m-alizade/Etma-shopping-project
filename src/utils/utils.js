@@ -5,6 +5,13 @@ export function categorySlice(data, step, parentId) {
   return slicedCategory;
 }
 
+// export function categorySlice(data, step ) {
+//   const slicedCategory = data?.filter(
+//     (item) => item.step === step 
+//   );
+//   return slicedCategory;
+// }
+
 export function toggleItem(arr, item) {
   const set = new Set(arr);
   if (set.has(item)) {
