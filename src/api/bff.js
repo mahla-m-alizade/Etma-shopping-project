@@ -310,3 +310,11 @@ export const getAddressBff = async (data) => {
 export const handleAddressBff = async (data) => {
   return data;
 };
+
+export const getDocumentGroupBff = async (data) => {
+  return data?.map(({ ID, Name, GroupDetail }) => ({
+    id: ID,
+    name: Name,
+    groupDetail: GroupDetail ? JSON.parse(GroupDetail) : []
+  }));
+};

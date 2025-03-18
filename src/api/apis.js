@@ -2,6 +2,7 @@ import {
   getAddressBff,
   getBusinessBff,
   getCategoriesBff,
+  getDocumentGroupBff,
   getFiltersBff,
   getGeoBff,
   getGroupsBff,
@@ -22,6 +23,7 @@ import {
   getAddressUrl,
   getBusinessUrl,
   getCategoriesUrl,
+  getDocumentGroupUrl,
   getFiltersUrl,
   getGeoUrl,
   getGroupsUrl,
@@ -571,4 +573,16 @@ export const handleAddress = async ({
   );
   console.log({ result: result?.[0] })
   return result?.[0];
+};
+
+export const getDocumentGroup = async ({ groupId = null }) => {
+  const { result } = await post(
+    `${process.env.NEXT_PUBLIC_API_URL}${getDocumentGroupUrl}`,
+    {
+      ...commonKeys,
+      GroupId: groupId
+    },
+    { Authorization: `${process.env.NEXT_PUBLIC_API_AUTH_TOKEN}` }
+  );
+  return getDocumentGroupBff(result);
 };

@@ -18,3 +18,4 @@ export const getGeoUrl = 'SpGetLocationParam';
 export const getAddressUrl = 'SpGetAddress';
 export const handleAddressUrl = 'SpInsertEditAddress';
 export const getProductSupplyRangeUrl = 'SpGetProductSupplyRangeUrl';
+export const getDocumentGroupUrl = 'SpGetDocumentGroup';
