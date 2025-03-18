@@ -26,12 +26,12 @@ const NavbarManu = () => {
           active={pathname === '/category/product'}
         />
 
-        <MegaManu />
         <NavbarManuItem
           href="/category"
           title="گروه"
           active={pathname === '/category'}
         />
+        <MegaManu />
       </div>
     </div>
   );

@@ -1,19 +1,17 @@
 'use client';
 
-
 import React, { useState } from 'react';
 import Image from 'next/image';
 import { MdEdit, MdDelete } from 'react-icons/md';
 import Pagination from '@/components/base/pagination/Pagination';
 import { useRouter } from 'next/navigation';
 import Link from 'next/link';
-
+import Budge from '@/components/base/budge/Budge';
 
 export default function ProductTable({ tableBody, tableHeader, loading }) {
   const router = useRouter();
   const [pageIndex, setPageIndex] = useState(1);
   const itemsPerPage = 5;
-
   const startIndex = (pageIndex - 1) * itemsPerPage;
   const endIndex = startIndex + itemsPerPage;
   const currentItems = tableBody?.slice(startIndex, endIndex);
@@ -71,6 +69,11 @@ export default function ProductTable({ tableBody, tableHeader, loading }) {
                 index
               ) => (
                 <tr key={index}>
+                  <td className="px-3 py-6 text-sm text-center text-gray-500">
+                    <div className="text-right flex">
+                      <div className="text-gray-500 text-sm">{index + 1} </div>
+                    </div>
+                  </td>
                   <td className="py-2 px-3 text-sm">
                     <div className="flex items-center gap-4">
                       <Image
@@ -84,7 +87,6 @@ export default function ProductTable({ tableBody, tableHeader, loading }) {
                   </td>
                   <td className="px-3 py-2 text-sm text-center text-gray-500">
                     <div className="text-right flex">
-                      <div className="text-gray-500 text-sm">{id} </div>
                       <div className="font-medium text-gray-900">
                         {' '}
                         - {name}{' '}
@@ -95,18 +97,20 @@ export default function ProductTable({ tableBody, tableHeader, loading }) {
                     {dateTime}
                   </td>
                   <td className="px-2 py-2 text-sm text-center">
-                    <span
-                      className={`w-full inline-flex items-center justify-center rounded-md  ring-1  ring-inset font-semibold ${statusSeller === 1 ? 'bg-green-50 text-green-700 ring-1 ring-green-800/30 text-xs py-2 px-2 ' : 'bg-yellow-50 text-yellow-700 ring-1 ring-yellow-900/30 text-[11px] py-1 px-0.9 2xl:px-1'}`}
-                    >
-                      {statusSeller === 1 ? 'ثبت شد' : 'در حال بررسی'}
-                    </span>
+                    <Budge
+                      available={statusSeller}
+                      title={statusSeller === 1 ? 'ثبت شد' : 'در حال بررسی'}
+                      availableColors="bg-green-50 text-green-700  ring-green-800/30 text-xs py-2 px-2"
+                      notAvailableColors="bg-yellow-50 text-yellow-700  ring-yellow-900/30 text-[11px] py-1 px-0.9 2xl:px-1"
+                    />
                   </td>
                   <td className="px-3 py-2 text-sm text-center text-gray-500">
-                    <span
-                      className={`w-full inline-flex items-center justify-center rounded-md     ring-1  ring-inset font-semibold  ${statusApprovalName === 'تائید شده' ? 'bg-green-50 text-green-700 ring-1 ring-green-800/30 text-xs px-1 py-2' : 'bg-yellow-50 text-yellow-700 ring-1 ring-yellow-600/20 text-[11px] px-2 py-2'}`}
-                    >
-                      {statusApprovalName}
-                    </span>
+                    <Budge
+                      available={statusApprovalName === 'تائید شده'}
+                      title={statusApprovalName}
+                      availableColors="bg-green-50 text-green-700 ring-1 ring-green-800/30 text-xs px-1 py-2"
+                      notAvailableColors="bg-yellow-50 text-yellow-700 ring-1 ring-yellow-600/20 text-[11px] px-2 py-2"
+                    />
                   </td>
                   <td className="px-3 py-2 text-sm text-center text-gray-500">
                     {price}
@@ -117,7 +121,6 @@ export default function ProductTable({ tableBody, tableHeader, loading }) {
                   <td className="py-2 px-3 text-sm text-left">
                     <div className="flex justify-end gap-4">
                       <Link
-
                         href={`/dashboard/products/${id}`}
                         className="text-primary hover:text-indigo-900"
                       >

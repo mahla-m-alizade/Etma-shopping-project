@@ -15,6 +15,7 @@ export default function Page({ children, title }) {
   });
 
   const tableHeader = [
+    { id: 0, name: '#', align: 'text-right' },
     { id: 1, name: 'تصویر', align: 'text-right' },
     { id: 2, name: 'عنوان', align: 'text-right' },
     { id: 3, name: 'تاریخ انتشار', align: 'text-center' },

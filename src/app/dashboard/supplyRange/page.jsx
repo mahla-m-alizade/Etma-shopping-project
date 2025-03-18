@@ -30,6 +30,7 @@ export default function Page() {
   } = useFetch(getSupplyRange, { idSelected: null });
 
   const tableHeader = [
+    { id: 0, name: '#', align: 'text-right' },
     { id: 1, name: 'عنوان', align: 'text-right' },
     { id: 3, name: 'استان ها', align: 'text-right' },
     { id: 4, name: 'شهر ها', align: 'text-right' },
