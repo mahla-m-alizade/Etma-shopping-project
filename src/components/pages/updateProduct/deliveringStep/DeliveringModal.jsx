@@ -7,9 +7,9 @@ import { useFormik } from 'formik';
 import { useEffect, useState } from 'react';
 
 const DeliveringModal = ({
-  sendingMethodProduct,
   open,
   setOpen,
+  sendingMethodProduct,
   id,
   refetch,
   productId,

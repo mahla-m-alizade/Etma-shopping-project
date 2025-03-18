@@ -22,17 +22,15 @@ export default function Page() {
       FristThemeOptions: [],
       SecondThemeOptions: [],
       FristTextOptions: [],
-      SecondTextOptions: [],
+      SecondTextOptions: []
     },
     validationSchema,
-    onSubmit: (values) => {
-      console.log('فرم ارسال شد', values);
-    },
+    onSubmit: (values) => {}
   });
 
   const themeOptions = [
     { label: 'روشن', value: 'light' },
-    { label: 'تاریک', value: 'dark' },
+    { label: 'تاریک', value: 'dark' }
   ];
 
   const themeLables = [

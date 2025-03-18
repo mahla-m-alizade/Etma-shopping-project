@@ -33,7 +33,6 @@ const ProductSlider = ({ title, productGroup }) => {
         <div
           id={`${uniqueId}-prev`}
           className="text-primary hover:text-white bg-white hover:bg-primary border rounded-full w-8 h-8 md:w-12 md:h-12 flex justify-center items-center absolute left-2 top-1/2 transform -translate-y-1/2 z-10 cursor-pointer"
-
         >
           <MdOutlineKeyboardArrowLeft size={32} />
         </div>
@@ -41,7 +40,6 @@ const ProductSlider = ({ title, productGroup }) => {
           id={`${uniqueId}-next`}
           className="text-primary hover:text-white bg-white hover:bg-primary border rounded-full w-8 h-8 md:w-12 md:h-12 flex justify-center items-center absolute right-2 top-1/2 transform -translate-y-1/2 z-10 cursor-pointer"
         >
-
           <MdOutlineKeyboardArrowRight size={32} />
         </div>
 

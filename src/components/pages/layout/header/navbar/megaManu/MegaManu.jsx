@@ -1,3 +1,4 @@
+
 // 'use client';
 // import { getCategories } from '@/api/apis';
 // import CategoryItem from '@/components/pages/category/CategoryListItem';
@@ -180,6 +181,7 @@ import { usePersistentState } from '@/hooks/usePersistentState';
 import { categorySlice } from '@/utils/utils';
 import { Menu, MenuHandler, MenuList } from '@material-tailwind/react';
 import { useState } from 'react';
+
 import { HiOutlineChevronDown, HiOutlineChevronLeft } from 'react-icons/hi';
 import Link from 'next/link';
 
@@ -210,6 +212,7 @@ const MegaMenu = () => {
         lockScroll={true}
       >
         <MenuHandler>
+
           <div className="cursor-pointer flex items-center text-xs lg:text-md py-1 px-2 gap-1 h-10">
             دسته‌بندی
             <HiOutlineChevronDown strokeWidth={2.5} />

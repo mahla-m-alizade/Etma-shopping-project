@@ -9,7 +9,10 @@ import { useRouter } from 'next/navigation';
 export default function Page({ children, title }) {
   const router = useRouter();
   const { value: businessId } = usePersistentState('businessId');
-  const { data: tableBody, loading } = useFetch(getProducts, { businessId });
+  const { data: tableBody, loading } = useFetch(getProducts, {
+    businessId,
+    isExist: true
+  });
 
   const tableHeader = [
     { id: 0, name: '#', align: 'text-right' },

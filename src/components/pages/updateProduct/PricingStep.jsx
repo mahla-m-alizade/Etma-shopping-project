@@ -5,7 +5,7 @@ import { useNotification } from '@/context/notificationContext';
 import useFetch from '@/hooks/useFetch';
 import { Button } from '@material-tailwind/react';
 import { useEffect, useImperativeHandle, useState } from 'react';
-import PricingModal from './pricingStep/PricingModal';
+import PricingModal from '../updateProduct/pricingStep/PricingModal';
 
 const PricingStep = ({
   handleLoading,
@@ -35,7 +35,7 @@ const PricingStep = ({
 
   useImperativeHandle(ref, () => ({
     handlePricing() {
-      handleStep(4);
+      handleStep(2);
     }
   }));
 
@@ -143,7 +143,7 @@ const PricingStep = ({
         productId={productId}
         categoryID={categoryId}
         productPricing={productPricing?.find(({ ID }) => ID === id)}
-        handleOpen={(value) => setEditOpen(false)}
+        setOpen={() => setEditOpen(false)}
       />
       <DeleteModal
         open={deleteOpen}

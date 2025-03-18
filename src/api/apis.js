@@ -251,7 +251,7 @@ export const getProducts = async ({
       Param: search,
       PageSelected: pageIndex,
       PageSize: pageCount,
-      ExistStatus: +isExist,
+      ExistStatus: +isExist ? 1 : 0,
       CountryArray: country,
       Province: province,
       CityArray: city,
@@ -285,7 +285,6 @@ export const handleProduct = async ({
   mainPhotoLink,
   id
 }) => {
-  console.log({ id })
   const result = await post(
     `${process.env.NEXT_PUBLIC_API_URL}${handleProductUrl}`,
     {
@@ -570,5 +569,6 @@ export const handleAddress = async ({
       Authorization: `${process.env.NEXT_PUBLIC_API_AUTH_TOKEN}`
     }
   );
+  console.log({ result: result?.[0] })
   return result?.[0];
 };
