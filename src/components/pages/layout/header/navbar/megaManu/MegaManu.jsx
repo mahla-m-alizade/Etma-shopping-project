@@ -45,8 +45,8 @@
 
 //   return (
 //     <div
-//       id="mega-menu"
-//       className="items-center  hidden w-full sm:flex gap-2 sm:w-auto sm:order-1 h-10"
+// id="mega-menu"
+// className="items-center  hidden w-full sm:flex gap-2 sm:w-auto sm:order-1 h-10"
 //     >
 //       <Menu
 //         open={isMenuOpen}
@@ -199,7 +199,10 @@ const MegaMenu = () => {
   }));
 
   return (
-    <div className="hidden sm:flex items-center w-full gap-2 h-10">
+    <div
+      id="mega-menu"
+      className="items-center  hidden w-full sm:flex gap-2 sm:w-auto sm:order-1 h-10"
+    >
       <Menu
         dismiss={{ itemPress: false }}
         animate={{ mount: { y: 0 }, unmount: { y: 25 } }}
@@ -237,12 +240,11 @@ const MegaMenu = () => {
                     <ul className="text-sm text-gray-800 mt-2">
                       {cat.subCategories.map((sub) => (
                         <Link
+                          key={sub.id}
                           href={`/category/${sub.id}`}
                           className="text-gray-600 text-sm"
                         >
-                          <li key={sub.id} className="mt-1 hover:text-black">
-                            {sub.title}
-                          </li>
+                          <li className="mt-1 hover:text-black">{sub.title}</li>
                         </Link>
                       ))}
                     </ul>

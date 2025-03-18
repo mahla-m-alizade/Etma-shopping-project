@@ -1,6 +1,8 @@
 'use client';
 
+import Pagination from '@/components/base/pagination/Pagination';
 import Link from 'next/link';
+import { useState } from 'react';
 import { MdDelete, MdEdit } from 'react-icons/md';
 
 export default function SupplyRangeTable({
@@ -12,6 +14,12 @@ export default function SupplyRangeTable({
   setEditOpen,
   setSelectedData
 }) {
+  const [pageIndex, setPageIndex] = useState(1);
+  const itemsPerPage = 5;
+  const startIndex = (pageIndex - 1) * itemsPerPage;
+  const endIndex = startIndex + itemsPerPage;
+  const currentItems = tableBody?.slice(startIndex, endIndex);
+
   const truncateText = (text, maxLength = 40) => {
     if (!text) return '';
     return text.length > maxLength ? `${text.slice(0, maxLength)}...` : text;
@@ -31,7 +39,8 @@ export default function SupplyRangeTable({
               setId(null);
               setEditOpen(true);
               setSelectedData(null);
-            }}          >
+            }}
+          >
             افزودن محدوده عرضه
           </button>
         </div>
@@ -40,7 +49,7 @@ export default function SupplyRangeTable({
   }
 
   return (
-    <div className="sm:mx-6 lg:mx-2 py-4 flex flex-col h-full overflow-x-auto z-[99999996999]">
+    <div className="sm:mx-6 lg:mx-2 py-4 flex flex-col h-full  z-[99999996999]">
       <div className="w-full h-full">
         <table className="min-w-full divide-y divide-gray-300">
           <thead>
@@ -56,12 +65,17 @@ export default function SupplyRangeTable({
             </tr>
           </thead>
           <tbody className="divide-y divide-gray-300">
-            {tableBody?.map(
+            {currentItems?.map(
               (
                 { id, name, provinceArrayName, cityArrayName, placeArrayName },
                 index
               ) => (
                 <tr key={id}>
+                  <td className="px-3 py-6 text-sm text-center text-gray-500">
+                    <div className="text-right flex">
+                      <div className="text-gray-500 text-sm">{index + 1} </div>
+                    </div>
+                  </td>
                   {[name, provinceArrayName, cityArrayName, placeArrayName].map(
                     (text, i) => (
                       <td
@@ -103,6 +117,14 @@ export default function SupplyRangeTable({
           </tbody>
         </table>
       </div>
+      {tableBody?.length > itemsPerPage && (
+        <div className="w-full md:w-4/12 mx-auto mt-auto">
+          <Pagination
+            totalPages={Math.ceil(tableBody?.length / itemsPerPage)}
+            setPageIndex={setPageIndex}
+          />
+        </div>
+      )}
     </div>
   );
 }

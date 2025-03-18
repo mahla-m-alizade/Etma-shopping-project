@@ -52,7 +52,7 @@ export default function Store() {
       {loading ? (
         <ProductLoading />
       ) : (
-        <div className="w-12/12  mx-2 flex flex-col justify-center  mt-5 md:mt-6 min-h-96 mb-20">
+        <div className="w-11/12  mx-2 flex flex-col justify-center  mt-5 md:mt-6 min-h-96 mb-20">
           <RoutesMain />
           <div className="flex flex-col lg:flex-row gap-4 mt-8 mx-6">
             <div className="w-12/12 lg:w-9/12">

@@ -14,7 +14,7 @@ export default function AddressTable({
   loading,
   setId,
   setEditOpen,
-  setSelectedData,
+  setSelectedData
 }) {
   const [pageIndex, setPageIndex] = useState(1);
   const itemsPerPage = 6;
@@ -85,6 +85,9 @@ export default function AddressTable({
                 index
               ) => (
                 <tr key={id}>
+                  <td className="px-3 py-2 text-sm text-center text-gray-500">
+                    {index + 1}
+                  </td>
                   <td className="px-3 py-2 text-sm text-center text-gray-500">
                     {title}
                   </td>
