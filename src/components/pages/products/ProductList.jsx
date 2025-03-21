@@ -46,7 +46,7 @@ const ProductList = ({ productsFilter, filters }) => {
     <div>
       <div className="w-full flex justify-between items-center border-b border-gray-300 py-4">
         {loading ? (
-          <BoxLoader size="text" />
+          <BoxLoader className="h-6 sm:w-6/12 w-3/12" />
         ) : (
           <div className="flex items-center gap-3 text-gray-600 text-sm">
             <PiSortAscending
@@ -59,7 +59,7 @@ const ProductList = ({ productsFilter, filters }) => {
             {SORT_OPTIONS.map((option) => (
               <div
                 key={option}
-                className="hidden lg:block text-xs hover:text-red-500"
+                className="hidden font-medium lg:block text-xs hover:text-blue-600 cursor-pointer"
               >
                 {option}
               </div>
@@ -99,7 +99,7 @@ const ProductList = ({ productsFilter, filters }) => {
         </div>
       )}
 
-      <div className="mt-6 md:mt-0 grid gap-0 flex-grow grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 2xl:grid-cols-5 ">
+      <div className="mt-6 divide-gray-900 di md:mt-0 grid gap-0 flex-grow grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 2xl:grid-cols-5 ">
         {loading ? (
           <CardLoader length={25} />
         ) : (

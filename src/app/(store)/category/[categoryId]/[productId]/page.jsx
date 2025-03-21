@@ -18,6 +18,7 @@ import { usePersistentState } from '@/hooks/usePersistentState';
 import { isEffectiveInPriceProductParameter } from '@/utils/utils';
 import { useParams } from 'next/navigation';
 import { useMemo, useState } from 'react';
+import NotFoundProduct from './NotFoundProduct';
 
 export default function Store() {
   const { productId } = useParams();
@@ -47,11 +48,13 @@ export default function Store() {
     setSellers(filteredSellers);
   }, [productsFilter, product, hasFilterSeller]);
 
+  console.log('product ==========>', product?.productMaster);
+
   return (
     <>
       {loading ? (
         <ProductLoading />
-      ) : product ? (
+      ) : product?.productMaster ? (
         <div className="w-12/12  mx-2 flex flex-col justify-center  mt-5 md:mt-6 min-h-96 mb-20">
           <RoutesMain />
           <div className="flex flex-col lg:flex-row gap-4 mt-8 mx-6">
@@ -112,13 +115,12 @@ export default function Store() {
           <ProductRelatedMobile product={product} />
         </div>
       ) : (
-        <div className="text-center mt-10">
-          <p>محصولی با این شناسه یافت نشد.</p>
-        </div>
+        <NotFoundProduct />
       )}
     </>
   );
 }
+
 function async() {
   throw new Error('Function not implemented.');
 }

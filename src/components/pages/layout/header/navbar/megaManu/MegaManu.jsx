@@ -1,4 +1,3 @@
-
 // 'use client';
 // import { getCategories } from '@/api/apis';
 // import CategoryItem from '@/components/pages/category/CategoryListItem';
@@ -9,7 +8,6 @@
 // import { useState } from 'react';
 // import { HiOutlineChevronDown } from 'react-icons/hi';
 // import MegaMnuSection from './MegaMnuSection';
-// //-----------------
 // import { HiOutlineChevronLeft, HiOutlineChevronRight } from 'react-icons/hi';
 // import Link from 'next/link';
 
@@ -18,8 +16,6 @@
 //   const [isMenuOpen, setIsMenuOpen] = useState(false);
 //   const { value: businessId } = usePersistentState('businessId');
 //   const { data: categoryList } = useFetch(getCategories, { businessId });
-
-//   //-------------------------------------------
 
 //   const [parentIds, setParentIds] = useState([]);
 //   const [clickedTitle, setClickedTitle] = useState('');
@@ -203,7 +199,7 @@ const MegaMenu = () => {
   return (
     <div
       id="mega-menu"
-      className="items-center  hidden w-full sm:flex gap-2 sm:w-auto sm:order-1 h-10"
+      className="items-center  hidden w-full sm:flex gap-2 sm:w-auto sm:order-1 h-10 "
     >
       <Menu
         dismiss={{ itemPress: false }}
@@ -212,13 +208,12 @@ const MegaMenu = () => {
         lockScroll={true}
       >
         <MenuHandler>
-
-          <div className="cursor-pointer flex items-center text-xs lg:text-md py-1 px-2 gap-1 h-10">
+          <div className="cursor-pointer flex items-center text-xs sm:text-sm md:text-base lg:text-md py-1 px-2 gap-1 h-10">
             دسته‌بندی
             <HiOutlineChevronDown strokeWidth={2.5} />
           </div>
         </MenuHandler>
-        <MenuList className="w-8/12 max-xl:w-9/12 max-lg:w-full p-0 shadow-2xl rounded-md !z-[9999]">
+        <MenuList className="!top-20  w-8/12 max-xl:w-9/12 max-lg:w-full p-0 shadow-2xl rounded-md !z-[9999]">
           <div className="flex flex-row w-full min-h-96 z-50">
             <div className="w-1/5 max-lg:w-2/6 bg-primary text-gray-200 p-5 rounded-r-md z-50">
               {step1Categories?.map((cat) => (

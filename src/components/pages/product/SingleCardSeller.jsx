@@ -30,14 +30,14 @@ const SingleCardSeller = ({ main, seller, title, sellers }) => {
 
   return (
     <div className="justify-center flex mb-4 h-auto">
-      <div className="flex flex-col w-full bg-gray-100 rounded-lg border border-gray-200 text-gray-800 h-[450px] px-4 py-8  content-between justify-between sticky top-7">
+      <div className="flex flex-col w-full bg-gray-100 rounded-lg border border-gray-200 text-gray-800 h-[450px] px-4 py-8  content-between gap-4 sticky top-2">
         <div className=" w- full flex justify-between">
           <p className="text-sm font-semibold md:font-bold mb-2">
-            {title || 'فروشنده'}
+            {title || 'فروشنده برتر'}
           </p>
           {sellers ? (
             sellers?.length > 1 && (
-              <p className="text-blue-400 text-base">
+              <p className="text-blue-400 text-base cursor-pointer">
                 {` ${sellers?.length}  فروشنده دیگر`}
               </p>
             )
@@ -78,7 +78,7 @@ const SingleCardSeller = ({ main, seller, title, sellers }) => {
 
         {/* ---------- Price number & cartIcon -------- */}
 
-        <div className="flex flex-col w-auto justify-end gap-y-6">
+        <div className="flex flex-col w-auto justify-end gap-y-4">
           <div className="w-full flex justify-end items-center flex-col text-left ">
             <div className="flex justify-end w-full">
               <div className="flex items-center gap-1">
@@ -112,7 +112,7 @@ const SingleCardSeller = ({ main, seller, title, sellers }) => {
                 </div>
               )}
               {!isLoading && !isDeleting && number > 0 && (
-                <div className="w-6/12 flex justify-between items-center px-2 mx-auto">
+                <div className="w-6/12 flex justify-around items-center px-2">
                   <div>
                     <GoPlus className="w-5 h-5" />
                   </div>
