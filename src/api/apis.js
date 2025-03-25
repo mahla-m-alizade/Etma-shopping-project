@@ -1,7 +1,12 @@
 import {
+  browserCacheBff,
   getAddressBff,
   getBusinessBff,
   getCategoriesBff,
+  getDocumentBff,
+  getDocumentGroupBff,
+  getDocumentGroupTypeRelationBff,
+  getDocumentTypeBff,
   getFiltersBff,
   getGeoBff,
   getGroupsBff,
@@ -12,6 +17,10 @@ import {
   getSendingMethodBff,
   getSupplyRangeBff,
   getTokenBff,
+  handleDocumentBff,
+  handleDocumentGroupBff,
+  handleDocumentRelationGroupTypeBff,
+  handleDocumentTypeBff,
   handleFormBff,
   handleProductBff,
   handleProductPricingBff,
@@ -19,9 +28,15 @@ import {
 } from './bff';
 import { post } from './fetch';
 import {
+  browserCacheUrl,
   getAddressUrl,
+  getBrowserCacheUrl,
   getBusinessUrl,
   getCategoriesUrl,
+  getDocumentGroupTypeRelationUrl,
+  getDocumentGroupUrl,
+  getDocumentTypeUrl,
+  getDocumentUrl,
   getFiltersUrl,
   getGeoUrl,
   getGroupsUrl,
@@ -32,6 +47,10 @@ import {
   getSendingMethodUrl,
   getSupplyRangeUrl,
   handleAddressUrl,
+  handleDocumentGroupUrl,
+  handleDocumentRelationGroupTypeUrl,
+  handleDocumentTypeUrl,
+  handleDocumentUrl,
   handleFormUrl,
   handlePricingUrl,
   handleProductSendingMethodUrl,
@@ -570,5 +589,192 @@ export const handleAddress = async ({
     }
   );
   console.log({ result: result?.[0] })
+  return result?.[0];
+};
+
+export const getDocumentGroup = async ({ groupId = null }) => {
+  const { result } = await post(
+    `${process.env.NEXT_PUBLIC_API_URL}${getDocumentGroupUrl}`,
+    {
+      ...commonKeys,
+      GroupId: groupId
+    },
+    { Authorization: `${process.env.NEXT_PUBLIC_API_AUTH_TOKEN}` }
+  );
+  return getDocumentGroupBff(result);
+};
+
+export const handleDocumentGroup = async ({ name, groupId = null, isDeleted = null }) => {
+  const { result } = await post(
+    `${process.env.NEXT_PUBLIC_API_URL}${handleDocumentGroupUrl}`,
+    {
+      ...commonKeys,
+      Name: name,
+      GroupID: groupId,
+      IsDeleted: isDeleted
+    },
+    { Authorization: `${process.env.NEXT_PUBLIC_API_AUTH_TOKEN}` }
+  );
+  return handleDocumentGroupBff(result);
+};
+
+export const getDocumentType = async ({ typeId = null }) => {
+  const { result } = await post(
+    `${process.env.NEXT_PUBLIC_API_URL}${getDocumentTypeUrl}`,
+    {
+      ...commonKeys,
+      actcode: 2,
+      TypeID: typeId
+    },
+    { Authorization: `${process.env.NEXT_PUBLIC_API_AUTH_TOKEN}` }
+  );
+  return getDocumentTypeBff(result);
+};
+
+export const handleDocumentType = async ({
+  name,
+  typeId = null,
+  multiImportStatus = null,
+  format = null,
+  isDeleted = null
+}) => {
+  const { result } = await post(
+    `${process.env.NEXT_PUBLIC_API_URL}${handleDocumentTypeUrl}`,
+    {
+      ...commonKeys,
+      actcode: 2,
+      Name: name,
+      TypeID: typeId,
+      MultiImportStatus: multiImportStatus,
+      Format: format,
+      IsDeleted: isDeleted
+    },
+    { Authorization: `${process.env.NEXT_PUBLIC_API_AUTH_TOKEN}` }
+  );
+  return handleDocumentTypeBff(result);
+};
+
+export const handleDocumentRelationGroupType = async ({
+  groupId,
+  typeId,
+  isDeleted = null
+}) => {
+  const { result } = await post(
+    `${process.env.NEXT_PUBLIC_API_URL}${handleDocumentRelationGroupTypeUrl}`,
+    {
+      ...commonKeys,
+      actcode: 3,
+      GroupId: groupId,
+      TypeID: typeId,
+      IsDeleted: isDeleted
+    },
+    { Authorization: `${process.env.NEXT_PUBLIC_API_AUTH_TOKEN}` }
+  );
+  return handleDocumentRelationGroupTypeBff(result);
+};
+
+export const getDocumentGroupTypeRelation = async ({ groupId }) => {
+  const { result } = await post(
+    `${process.env.NEXT_PUBLIC_API_URL}${getDocumentGroupTypeRelationUrl}`,
+    {
+      ...commonKeys,
+      actcode: 3,
+      GroupId: groupId
+    },
+    { Authorization: `${process.env.NEXT_PUBLIC_API_AUTH_TOKEN}` }
+  );
+  return getDocumentGroupTypeRelationBff(result);
+};
+
+export const getDocument = async ({ groupId, relationId }) => {
+  const { result } = await post(
+    `${process.env.NEXT_PUBLIC_API_URL}${getDocumentUrl}`,
+    {
+      ...commonKeys,
+      actcode: 4,
+      GroupId: groupId,
+      RelationID: relationId
+    },
+    { Authorization: `${process.env.NEXT_PUBLIC_API_AUTH_TOKEN}` }
+  );
+  return getDocumentBff(result);
+};
+
+export const handleDocument = async ({
+  name,
+  format,
+  groupId = null,
+  typeId = null,
+  relationId,
+  host,
+  linkUrl,
+  isDeleted = null,
+  id = null
+}) => {
+  const { result } = await post(
+    `${process.env.NEXT_PUBLIC_API_URL}${handleDocumentUrl}`,
+    {
+      ...commonKeys,
+      actcode: 4,
+      Name: name,
+      Format: format,
+      GroupId: groupId,
+      TypeID: typeId,
+      RelationID: relationId,
+      Host: host,
+      LinkUrl: linkUrl,
+      IsDeleted: isDeleted,
+      IdSelected: id
+    },
+    { Authorization: `${process.env.NEXT_PUBLIC_API_AUTH_TOKEN}` }
+  );
+  return handleDocumentBff(result);
+};
+
+export const browserCache = async ({
+  controlId = null,
+  method = null,
+  data = null,
+  id = null
+}) => {
+  const { result } = await post(
+    `${process.env.NEXT_PUBLIC_API_URL}${browserCacheUrl}`,
+    {
+      ...commonKeys,
+      actcode: 1,
+      ControlID: controlId,
+      Method: method,
+      Data: data,
+      IdSelected: id
+    },
+    { Authorization: `${process.env.NEXT_PUBLIC_API_AUTH_TOKEN}` }
+  );
+  return browserCacheBff(result);
+};
+
+export const getBrowserCache = async ({ controlId = null, method = null }) => {
+  const { result } = await post(
+    `${process.env.NEXT_PUBLIC_API_URL}${getBrowserCacheUrl}`,
+    {
+      ...commonKeys,
+      actcode: 3,
+      ControlID: controlId,
+      Method: method
+    },
+    { Authorization: `${process.env.NEXT_PUBLIC_API_AUTH_TOKEN}` }
+  );
+  return getBrowserCacheBff(result);
+};
+
+export const saveDocument = async ({ documentBase64 }) => {
+  const { result } = await post(
+    `${process.env.NEXT_PUBLIC_API_URL}${handleDocumentUrl}`,
+    {
+      ...commonKeys,
+      actcode: 5,
+      DocumentBase64: documentBase64
+    },
+    { Authorization: `${process.env.NEXT_PUBLIC_API_AUTH_TOKEN}` }
+  );
   return result?.[0];
 };

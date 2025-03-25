@@ -1,4 +1,5 @@
-import { getProduct, handleProduct } from '@/api/apis';
+import { getProduct, handleProduct, saveDocument } from '@/api/apis';
+import DocumentUploaderInput from '@/components/base/input/DocumentUploaderInput';
 import FileUploaderInput from '@/components/base/input/FileUploaderInput';
 import InputTypeBase from '@/components/base/input/InputTypeBase';
 import BusinessSelect from '@/components/base/select/BusinessSelect';
@@ -29,7 +30,8 @@ const DetailStep = ({
       productType: null,
       productName: '',
       productMemo: '',
-      uploadedFile: null
+      uploadedFile: null,
+      documentFile: null
     },
     validationSchema: Yup.object({
       businessId: Yup.string().required('کسب و کار الزامی است'),
@@ -43,8 +45,21 @@ const DetailStep = ({
     onSubmit: async (values) => {
       handleLoading(true);
       try {
+        let documentBase64 = null;
+        if (values.documentFile) {
+          const reader = new FileReader();
+          documentBase64 = await new Promise((resolve, reject) => {
+            reader.onload = () => resolve(reader.result.split(',')[1]);
+            reader.onerror = reject;
+            reader.readAsDataURL(values.documentFile);
+          });
+        }
+
         const res = await handleProduct({ ...values, id: productId });
         if (res.result[0].Status) {
+          if (documentBase64) {
+            await saveDocument({ documentBase64 });
+          }
           formik.resetForm();
           handleProductId(res.result[0].ProductID);
           handleStep(2);
@@ -79,7 +94,8 @@ const DetailStep = ({
         productType: ProductType,
         productName: Name,
         productMemo: Memo,
-        uploadedFile: MainPhotoLink
+        uploadedFile: MainPhotoLink,
+        documentFile: null
       });
 
       setProductName(Name);
@@ -92,6 +108,8 @@ const DetailStep = ({
   }));
 
   const handleFileSelect = (file) => formik.setFieldValue('uploadedFile', file);
+  const handleDocumentSelect = (file) =>
+    formik.setFieldValue('documentFile', file);
 
   return (
     <div className="flex-1">
@@ -154,6 +172,11 @@ const DetailStep = ({
           <FileUploaderInput
             onFileSelect={handleFileSelect}
             label="تصاویر محصولات"
+            required
+          />
+          <DocumentUploaderInput
+            onFileSelect={handleDocumentSelect}
+            label="سند PDF"
             required
           />
         </form>

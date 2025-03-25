@@ -310,3 +310,58 @@ export const getAddressBff = async (data) => {
 export const handleAddressBff = async (data) => {
   return data;
 };
+
+export const getDocumentGroupBff = async (data) => {
+  return data?.map(({ ID, Name, GroupDetail }) => ({
+    id: ID,
+    name: Name,
+    groupDetail: GroupDetail ? JSON.parse(GroupDetail) : []
+  }));
+};
+
+export const handleDocumentGroupBff = async (data) => {
+  return data?.[0];
+};
+
+export const getDocumentTypeBff = async (data) => {
+  return data?.map(({ ID, Name, TypeDetail }) => ({
+    id: ID,
+    name: Name,
+    typeDetail: TypeDetail ? JSON.parse(TypeDetail) : []
+  }));
+};
+
+export const handleDocumentTypeBff = async (data) => {
+  return data?.[0];
+};
+
+export const handleDocumentRelationGroupTypeBff = async (data) => {
+  return data?.[0];
+};
+
+export const getDocumentGroupTypeRelationBff = async (data) => {
+  return data?.map(({ ID, GroupId, TypeID, TypeName, IsDeleted }) => ({
+    id: ID,
+    groupId: GroupId,
+    typeId: TypeID,
+    typeName: TypeName,
+    isDeleted: IsDeleted
+  }));
+};
+
+export const getDocumentBff = async (data) => {
+  return data?.map(({ ID, GroupId, RelationID, DocumentDetail }) => ({
+    id: ID,
+    groupId: GroupId,
+    relationId: RelationID,
+    documentDetail: DocumentDetail ? JSON.parse(DocumentDetail) : []
+  }));
+};
+
+export const handleDocumentBff = async (data) => {
+  return data?.[0];
+};
+
+export const getBrowserCacheBff = async (data) => {
+  return data?.[0];
+};
