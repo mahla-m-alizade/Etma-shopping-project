@@ -126,10 +126,10 @@ export default function Layout({ children }) {
             </button>
 
             {/* Separator */}
-            <div
+            {/* <div
               aria-hidden="true"
-              className="h-6 w-px bg-gray-200 lg:hidden"
-            />
+              className="h-6 w-1/12 bg-gray-200 lg:hidden"
+            /> */}
             <div className="flex flex-1 gap-x-4 self-stretch lg:gap-x-6">
               <div className="w-3/12 ml-auto flex align-middle">
                 <form

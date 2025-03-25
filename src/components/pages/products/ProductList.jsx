@@ -99,7 +99,7 @@ const ProductList = ({ productsFilter, filters }) => {
         </div>
       )}
 
-      <div className="mt-6 divide-gray-900 di md:mt-0 grid gap-0 flex-grow grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 2xl:grid-cols-5 ">
+      <div className="mt-6  md:mt-0 grid gap-0 flex-grow grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 2xl:grid-cols-5 ">
         {loading ? (
           <CardLoader length={25} />
         ) : (

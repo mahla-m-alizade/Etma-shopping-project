@@ -87,10 +87,7 @@ export default function ProductTable({ tableBody, tableHeader, loading }) {
                   </td>
                   <td className="px-3 py-2 text-sm text-center text-gray-500">
                     <div className="text-right flex">
-                      <div className="font-medium text-gray-900">
-                        {' '}
-                        - {name}{' '}
-                      </div>
+                      <div className="font-medium text-gray-900">{name}</div>
                     </div>
                   </td>
                   <td className="px-3 py-2 text-sm text-center text-gray-500">
