@@ -34,12 +34,12 @@ const navigation = [
     subMenu: [
       {
         name: 'گروه',
-        href: '/dashboard/gallery/group',
+        href: '/dashboard/document/group',
         icon: HiOutlineTag
       },
       {
         name: 'نوع',
-        href: '/dashboard/gallery/type',
+        href: '/dashboard/document/type',
         icon: HiOutlineTag
       }
     ]
