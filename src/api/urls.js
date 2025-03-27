@@ -1,37 +1,45 @@
 export const getBusinessUrl = 'SpGetBusinessList';
 export const getCategoriesUrl = 'SpGetCategoryList';
 export const getGroupsUrl = 'SpGetMainPage';
+// form-data
 export const getFiltersUrl = 'SpGetProductParametr';
 export const handleFormUrl = 'SpInsertEditFormData';
+//otp and login
 export const handleSendMessageUrl = 'SpSendAndCheckMessage';
+// product
 export const getProductsUrl = 'SpGetProductList';
 export const getProductUrl = 'SpGetProductPage';
 export const handleProductUrl = 'SpInsertEditProduct';
+// product-pricing
 export const getPricingUrl = 'SpGetProductPricing';
 export const handlePricingUrl = 'SpInsertEditProductPricing';
+// sending-method
 export const getSendingMethodUrl = 'SpGetSendingMethod';
 export const getProductSendingMethodUrl = 'SpGetProductSendingMethod';
 export const handleProductSendingMethodUrl = 'SpInsertEditProductSendingMethod';
+//supply-range
 export const getSupplyRangeUrl = 'SpGetProductSupplyRange';
 export const handleSupplyRangeUrl = 'SpInsertEditProductSupplyRange';
+// address
 export const getGeoUrl = 'SpGetLocationParam';
 export const getAddressUrl = 'SpGetAddress';
 export const handleAddressUrl = 'SpInsertEditAddress';
 export const getProductSupplyRangeUrl = 'SpGetProductSupplyRangeUrl';
-export const getDocumentUrl = 'GetDocument';
-export const handleDocumentUrl = 'HandleDocument';
+// document
+export const getDocumentUrl = 'SpGetDocument';
+export const handleDocumentUrl = 'SpInsertEditDocument';
+// document-storage
+export const handleSaveDocumentUrl = 'SaveDocument';
+// document-group
+export const getDocumentGroupUrl = 'SpGetDocumentGroup';
+export const handleDocumentGroupUrl = 'SpInsertEditDocumentGroup';
+// document-type
+export const getDocumentTypeUrl = 'SpGetDocumentType';
+export const handleDocumentTypeUrl = 'SpInsertEditDocumentType';
+// document-relation
+export const handleDocumentRelationGroupTypeUrl = 'SpInsertEditDocumentRelationGroupType';
+export const getDocumentGroupTypeRelationUrl = 'SpGetDocumentGroupTypeRelation';
+// browser-cache
 export const browserCacheUrl = 'SpBrowserCache';
 export const insertBrowserCacheUrl = 'SpInsertBrowserCache';
 export const getBrowserCacheUrl = 'SpGetBrowserCache';
-export const getGalleryUrl = 'GetGallery';
-export const handleGalleryUrl = 'HandleGallery';
-export const getGalleryTypeUrl = 'GetGalleryType';
-export const handleGalleryTypeUrl = 'HandleGalleryType';
-export const getGalleryGroupUrl = 'GetGalleryGroup';
-export const handleGalleryGroupUrl = 'HandleGalleryGroup';
-export const getDocumentTypeUrl = 'GetDocumentType';
-export const handleDocumentTypeUrl = 'HandleDocumentType';
-export const getDocumentGroupUrl = 'GetDocumentGroup';
-export const handleDocumentGroupUrl = 'HandleDocumentGroup';
-export const handleDocumentRelationGroupTypeUrl = 'SpInsertEditDocumentRelationGroupType';
-export const getDocumentGroupTypeRelationUrl = 'SpGetDocumentGroupTypeRelation';
