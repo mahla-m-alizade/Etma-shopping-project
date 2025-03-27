@@ -75,7 +75,7 @@ export const getFiltersBff = async (data) => {
 };
 
 export const handleFormBff = async (data) => {
-  return data;
+  return data.result?.[0];
 };
 
 export const getTokenBff = async (data) => {
@@ -144,11 +144,11 @@ export const getProductBff = async (data) => {
 };
 
 export const handleProductBff = async (data) => {
-  return data;
+  return data?.result[0];
 };
 
 export const handleProductPricingBff = async (data) => {
-  return data;
+  return data?.result[0];
 };
 
 export const getProductPricingBff = async (data) => {
@@ -202,7 +202,7 @@ export const getProductSendingMethodBff = async (data) => {
 };
 
 export const handleProductSendingMethodBff = async (data) => {
-  return data;
+  return data?.result[0];
 };
 
 export const getSupplyRangeBff = (data) => {
@@ -251,7 +251,7 @@ export const getSupplyRangeBff = (data) => {
 };
 
 export const handleProductSupplyRangeBff = async (data) => {
-  return data;
+  return data?.result[0];
 };
 
 export const getGeoBff = async (data) => {
@@ -308,7 +308,7 @@ export const getAddressBff = async (data) => {
 };
 
 export const handleAddressBff = async (data) => {
-  return data;
+  return data?.result[0];
 };
 
 export const getDocumentGroupBff = async (data) => {
@@ -320,7 +320,7 @@ export const getDocumentGroupBff = async (data) => {
 };
 
 export const handleDocumentGroupBff = async (data) => {
-  return data?.[0];
+  return data?.result[0];
 };
 
 export const getDocumentTypeBff = async (data) => {
@@ -332,11 +332,11 @@ export const getDocumentTypeBff = async (data) => {
 };
 
 export const handleDocumentTypeBff = async (data) => {
-  return data?.[0];
+  return data?.result[0];
 };
 
 export const handleDocumentRelationBff = async (data) => {
-  return data?.[0];
+  return data?.result[0];
 };
 
 export const getDocumentRelationBff = async (data) => {
@@ -359,9 +359,9 @@ export const getDocumentBff = async (data) => {
 };
 
 export const handleDocumentBff = async (data) => {
-  return data?.[0];
+  return data?.result[0];
 };
 
 export const getBrowserCacheBff = async (data) => {
-  return data?.[0];
+  return data?.result[0];
 };

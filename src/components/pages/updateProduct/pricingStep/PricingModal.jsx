@@ -51,12 +51,12 @@ const PricingModal = ({
         const res = await handleProductPricing({
           ...values
         });
-        if (res.result[0].Status) {
-          setText(res.result[0].Meesage);
+        if (res.Status) {
+          setText(res.Meesage);
           handleOpen(false);
           handleRefetch();
         } else {
-          setError(res.result[0].Meesage);
+          setError(res.Meesage);
         }
       } catch (error) {
         setFieldError('general', 'An unexpected error occurred.');

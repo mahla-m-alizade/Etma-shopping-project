@@ -452,7 +452,7 @@ export const handleProductSendingMethod = async ({
       Authorization: `${process.env.NEXT_PUBLIC_API_AUTH_TOKEN}`
     }
   );
-  return result;
+  return result?.[0];
 };
 
 export const deleteProductSendingMethod = async ({ id }) => {

@@ -1,3 +1,4 @@
+import Image from 'next/image';
 import { useState } from 'react';
 import { HiCloudUpload } from 'react-icons/hi';
 
@@ -46,25 +47,40 @@ const FileUploaderInput = ({
           className="flex flex-col items-center justify-center w-full h-20 sm:h-44  border-2 border-gray-300 border-dashed rounded-lg cursor-pointer bg-gray-50"
         >
           <div className="flex flex-col items-center justify-center pt-5 pb-6">
-            <HiCloudUpload
-              size={65}
-              className="hidden sm:block mb-4 text-gray-500"
-            />
-            <p className="mb-2 text-xs sm:text-sm text-gray-500 ">
-              <span className="font-semibold">برای آپلود کلیک کنید</span> یا
-              فایل را بکشید و رها کنید.
-            </p>
-            <p className="text-xs text-gray-500 ">
-              فرمت‌های قابل قبول: SVG, PNG, JPG یا GIF (حداکثر اندازه 800x400
-              پیکسل)
-            </p>
+            {!selectedFile && (
+              <>
+                <HiCloudUpload
+                  size={65}
+                  className="hidden sm:block mb-4 text-gray-500"
+                />
+                <p className="mb-2 text-xs sm:text-sm text-gray-500 ">
+                  <span className="font-semibold">برای آپلود کلیک کنید</span> یا
+                  فایل را بکشید و رها کنید.
+                </p>
+                <p className="text-xs text-gray-500 ">
+                  فرمت‌های قابل قبول: SVG, PNG, JPG یا GIF (حداکثر اندازه
+                  800x400 پیکسل)
+                </p>
+              </>
+            )}
             {fileError && (
               <p className="text-primary text-xs mt-1">{fileError}</p>
             )}
             {selectedFile && (
-              <p className="text-green-500 text-xs mt-1">
-                فایل انتخابی: {selectedFile.name}
-              </p>
+              <div className="mt-2">
+                <p className="text-green-500 text-xs mt-1">
+                  فایل انتخابی: {selectedFile.name}
+                </p>
+                <div className="mt-2">
+                  <Image
+                    src={URL.createObjectURL(selectedFile)}
+                    alt="Preview"
+                    className="max-w-full h-auto"
+                    width={100} // Assuming a default width of 800 pixels
+                    height={100} // Assuming a default width of 800 pixels
+                  />
+                </div>
+              </div>
             )}
           </div>
           <input

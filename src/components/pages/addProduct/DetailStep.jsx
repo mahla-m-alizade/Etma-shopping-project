@@ -174,11 +174,6 @@ const DetailStep = ({
             label="تصاویر محصولات"
             required
           />
-          <DocumentUploaderInput
-            onFileSelect={handleDocumentSelect}
-            label="سند PDF"
-            required
-          />
         </form>
       </div>
     </div>

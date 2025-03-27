@@ -17,13 +17,11 @@ export default function Page({ params }) {
   const unwrappedParams = use(params);
   const { productId } = unwrappedParams;
   const [loading, setLoading] = useState(false);
-  const [productName, setProductName] = useState('محصول 1');
-  const [businessId, setBusinessId] = useState(1);
+  const [productName, setProductName] = useState('تعریف نشده');
+  const [businessId, setBusinessId] = useState(null);
   const [currentStep, setCurrentStep] = useState(1);
   const childRef = useRef(null);
   const stepperRef = useRef(null);
-
-  console.log(productId);
 
   const stepperConfig = [
     { step: 1, title: 'قیمت گذاری', icon: <FaInfoCircle /> },
