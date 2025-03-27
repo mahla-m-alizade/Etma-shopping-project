@@ -15,9 +15,9 @@ import {
   HiOutlineHome,
   HiOutlineMap,
   HiOutlineMenuAlt3,
-  HiOutlineViewBoards,
   HiOutlineTag,
-  HiOutlineUser
+  HiOutlineUser,
+  HiOutlineViewBoards
 } from 'react-icons/hi';
 import { HiMagnifyingGlass } from 'react-icons/hi2';
 
@@ -34,12 +34,17 @@ const navigation = [
     subMenu: [
       {
         name: 'گروه',
-        href: '/dashboard/document/group',
+        href: '/dashboard/document/groups',
         icon: HiOutlineTag
       },
       {
         name: 'نوع',
-        href: '/dashboard/document/type',
+        href: '/dashboard/document/types',
+        icon: HiOutlineTag
+      },
+      {
+        name: 'روابط',
+        href: '/dashboard/document/relations',
         icon: HiOutlineTag
       }
     ]

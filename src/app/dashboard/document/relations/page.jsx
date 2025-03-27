@@ -1,33 +1,36 @@
 'use client';
-import { getDocumentGroups, handleDocumentGroup } from '@/api/apis';
-import DocumentGroupModal from '@/components/pages/document/group/DocumentGroupModal';
-import DocumentGroupTable from '@/components/pages/document/group/DocumentGroupTable';
+
+import {
+  getDocumentGroupTypeRelation,
+  handleDocumentRelationGroupType
+} from '@/api/apis';
+import BoxLoader from '@/components/base/loaders/BoxLoader';
+import DeleteModal from '@/components/base/modal/DeleteModal';
+import DocumentRelationModal from '@/components/pages/document/relations/DocumentRelationModal';
+import DocumentRelationTable from '@/components/pages/document/relations/DocumentRelationTable';
 import Container from '@/components/pages/layout/container/Container';
 import { useNotification } from '@/context/notificationContext';
 import useFetch from '@/hooks/useFetch';
-import { Suspense, lazy, useState } from 'react';
+import { Suspense, useState } from 'react';
 
-const DeleteModal = lazy(() => import('@/components/base/modal/DeleteModal'));
-
-export default function DocumentGroupsPage() {
+export default function DocumentRelationsPage() {
   const [editOpen, setEditOpen] = useState(false);
   const [deleteOpen, setDeleteOpen] = useState(false);
   const [id, setId] = useState(null);
   const [selectedData, setSelectedData] = useState(null);
   const { setError, setText } = useNotification();
+
   const {
     data: tableBody,
     loading,
-    error,
     refetch
-  } = useFetch(getDocumentGroups, { idSelected: null });
+  } = useFetch(getDocumentGroupTypeRelation, { groupId: null });
 
   const tableHeader = [
-    { id: 0, name: '#', align: 'text-center' },
-    { id: 1, name: 'عنوان', align: 'text-center' },
-    { id: 2, name: 'نوع سند', align: 'text-center' },
+    { id: 1, name: 'ردیف', align: 'text-center' },
+    { id: 2, name: 'عنوان', align: 'text-center' },
     { id: 3, name: 'توضیحات', align: 'text-center' },
-    { id: 4, name: 'عملیات', align: 'pr-8 text-center' }
+    { id: 4, name: 'عملیات', align: 'text-center' }
   ];
 
   const handleEdit = (id) => {
@@ -43,54 +46,53 @@ export default function DocumentGroupsPage() {
   };
 
   const onDeleteConfirm = async () => {
-    const res = await handleDocumentGroup({
-      ...selectedData,
-      selectedID: id,
+    const res = await handleDocumentRelationGroupType({
+      groupId: null,
+      typeId: id,
       isDeleted: 1
     });
-    if (res.Status === 1) {
-      refetch();
+    if (res?.Status === 1) {
       setDeleteOpen(false);
-      setText(res.Meesage);
+      refetch();
+      setText(res.Message);
     } else {
-      setError(res.Meesage);
+      setError(res.Message);
     }
   };
 
   const headerActions = [
     <button
-      key="add-group"
-      className={`${tableBody?.length > 0 ? 'bg-primary text-white px-3 py-2 shadow-lg' : 'hidden'} `}
+      key="add-relation"
+      className={`${tableBody?.length > 0 ? 'bg-primary text-white px-3 py-2 shadow-lg' : 'hidden'}`}
       onClick={() => {
         setId(null);
         setEditOpen(true);
         setSelectedData(null);
       }}
     >
-      افزودن گروه سند
+      افزودن رابطه سند
     </button>
   ];
 
   return (
     <Container
-      title="گروه‌های اسناد"
+      title="روابط سند"
       headerActions={headerActions}
       loading={loading}
     >
-      <Suspense>
-        <DocumentGroupTable
-          tableBody={tableBody}
+      <Suspense fallback={<BoxLoader className="w-full h-full" />}>
+        <DocumentRelationTable
           tableHeader={tableHeader}
+          tableBody={tableBody}
           handleEdit={handleEdit}
           handleDelete={handleDelete}
-          loading={loading}
           setId={setId}
           setEditOpen={setEditOpen}
           setSelectedData={setSelectedData}
         />
       </Suspense>
       <Suspense fallback={<div>Loading modal...</div>}>
-        <DocumentGroupModal
+        <DocumentRelationModal
           prevData={selectedData}
           open={editOpen}
           setOpen={setEditOpen}
@@ -102,7 +104,7 @@ export default function DocumentGroupsPage() {
         <DeleteModal
           open={deleteOpen}
           setOpen={setDeleteOpen}
-          title="گروه سند"
+          title="رابطه سند"
           onConfirm={onDeleteConfirm}
         />
       </Suspense>

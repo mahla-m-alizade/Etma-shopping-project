@@ -1,0 +1,109 @@
+'use client';
+
+import { handleDocumentRelationGroupType } from '@/api/apis';
+import InputTypeBase from '@/components/base/input/InputTypeBase';
+import ButtonLoader from '@/components/base/loaders/ButtonLoader';
+import Modal from '@/components/base/modal/Modal';
+import { useNotification } from '@/context/notificationContext';
+import { useFormik } from 'formik';
+import { useEffect, useState } from 'react';
+
+const DocumentRelationModal = ({ prevData, open, setOpen, id, refetch }) => {
+  const [loading, setLoading] = useState(false);
+  const { setError, setText } = useNotification();
+
+  const formik = useFormik({
+    initialValues: {
+      title: '',
+      description: ''
+    },
+    onSubmit: async (values) => {
+      setLoading(true);
+      const res = await handleDocumentRelationGroupType({
+        groupId: null,
+        typeId: id,
+        isDeleted: null,
+        title: values.title,
+        description: values.description
+      });
+      if (res.Status === 1) {
+        setOpen(false);
+        refetch();
+        setText(res.Meesage);
+      } else {
+        setError(res.Meesage);
+      }
+      setLoading(false);
+    }
+  });
+
+  useEffect(() => {
+    formik.resetForm();
+    if (prevData) {
+      const { title, description } = prevData;
+      formik.setValues({
+        title,
+        description
+      });
+    }
+  }, [id]);
+
+  return (
+    <Modal
+      open={open}
+      setOpen={setOpen}
+      title={`${id ? 'ویرایش' : 'افزودن'} رابطه سند`}
+    >
+      <form
+        onSubmit={formik.handleSubmit}
+        className="flex flex-col w-full gap-4"
+      >
+        <InputTypeBase
+          label="عنوان"
+          name="title"
+          type="text"
+          value={formik.values.title}
+          onChange={(value) => formik.setFieldValue('title', value)}
+          onBlur={formik.handleBlur}
+          error={
+            formik.touched.title && formik.errors.title
+              ? formik.errors.title
+              : ''
+          }
+          required
+        />
+        <InputTypeBase
+          label="توضیحات"
+          name="description"
+          type="textarea"
+          value={formik.values.description}
+          onChange={(value) => formik.setFieldValue('description', value)}
+          onBlur={formik.handleBlur}
+          error={
+            formik.touched.description && formik.errors.description
+              ? formik.errors.description
+              : ''
+          }
+          required
+        />
+        <div className="flex justify-end gap-4 mt-4">
+          <button
+            type="submit"
+            className="bg-primary text-white px-4 py-2 rounded-lg"
+          >
+            {loading ? <ButtonLoader /> : 'ثبت'}
+          </button>
+          <button
+            type="button"
+            onClick={() => setOpen(false)}
+            className="bg-gray-200 text-gray-700 px-4 py-2 rounded-lg"
+          >
+            لغو
+          </button>
+        </div>
+      </form>
+    </Modal>
+  );
+};
+
+export default DocumentRelationModal;

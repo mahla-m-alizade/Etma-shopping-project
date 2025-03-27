@@ -588,7 +588,6 @@ export const handleAddress = async ({
       Authorization: `${process.env.NEXT_PUBLIC_API_AUTH_TOKEN}`
     }
   );
-  console.log({ result: result?.[0] })
   return result?.[0];
 };
 
