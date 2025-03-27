@@ -5,7 +5,7 @@ import {
   getCategoriesBff,
   getDocumentBff,
   getDocumentGroupBff,
-  getDocumentGroupTypeRelationBff,
+  getDocumentRelationBff,
   getDocumentTypeBff,
   getFiltersBff,
   getGeoBff,
@@ -19,7 +19,7 @@ import {
   getTokenBff,
   handleDocumentBff,
   handleDocumentGroupBff,
-  handleDocumentRelationGroupTypeBff,
+  handleDocumentRelationBff,
   handleDocumentTypeBff,
   handleFormBff,
   handleProductBff,
@@ -32,8 +32,8 @@ import {
   getBrowserCacheUrl,
   getBusinessUrl,
   getCategoriesUrl,
-  getDocumentGroupTypeRelationUrl,
   getDocumentGroupUrl,
+  getDocumentRelationUrl,
   getDocumentTypeUrl,
   getDocumentUrl,
   getFiltersUrl,
@@ -47,7 +47,7 @@ import {
   getSupplyRangeUrl,
   handleAddressUrl,
   handleDocumentGroupUrl,
-  handleDocumentRelationGroupTypeUrl,
+  handleDocumentRelationUrl,
   handleDocumentTypeUrl,
   handleDocumentUrl,
   handleFormUrl,
@@ -69,9 +69,6 @@ const commonKeys = {
   actcode: 1,
   lnID
 };
-
-
-
 
 export const getBusiness = async ({ businessId }) => {
   const { result } = await post(
@@ -715,9 +712,9 @@ export const handleDocumentType = async ({
   return handleDocumentTypeBff(result);
 };
 
-export const getDocumentGroupTypeRelation = async ({ groupId }) => {
+export const getDocumentRelation = async ({ groupId }) => {
   const { result } = await post(
-    `${process.env.NEXT_PUBLIC_API_URL}${getDocumentGroupTypeRelationUrl}`,
+    `${process.env.NEXT_PUBLIC_API_URL}${getDocumentRelationUrl}`,
     {
       ...commonKeys,
       actcode: 3,
@@ -725,16 +722,16 @@ export const getDocumentGroupTypeRelation = async ({ groupId }) => {
     },
     { Authorization: `${process.env.NEXT_PUBLIC_API_AUTH_TOKEN}` }
   );
-  return getDocumentGroupTypeRelationBff(result);
+  return getDocumentRelationBff(result);
 };
 
-export const handleDocumentRelationGroupType = async ({
+export const handleDocumentRelation = async ({
   groupId,
   typeId,
   isDeleted = null
 }) => {
   const { result } = await post(
-    `${process.env.NEXT_PUBLIC_API_URL}${handleDocumentRelationGroupTypeUrl}`,
+    `${process.env.NEXT_PUBLIC_API_URL}${handleDocumentRelationUrl}`,
     {
       ...commonKeys,
       actcode: 3,
@@ -744,7 +741,7 @@ export const handleDocumentRelationGroupType = async ({
     },
     { Authorization: `${process.env.NEXT_PUBLIC_API_AUTH_TOKEN}` }
   );
-  return handleDocumentRelationGroupTypeBff(result);
+  return handleDocumentRelationBff(result);
 };
 
 export const handleBrowserCache = async ({

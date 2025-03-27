@@ -1,9 +1,6 @@
 'use client';
 
-import {
-  getDocumentGroupTypeRelation,
-  handleDocumentRelationGroupType
-} from '@/api/apis';
+import { getDocumentRelation, handleDocumentRelation } from '@/api/apis';
 import BoxLoader from '@/components/base/loaders/BoxLoader';
 import DeleteModal from '@/components/base/modal/DeleteModal';
 import DocumentRelationModal from '@/components/pages/document/relations/DocumentRelationModal';
@@ -24,7 +21,7 @@ export default function DocumentRelationsPage() {
     data: tableBody,
     loading,
     refetch
-  } = useFetch(getDocumentGroupTypeRelation, { groupId: null });
+  } = useFetch(getDocumentRelation, { groupId: null });
 
   const tableHeader = [
     { id: 1, name: 'ردیف', align: 'text-center' },
@@ -46,7 +43,7 @@ export default function DocumentRelationsPage() {
   };
 
   const onDeleteConfirm = async () => {
-    const res = await handleDocumentRelationGroupType({
+    const res = await handleDocumentRelation({
       groupId: null,
       typeId: id,
       isDeleted: 1

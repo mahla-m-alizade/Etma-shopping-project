@@ -335,11 +335,11 @@ export const handleDocumentTypeBff = async (data) => {
   return data?.[0];
 };
 
-export const handleDocumentRelationGroupTypeBff = async (data) => {
+export const handleDocumentRelationBff = async (data) => {
   return data?.[0];
 };
 
-export const getDocumentGroupTypeRelationBff = async (data) => {
+export const getDocumentRelationBff = async (data) => {
   return data?.map(({ ID, GroupId, TypeID, TypeName, IsDeleted }) => ({
     id: ID,
     groupId: GroupId,

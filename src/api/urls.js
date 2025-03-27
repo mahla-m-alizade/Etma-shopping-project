@@ -37,8 +37,8 @@ export const handleDocumentGroupUrl = 'SpInsertEditDocumentGroup';
 export const getDocumentTypeUrl = 'SpGetDocumentType';
 export const handleDocumentTypeUrl = 'SpInsertEditDocumentType';
 // document-relation
-export const handleDocumentRelationGroupTypeUrl = 'SpInsertEditDocumentRelationGroupType';
-export const getDocumentGroupTypeRelationUrl = 'SpGetDocumentGroupTypeRelation';
+export const handleDocumentRelationUrl = 'SpInsertEditDocumentRelationGroupType';
+export const getDocumentRelationUrl = 'SpgetDocumentRelation';
 // browser-cache
 export const browserCacheUrl = 'SpBrowserCache';
 export const insertBrowserCacheUrl = 'SpInsertBrowserCache';

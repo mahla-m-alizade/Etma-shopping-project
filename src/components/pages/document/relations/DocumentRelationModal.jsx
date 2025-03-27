@@ -1,6 +1,6 @@
 'use client';
 
-import { handleDocumentRelationGroupType } from '@/api/apis';
+import { handleDocumentRelation } from '@/api/apis';
 import InputTypeBase from '@/components/base/input/InputTypeBase';
 import ButtonLoader from '@/components/base/loaders/ButtonLoader';
 import Modal from '@/components/base/modal/Modal';
@@ -19,7 +19,7 @@ const DocumentRelationModal = ({ prevData, open, setOpen, id, refetch }) => {
     },
     onSubmit: async (values) => {
       setLoading(true);
-      const res = await handleDocumentRelationGroupType({
+      const res = await handleDocumentRelation({
         groupId: null,
         typeId: id,
         isDeleted: null,
