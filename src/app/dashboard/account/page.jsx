@@ -6,7 +6,7 @@ import { useFormik } from 'formik';
 import Image from 'next/image';
 import { useState } from 'react';
 
-export default function Profile() {
+export default function Page() {
   const [editOpen, setEditOpen] = useState(false);
   const [formData, setFormData] = useState({
     fullName: 'علیرضا بابایی',
@@ -25,7 +25,7 @@ export default function Profile() {
     validateOnBlur: false
   });
 
-  const HeaderProfile = [
+  const HeaderAccount = [
     { key: 'fullName', label: 'نام و نام خانوادگی' },
     { key: 'phone', label: 'شماره موبایل' },
     { key: 'code', label: 'کد ملی' },
@@ -51,7 +51,7 @@ export default function Profile() {
 
   const headerActions = [
     <button
-      key="Profile"
+      key="Account"
       // className={`${data?.length > 0 ? 'bg-primary text-white px-3 py-2 shadow-lg text-xs sm:text-base' : 'hidden'} `}
       className="bg-primary text-white px-3 py-2 shadow-lg text-xs sm:text-base"
       onClick={handleEdit}
@@ -68,11 +68,11 @@ export default function Profile() {
             src="/images/user/user.png"
             width={100}
             height={100}
-            alt="Profile Picture"
+            alt="Account Picture"
             className="w-20 h-20 rounded-full border-2 shadow-md m-1"
           />
           <div className=" w-full h-full border border-gray-200 rounded-md p-4 m-5 flex flex-col">
-            {HeaderProfile.map((item) => (
+            {HeaderAccount.map((item) => (
               <div
                 key={item.key}
                 className=" flex flex-grow items-center border-b last:border-b-0 py-2"
@@ -100,7 +100,7 @@ export default function Profile() {
       >
         <div className="w-full flex flex-col gap-y-4">
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 w-full">
-            {HeaderProfile.map((item) => (
+            {HeaderAccount.map((item) => (
               <div className="flex flex-col gap-y-2" key={item.key}>
                 <label className="flex items-end text-xs sm:text-sm">
                   {item.label}

@@ -66,7 +66,7 @@ const navigation = [
   },
   {
     name: 'اطلاعات کاربری',
-    href: '/dashboard/profile',
+    href: '/dashboard/account',
     icon: HiOutlineUser
   }
 ];
@@ -74,7 +74,7 @@ const teams = [
   { id: 1, name: 'فروشگاه', href: '/', initial: 'ف', current: false }
 ];
 const userNavigation = [
-  { name: 'پروفایل', href: '/dashboard/profile' },
+  { name: 'حساب کاربری', href: '/dashboard/account' },
   { name: 'خروج', href: '#' }
 ];
 
@@ -206,7 +206,7 @@ export default function Layout({ children }) {
                   className="hidden lg:block lg:h-6 lg:w-px lg:bg-gray-200"
                 />
 
-                {/* Profile dropdown */}
+                {/* Account dropdown */}
                 <Menu as="div" className="relative">
                   <MenuButton className="-m-1.5 flex items-center gap-2 p-1.5">
                     <Image
