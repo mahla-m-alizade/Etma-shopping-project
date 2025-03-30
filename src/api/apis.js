@@ -1,5 +1,6 @@
 import {
   browserCacheBff,
+  getAccountBff,
   getAddressBff,
   getBusinessBff,
   getCategoriesBff,
@@ -24,10 +25,12 @@ import {
   handleFormBff,
   handleProductBff,
   handleProductPricingBff,
-  handleProductSendingMethodBff
+  handleProductSendingMethodBff,
+  insertEditAccountBff
 } from './bff';
 import { post } from './fetch';
 import {
+  getAccountUrl,
   getAddressUrl,
   getBrowserCacheUrl,
   getBusinessUrl,
@@ -57,7 +60,8 @@ import {
   handleSaveDocumentUrl,
   handleSendMessageUrl,
   handleSupplyRangeUrl,
-  insertBrowserCacheUrl
+  insertBrowserCacheUrl,
+  insertEditAccountUrl
 } from './urls';
 
 const accountToken = 'B81273F4-026B-4AEC-A876-BE8FB8013718';
@@ -70,6 +74,7 @@ const commonKeys = {
   lnID
 };
 
+// Business Management APIs
 export const getBusiness = async ({ businessId }) => {
   const { result } = await post(
     `${process.env.NEXT_PUBLIC_API_URL}${getBusinessUrl}`,
@@ -82,6 +87,7 @@ export const getBusiness = async ({ businessId }) => {
   return getBusinessBff(result);
 };
 
+// Category Management APIs
 export const getCategories = async ({ businessId, categoryId }) => {
   const { result } = await post(
     `${process.env.NEXT_PUBLIC_API_URL}${getCategoriesUrl}`,
@@ -98,6 +104,7 @@ export const getCategories = async ({ businessId, categoryId }) => {
   return getCategoriesBff(result);
 };
 
+// Group Management APIs
 export const getGroups = async ({ businessId }) => {
   const { result } = await post(
     `${process.env.NEXT_PUBLIC_API_URL}${getGroupsUrl}`,
@@ -113,6 +120,7 @@ export const getGroups = async ({ businessId }) => {
   return getGroupsBff(result);
 };
 
+// Filter Management APIs
 export const getFilters = async ({ categoryId, productId }) => {
   /*
   act1: category
@@ -134,6 +142,7 @@ export const getFilters = async ({ categoryId, productId }) => {
   return getFiltersBff(result);
 };
 
+// Form Management APIs
 export const handleForm = async ({
   businessId,
   productId,
@@ -160,6 +169,7 @@ export const handleForm = async ({
   return handleFormBff(result);
 };
 
+// Authentication & Message APIs
 export const sendMessage = async ({ PhoneNumber }) => {
   const result = await post(
     `${process.env.NEXT_PUBLIC_API_URL}${handleSendMessageUrl}`,
@@ -236,6 +246,7 @@ export const getToken = async ({ PhoneNumber, id, otp }) => {
   return getTokenBff(result);
 };
 
+// Product Management APIs
 export const getProducts = async ({
   businessId,
   productId,
@@ -324,6 +335,7 @@ export const handleProduct = async ({
   return handleProductBff(result);
 };
 
+// Product Pricing Management APIs
 export const getProductPricing = async ({ productId, businessId }) => {
   const { result } = await post(
     `${process.env.NEXT_PUBLIC_API_URL}${getPricingUrl}`,
@@ -393,6 +405,7 @@ export const deleteProductPricing = async ({ id }) => {
   return result?.[0];
 };
 
+// Sending Method Management APIs
 export const getSendingMethod = async ({ id, productId }) => {
   const { result } = await post(
     `${process.env.NEXT_PUBLIC_API_URL}${getSendingMethodUrl}`,
@@ -470,6 +483,7 @@ export const deleteProductSendingMethod = async ({ id }) => {
   return result?.[0];
 };
 
+// Supply Range Management APIs
 export const getSupplyRange = async ({ id }) => {
   const { result } = await post(
     `${process.env.NEXT_PUBLIC_API_URL}${getSupplyRangeUrl}`,
@@ -526,6 +540,7 @@ export const deleteSupplyRange = async ({ id }) => {
   return result?.[0];
 };
 
+// Location & Address Management APIs
 export const getGeo = async ({ actCode, IdSelected, businessId, parentId }) => {
   const { result } = await post(
     `${process.env.NEXT_PUBLIC_API_URL}${getGeoUrl}`,
@@ -592,6 +607,7 @@ export const handleAddress = async ({
   return result?.[0];
 };
 
+// Document Management APIs
 export const getDocument = async ({ groupId, relationId }) => {
   const { result } = await post(
     `${process.env.NEXT_PUBLIC_API_URL}${getDocumentUrl}`,
@@ -744,6 +760,7 @@ export const handleDocumentRelation = async ({
   return handleDocumentRelationBff(result);
 };
 
+// Browser Cache Management APIs
 export const handleBrowserCache = async ({
   controlId = null,
   method = null,
@@ -766,15 +783,72 @@ export const handleBrowserCache = async ({
 };
 
 export const getBrowserCache = async ({ controlId = null, method = null }) => {
-  const { result } = await post(
+  const result = await post(
     `${process.env.NEXT_PUBLIC_API_URL}${getBrowserCacheUrl}`,
     {
       ...commonKeys,
-      actcode: 3,
-      ControlID: controlId,
-      Method: method
+      controlId,
+      method
     },
-    { Authorization: `${process.env.NEXT_PUBLIC_API_AUTH_TOKEN}` }
+    {
+      Authorization: `${process.env.NEXT_PUBLIC_API_AUTH_TOKEN}`
+    }
   );
-  return getBrowserCacheBff(result);
+
+  return browserCacheBff(result);
+};
+
+// Account Management APIs
+export const insertEditAccount = async ({
+  name,
+  family,
+  title,
+  mobile,
+  nationalCode,
+  email,
+  birthDate,
+  defaultCityId,
+  memo,
+  formId,
+  isDeleted,
+  idSelected
+}) => {
+  const { result } = await post(
+    `${process.env.NEXT_PUBLIC_API_URL}${insertEditAccountUrl}`,
+    {
+      ...commonKeys,
+      Name: name,
+      Family: family,
+      Title: title,
+      Mobile: mobile,
+      Nationalcode: nationalCode,
+      Email: email,
+      BirthDate: birthDate,
+      DefaultCityID: defaultCityId,
+      Memo: memo,
+      FormID: formId,
+      IsDeleted: isDeleted,
+      IdSelected: idSelected
+    },
+    {
+      Authorization: `${process.env.NEXT_PUBLIC_API_AUTH_TOKEN}`
+    }
+  );
+
+  return insertEditAccountBff(result);
+};
+
+export const getAccount = async ({ param = null }) => {
+  const { result } = await post(
+    `${process.env.NEXT_PUBLIC_API_URL}${getAccountUrl}`,
+    {
+      ...commonKeys,
+      Param: param
+    },
+    {
+      Authorization: `${process.env.NEXT_PUBLIC_API_AUTH_TOKEN}`
+    }
+  );
+
+  return getAccountBff(result);
 };
