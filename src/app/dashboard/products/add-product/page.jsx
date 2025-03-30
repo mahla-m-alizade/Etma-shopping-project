@@ -17,10 +17,10 @@ export default function Page({ params }) {
   const unwrappedParams = use(params);
   const { productId: id } = unwrappedParams;
   const [loading, setLoading] = useState(false);
-  const [productName, setProductName] = useState('محصول 1');
+  const [productName, setProductName] = useState('تعریف نشده');
   const [productId, setProductId] = useState(14);
   const [businessId, setBusinessId] = useState(1);
-  const [currentStep, setCurrentStep] = useState(2);
+  const [currentStep, setCurrentStep] = useState(1);
   const childRef = useRef(null);
   const stepperRef = useRef(null);
 

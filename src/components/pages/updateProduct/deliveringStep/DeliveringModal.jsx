@@ -34,12 +34,12 @@ const DeliveringModal = ({
         businessId,
         id
       });
-      if (res[0]?.Status === 1) {
+      if (res.Status === 1) {
         setOpen(false);
         refetch();
-        setText(res[0]?.Meesage);
+        setText(res.Meesage);
       } else {
-        setError(res[0]?.Meesage);
+        setError(res.Meesage);
       }
       setLoading(false);
     }

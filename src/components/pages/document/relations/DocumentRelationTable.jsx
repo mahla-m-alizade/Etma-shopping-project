@@ -1,0 +1,87 @@
+'use client';
+
+import { MdDelete, MdEdit } from 'react-icons/md';
+
+export default function DocumentRelationTable({
+  tableBody,
+  tableHeader,
+  handleEdit,
+  handleDelete,
+  loading,
+  setId,
+  setEditOpen,
+  setSelectedData
+}) {
+  if (!tableBody || tableBody?.length === 0) {
+    return (
+      <div className="flex flex-col gap-y-8 justify-center h-full items-center">
+        <div className="font-normal">
+          <h3> موردی جهت نمایش یافت نشد </h3>
+        </div>
+        <div className="">
+          <button
+            key="add-relation"
+            className="bg-primary text-white px-3 py-2 shadow-lg"
+            onClick={() => {
+              setId(null);
+              setEditOpen(true);
+              setSelectedData(null);
+            }}
+          >
+            افزودن رابطه سند
+          </button>
+        </div>
+      </div>
+    );
+  }
+
+  return (
+    <div className="overflow-x-auto">
+      <table className="min-w-full divide-y divide-gray-200">
+        <thead className="bg-gray-50">
+          <tr>
+            {tableHeader.map((header) => (
+              <th
+                key={header.id}
+                className={`px-6 py-3 text-xs font-medium text-gray-500 uppercase tracking-wider ${header.align}`}
+              >
+                {header.name}
+              </th>
+            ))}
+          </tr>
+        </thead>
+        <tbody className="bg-white divide-y divide-gray-200">
+          {tableBody.map((item, index) => (
+            <tr key={item.id}>
+              <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500 text-center">
+                {index + 1}
+              </td>
+              <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-900 text-center">
+                {item.title}
+              </td>
+              <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500 text-center">
+                {item.description}
+              </td>
+              <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500 text-center">
+                <div className="flex justify-center gap-4">
+                  <button
+                    onClick={() => handleEdit(item.id)}
+                    className="text-primary"
+                  >
+                    <MdEdit size={22} />
+                  </button>
+                  <button
+                    onClick={() => handleDelete(item.id)}
+                    className="text-primary"
+                  >
+                    <MdDelete size={22} />
+                  </button>
+                </div>
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  );
+}

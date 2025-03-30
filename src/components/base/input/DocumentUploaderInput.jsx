@@ -21,7 +21,8 @@ const DocumentUploaderInput = ({
       return;
     }
 
-    if (file.size > 5 * 1024 * 1024) { // 5MB limit
+    if (file.size > 5 * 1024 * 1024) {
+      // 5MB limit
       setFileError('حجم فایل نباید بیشتر از 5 مگابایت باشد.');
       setSelectedFile(null);
       return;
@@ -84,4 +85,4 @@ const DocumentUploaderInput = ({
   );
 };
 
-export default DocumentUploaderInput; 
+export default DocumentUploaderInput;

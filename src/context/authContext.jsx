@@ -46,12 +46,12 @@ export const AuthProvider = ({ children }) => {
   const handleCode = async ({ PhoneNumber }) => {
     const res = await getCode({ PhoneNumber });
 
-    if (res?.result[0]?.ID) {
-      setText(res?.result[0]?.Msg || 'پیام ارسال شد');
+    if (res?.ID) {
+      setText(res?.Msg || 'پیام ارسال شد');
 
       return res;
     }
-    if (res?.result[0]?.Status === 0) {
+    if (res?.Status === 0) {
       setError(res?.result[0]?.Msg);
     }
   };
@@ -63,10 +63,10 @@ export const AuthProvider = ({ children }) => {
       if (res?.result[0]?.RequestBody) {
         document.cookie = `tokens=${res?.result[0]?.RequestBody}; path=/;`;
         setIsLoggedIn(true);
-        setText(res?.result[0]?.Msg || 'ورود موفقیت‌آمیز بود');
+        setText(res?.Msg || 'ورود موفقیت‌آمیز بود');
       }
-      if (res?.result[0]?.Status === 0) {
-        setError(res?.result[0]?.Msg);
+      if (res?.Status === 0) {
+        setError(res?.Msg);
       }
     } catch (error) {
       console.error('Error fetching token:', error);

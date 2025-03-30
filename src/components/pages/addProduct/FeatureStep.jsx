@@ -25,9 +25,9 @@ const FeatureStep = ({
       value
     });
     if (res.Status === 1) {
-      setText(res.result[0].Meesage);
+      setText(res.Meesage);
     } else {
-      setError(res.result[0].Meesage);
+      setError(res.Meesage);
     }
     handleLoading(false);
   };
