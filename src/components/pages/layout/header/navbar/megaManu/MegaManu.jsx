@@ -208,7 +208,7 @@ const MegaMenu = () => {
         lockScroll={true}
       >
         <MenuHandler>
-          <div className="cursor-pointer flex items-center text-xs sm:text-sm md:text-base lg:text-md py-1 px-2 gap-1 h-10">
+          <div className="cursor-pointer flex items-center text-xs  lg:text-base  py-1  gap-1 h-10">
             دسته‌بندی
             <HiOutlineChevronDown strokeWidth={2.5} />
           </div>

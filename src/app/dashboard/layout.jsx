@@ -156,7 +156,7 @@ export default function Layout({ children }) {
               <div className="flex items-center gap-x-4 lg:gap-x-6">
                 {/* Notifaction dropdown */}
                 <Menu as="div" className="relative">
-                  <MenuButton className=" flex items-center text-gray-400 hover:text-gray-600 ">
+                  <MenuButton className="flex items-center text-gray-400 hover:text-gray-600 p-0">
                     <HiOutlineBell aria-hidden="true" className="h-6 w-6" />
                   </MenuButton>
                   <MenuItems

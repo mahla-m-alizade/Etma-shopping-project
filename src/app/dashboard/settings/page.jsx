@@ -3,6 +3,7 @@
 import InputTypeBase from '@/components/base/input/InputTypeBase';
 import Container from '@/components/pages/layout/container/Container';
 import { useFormik } from 'formik';
+import { useState } from 'react';
 import * as yup from 'yup';
 
 const validationSchema = yup.object({
@@ -15,6 +16,8 @@ const validationSchema = yup.object({
 });
 
 export default function Page() {
+  const [isLoading, setIsLoading] = useState(false);
+
   const formik = useFormik({
     initialValues: {
       storeName: '',
@@ -26,6 +29,10 @@ export default function Page() {
     },
     validationSchema,
     onSubmit: (values) => {
+      setIsLoading(true);
+      setTimeout(() => {
+        setIsLoading(false);
+      }, 3000);
       console.log(values);
     }
   });
@@ -41,8 +48,6 @@ export default function Page() {
     { name: 'FirstTextOptions', label: 'رنگ اولیه متن' },
     { name: 'SecondTextOptions', label: 'رنگ ثانویه متن' }
   ];
-
-  console.log('formik.values[name]', formik.values[name]);
 
   return (
     <Container title="تنظیمات">
@@ -89,33 +94,12 @@ export default function Page() {
                     onChange={(event) => {
                       const { checked, value } = event.target;
                       formik.setFieldValue(name, checked && value);
-                      console.log('formik.values[name]', formik.values[name]);
                     }}
                     checked={formik.values[name] === option.value}
                     placeholder="..."
                     onBlur={() => formik.setFieldTouched(name, true)}
                     title={name}
                   />
-                  // <div
-                  //   key={option.value}
-                  //   className="flex items-center justify-between"
-                  // >
-                  //   <input
-                  //     type="checkbox"
-                  //     name={name}
-                  //     value={option.value}
-                  //     checked={formik.values[name].includes(option.value)}
-                  // onChange={(event) => {
-                  //   const { checked, value } = event.target;
-                  //   formik.setFieldValue(name, checked ? [value] : []);
-                  // }}
-                  //     onBlur={() => formik.setFieldTouched(name, true)}
-                  //     className="h-4 w-4 text-blue-600 border-gray-300 rounded focus:ring-blue-500"
-                  //   />
-                  //   <label className="mr-2 text-sm font-medium text-gray-700">
-                  //     {option.label}
-                  //   </label>
-                  // </div>
                 ))}
               </div>
             </div>
@@ -130,9 +114,10 @@ export default function Page() {
         <div className="w-full text-left pt-1">
           <button
             type="submit"
-            className="bg-primary text-white  px-4 py-2  rounded-md hover:bg-blue-700"
+            className={`  px-4 py-2  rounded-md
+            ${isLoading ? 'bg-gray-400 text-white ' : 'bg-primary text-white hover:bg-blue-700 '}`}
           >
-            ثبت تغییرات
+            {isLoading ? 'در حال ثبت ...' : 'ثبت تغییرات'}
           </button>
         </div>
       </form>

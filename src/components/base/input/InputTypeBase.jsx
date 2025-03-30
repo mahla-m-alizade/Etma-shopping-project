@@ -159,7 +159,7 @@ const InputTypeBase = ({
             ))}
           </div>
         );
-      case 'select':
+      case 'select': //ُTODO: checkbox
         return (
           <InputSelect
             title={title}

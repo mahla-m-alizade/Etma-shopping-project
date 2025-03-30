@@ -10,7 +10,7 @@ import { useEffect, useRef, useState } from 'react';
 import ProductItem from './ProductItem';
 import { FaFilter } from 'react-icons/fa';
 import { PiSortAscending } from 'react-icons/pi';
-import Link from 'node_modules/next/link';
+import Link from 'next/link';
 
 const SORT_OPTIONS = [
   'مرتبط‌ترین',
@@ -31,6 +31,15 @@ const ProductList = ({ productsFilter, filters }) => {
   });
   const [isDropdownOpen, setIsDropdownOpen] = useState(false);
   const dropdownRef = useRef();
+  const [isMobile, setIsMobile] = useState(window.innerWidth < 1024);
+
+  useEffect(() => {
+    const handleResize = () => {
+      setIsMobile(window.innerWidth < 1024);
+    };
+    window.addEventListener('resize', handleResize);
+    return () => window.removeEventListener('resize', handleResize);
+  }, []);
 
   useEffect(() => {
     const handleClickOutside = (e) => {
@@ -51,7 +60,7 @@ const ProductList = ({ productsFilter, filters }) => {
           <div className="flex items-center gap-3 text-gray-600 text-sm">
             <PiSortAscending
               className="cursor-pointer h-6 w-6"
-              onClick={() => setIsDropdownOpen(!isDropdownOpen)}
+              onClick={() => isMobile && setIsDropdownOpen(!isDropdownOpen)}
             />
             <span className="hidden lg:block font-bold text-xs">
               مرتب سازی:

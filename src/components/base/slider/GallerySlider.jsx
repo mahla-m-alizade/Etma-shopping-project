@@ -33,9 +33,9 @@ export const GallerySlider = ({ open, setOpen, Images }) => {
       >
         <HiOutlineX aria-hidden="true" className="h-8 w-8" />
       </button>
-      <div className="h-full">
-        <div className="w-full flex flex-col items-center justify-center h-screen md:h-full md:mt-4">
-          <div className="bg-white w-[270px] h-[270px]   md:w-[500px] md:h-[500px] flex justify-center items-center">
+      <div className="h-screen flex flex-col items-center justify-between">
+        <div className="w-full h-5/6 flex flex-col items-center justify-center ">
+          <div className="bg-white w-[280px] h-[280px] md:w-[500px] md:h-[500px] flex justify-center items-center">
             <Swiper
               spaceBetween={10}
               navigation={{
@@ -57,10 +57,11 @@ export const GallerySlider = ({ open, setOpen, Images }) => {
               >
                 <MdOutlineKeyboardArrowRight size={20} />
               </div>
+
               {Images?.map((image, index) => (
                 <SwiperSlide
                   key={index}
-                  className="w-full h-full flex justify-center items-center"
+                  className="w-full h-full flex justify-center items-center overflow-hidden"
                 >
                   <Image
                     src={`${image.src}`}
@@ -76,10 +77,14 @@ export const GallerySlider = ({ open, setOpen, Images }) => {
           </div>
         </div>
 
-        <div className=" w-full h-28 bottom-1 px-1 flex   text-white fixed">
+        <div className="w-full h-2/6 bottom-4 px-1 flex justify-center items-center  text-white fixed">
           <Swiper
             onSwiper={setThumbsSwiper}
-            slidesPerView={11}
+            style={{
+              maxWidth: '30%',
+              height: 'auto'
+            }}
+            slidesPerView={4}
             freeMode={true}
             watchSlidesProgress={true}
             modules={[FreeMode, Navigation, Thumbs]}
@@ -88,9 +93,9 @@ export const GallerySlider = ({ open, setOpen, Images }) => {
             {Images?.map((image, index) => (
               <SwiperSlide
                 key={index}
-                className="flex flex-row justify-between mx-2 md:mx-3 lg:mx-0"
+                className=" w-12/12 h-full flex flex-row justify-between mx-2 md:mx-3 lg:mx-0"
               >
-                <div className="w-12 h-12 lg:w-24 lg:h-24 md:w-20 md:h-20 p-1 border rounded-lg bg-white">
+                <div className="w-12/12 h-full lg:w-24 lg:h-24 md:w-20 md:h-20 p-1 border rounded-lg bg-white">
                   <Image
                     src={`${image.src}`}
                     objectFit="contain"
