@@ -87,7 +87,7 @@ export default function Page() {
               <div className="flex  justify-between space-x-4 mt-3 gap-4">
                 {themeOptions.map((option, index) => (
                   <InputTypeBase
-                    type="select"
+                    type="checkbox"
                     key={index}
                     label={option.label}
                     value={option.value}

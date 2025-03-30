@@ -31,7 +31,7 @@ const PromotionalSlider = ({ ImagesBanner, SlidesNumber }) => {
         }}
         lazy="true"
         loop={true}
-        autoplay={{ delay: 2000, disableOnInteraction: false }} // اضافه کردن autoplay
+        autoplay={{ delay: 2000, disableOnInteraction: false }}
         pagination={{ clickable: true }}
         modules={[Pagination, Autoplay]}
         className="mySwiper"

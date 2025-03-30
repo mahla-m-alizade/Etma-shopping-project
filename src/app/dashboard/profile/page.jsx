@@ -47,12 +47,9 @@ export default function Profile() {
 
   const handleFileSelect = (file) => formik.setFieldValue('uploadedFile', file);
 
-
-
   const headerActions = [
     <button
       key="Profile"
-      // className={`${data?.length > 0 ? 'bg-primary text-white px-3 py-2 shadow-lg text-xs sm:text-base' : 'hidden'} `}
       className="bg-primary text-white px-3 py-2 shadow-lg text-xs sm:text-base"
       onClick={handleEdit}
     >

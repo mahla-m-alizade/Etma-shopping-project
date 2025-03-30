@@ -31,5 +31,3 @@ const Header = () => {
 };
 
 export default Header;
-
-//px-2 xl:px-32

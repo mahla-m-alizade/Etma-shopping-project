@@ -6,7 +6,7 @@ import AmountInput from './AmountInput';
 import PhoneNumberInput from './PhonenumberInput';
 import TextField from './TextField';
 import TextInput from './TextInput';
-import InputSelect from './InputSelect';
+import InputCheckbox from './InputCheckbox';
 
 const InputTypeBase = ({
   value,
@@ -159,9 +159,9 @@ const InputTypeBase = ({
             ))}
           </div>
         );
-      case 'select': //ُTODO: checkbox
+      case ' checkbox': //ُTODO: checkbox
         return (
-          <InputSelect
+          <InputCheckbox
             title={title}
             value={value}
             checked={checked}

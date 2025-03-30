@@ -1,4 +1,4 @@
-const InputSelect = ({ title, value, checked, onChange, onBlur, label }) => {
+const InputCheckbox = ({ title, value, checked, onChange, onBlur, label }) => {
   return (
     <div className="flex items-center sm:justify-between">
       <input
@@ -15,4 +15,4 @@ const InputSelect = ({ title, value, checked, onChange, onBlur, label }) => {
   );
 };
 
-export default InputSelect;
+export default InputCheckbox;

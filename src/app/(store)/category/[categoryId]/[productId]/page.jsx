@@ -48,8 +48,6 @@ export default function Store() {
     setSellers(filteredSellers);
   }, [productsFilter, product, hasFilterSeller]);
 
-  console.log('product ==========>', product?.productMaster);
-
   return (
     <>
       {loading ? (
