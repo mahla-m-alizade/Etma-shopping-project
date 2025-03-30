@@ -18,6 +18,7 @@ import {
   getSendingMethodBff,
   getSupplyRangeBff,
   getTokenBff,
+  handleAccountBff,
   handleDocumentBff,
   handleDocumentGroupBff,
   handleDocumentRelationBff,
@@ -25,8 +26,7 @@ import {
   handleFormBff,
   handleProductBff,
   handleProductPricingBff,
-  handleProductSendingMethodBff,
-  insertEditAccountBff
+  handleProductSendingMethodBff
 } from './bff';
 import { post } from './fetch';
 import {
@@ -48,6 +48,7 @@ import {
   getProductUrl,
   getSendingMethodUrl,
   getSupplyRangeUrl,
+  handelAccountUrl,
   handleAddressUrl,
   handleDocumentGroupUrl,
   handleDocumentRelationUrl,
@@ -60,8 +61,7 @@ import {
   handleSaveDocumentUrl,
   handleSendMessageUrl,
   handleSupplyRangeUrl,
-  insertBrowserCacheUrl,
-  insertEditAccountUrl
+  handelBrowserCacheUrl
 } from './urls';
 
 const accountToken = 'B81273F4-026B-4AEC-A876-BE8FB8013718';
@@ -799,7 +799,7 @@ export const getBrowserCache = async ({ controlId = null, method = null }) => {
 };
 
 // Account Management APIs
-export const insertEditAccount = async ({
+export const handleAccount = async ({
   name,
   family,
   title,
@@ -814,7 +814,7 @@ export const insertEditAccount = async ({
   idSelected
 }) => {
   const { result } = await post(
-    `${process.env.NEXT_PUBLIC_API_URL}${insertEditAccountUrl}`,
+    `${process.env.NEXT_PUBLIC_API_URL}${handelAccountUrl}`,
     {
       ...commonKeys,
       Name: name,
@@ -835,7 +835,7 @@ export const insertEditAccount = async ({
     }
   );
 
-  return insertEditAccountBff(result);
+  return handleAccountBff(result);
 };
 
 export const getAccount = async ({ param = null }) => {
