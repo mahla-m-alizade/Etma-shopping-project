@@ -94,35 +94,6 @@ export default function Layout({ children }) {
   const router = useRouter();
   const [isAuthChecked, setIsAuthChecked] = useState(false);
 
-  // useEffect(() => {
-  //   if (isLoggedIn === undefined || isLoggedIn === null) {
-  //     setIsAuthChecked(false);
-  //   } else {
-  //     setIsAuthChecked(true);
-  //     if (!isLoggedIn) {
-  //       router.push('/inaccessibility');
-  //     }
-  //   }
-
-  //   if (isLoggedIn) {
-  //     router.push('/dashboard');
-  //   }
-  // }, [isLoggedIn, router]);
-
-  // if (!isAuthChecked)
-  //   return (
-  //     <h3 className="flex h-full justify-center items-center">
-  //       در حال بررسی اطلاعات ...
-  //     </h3>
-  //   );
-
-  // if (isAuthChecked && !isLoggedIn)
-  //   return (
-  //     <h3 className="flex h-full justify-center items-center">
-  //       در حال بررسی اطلاعات ...
-  //     </h3>
-  //   );
-
   const LogoutHandle = () => {
     router.push('/');
     handleLogout();

@@ -4,6 +4,7 @@ import {
   getAddressBff,
   getBusinessBff,
   getCategoriesBff,
+  getCodeBff,
   getDocumentBff,
   getDocumentGroupBff,
   getDocumentRelationBff,
@@ -217,7 +218,7 @@ export const getCode = async ({ PhoneNumber }) => {
     }
   );
 
-  return handleProductSendingMethodBff(result);
+  return getCodeBff(result);
 };
 
 export const getToken = async ({ PhoneNumber, id, otp }) => {

@@ -21,22 +21,17 @@ const Login = ({ setOpen }) => {
     const phoneRegex = /^09\d{9}$/;
 
     if (phoneRegex.test(PhoneNumber)) {
-      const response = await handleCode({ PhoneNumber });
-
-      if (response) {
-        const { result } = response;
-
-        if (result[0]) {
-          const ID = result[0]?.ID;
-          setId(ID);
-          setStep(2);
-        }
+      const { result } = await handleCode({ PhoneNumber });
+      const { ID } = result[0];
+      if (ID) {
+        setId(ID);
+        setStep(2);
       }
     }
   };
 
   const handleSubmit = async () => {
-    const res = handleLogin({
+    const res = await handleLogin({
       PhoneNumber,
       id,
       otp

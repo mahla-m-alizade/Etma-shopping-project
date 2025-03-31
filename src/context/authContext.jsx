@@ -46,7 +46,7 @@ export const AuthProvider = ({ children }) => {
   const handleCode = async ({ PhoneNumber }) => {
     const res = await getCode({ PhoneNumber });
 
-    if (res?.ID) {
+    if (res?.result[0].ID) {
       setText(res?.Msg || 'پیام ارسال شد');
 
       return res;
@@ -58,15 +58,17 @@ export const AuthProvider = ({ children }) => {
 
   const handleLogin = async ({ PhoneNumber, id, otp }) => {
     try {
-      const res = await getToken({ PhoneNumber, id, otp });
+      const { result } = await getToken({ PhoneNumber, id, otp });
 
-      if (res?.result[0]?.RequestBody) {
-        document.cookie = `tokens=${res?.result[0]?.RequestBody}; path=/;`;
+      const { RequestBody, Status, Msg } = result[0];
+      if (Status === 1) {
+        document.cookie = `tokens=${RequestBody}; path=/;`;
         setIsLoggedIn(true);
-        setText(res?.Msg || 'ورود موفقیت‌آمیز بود');
+        setText(Msg || 'ورود موفقیت‌آمیز بود');
+        return true;
       }
-      if (res?.Status === 0) {
-        setError(res?.Msg);
+      if (Status === 0) {
+        setError(Msg);
       }
     } catch (error) {
       console.error('Error fetching token:', error);

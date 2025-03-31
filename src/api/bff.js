@@ -84,6 +84,10 @@ export const handleFormBff = async (data) => {
 };
 
 // Authentication BFFs
+export const getCodeBff = async (data) => {
+  return data;
+};
+
 export const getTokenBff = async (data) => {
   return data;
 };
