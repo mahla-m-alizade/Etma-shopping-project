@@ -12,12 +12,22 @@ const AuthDropDown = ({ open, setOpen }) => {
       >
         <div className="flex w-full align-center justify-start gap-2 flex-col text-gray-600">
           <Link href={`/dashboard`}>
-            <p className="max-h-4 mt-2 md:mt-4" onClick={() => {}}>
+            <p
+              className="max-h-4 mt-2 md:mt-4 cursor-pointer"
+              onClick={() => {}}
+            >
               حساب کاربری
             </p>
           </Link>
           <Link href="#">
-            <p className="max-h-4 mt-2 md:mt-4">خروج</p>
+            <p
+              className="max-h-4 mt-2 md:mt-4 cursor-pointer"
+              onClick={() => {
+                handleLogout();
+              }}
+            >
+              خروج
+            </p>
           </Link>
         </div>
       </div>

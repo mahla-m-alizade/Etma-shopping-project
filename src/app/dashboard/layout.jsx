@@ -94,11 +94,6 @@ export default function Layout({ children }) {
   const router = useRouter();
   const [isAuthChecked, setIsAuthChecked] = useState(false);
 
-  const LogoutHandle = () => {
-    router.push('/');
-    handleLogout();
-  };
-
   return (
     <div className=" h-full inset-y-0 left-0">
       <SidebarDesktop
@@ -208,15 +203,17 @@ export default function Layout({ children }) {
                       <MenuItem key={index}>
                         {item.name === 'خروج' ? (
                           <button
-                            onClick={LogoutHandle}
-                            className="block px-3 py-1 text-sm leading-6 text-red-500 data-[focus]:bg-gray-50"
+                            onClick={() => {
+                              handleLogout();
+                            }}
+                            className="block px-3 py-1 text-sm leading-6 text-red-500 data-[focus]:bg-gray-50 cursor-pointer"
                           >
                             {item.name}
                           </button>
                         ) : (
                           <Link
                             href={item.href}
-                            className="block px-3 py-1 text-sm leading-6 text-gray-500 data-[focus]:bg-gray-50"
+                            className="block px-3 py-1 text-sm leading-6 text-gray-500 data-[focus]:bg-gray-50 cursor-pointer"
                           >
                             {item.name}
                           </Link>

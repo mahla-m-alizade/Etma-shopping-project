@@ -21,11 +21,13 @@ const Login = ({ setOpen }) => {
     const phoneRegex = /^09\d{9}$/;
 
     if (phoneRegex.test(PhoneNumber)) {
-      const { result } = await handleCode({ PhoneNumber });
-      const { ID } = result[0];
-      if (ID) {
-        setId(ID);
-        setStep(2);
+      const res = await handleCode({ PhoneNumber });
+      if (res) {
+        const { ID } = res.result[0];
+        if (ID) {
+          setId(ID);
+          setStep(2);
+        }
       }
     }
   };

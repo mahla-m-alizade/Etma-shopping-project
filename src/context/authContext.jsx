@@ -1,5 +1,6 @@
 'use client';
 import { getCode, getToken } from '@/api/apis';
+import { useRouter } from 'next/navigation';
 import React, {
   createContext,
   useContext,
@@ -12,6 +13,7 @@ import { useNotification } from './notificationContext';
 const AuthContext = createContext();
 
 export const AuthProvider = ({ children }) => {
+  const router = useRouter();
   const [isLoggedIn, setIsLoggedIn] = useState(false);
   const { setError, setText } = useNotification();
 
@@ -75,9 +77,27 @@ export const AuthProvider = ({ children }) => {
     }
   };
 
-  const handleLogout = () => {
-    document.cookie = 'tokens=; path=/; expires=Thu, 01 Jan 1970 00:00:00 UTC;';
-    setIsLoggedIn(false);
+  const handleLogout = async () => {
+    try {
+      // Clear the cookie from server-side
+      await fetch('/api/auth/logout', {
+        method: 'POST',
+        credentials: 'include'
+      });
+
+      // Also attempt to clear from client-side for redundancy
+      document.cookie =
+        'tokens=; path=/; expires=Thu, 01 Jan 1970 00:00:00 GMT; domain=' +
+        window.location.hostname +
+        '; SameSite=Lax';
+      document.cookie =
+        'tokens=; path=/; expires=Thu, 01 Jan 1970 00:00:00 GMT';
+
+      setIsLoggedIn(false);
+      router.push('/');
+    } catch (error) {
+      console.error('Logout error:', error);
+    }
   };
 
   const contextValue = useMemo(

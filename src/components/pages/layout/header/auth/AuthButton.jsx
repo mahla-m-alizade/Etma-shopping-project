@@ -2,10 +2,9 @@
 import LoginModal from '@/components/pages/auth/LoginModal';
 import { useAuth } from '@/context/authContext';
 import { Button, Menu, MenuHandler, MenuList } from '@material-tailwind/react';
-import Link from 'next/link';
 import Image from 'next/image';
+import Link from 'next/link';
 import { useState } from 'react';
-import { HiOutlineUserCircle } from 'react-icons/hi';
 
 const AuthButton = () => {
   const [openMenu, setOpenMenu] = useState(false);
@@ -32,11 +31,11 @@ const AuthButton = () => {
               <div className="w-full px-4 focus-visible:outline-none">
                 <div className="flex w-full align-center justify-start gap-2 flex-col text-gray-600">
                   <Link href={`/dashboard/account`}>
-                    <p className="max-h-4 mt-2">حساب کاربری</p>
+                    <p className="max-h-4 mt-2 cursor-pointer">حساب کاربری</p>
                   </Link>
                   <Link href="#">
                     <p
-                      className="max-h-4 mt-2"
+                      className="max-h-4 mt-2 cursor-pointer"
                       onClick={() => {
                         handleLogout();
                       }}
