@@ -65,21 +65,21 @@ import {
 } from './urls';
 
 const getCommonKeys = () => {
-  // let AppToken, AccountToken;
-  // if (typeof window !== 'undefined') {
-  //   const tokens = document.cookie
-  //     .split('; ')
-  //     .find(row => row.startsWith('tokens='));
-  //   if (tokens) {
-  //     const [{ AppToken: at, AccountToken: act }] = JSON.parse(decodeURIComponent(tokens.split('=')[1]));
-  //     AppToken = at;
-  //     AccountToken = act;
-  //   }
-  // }
+  let appToken, accountToken;
+  if (typeof window !== 'undefined') {
+    const tokens = document.cookie
+      .split('; ')
+      .find(row => row.startsWith('tokens='));
+    if (tokens) {
+      const [{ appToken: at, accountToken: act }] = JSON.parse(decodeURIComponent(tokens.split('=')[1]));
+      appToken = at;
+      accountToken = act;
+    }
+  }
 
   return {
-    appToken: 'FC7501D5-23CC-4BC7-BB6B-93F3A00076D0',
-    accountToken: 'B81273F4-026B-4AEC-A876-BE8FB8013718',
+    appToken: appToken || `${process.env.NEXT_PUBLIC_API_APP}`,
+    accountToken,
     actcode: 1,
     lnID: 1
   };
@@ -206,7 +206,7 @@ export const sendMessage = async ({ PhoneNumber }) => {
 };
 
 export const getCode = async ({ PhoneNumber }) => {
-  const { accountToken, ...restOfCommonKeys } = commonKeys;
+  const { accountToken, ...restOfCommonKeys } = getCommonKeys();
 
   const requestBody = {
     ...restOfCommonKeys,
@@ -232,7 +232,7 @@ export const getCode = async ({ PhoneNumber }) => {
 };
 
 export const getToken = async ({ PhoneNumber, id, otp }) => {
-  const { accountToken, ...restOfCommonKeys } = commonKeys;
+  const { accountToken, ...restOfCommonKeys } = getCommonKeys();
 
   const requestBody = {
     ...restOfCommonKeys,
