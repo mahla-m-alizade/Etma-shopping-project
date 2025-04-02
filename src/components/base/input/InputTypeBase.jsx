@@ -19,7 +19,8 @@ const InputTypeBase = ({
   acceptedFormats,
   maxSize,
   onFileSelect,
-  disabled
+  disabled,
+  className
 }) => {
   const renderInput = () => {
     switch (type) {
@@ -34,6 +35,7 @@ const InputTypeBase = ({
             required={required}
             error={error}
             disabled={disabled}
+            className={className}
           />
         );
       case 'langText':
@@ -49,6 +51,7 @@ const InputTypeBase = ({
             value={value}
             rows={length}
             disabled={disabled}
+            className={className}
           />
         );
       case 'number':
@@ -63,6 +66,7 @@ const InputTypeBase = ({
             error={error}
             value={value}
             rows={length}
+            className={className}
           />
         );
       case 'amount':
@@ -78,6 +82,7 @@ const InputTypeBase = ({
             value={value}
             rows={length}
             disabled={disabled}
+            className={className}
           />
         );
       case 'date':
@@ -93,6 +98,7 @@ const InputTypeBase = ({
             value={value}
             rows={length}
             disabled={disabled}
+            className={className}
           />
         );
       case 'color':
@@ -108,6 +114,7 @@ const InputTypeBase = ({
             value={value}
             rows={length}
             disabled={disabled}
+            className={className}
           />
         );
       case 'option':
@@ -122,6 +129,7 @@ const InputTypeBase = ({
             value={value}
             rows={length}
             disabled={disabled}
+            className={className}
           >
             <option value="">Select an option</option>
             <option value="option1">Option 1</option>
@@ -170,7 +178,7 @@ const InputTypeBase = ({
             maxSize={maxSize}
             onFileSelect={onFileSelect}
             disabled={disabled}
-            className="w-full"
+            className={className}
           />
         );
       case 'video':
@@ -188,6 +196,7 @@ const InputTypeBase = ({
             maxSize={maxSize}
             onFileSelect={onFileSelect}
             disabled={disabled}
+            className={className}
           />
         );
       case 'audio':
@@ -205,6 +214,7 @@ const InputTypeBase = ({
             maxSize={maxSize}
             onFileSelect={onFileSelect}
             disabled={disabled}
+            className={className}
           />
         );
       case 'phoneNumber':
@@ -220,6 +230,7 @@ const InputTypeBase = ({
             error={error}
             value={value}
             disabled={disabled}
+            className={className}
           />
         );
       case 'file':
@@ -234,6 +245,7 @@ const InputTypeBase = ({
             required={required}
             error={error}
             disabled={disabled}
+            className={className}
           />
         );
       case 'address':
@@ -247,6 +259,7 @@ const InputTypeBase = ({
             required={required}
             error={error}
             disabled={disabled}
+            className={className}
           />
         );
       case 'sending-method':
@@ -259,6 +272,7 @@ const InputTypeBase = ({
             required={required}
             error={error}
             disabled={disabled}
+            className={className}
           />
         );
       case 'supply-range':
@@ -271,6 +285,7 @@ const InputTypeBase = ({
             required={required}
             error={error}
             disabled={disabled}
+            className={className}
           />
         );
       default:

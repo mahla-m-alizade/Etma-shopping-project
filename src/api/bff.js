@@ -407,7 +407,6 @@ export const getAccountBff = async (data) => {
     BirthDate,
     DefaultCityID,
     Memo,
-    FormID,
     IsDeleted
   }) => ({
     id: ID,
@@ -419,8 +418,6 @@ export const getAccountBff = async (data) => {
     email: Email,
     birthDate: BirthDate,
     defaultCityId: DefaultCityID,
-    memo: Memo,
-    formId: FormID,
-    isDeleted: IsDeleted
+    memo: Memo
   }));
 };

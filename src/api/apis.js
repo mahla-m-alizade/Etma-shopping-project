@@ -79,7 +79,7 @@ const getCommonKeys = () => {
 
   return {
     appToken: appToken || `${process.env.NEXT_PUBLIC_API_APP}`,
-    accountToken,
+    accountToken: `${process.env.NODE_ENV}` ? `${process.env.NODE_ENV}` : appToken,
     actcode: 1,
     lnID: 1
   };
@@ -268,7 +268,7 @@ export const getProducts = async ({
   search,
   pageIndex,
   pageCount,
-  isExist,
+  isExist = 1,
   country,
   province,
   city
