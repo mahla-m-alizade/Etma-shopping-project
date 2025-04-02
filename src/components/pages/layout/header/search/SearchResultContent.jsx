@@ -3,15 +3,38 @@ import useFetch from '@/hooks/useFetch';
 import { usePersistentState } from '@/hooks/usePersistentState';
 import SearchResultItem from './SearchResultItem';
 
+const SearchSkeleton = () => {
+  return (
+    <div className="flex flex-col items-end content-start h-full min-w-full gap-y-2 rounded-md">
+      {[...Array(3)].map((_, index) => (
+        <div
+          key={index}
+          className="w-full flex items-center gap-x-2 p-2 rounded-md bg-gray-100 animate-pulse"
+        >
+          <div className="h-12 w-12 rounded-md bg-gray-200"></div>
+          <div className="flex-1">
+            <div className="h-4 w-3/4 bg-gray-200 rounded mb-2"></div>
+          </div>
+        </div>
+      ))}
+    </div>
+  );
+};
+
 const SearchResultContent = ({ value, handelOpen }) => {
-  console.log({ value });
   const { value: businessId } = usePersistentState('businessId');
   const { data: productList, loading } = useFetch(getProducts, {
     search: value,
-    businessId
+    businessId,
+    pageIndex: 1,
+    pageCount: 10
   });
 
-  return (
+  if (loading) {
+    return <SearchSkeleton />;
+  }
+
+  return productList ? (
     <div className="flex flex-col items-end content-start h-full min-w-full gap-y-2 rounded-md">
       {productList?.map(({ id, name, mainPhoto }) => (
         <SearchResultItem
@@ -22,6 +45,10 @@ const SearchResultContent = ({ value, handelOpen }) => {
           handelOpen={handelOpen}
         />
       ))}
+    </div>
+  ) : (
+    <div className="flex flex-col items-end content-start h-full min-w-full gap-y-2 rounded-md">
+      <p className="text-gray-500 text-sm">محصولی یافت نشد</p>
     </div>
   );
 };

@@ -28,7 +28,7 @@ export default function ModalSearchDesktop({
                 />
               </div>
             </div>
-            <div className="w-full h-96 overflow-y-scroll">
+            <div className="w-full h-auto max-h-96 overflow-y-scroll">
               <div className="w-full overflow-y-scroll">
                 <SearchResultContent
                   value={value}

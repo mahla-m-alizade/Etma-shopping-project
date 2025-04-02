@@ -267,7 +267,7 @@ export const getProducts = async ({
   maxPrice,
   search,
   pageIndex,
-  pageCount,
+  pageCount = 10,
   isExist = 1,
   country,
   province,
