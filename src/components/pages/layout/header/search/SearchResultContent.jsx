@@ -30,11 +30,11 @@ const SearchResultContent = ({ value, handelOpen }) => {
     pageCount: 10
   });
 
-  if (loading) {
+  if (loading || !productList) {
     return <SearchSkeleton />;
   }
 
-  return productList ? (
+  return productList?.length > 0 ? (
     <div className="flex flex-col items-end content-start h-full min-w-full gap-y-2 rounded-md">
       {productList?.map(({ id, name, mainPhoto }) => (
         <SearchResultItem
