@@ -10,7 +10,7 @@ import { useEffect, useRef, useState } from 'react';
 import ProductItem from './ProductItem';
 import { FaFilter } from 'react-icons/fa';
 import { PiSortAscending } from 'react-icons/pi';
-import Link from 'node_modules/next/link';
+import Link from 'next/link';
 
 const SORT_OPTIONS = [
   'مرتبط‌ترین',
@@ -31,6 +31,15 @@ const ProductList = ({ productsFilter, filters }) => {
   });
   const [isDropdownOpen, setIsDropdownOpen] = useState(false);
   const dropdownRef = useRef();
+  const [isMobile, setIsMobile] = useState(window.innerWidth < 1024);
+
+  useEffect(() => {
+    const handleResize = () => {
+      setIsMobile(window.innerWidth < 1024);
+    };
+    window.addEventListener('resize', handleResize);
+    return () => window.removeEventListener('resize', handleResize);
+  }, []);
 
   useEffect(() => {
     const handleClickOutside = (e) => {
@@ -46,12 +55,12 @@ const ProductList = ({ productsFilter, filters }) => {
     <div>
       <div className="w-full flex justify-between items-center border-b border-gray-300 py-4">
         {loading ? (
-          <BoxLoader size="text" />
+          <BoxLoader className="h-6 sm:w-6/12 w-3/12" />
         ) : (
           <div className="flex items-center gap-3 text-gray-600 text-sm">
             <PiSortAscending
               className="cursor-pointer h-6 w-6"
-              onClick={() => setIsDropdownOpen(!isDropdownOpen)}
+              onClick={() => isMobile && setIsDropdownOpen(!isDropdownOpen)}
             />
             <span className="hidden lg:block font-bold text-xs">
               مرتب سازی:
@@ -59,7 +68,7 @@ const ProductList = ({ productsFilter, filters }) => {
             {SORT_OPTIONS.map((option) => (
               <div
                 key={option}
-                className="hidden lg:block text-xs hover:text-red-500"
+                className="hidden font-medium lg:block text-xs hover:text-blue-600 cursor-pointer"
               >
                 {option}
               </div>
@@ -99,7 +108,7 @@ const ProductList = ({ productsFilter, filters }) => {
         </div>
       )}
 
-      <div className="mt-6 md:mt-0 grid gap-0 flex-grow grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 2xl:grid-cols-5 ">
+      <div className="mt-6  md:mt-0 grid gap-0 flex-grow grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 2xl:grid-cols-5 ">
         {loading ? (
           <CardLoader length={25} />
         ) : (

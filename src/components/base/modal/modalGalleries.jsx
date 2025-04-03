@@ -7,9 +7,7 @@ import 'swiper/css/thumbs';
 import { GallerySlider } from '../slider/GallerySlider';
 
 export default function ModalGalleries({ open, setOpen, Images }) {
-  const [thumbsSwiper, setThumbsSwiper] = useState(null);
   const [swiperRef, setSwiperRef] = useState(null);
-  const [activeIndex, setActiveIndex] = useState(0);
 
   useEffect(() => {
     if (swiperRef) {

@@ -26,6 +26,10 @@ const ProductGalleries = ({ main }) => {
     { id: 3, name: 'image-3', src: `${main}` },
     { id: 4, name: 'image-4', src: `${main}` },
     { id: 5, name: 'image-5', src: `${main}` },
+    { id: 2, name: 'image-2', src: `${main}` },
+    { id: 3, name: 'image-3', src: `${main}` },
+    { id: 4, name: 'image-4', src: `${main}` },
+    { id: 5, name: 'image-5', src: `${main}` },
     { id: 6, name: 'image-6', src: `${main}` }
   ];
 

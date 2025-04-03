@@ -6,7 +6,13 @@ import 'swiper/css';
 import 'swiper/css/free-mode';
 import 'swiper/css/navigation';
 import 'swiper/css/thumbs';
-import { FreeMode, Navigation, Pagination, Thumbs } from 'swiper/modules';
+import {
+  FreeMode,
+  Navigation,
+  Pagination,
+  Thumbs,
+  Autoplay
+} from 'swiper/modules';
 import { Swiper, SwiperSlide } from 'swiper/react';
 
 const PromotionalSlider = ({ ImagesBanner, SlidesNumber }) => {
@@ -25,8 +31,9 @@ const PromotionalSlider = ({ ImagesBanner, SlidesNumber }) => {
         }}
         lazy="true"
         loop={true}
+        autoplay={{ delay: 2000, disableOnInteraction: false }}
         pagination={{ clickable: true }}
-        modules={[Pagination]}
+        modules={[Pagination, Autoplay]}
         className="mySwiper"
       >
         {newImagesBanner?.map((image, index) => (

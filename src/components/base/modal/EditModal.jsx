@@ -18,6 +18,11 @@ export default function EditModal({
   loading,
   widthModal = 'sm:max-w-xl'
 }) {
+  const submitHandler = () => {
+    onConfirm();
+    setOpen(false);
+  };
+
   return (
     <Dialog open={open} onClose={setOpen} className="relative z-50">
       <DialogBackdrop
@@ -51,7 +56,7 @@ export default function EditModal({
             <div className="w-full  mt-5 text-left sm:ml-10 sm:mt-10 sm:flex sm:pl-4 gap-4">
               <button
                 type="button"
-                onClick={() => setOpen(false)}
+                onClick={submitHandler}
                 className="inline-flex w-full justify-center rounded-md bg-primary py-2 text-sm font-semibold text-white shadow-sm hover:bg-cyan-500 sm:w-auto px-4"
               >
                 {loading ? <ButtonLoader /> : 'ویرایش'}

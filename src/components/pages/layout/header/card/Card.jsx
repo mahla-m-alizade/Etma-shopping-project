@@ -63,6 +63,8 @@ const Card = () => {
                     <CardContent
                       openMenu={openMenu}
                       setOpenMenu={setOpenMenu}
+                      open={open}
+                      setOpen={setOpen}
                     />
                   </div>
                 </MenuList>
@@ -77,7 +79,7 @@ const Card = () => {
         placement="bottom"
         open={open}
         onClose={closeDrawer}
-        className={`bg-white fixed  ${open ? '!max-h-[80vh] !h-[80vh] p-10 !z-[9999] rounded-t-xl bottom-0 !w-full' : 'hidden sm:block'}`}
+        className={`bg-white fixed sm:hidden  ${open ? '!max-h-[80vh] !h-[80vh] p-10 !z-[9999] rounded-t-xl bottom-0 !w-full' : 'hidden sm:block'}`}
         overlayProps={{
           className: ' !z-[9999] '
         }}

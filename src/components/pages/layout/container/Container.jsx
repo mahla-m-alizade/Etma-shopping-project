@@ -1,9 +1,6 @@
 'use client';
 
 export default function Container({ children, title, headerActions, loading }) {
-  // return loading ? (
-  //   <ContainerLoader />
-  // ) : (
   return (
     <div className="text-black flex flex-col h-full">
       <div className="flex items-center justify-between">
@@ -20,5 +17,4 @@ export default function Container({ children, title, headerActions, loading }) {
       </div>
     </div>
   );
-  // );
 }

@@ -1,6 +1,6 @@
 import { amountFormatter } from '@/utils/utils';
 import NavbarCardItem from './CardItem';
-import { useEffect, useMemo } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { useRouter } from 'next/navigation';
 
 const itemsSell = [
@@ -77,7 +77,7 @@ const CardContent = ({ openMenu, setOpenMenu, open, setOpen }) => {
         <div className="w-12/12 flex justify-center items-center">
           <button
             onClick={handleCheckout}
-            className={`w-6/12 transition-all duration-300 font-semibold py-3 px-6 border  bg-primary  hover:bg-blue-600 hover:border-transparent rounded mt-4 text-white`}
+            className={`w-6/12 transition-all duration-300 font-semibold py-3 px-6 border bg-primary hover:bg-blue-600 hover:border-transparent rounded mt-4 text-white`}
           >
             تسویه حساب
           </button>

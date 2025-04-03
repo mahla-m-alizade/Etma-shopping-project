@@ -3,7 +3,6 @@
 import { useEffect, useRef } from 'react';
 import Chart from 'chart.js/auto';
 
-
 const LineChart = ({
   dataLabels,
   label,
@@ -75,7 +74,7 @@ const LineChart = ({
     };
   }, [dataLabels, label, dataChart, borderColor]);
 
-  return <canvas ref={chartRef} className="mx-2 my-4 w-full h-[200px] " />;
+  return <canvas ref={chartRef} className="mx-2 my-4 w-full h-[300px] " />;
 };
 
 export default LineChart;

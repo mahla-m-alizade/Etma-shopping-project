@@ -64,16 +64,16 @@ export default function Products() {
             </h1>
           </div>
           <section aria-labelledby="products-heading" className="md:pt-6 pt-1">
-            <div className="flex flex-row gap-4">
-              <div className={`hidden lg:block w-64`}>
+            <div className="w-12/12 flex flex-row gap-4">
+              <div className={`hidden lg:block w-2/12`}>
                 {loading ? (
                   <BoxLoader size="filterList" />
                 ) : (
                   <FiltersComponent />
                 )}
               </div>
-              <div className="flex-1">
-                <div className="bg-white">
+              <div className="flex-1 w-10/12">
+                <div className="bg-white ">
                   <div className="mx-auto">
                     <ProductList
                       productsFilter={productsFilter}

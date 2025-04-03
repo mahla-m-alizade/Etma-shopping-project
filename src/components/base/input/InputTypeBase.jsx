@@ -6,14 +6,18 @@ import AmountInput from './AmountInput';
 import PhoneNumberInput from './PhonenumberInput';
 import TextField from './TextField';
 import TextInput from './TextInput';
+import InputCheckbox from './InputCheckbox';
 
 const InputTypeBase = ({
   value,
-  onChange = () => { },
+  onChange = () => {},
+  checked,
   placeholder,
+  title,
   label,
   required,
   type,
+  onBlur,
   error,
   length,
   acceptedFormats,
@@ -162,6 +166,17 @@ const InputTypeBase = ({
               </label>
             ))}
           </div>
+        );
+      case 'checkbox':
+        return (
+          <InputCheckbox
+            title={title}
+            value={value}
+            checked={checked}
+            onChange={onChange}
+            onBlur={onBlur}
+            label={label}
+          />
         );
       case 'image':
         return (

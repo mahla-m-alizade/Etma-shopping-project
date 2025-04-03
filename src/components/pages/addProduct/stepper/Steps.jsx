@@ -9,11 +9,11 @@ const Steps = ({ label, icon, completed, step, isFirstItem }) => {
       )}
 
       <div
-        className={`relative z-10 grid w-10 h-10 font-bold  transition-all duration-300  rounded-full place-items-center ${completed ? ' bg-gray-900 text-white' : 'bg-gray-300 text-gray-700'}`}
+        className={`relative z-10 grid w-14 h-14 font-bold  transition-all duration-300  rounded-full place-items-center ${completed ? ' bg-gray-900 text-white' : 'bg-gray-300 text-gray-700'}`}
       >
-        <div className="">{icon}</div>
+        <div className="text-2xl">{icon}</div>
         <div className="absolute -bottom-[2.5rem] w-max text-center">
-          <p className="block font-sans text-base antialiased font-normal leading-relaxed text-gray-700">
+          <p className="block font-medium text-base antialiased  leading-relaxed text-gray-700">
             {label}
           </p>
         </div>
