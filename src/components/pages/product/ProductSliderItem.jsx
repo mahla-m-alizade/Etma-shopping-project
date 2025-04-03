@@ -4,7 +4,7 @@ import Link from 'next/link';
 
 const ProductSliderItem = ({ imageUrl, title, url, PriceMemu }) => {
   return (
-    <Link href={url} className="rounded w-full h-full  px-4 !z-0">
+    <Link href={url} className="rounded w-full h-full px-4 !z-0">
       <div className="relative flex flex-col items-center w-full h-5/6 bg-white !z-0">
         <div className="aspect-h-1 aspect-w-2 w-24 h-24 sm:w-32 sm:h-32 lg:w-40 lg:h-40 rounded-sm md:aspect-none !z-0">
           <Image
@@ -15,7 +15,7 @@ const ProductSliderItem = ({ imageUrl, title, url, PriceMemu }) => {
             className="h-full w-full object-cover object-center md:h-full md:w-full !z-0"
           />
         </div>
-        <div className=" m-4 ml-4 sm:ml-0 sm:mt-4 p-1 pt-2 flex flex-col gap-y-4 !z-0">
+        <div className="m-4 ml-4 sm:ml-0 sm:mt-4 p-1 pt-2 flex flex-col gap-y-4 !-z-0">
           <div className="text-right">
             <h3 className="text-xs font-normal text-gray-600 ">
               {textShortener(title, 75)}

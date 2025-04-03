@@ -155,8 +155,8 @@ function SidebarDesktop({
             {/* Sidebar component, swap this element with another sidebar if you like */}
             <div className="flex flex-col grow gap-y-5 overflow-y-auto bg-gray-900 px-6 pb-4">
               {/* Logo Section */}
-              <div className="flex flex-col gap-y-4 items-center justify-center h-32 shrink-0 pt-8">
-                <Link href="/" className="cursor-pointer">
+              <div className="flex flex-col gap-4 items-center justify-center shrink-0 bg-gray-400 py-6 mt-14 rounded-md ">
+                <Link href="/" className="cursor-pointer ">
                   <Image
                     alt="Your Company"
                     width={100}
@@ -165,7 +165,9 @@ function SidebarDesktop({
                     className="h-12 w-auto"
                   />
                 </Link>
-                <p className="text-white text-sm">سامانه جامع فروشگاهی اتما</p>
+                <p className="text-gray-800 font-normal text-sm">
+                  سامانه جامع فروشگاهی اتما
+                </p>
               </div>
 
               {/* Navigation */}
@@ -236,8 +238,9 @@ function SidebarDesktop({
       <div className="hidden lg:fixed lg:inset-y-0 lg:z-50 lg:flex lg:w-72 lg:flex-col min-h-full">
         {/* Sidebar component, swap this element with another sidebar if you like */}
         <div className="py-10 flex grow flex-col gap-y-5 overflow-y-auto border-r border-gray-200 bg-gray-900 px-6 pb-4">
-          <div className="flex h-16 flex-col gap-4 text-white shrink-0 items-center justify-center mb-8 mt-4">
-            <Link href="/" className="cursor-pointer">
+          {/* <div className="flex h-20 flex-col gap-4 text-white shrink-0 items-center justify-center mb-8 mt-4 "> */}
+          <div className="flex flex-col gap-4 text-white shrink-0 items-center justify-center bg-gray-400 py-6 rounded-md">
+            <Link href="/" className="cursor-pointer ">
               <Image
                 alt="Your Company"
                 width={50}
@@ -246,7 +249,9 @@ function SidebarDesktop({
                 className="h-14 w-auto"
               />
             </Link>
-            <p className="text-white text-sm">سامانه جامع فروشگاهی اتما</p>
+            <p className="text-gray-800 font-normal text-sm">
+              سامانه جامع فروشگاهی اتما
+            </p>
           </div>
           <nav className="flex flex-1 flex-col">
             <ul role="list" className="flex flex-1 flex-col gap-y-7">

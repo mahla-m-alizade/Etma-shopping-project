@@ -42,7 +42,7 @@ const MegaMenu = () => {
             <HiOutlineChevronDown strokeWidth={2.5} />
           </div>
         </MenuHandler>
-        <MenuList className="!top-24  w-8/12 max-xl:w-9/12 max-lg:w-full p-0 shadow-2xl rounded-md !z-[9999]">
+        <MenuList className="!top-24  w-8/12 max-xl:w-9/12 max-lg:w-full p-0 shadow-2xl rounded-md  !-z-50">
           <div className="flex flex-row w-full min-h-96 !z-50">
             <div className="w-1/5 max-lg:w-2/6 bg-primary text-gray-200 p-5 rounded-r-md !z-50">
               {step1Categories?.map((cat) => (

@@ -6,7 +6,7 @@ import { MdEdit, MdDelete } from 'react-icons/md';
 import Pagination from '@/components/base/pagination/Pagination';
 import { useRouter } from 'next/navigation';
 import Link from 'next/link';
-import Budge from '@/components/base/budge/Budge';
+import Badge from '@/components/base/Badge/Badge';
 import TableLoader from '@/components/base/loaders/TableLoader';
 
 export default function ProductTable({ tableBody, tableHeader, loading }) {
@@ -100,19 +100,23 @@ export default function ProductTable({ tableBody, tableHeader, loading }) {
                       {dateTime}
                     </td>
                     <td className="px-2 py-2 text-sm text-center">
-                      <Budge
-                        available={statusSeller}
+                      <Badge
                         title={statusSeller === 1 ? 'ثبت شد' : 'در حال بررسی'}
-                        availableColors="bg-green-50 text-green-700  ring-green-800/30 text-xs py-2 px-2"
-                        notAvailableColors="bg-yellow-50 text-yellow-700  ring-yellow-900/30 text-[11px] py-1 px-0.9 2xl:px-1"
+                        BadgeColor={
+                          statusSeller === 1
+                            ? 'bg-green-50 text-green-700  ring-green-800/30 text-xs py-2 px-2'
+                            : 'bg-yellow-50 text-yellow-700  ring-yellow-900/30 text-[11px] py-1 px-0.9 2xl:px-1'
+                        }
                       />
                     </td>
                     <td className="px-3 py-2 text-sm text-center text-gray-500">
-                      <Budge
-                        available={statusApprovalName === 'تائید شده'}
+                      <Badge
                         title={statusApprovalName}
-                        availableColors="bg-green-50 text-green-700 ring-1 ring-green-800/30 text-xs px-1 py-2"
-                        notAvailableColors="bg-yellow-50 text-yellow-700 ring-1 ring-yellow-600/20 text-[11px] px-2 py-2"
+                        BadgeColor={
+                          statusApprovalName === 'تائید شده'
+                            ? 'bg-green-50 text-green-700 ring-1 ring-green-800/30 text-xs px-1 py-2'
+                            : 'bg-yellow-50 text-yellow-700 ring-1 ring-yellow-600/20 text-[11px] px-2 py-2'
+                        }
                       />
                     </td>
                     <td className="px-3 py-2 text-sm text-center text-gray-500">

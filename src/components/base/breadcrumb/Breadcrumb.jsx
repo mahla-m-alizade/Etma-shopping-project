@@ -1,34 +1,31 @@
 import Link from 'next/link';
+import Badge from '../Badge/Badge';
 
 const Breadcrumb = () => {
   const routes = [
-    { title: 'سواری', icon: '' },
-    { title: 'فروش', icon: '/' },
-    { title: 'پژو', icon: '/' }
+    { title: 'سواری', bgColor: 'bg-green-500 text-white  ring-green-800/30' },
+    { title: 'فروش', bgColor: 'bg-red-500 text-white  ring-red-800/30' },
+    { title: 'پژو', bgColor: 'bg-yellow-500 text-white  ring-yellow-800/30' }
   ];
 
   return (
-    <div className={`w-12/12 flex justify-start md:w-${routes.length + 1}/12`}>
+    <div className={`w-12/12 flex justify-start `}>
       <nav
-        className="flex justify-center sm:justify-start text-gray-300 rounded-lg "
+        className="flex justify-center sm:justify-start rounded-lg "
         aria-label="Breadcrumb"
       >
-        <ol className="inline-flex items-center space-x-1 md:space-x-2 rtl:space-x-reverse">
-          {routes.map(({ title, icon }) => (
+        <ul className="inline-flex items-center gap-2">
+          {routes.map(({ title, bgColor, index }) => (
             <li aria-current="page" key={title}>
               <Link href="/category/product">
-                <div className="flex items-center">
-                  <div className="text-gray-400" style={{ fontSize: '8px' }}>
-                    {icon}
-                  </div>
-                  <span className=" mx-1 text-xs sm:text-sm font-medium text-gray-400  sm:text-cyan-500 ">
-                    {title}
-                  </span>
-                </div>
+                <Badge
+                  BadgeColor={`p-1 mx-1 text-sm font-light ${bgColor}`}
+                  title={title}
+                />
               </Link>
             </li>
           ))}
-        </ol>
+        </ul>
       </nav>
     </div>
   );

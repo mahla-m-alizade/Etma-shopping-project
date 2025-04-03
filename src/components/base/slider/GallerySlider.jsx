@@ -33,7 +33,7 @@ export const GallerySlider = ({ open, setOpen, Images }) => {
       >
         <HiOutlineX aria-hidden="true" className="h-8 w-8" />
       </button>
-      <div className="h-screen flex flex-col items-center justify-between">
+      <div className="h-screen flex flex-col items-center justify-between gap-4">
         <div className="w-full h-5/6 flex flex-col items-center justify-center ">
           <div className="bg-white w-[280px] h-[280px] md:w-[500px] md:h-[500px] flex justify-center items-center">
             <Swiper
@@ -77,11 +77,11 @@ export const GallerySlider = ({ open, setOpen, Images }) => {
           </div>
         </div>
 
-        <div className="w-full h-2/6 bottom-4 px-1 flex justify-center items-center  text-white fixed">
+        <div className="w-full h-1/6 bottom-4 px-1  flex justify-center items-center  text-white fixed ">
           <Swiper
             onSwiper={setThumbsSwiper}
             style={{
-              maxWidth: '30%',
+              maxWidth: '40%',
               height: 'auto'
             }}
             slidesPerView={4}

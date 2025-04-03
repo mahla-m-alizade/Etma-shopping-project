@@ -27,8 +27,6 @@ export default function Page() {
     refetch
   } = useFetch(getAddress, { idSelected: null });
 
-  console.log('loading Address ', loading);
-
   const tableHeader = [
     { id: 0, name: '#', align: 'text-center' },
     { id: 1, name: 'عنوان', align: 'text-center' },
