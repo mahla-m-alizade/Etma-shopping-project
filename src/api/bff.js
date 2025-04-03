@@ -202,7 +202,6 @@ export const getProductSendingMethodBff = async (data) => {
       id: ID,
       datetime: Datetime,
       productId: ProductId,
-      accountToken: AccountToken,
       addressId: SourceAddressID,
       addressName: SourceAddressName,
       sendingMethodId: SendingMethodID,
@@ -244,8 +243,7 @@ export const getSupplyRangeBff = (data) => {
       CityArray = [],
       CityArrayName = '',
       PlaceArray = [],
-      PlaceArrayName = '',
-      AccountToken
+      PlaceArrayName = ''
     }) => ({
       id: ID,
       dateTime: Datetime,
@@ -258,8 +256,7 @@ export const getSupplyRangeBff = (data) => {
       cityArray: JSON.parse(CityArray),
       cityArrayName: cleanArrayName(CityArrayName),
       placeArray: JSON.parse(PlaceArray),
-      placeArrayName: cleanArrayName(PlaceArrayName),
-      accountToken: AccountToken
+      placeArrayName: cleanArrayName(PlaceArrayName)
     })
   );
 
@@ -306,7 +303,6 @@ export const getAddressBff = async (data) => {
       return {
         id: ID,
         dateTime: Datetime,
-        accountToken: AccountToken,
         title: Name,
         countryId: CountryID,
         countryName: CountryName,
