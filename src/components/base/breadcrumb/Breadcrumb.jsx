@@ -15,7 +15,7 @@ const Breadcrumb = () => {
         aria-label="Breadcrumb"
       >
         <ul className="inline-flex items-center gap-2">
-          {routes.map(({ title, bgColor, index }) => (
+          {routes.map(({ title, bgColor }) => (
             <li aria-current="page" key={title}>
               <Link href="/category/product">
                 <Badge
