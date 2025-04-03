@@ -66,7 +66,7 @@ const navigation = [
   },
   {
     name: 'اطلاعات کاربری',
-    href: '/dashboard/profile',
+    href: '/dashboard/account',
     icon: HiOutlineUser
   }
 ];
@@ -74,7 +74,7 @@ const teams = [
   { id: 1, name: 'فروشگاه', href: '/', initial: 'ف', current: false }
 ];
 const userNavigation = [
-  { name: 'پروفایل', href: '/dashboard/profile' },
+  { name: 'حساب کاربری', href: '/dashboard/account' },
   { name: 'خروج', href: '#' }
 ];
 
@@ -93,40 +93,6 @@ export default function Layout({ children }) {
   const pathname = usePathname();
   const router = useRouter();
   const [isAuthChecked, setIsAuthChecked] = useState(false);
-
-  // useEffect(() => {
-  //   if (isLoggedIn === undefined || isLoggedIn === null) {
-  //     setIsAuthChecked(false);
-  //   } else {
-  //     setIsAuthChecked(true);
-  //     if (!isLoggedIn) {
-  //       router.push('/inaccessibility');
-  //     }
-  //   }
-
-  //   if (isLoggedIn) {
-  //     router.push('/dashboard');
-  //   }
-  // }, [isLoggedIn, router]);
-
-  // if (!isAuthChecked)
-  //   return (
-  //     <h3 className="flex h-full justify-center items-center">
-  //       در حال بررسی اطلاعات ...
-  //     </h3>
-  //   );
-
-  // if (isAuthChecked && !isLoggedIn)
-  //   return (
-  //     <h3 className="flex h-full justify-center items-center">
-  //       در حال بررسی اطلاعات ...
-  //     </h3>
-  //   );
-
-  const LogoutHandle = () => {
-    router.push('/');
-    handleLogout();
-  };
 
   return (
     <div className=" h-full inset-y-0 left-0">
@@ -206,7 +172,7 @@ export default function Layout({ children }) {
                   className="hidden lg:block lg:h-6 lg:w-px lg:bg-gray-200"
                 />
 
-                {/* Profile dropdown */}
+                {/* Account dropdown */}
                 <Menu as="div" className="relative">
                   <MenuButton className="-m-1.5 flex items-center gap-2 p-1.5">
                     <Image
@@ -237,15 +203,17 @@ export default function Layout({ children }) {
                       <MenuItem key={index}>
                         {item.name === 'خروج' ? (
                           <button
-                            onClick={LogoutHandle}
-                            className="block px-3 py-1 text-sm leading-6 text-red-500 data-[focus]:bg-gray-50"
+                            onClick={() => {
+                              handleLogout();
+                            }}
+                            className="block px-3 py-1 text-sm leading-6 text-red-500 data-[focus]:bg-gray-50 cursor-pointer"
                           >
                             {item.name}
                           </button>
                         ) : (
                           <Link
                             href={item.href}
-                            className="block px-3 py-1 text-sm leading-6 text-gray-500 data-[focus]:bg-gray-50"
+                            className="block px-3 py-1 text-sm leading-6 text-gray-500 data-[focus]:bg-gray-50 cursor-pointer"
                           >
                             {item.name}
                           </Link>

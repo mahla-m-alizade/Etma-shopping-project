@@ -1,8 +1,10 @@
 import {
   browserCacheBff,
+  getAccountBff,
   getAddressBff,
   getBusinessBff,
   getCategoriesBff,
+  getCodeBff,
   getDocumentBff,
   getDocumentGroupBff,
   getDocumentRelationBff,
@@ -17,6 +19,7 @@ import {
   getSendingMethodBff,
   getSupplyRangeBff,
   getTokenBff,
+  handleAccountBff,
   handleDocumentBff,
   handleDocumentGroupBff,
   handleDocumentRelationBff,
@@ -28,6 +31,7 @@ import {
 } from './bff';
 import { post } from './fetch';
 import {
+  getAccountUrl,
   getAddressUrl,
   getBrowserCacheUrl,
   getBusinessUrl,
@@ -45,6 +49,7 @@ import {
   getProductUrl,
   getSendingMethodUrl,
   getSupplyRangeUrl,
+  handelAccountUrl,
   handleAddressUrl,
   handleDocumentGroupUrl,
   handleDocumentRelationUrl,
@@ -56,25 +61,36 @@ import {
   handleProductUrl,
   handleSaveDocumentUrl,
   handleSendMessageUrl,
-  handleSupplyRangeUrl,
-  insertBrowserCacheUrl
+  handleSupplyRangeUrl
 } from './urls';
 
-const accountToken = 'B81273F4-026B-4AEC-A876-BE8FB8013718';
-const appToken = 'FC7501D5-23CC-4BC7-BB6B-93F3A00076D0';
-const lnID = 1;
-const commonKeys = {
-  appToken,
-  accountToken,
-  actcode: 1,
-  lnID
+const getCommonKeys = () => {
+  let appToken, accountToken;
+  if (typeof window !== 'undefined') {
+    const tokens = document.cookie
+      .split('; ')
+      .find(row => row.startsWith('tokens='));
+    if (tokens) {
+      const [{ appToken: at, accountToken: act }] = JSON.parse(decodeURIComponent(tokens.split('=')[1]));
+      appToken = at;
+      accountToken = act;
+    }
+  }
+
+  return {
+    appToken: appToken || `${process.env.NEXT_PUBLIC_API_APP}`,
+    accountToken: `${process.env.NODE_ENV}` ? `${process.env.NODE_ENV}` : appToken,
+    actcode: 1,
+    lnID: 1
+  };
 };
 
+// Business Management APIs
 export const getBusiness = async ({ businessId }) => {
   const { result } = await post(
     `${process.env.NEXT_PUBLIC_API_URL}${getBusinessUrl}`,
     {
-      ...commonKeys,
+      ...getCommonKeys(),
       BusinessID: businessId
     },
     { Authorization: `${process.env.NEXT_PUBLIC_API_AUTH_TOKEN}` }
@@ -82,13 +98,14 @@ export const getBusiness = async ({ businessId }) => {
   return getBusinessBff(result);
 };
 
+// Category Management APIs
 export const getCategories = async ({ businessId, categoryId }) => {
   const { result } = await post(
     `${process.env.NEXT_PUBLIC_API_URL}${getCategoriesUrl}`,
     {
-      ...commonKeys,
-      businessID: businessId,
-      idSelected: +categoryId
+      ...getCommonKeys(),
+      businessId,
+      categoryId
     },
     {
       Authorization: `${process.env.NEXT_PUBLIC_API_AUTH_TOKEN}`
@@ -98,12 +115,13 @@ export const getCategories = async ({ businessId, categoryId }) => {
   return getCategoriesBff(result);
 };
 
+// Group Management APIs
 export const getGroups = async ({ businessId }) => {
   const { result } = await post(
     `${process.env.NEXT_PUBLIC_API_URL}${getGroupsUrl}`,
     {
-      ...commonKeys,
-      BusinessID: businessId
+      ...getCommonKeys(),
+      businessId
     },
     {
       Authorization: `${process.env.NEXT_PUBLIC_API_AUTH_TOKEN}`
@@ -113,6 +131,7 @@ export const getGroups = async ({ businessId }) => {
   return getGroupsBff(result);
 };
 
+// Filter Management APIs
 export const getFilters = async ({ categoryId, productId }) => {
   /*
   act1: category
@@ -122,7 +141,7 @@ export const getFilters = async ({ categoryId, productId }) => {
   const { result } = await post(
     `${process.env.NEXT_PUBLIC_API_URL}${getFiltersUrl}`,
     {
-      ...commonKeys,
+      ...getCommonKeys(),
       categoryId,
       productId
     },
@@ -134,6 +153,7 @@ export const getFilters = async ({ categoryId, productId }) => {
   return getFiltersBff(result);
 };
 
+// Form Management APIs
 export const handleForm = async ({
   businessId,
   productId,
@@ -144,13 +164,13 @@ export const handleForm = async ({
   const result = await post(
     `${process.env.NEXT_PUBLIC_API_URL}${handleFormUrl}`,
     {
-      ...commonKeys,
+      ...getCommonKeys(),
       formType: 2,
       businessId,
       relationID: productId,
       formDetailID: id,
       selectedValues: value + '',
-      FormData: null
+      formData: null
     },
     {
       Authorization: `${process.env.NEXT_PUBLIC_API_AUTH_TOKEN}`
@@ -160,21 +180,21 @@ export const handleForm = async ({
   return handleFormBff(result);
 };
 
+// Authentication & Message APIs
 export const sendMessage = async ({ PhoneNumber }) => {
   const result = await post(
     `${process.env.NEXT_PUBLIC_API_URL}${handleSendMessageUrl}`,
     {
-      ...commonKeys,
-      AccountToken: null,
+      ...getCommonKeys(),
+      accountToken: null,
       actcode: 1,
-      Mobile: PhoneNumber,
-      Message: Msg || 'پیام تستی پیش‌فرض',
-      TypeMessage: 1,
-      DeviceType: 1,
-      IdSelected: null,
-      Param: null,
-      UserID: null,
-      LnID: 1
+      mobile: PhoneNumber,
+      message: Msg || 'پیام تستی پیش‌فرض',
+      typeMessage: 1,
+      deviceType: 1,
+      idSelected: null,
+      param: null,
+      userID: null
     },
     {
       Authorization: `${process.env.NEXT_PUBLIC_API_AUTH_TOKEN}`
@@ -185,18 +205,18 @@ export const sendMessage = async ({ PhoneNumber }) => {
 };
 
 export const getCode = async ({ PhoneNumber }) => {
-  const { accountToken, ...restOfCommonKeys } = commonKeys;
+  const { accountToken, ...restOfCommonKeys } = getCommonKeys();
 
   const requestBody = {
     ...restOfCommonKeys,
     actcode: 2,
-    Mobile: PhoneNumber,
-    Message: `اتما\ncode:******\nبرای دیگران نفرستید.`,
-    TypeMessage: 1,
-    DeviceType: 1,
-    IdSelected: null,
-    Param: null,
-    UserID: 0
+    mobile: PhoneNumber,
+    message: `اتما\ncode:******\nبرای دیگران نفرستید.`,
+    typeMessage: 1,
+    deviceType: 1,
+    idSelected: null,
+    param: null,
+    userID: 0
   };
 
   const result = await post(
@@ -207,21 +227,20 @@ export const getCode = async ({ PhoneNumber }) => {
     }
   );
 
-  return handleProductSendingMethodBff(result);
+  return getCodeBff(result);
 };
 
 export const getToken = async ({ PhoneNumber, id, otp }) => {
-  const { accountToken, ...restOfCommonKeys } = commonKeys;
-
   const requestBody = {
-    ...restOfCommonKeys,
+    ...getCommonKeys(),
+    accountToken: null,
     actcode: 3,
-    Mobile: PhoneNumber,
-    Message: 'تست پیامک******',
-    TypeMessage: 1,
-    DeviceType: 1,
-    IdSelected: id,
-    Param: otp,
+    mobile: PhoneNumber,
+    message: 'تست پیامک******',
+    typeMessage: 1,
+    deviceType: 1,
+    idSelected: id,
+    param: otp,
     UserID: 0
   };
 
@@ -236,6 +255,7 @@ export const getToken = async ({ PhoneNumber, id, otp }) => {
   return getTokenBff(result);
 };
 
+// Product Management APIs
 export const getProducts = async ({
   businessId,
   productId,
@@ -245,8 +265,8 @@ export const getProducts = async ({
   maxPrice,
   search,
   pageIndex,
-  pageCount,
-  isExist,
+  pageCount = 10,
+  isExist = 1,
   country,
   province,
   city
@@ -262,19 +282,19 @@ export const getProducts = async ({
   const { result } = await post(
     `${process.env.NEXT_PUBLIC_API_URL}${getProductsUrl}`,
     {
-      ...commonKeys,
-      BusinessID: businessId,
-      CategoryID: +categoryId,
-      SearchArray: selectedItems,
-      MinAmount: minPrice,
-      MaxAmount: maxPrice,
-      Param: search,
-      PageSelected: pageIndex,
-      PageSize: pageCount,
-      ExistStatus: +isExist ? 1 : 0,
-      CountryArray: country,
-      Province: province,
-      CityArray: city,
+      ...getCommonKeys(),
+      businessId,
+      categoryId: +categoryId,
+      searchArray: selectedItems,
+      minAmount: minPrice,
+      maxAmount: maxPrice,
+      param: search,
+      pageSelected: pageIndex,
+      pageSize: pageCount,
+      existStatus: +isExist ? 1 : 0,
+      countryArray: country,
+      province,
+      cityArray: city,
       productId
     },
     { Authorization: `${process.env.NEXT_PUBLIC_API_AUTH_TOKEN}` }
@@ -286,7 +306,7 @@ export const getProduct = async ({ businessId, productId }) => {
   const { result } = await post(
     `${process.env.NEXT_PUBLIC_API_URL}${getProductUrl}`,
     {
-      ...commonKeys,
+      ...getCommonKeys(),
       businessId,
       productId
     },
@@ -308,9 +328,9 @@ export const handleProduct = async ({
   const result = await post(
     `${process.env.NEXT_PUBLIC_API_URL}${handleProductUrl}`,
     {
-      ...commonKeys,
-      businessID: businessId,
-      categoryID: categoryId,
+      ...getCommonKeys(),
+      businessId,
+      categoryId,
       productType,
       productName,
       productMemo,
@@ -324,14 +344,15 @@ export const handleProduct = async ({
   return handleProductBff(result);
 };
 
+// Product Pricing Management APIs
 export const getProductPricing = async ({ productId, businessId }) => {
   const { result } = await post(
     `${process.env.NEXT_PUBLIC_API_URL}${getPricingUrl}`,
     {
-      ...commonKeys,
-      ProductId: productId,
-      BusinessID: businessId,
-      IsDeleted: 0
+      ...getCommonKeys(),
+      productId,
+      businessId,
+      isDeleted: 0
     },
     {
       Authorization: `${process.env.NEXT_PUBLIC_API_AUTH_TOKEN}`
@@ -358,7 +379,7 @@ export const handleProductPricing = async ({
   const result = await post(
     `${process.env.NEXT_PUBLIC_API_URL}${handlePricingUrl}`,
     {
-      ...commonKeys,
+      ...getCommonKeys(),
       idSelected: id,
       productID: productId,
       orginalPrice: originalPrice,
@@ -381,7 +402,7 @@ export const deleteProductPricing = async ({ id }) => {
   const { result } = await post(
     `${process.env.NEXT_PUBLIC_API_URL}${handlePricingUrl}`,
     {
-      ...commonKeys,
+      ...getCommonKeys(),
       isDeleted: 1,
       IdSelected: id,
       actcode: 10
@@ -393,13 +414,14 @@ export const deleteProductPricing = async ({ id }) => {
   return result?.[0];
 };
 
+// Sending Method Management APIs
 export const getSendingMethod = async ({ id, productId }) => {
   const { result } = await post(
     `${process.env.NEXT_PUBLIC_API_URL}${getSendingMethodUrl}`,
     {
-      ...commonKeys,
+      ...getCommonKeys(),
       idSelected: id,
-      ProductID: productId
+      productId
     },
     {
       Authorization: `${process.env.NEXT_PUBLIC_API_AUTH_TOKEN}`
@@ -412,9 +434,9 @@ export const getProductSendingMethod = async ({ id, productId }) => {
   const { result } = await post(
     `${process.env.NEXT_PUBLIC_API_URL}${getProductSendingMethodUrl}`,
     {
-      ...commonKeys,
-      ProductId: productId,
-      IdSelected: id
+      ...getCommonKeys(),
+      productId,
+      idSelected: id
     },
     {
       Authorization: `${process.env.NEXT_PUBLIC_API_AUTH_TOKEN}`
@@ -436,17 +458,17 @@ export const handleProductSendingMethod = async ({
   const { result } = await post(
     `${process.env.NEXT_PUBLIC_API_URL}${handleProductSendingMethodUrl}`,
     {
-      ...commonKeys,
+      ...getCommonKeys(),
       productId,
-      SourceAddressID: addressId,
-      SendingMethodID: sendingMethodId,
-      PeriodSending: periodSending,
-      Cost: cost,
-      SupplyRangeID: supplyRangeId,
-      IsDeleted: null,
-      IdSelected: id,
-      FormData: null,
-      BusinessID: businessId
+      sourceAddressID: addressId,
+      sendingMethodID: sendingMethodId,
+      periodSending,
+      cost,
+      supplyRangeID: supplyRangeId,
+      isDeleted: null,
+      idSelected: id,
+      formData: null,
+      businessId
     },
     {
       Authorization: `${process.env.NEXT_PUBLIC_API_AUTH_TOKEN}`
@@ -459,7 +481,7 @@ export const deleteProductSendingMethod = async ({ id }) => {
   const { result } = await post(
     `${process.env.NEXT_PUBLIC_API_URL}${handleProductSendingMethodUrl}`,
     {
-      ...commonKeys,
+      ...getCommonKeys(),
       actcode: 10,
       IdSelected: id
     },
@@ -470,11 +492,12 @@ export const deleteProductSendingMethod = async ({ id }) => {
   return result?.[0];
 };
 
+// Supply Range Management APIs
 export const getSupplyRange = async ({ id }) => {
   const { result } = await post(
     `${process.env.NEXT_PUBLIC_API_URL}${getSupplyRangeUrl}`,
     {
-      ...commonKeys,
+      ...getCommonKeys(),
       IdSelected: id
     },
     { Authorization: `${process.env.NEXT_PUBLIC_API_AUTH_TOKEN}` }
@@ -487,21 +510,19 @@ export const handleSupplyRange = async ({
   provincesIds,
   cityIds,
   placeIds,
-  id,
-  isDeleted
+  id
 }) => {
   const { result } = await post(
     `${process.env.NEXT_PUBLIC_API_URL}${handleSupplyRangeUrl}`,
     {
-      ...commonKeys,
-      Name: name,
-      CountryArray: [1],
-      ProvinesArray: provincesIds.length ? provincesIds : [0],
-      CityArray: cityIds.length ? cityIds : [0],
-      PlaceArray: placeIds.length ? placeIds : [0],
-      isDeleted,
-      IdSelected: id,
-      actcode: isDeleted ? 10 : 1
+      ...getCommonKeys(),
+      name,
+      countryArray: [1],
+      provinesArray: provincesIds.length ? provincesIds : [0],
+      cityArray: cityIds.length ? cityIds : [0],
+      placeArray: placeIds.length ? placeIds : [0],
+      isDeleted: 0,
+      idSelected: id
     },
     {
       Authorization: `${process.env.NEXT_PUBLIC_API_AUTH_TOKEN}`
@@ -514,7 +535,7 @@ export const deleteSupplyRange = async ({ id }) => {
   const { result } = await post(
     `${process.env.NEXT_PUBLIC_API_URL}${handleSupplyRangeUrl}`,
     {
-      ...commonKeys,
+      ...getCommonKeys(),
       isDeleted: 1,
       IdSelected: id,
       actcode: 10
@@ -526,14 +547,15 @@ export const deleteSupplyRange = async ({ id }) => {
   return result?.[0];
 };
 
+// Location & Address Management APIs
 export const getGeo = async ({ actCode, IdSelected, businessId, parentId }) => {
   const { result } = await post(
     `${process.env.NEXT_PUBLIC_API_URL}${getGeoUrl}`,
     {
-      ...commonKeys,
+      ...getCommonKeys(),
       businessId,
       actcode: actCode,
-      IdSelected,
+      idSelected,
       parentId
     },
     {
@@ -548,7 +570,7 @@ export const getAddress = async ({ idSelected }) => {
   const { result } = await post(
     `${process.env.NEXT_PUBLIC_API_URL}${getAddressUrl}`,
     {
-      ...commonKeys,
+      ...getCommonKeys(),
       IdSelected: idSelected
     },
     { Authorization: `${process.env.NEXT_PUBLIC_API_AUTH_TOKEN}` }
@@ -571,14 +593,13 @@ export const handleAddress = async ({
   const { result } = await post(
     `${process.env.NEXT_PUBLIC_API_URL}${handleAddressUrl}`,
     {
-      ...commonKeys,
-      ProductID: null,
-      IdSelected: null,
+      ...getCommonKeys(),
+      productId: null,
       name: title,
-      countryID: countryId,
-      provinceID: provinceId,
-      cityID: cityId,
-      placeID: placeId,
+      countryId,
+      provinceId,
+      cityId,
+      placeId,
       address,
       additionalAddress,
       zipCode,
@@ -592,11 +613,12 @@ export const handleAddress = async ({
   return result?.[0];
 };
 
+// Document Management APIs
 export const getDocument = async ({ groupId, relationId }) => {
   const { result } = await post(
     `${process.env.NEXT_PUBLIC_API_URL}${getDocumentUrl}`,
     {
-      ...commonKeys,
+      ...getCommonKeys(),
       actcode: 4,
       GroupId: groupId,
       RelationID: relationId
@@ -620,15 +642,15 @@ export const handleDocument = async ({
   const { result } = await post(
     `${process.env.NEXT_PUBLIC_API_URL}${handleDocumentUrl}`,
     {
-      ...commonKeys,
+      ...getCommonKeys(),
       actcode: 4,
-      Name: name,
-      Format: format,
-      GroupId: groupId,
-      TypeID: typeId,
-      RelationID: relationId,
-      Host: host,
-      LinkUrl: linkUrl,
+      name,
+      format,
+      groupId,
+      typeId,
+      relationId,
+      host,
+      linkUrl,
       IsDeleted: isDeleted,
       IdSelected: id
     },
@@ -641,7 +663,7 @@ export const saveDocument = async ({ documentBase64 }) => {
   const { result } = await post(
     `${process.env.NEXT_PUBLIC_API_URL}${handleSaveDocumentUrl}`,
     {
-      ...commonKeys,
+      ...getCommonKeys(),
       actcode: 5,
       DocumentBase64: documentBase64
     },
@@ -654,8 +676,8 @@ export const getDocumentGroup = async ({ groupId = null }) => {
   const { result } = await post(
     `${process.env.NEXT_PUBLIC_API_URL}${getDocumentGroupUrl}`,
     {
-      ...commonKeys,
-      GroupId: groupId
+      ...getCommonKeys(),
+      groupId
     },
     { Authorization: `${process.env.NEXT_PUBLIC_API_AUTH_TOKEN}` }
   );
@@ -666,10 +688,10 @@ export const handleDocumentGroup = async ({ name, groupId = null, isDeleted = nu
   const { result } = await post(
     `${process.env.NEXT_PUBLIC_API_URL}${handleDocumentGroupUrl}`,
     {
-      ...commonKeys,
-      Name: name,
-      GroupID: groupId,
-      IsDeleted: isDeleted
+      ...getCommonKeys(),
+      name,
+      groupId,
+      isDeleted
     },
     { Authorization: `${process.env.NEXT_PUBLIC_API_AUTH_TOKEN}` }
   );
@@ -680,7 +702,7 @@ export const getDocumentType = async ({ typeId = null }) => {
   const { result } = await post(
     `${process.env.NEXT_PUBLIC_API_URL}${getDocumentTypeUrl}`,
     {
-      ...commonKeys,
+      ...getCommonKeys(),
       actcode: 2,
       TypeID: typeId
     },
@@ -699,13 +721,13 @@ export const handleDocumentType = async ({
   const { result } = await post(
     `${process.env.NEXT_PUBLIC_API_URL}${handleDocumentTypeUrl}`,
     {
-      ...commonKeys,
+      ...getCommonKeys(),
       actcode: 2,
-      Name: name,
-      TypeID: typeId,
-      MultiImportStatus: multiImportStatus,
-      Format: format,
-      IsDeleted: isDeleted
+      name,
+      typeId,
+      multiImportStatus,
+      format,
+      isDeleted
     },
     { Authorization: `${process.env.NEXT_PUBLIC_API_AUTH_TOKEN}` }
   );
@@ -716,7 +738,7 @@ export const getDocumentRelation = async ({ groupId }) => {
   const { result } = await post(
     `${process.env.NEXT_PUBLIC_API_URL}${getDocumentRelationUrl}`,
     {
-      ...commonKeys,
+      ...getCommonKeys(),
       actcode: 3,
       GroupId: groupId
     },
@@ -733,17 +755,18 @@ export const handleDocumentRelation = async ({
   const { result } = await post(
     `${process.env.NEXT_PUBLIC_API_URL}${handleDocumentRelationUrl}`,
     {
-      ...commonKeys,
+      ...getCommonKeys(),
       actcode: 3,
-      GroupId: groupId,
-      TypeID: typeId,
-      IsDeleted: isDeleted
+      groupId,
+      typeId,
+      isDeleted
     },
     { Authorization: `${process.env.NEXT_PUBLIC_API_AUTH_TOKEN}` }
   );
   return handleDocumentRelationBff(result);
 };
 
+// Browser Cache Management APIs
 export const handleBrowserCache = async ({
   controlId = null,
   method = null,
@@ -753,12 +776,12 @@ export const handleBrowserCache = async ({
   const { result } = await post(
     `${process.env.NEXT_PUBLIC_API_URL}${insertBrowserCacheUrl}`,
     {
-      ...commonKeys,
+      ...getCommonKeys(),
       actcode: 1,
-      ControlID: controlId,
-      Method: method,
-      Data: data,
-      IdSelected: id
+      controlId,
+      method,
+      data,
+      id
     },
     { Authorization: `${process.env.NEXT_PUBLIC_API_AUTH_TOKEN}` }
   );
@@ -766,15 +789,72 @@ export const handleBrowserCache = async ({
 };
 
 export const getBrowserCache = async ({ controlId = null, method = null }) => {
-  const { result } = await post(
+  const result = await post(
     `${process.env.NEXT_PUBLIC_API_URL}${getBrowserCacheUrl}`,
     {
-      ...commonKeys,
-      actcode: 3,
-      ControlID: controlId,
-      Method: method
+      ...getCommonKeys(),
+      controlId,
+      method
     },
-    { Authorization: `${process.env.NEXT_PUBLIC_API_AUTH_TOKEN}` }
+    {
+      Authorization: `${process.env.NEXT_PUBLIC_API_AUTH_TOKEN}`
+    }
   );
-  return getBrowserCacheBff(result);
+
+  return browserCacheBff(result);
+};
+
+// Account Management APIs
+export const handleAccount = async ({
+  name,
+  family,
+  title,
+  mobile,
+  nationalCode,
+  email,
+  birthDate,
+  defaultCityId,
+  memo,
+  formId,
+  isDeleted,
+  idSelected
+}) => {
+  const { result } = await post(
+    `${process.env.NEXT_PUBLIC_API_URL}${handelAccountUrl}`,
+    {
+      ...getCommonKeys(),
+      name,
+      family,
+      title,
+      mobile,
+      nationalCode,
+      email,
+      birthDate,
+      defaultCityId,
+      memo,
+      formId,
+      isDeleted,
+      idSelected
+    },
+    {
+      Authorization: `${process.env.NEXT_PUBLIC_API_AUTH_TOKEN}`
+    }
+  );
+
+  return handleAccountBff(result);
+};
+
+export const getAccount = async ({ param = null }) => {
+  const { result } = await post(
+    `${process.env.NEXT_PUBLIC_API_URL}${getAccountUrl}`,
+    {
+      ...getCommonKeys(),
+      Param: param
+    },
+    {
+      Authorization: `${process.env.NEXT_PUBLIC_API_AUTH_TOKEN}`
+    }
+  );
+
+  return getAccountBff(result);
 };

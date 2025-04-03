@@ -52,7 +52,6 @@ export default function Profile() {
     { key: 'province', label: 'استان' },
     { key: 'address', label: 'آدرس' }
   ];
-
   const headerActions = [
     <button
       key="Profile"
@@ -93,7 +92,6 @@ export default function Profile() {
           </div>
         </div>
       </div>
-
       <EditModal
         title="پروفایل"
         open={editOpen}

@@ -56,12 +56,12 @@ const DetailStep = ({
         }
 
         const res = await handleProduct({ ...values, id: productId });
-        if (res.result[0].Status) {
+        if (res.Status) {
           if (documentBase64) {
             await saveDocument({ documentBase64 });
           }
           formik.resetForm();
-          handleProductId(res.result[0].ProductID);
+          handleProductId(res.ProductID);
           handleStep(2);
         } else {
           formik.setFieldError('general', res.error.message || '');

@@ -1,5 +1,6 @@
 'use client';
 import { getCode, getToken } from '@/api/apis';
+import { useRouter } from 'next/navigation';
 import React, {
   createContext,
   useContext,
@@ -12,6 +13,7 @@ import { useNotification } from './notificationContext';
 const AuthContext = createContext();
 
 export const AuthProvider = ({ children }) => {
+  const router = useRouter();
   const [isLoggedIn, setIsLoggedIn] = useState(false);
   const { setError, setText } = useNotification();
 
@@ -46,7 +48,7 @@ export const AuthProvider = ({ children }) => {
   const handleCode = async ({ PhoneNumber }) => {
     const res = await getCode({ PhoneNumber });
 
-    if (res?.ID) {
+    if (res?.result[0].ID) {
       setText(res?.Msg || 'پیام ارسال شد');
 
       return res;
@@ -58,24 +60,44 @@ export const AuthProvider = ({ children }) => {
 
   const handleLogin = async ({ PhoneNumber, id, otp }) => {
     try {
-      const res = await getToken({ PhoneNumber, id, otp });
+      const { result } = await getToken({ PhoneNumber, id, otp });
 
-      if (res?.result[0]?.RequestBody) {
-        document.cookie = `tokens=${res?.result[0]?.RequestBody}; path=/;`;
+      const { RequestBody, Status, Msg } = result[0];
+      if (Status === 1) {
+        document.cookie = `tokens=${RequestBody}; path=/;`;
         setIsLoggedIn(true);
-        setText(res?.Msg || 'ورود موفقیت‌آمیز بود');
+        setText(Msg || 'ورود موفقیت‌آمیز بود');
+        return true;
       }
-      if (res?.Status === 0) {
-        setError(res?.Msg);
+      if (Status === 0) {
+        setError(Msg);
       }
     } catch (error) {
       console.error('Error fetching token:', error);
     }
   };
 
-  const handleLogout = () => {
-    document.cookie = 'tokens=; path=/; expires=Thu, 01 Jan 1970 00:00:00 UTC;';
-    setIsLoggedIn(false);
+  const handleLogout = async () => {
+    try {
+      // Clear the cookie from server-side
+      await fetch('/api/auth/logout', {
+        method: 'POST',
+        credentials: 'include'
+      });
+
+      // Also attempt to clear from client-side for redundancy
+      document.cookie =
+        'tokens=; path=/; expires=Thu, 01 Jan 1970 00:00:00 GMT; domain=' +
+        window.location.hostname +
+        '; SameSite=Lax';
+      document.cookie =
+        'tokens=; path=/; expires=Thu, 01 Jan 1970 00:00:00 GMT';
+
+      setIsLoggedIn(false);
+      router.push('/');
+    } catch (error) {
+      console.error('Logout error:', error);
+    }
   };
 
   const contextValue = useMemo(

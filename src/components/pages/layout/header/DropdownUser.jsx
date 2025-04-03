@@ -1,14 +1,10 @@
+import dynamic from 'next/dynamic';
 import Image from 'next/image';
 import Link from 'next/link';
 import { useState } from 'react';
-import ClickOutside from './dashboard/ClickOutside';
-import dynamic from 'next/dynamic';
-import { FaChevronDown } from 'react-icons/fa';
-import { FaUser } from 'react-icons/fa';
+import { FaChevronDown, FaUser } from 'react-icons/fa';
+import { FiLogOut, FiSettings } from 'react-icons/fi';
 import { MdOutlineClipboard } from 'react-icons/md';
-import { AiOutlineSearch } from 'react-icons/ai';
-import { FiSettings } from 'react-icons/fi';
-import { FiLogOut } from 'react-icons/fi';
 
 const DropdownUser = () => {
   const ClickOutside = dynamic(() => import('./ClickOutside'), { ssr: false });
@@ -49,11 +45,11 @@ const DropdownUser = () => {
           <ul className="flex flex-col gap-5 border-b border-stroke px-6 py-7.5 dark:border-strokedark">
             <li>
               <Link
-                href="/profile"
+                href="/account"
                 className="flex items-center gap-3.5 text-sm font-medium duration-300 ease-in-out hover:text-primary md:text-base"
               >
                 <FaUser className="w-6 h-6 fill-current text-gray-500" />
-                My Profile
+                My Account
               </Link>
             </li>
             <li>

@@ -1,4 +1,8 @@
 'use client';
+import { useAuth } from '@/context/authContext';
+import { Menu, MenuHandler, MenuList } from '@material-tailwind/react';
+import Image from 'next/image';
+import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useEffect, useState } from 'react';
 import {
@@ -10,11 +14,6 @@ import {
 import LoginDrawer from '../../auth/LoginDrawer';
 import CategoryDrawer from '../../category/CategoryDrawer';
 import FooterManuItem from './footerMobile/FooterManuItem';
-import { useAuth } from '@/context/authContext';
-import { Menu, MenuHandler, MenuList } from '@material-tailwind/react';
-import Link from 'next/link';
-import Image from 'next/image';
-import { Button } from '@material-tailwind/react';
 
 const FooterMobile = () => {
   const router = useRouter();
@@ -40,10 +39,18 @@ const FooterMobile = () => {
         <MenuList className="min-h-24 min-w-[200px] shadow-xl  ml-5  z-50">
           <div className="w-full px-4 focus-visible:outline-none">
             <div className="flex w-full items-center justify-start gap-2 flex-col text-gray-600">
-              <Link href="/dashboard" className="max-h-4 mt-2 text-gray-900">
+              <Link
+                href="/dashboard"
+                className="max-h-4 mt-2 text-gray-900 cursor-pointer"
+              >
                 حساب کاربری
               </Link>
-              <button className="max-h-4 mt-2 text-left" onClick={handleLogout}>
+              <button
+                className="max-h-4 mt-2 text-left cursor-pointer"
+                onClick={() => {
+                  handleLogout();
+                }}
+              >
                 خروج
               </button>
             </div>

@@ -1,4 +1,5 @@
 'use client';
+import InputTypeBase from '@/components/base/input/InputTypeBase';
 import ModalSearchDesktop from '@/components/base/modal/ModalSearchDesktop';
 import { useState } from 'react';
 import { IoIosSearch } from 'react-icons/io';
@@ -8,22 +9,14 @@ export default function DesktopSearch() {
   const [searchValue, setSearchValue] = useState('');
   const [open, setOpen] = useState(false);
 
-  const handleSearchChange = (e) => {
-    setSearchValue(e.target.value);
-  };
-
-  const handlerModal = () => {
-    setOpen(() => setOpen(true));
-  };
-
   return (
     <div className="max-sm:hidden">
       {!open && (
-        <div className="relative" onClick={handlerModal}>
-          <input
-            type="search"
+        <div className="relative" onClick={() => setOpen(true)}>
+          <InputTypeBase
+            type="text"
             id="default-search"
-            className="p-3 pl-7 lg:pl-10 px-20 w-full text-xs text-gray-900 bg-gray-100 lg:text-base rounded-md"
+            className="p-3 pl-7 lg:pl-10 px-10 w-full text-xs text-gray-900 bg-gray-100 lg:text-base rounded-md"
             placeholder="جستجو"
             autoComplete="off"
           />
@@ -32,8 +25,12 @@ export default function DesktopSearch() {
           </button>
         </div>
       )}
-
-      <ModalSearchDesktop open={open} setOpen={setOpen} />
+      <ModalSearchDesktop
+        open={open}
+        handleOpen={(value) => setOpen(value)}
+        value={searchValue}
+        onChange={(value) => setSearchValue(value)}
+      />
     </div>
   );
 }

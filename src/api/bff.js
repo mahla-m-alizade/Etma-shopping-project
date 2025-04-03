@@ -1,3 +1,4 @@
+// Business Management BFFs
 export const getBusinessBff = async (data) => {
   return data?.map(({ Name, IconLink, Link, Type, Datetime, ID }) => {
     return {
@@ -13,6 +14,7 @@ export const getBusinessBff = async (data) => {
   });
 };
 
+// Category Management BFFs
 export const getCategoriesBff = async (data) => {
   const categoryData = data?.map(
     ({
@@ -41,6 +43,7 @@ export const getCategoriesBff = async (data) => {
   return categoryData;
 };
 
+// Group Management BFFs
 export const getGroupsBff = async (data) => {
   return data.map(({ GroupDetail }) => {
     return {
@@ -49,6 +52,7 @@ export const getGroupsBff = async (data) => {
   })[0].groupDetail;
 };
 
+// Filter Management BFFs
 export const getFiltersBff = async (data) => {
   const filterData = data.map(
     ({
@@ -74,13 +78,21 @@ export const getFiltersBff = async (data) => {
   return filterData;
 };
 
+// Form Management BFFs
 export const handleFormBff = async (data) => {
   return data.result?.[0];
+};
+
+// Authentication BFFs
+export const getCodeBff = async (data) => {
+  return data;
 };
 
 export const getTokenBff = async (data) => {
   return data;
 };
+
+// Product Management BFFs
 export const getProductsBff = async (data) => {
   return data?.map(
     ({
@@ -127,6 +139,7 @@ export const getProductsBff = async (data) => {
   );
 };
 
+// Product Detail Management BFFs
 export const getProductBff = async (data) => {
   const parsedData = data?.map(
     ({ ProductMaster, ProductParametr, SallerDetail, GroupDetail }) => {
@@ -143,6 +156,7 @@ export const getProductBff = async (data) => {
   return parsedData;
 };
 
+// Product Pricing Management BFFs
 export const handleProductBff = async (data) => {
   return data?.result[0];
 };
@@ -155,6 +169,7 @@ export const getProductPricingBff = async (data) => {
   return data;
 };
 
+// Sending Method Management BFFs
 export const getSendingMethodBff = async (data) => {
   return data?.map(
     ({ ID, ApplicationID, Name, LimitationCategoryArray, IsDeleted }) => ({
@@ -187,7 +202,6 @@ export const getProductSendingMethodBff = async (data) => {
       id: ID,
       datetime: Datetime,
       productId: ProductId,
-      accountToken: AccountToken,
       addressId: SourceAddressID,
       addressName: SourceAddressName,
       sendingMethodId: SendingMethodID,
@@ -205,6 +219,7 @@ export const handleProductSendingMethodBff = async (data) => {
   return data?.result[0];
 };
 
+// Supply Range Management BFFs
 export const getSupplyRangeBff = (data) => {
   const cleanArrayName = (value) => {
     if (typeof value !== 'string' || !value.startsWith('[')) return value;
@@ -228,8 +243,7 @@ export const getSupplyRangeBff = (data) => {
       CityArray = [],
       CityArrayName = '',
       PlaceArray = [],
-      PlaceArrayName = '',
-      AccountToken
+      PlaceArrayName = ''
     }) => ({
       id: ID,
       dateTime: Datetime,
@@ -242,8 +256,7 @@ export const getSupplyRangeBff = (data) => {
       cityArray: JSON.parse(CityArray),
       cityArrayName: cleanArrayName(CityArrayName),
       placeArray: JSON.parse(PlaceArray),
-      placeArrayName: cleanArrayName(PlaceArrayName),
-      accountToken: AccountToken
+      placeArrayName: cleanArrayName(PlaceArrayName)
     })
   );
 
@@ -254,6 +267,7 @@ export const handleProductSupplyRangeBff = async (data) => {
   return data?.result[0];
 };
 
+// Location Management BFFs
 export const getGeoBff = async (data) => {
   return data?.map(
     ({ ID, Datetime, IsDeleted, CountryID, Name, Tel_prefix }) => {
@@ -265,6 +279,7 @@ export const getGeoBff = async (data) => {
   );
 };
 
+// Address Management BFFs
 export const getAddressBff = async (data) => {
   return data?.map(
     ({
@@ -288,7 +303,6 @@ export const getAddressBff = async (data) => {
       return {
         id: ID,
         dateTime: Datetime,
-        accountToken: AccountToken,
         title: Name,
         countryId: CountryID,
         countryName: CountryName,
@@ -311,6 +325,7 @@ export const handleAddressBff = async (data) => {
   return data?.result[0];
 };
 
+// Document Management BFFs
 export const getDocumentGroupBff = async (data) => {
   return data?.map(({ ID, Name, GroupDetail }) => ({
     id: ID,
@@ -362,6 +377,43 @@ export const handleDocumentBff = async (data) => {
   return data?.result[0];
 };
 
+// Browser Cache Management BFFs
 export const getBrowserCacheBff = async (data) => {
   return data?.result[0];
+};
+
+export const browserCacheBff = async (data) => {
+  return data;
+};
+
+// Account Management BFFs
+export const handleAccountBff = async (data) => {
+  return data?.result?.[0];
+};
+
+export const getAccountBff = async (data) => {
+  return data?.result?.map(({
+    ID,
+    Name,
+    Family,
+    Title,
+    Mobile,
+    Nationalcode,
+    Email,
+    BirthDate,
+    DefaultCityID,
+    Memo,
+    IsDeleted
+  }) => ({
+    id: ID,
+    name: Name,
+    family: Family,
+    title: Title,
+    mobile: Mobile,
+    nationalCode: Nationalcode,
+    email: Email,
+    birthDate: BirthDate,
+    defaultCityId: DefaultCityID,
+    memo: Memo
+  }));
 };
