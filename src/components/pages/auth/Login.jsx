@@ -1,4 +1,4 @@
-import PhoneNumberInput from '@/components/base/input/PhonenumberInput';
+import PhoneNumberInput from '@/components/base/input/PhoneNumberInput';
 import { useAuth } from '@/context/authContext';
 import Link from 'next/link';
 import React, { useState } from 'react';

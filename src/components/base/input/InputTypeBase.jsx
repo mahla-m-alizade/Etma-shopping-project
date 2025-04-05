@@ -7,7 +7,7 @@ import AudioInput from './AudioInput';
 import ImageInput from './ImageInput';
 import InputCheckbox from './InputCheckbox';
 import MultipleOptionInput from './MultipleOptionInput';
-import PhoneNumberInput from './PhonenumberInput';
+import PhoneNumberInput from './PhoneNumberInput';
 import SingleOptionInput from './SingleOptionInput';
 import TextField from './TextField';
 import TextInput from './TextInput';
