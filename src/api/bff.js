@@ -387,12 +387,13 @@ export const browserCacheBff = async (data) => {
 };
 
 // Account Management BFFs
-export const handleAccountBff = async (data) => {
-  return data?.result?.[0];
-};
+
 
 export const getAccountBff = async (data) => {
-  return data?.result?.map(({
+
+
+  // TODO : data?.result?.map   not true
+  return data?.map(({  
     ID,
     Name,
     Family,
@@ -416,4 +417,11 @@ export const getAccountBff = async (data) => {
     defaultCityId: DefaultCityID,
     memo: Memo
   }));
+};
+
+
+
+
+export const handleAccountBff = async (data) => {
+  return data?.result[0];
 };
