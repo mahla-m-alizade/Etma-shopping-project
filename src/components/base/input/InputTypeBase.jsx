@@ -11,7 +11,6 @@ import InputCheckbox from './InputCheckbox';
 const InputTypeBase = ({
   value,
   onChange = () => {},
-  checked,
   placeholder,
   title,
   label,
@@ -24,7 +23,7 @@ const InputTypeBase = ({
   maxSize,
   onFileSelect,
   disabled,
-  className
+  className = ''
 }) => {
   const renderInput = () => {
     switch (type) {
@@ -133,7 +132,7 @@ const InputTypeBase = ({
             value={value}
             rows={length}
             disabled={disabled}
-            className={className}
+            className={className || "bg-gray-50 mt-2 text-gray-900 w-full rounded-md border-2 border-gray-200 active:border-gray-300 hover:border-gray-300"}
           >
             <option value="">Select an option</option>
             <option value="option1">Option 1</option>
@@ -143,7 +142,7 @@ const InputTypeBase = ({
         );
       case 'MultipleOption':
         return (
-          <div className="flex flex-col space-y-2">
+          <div className={className || "flex flex-col space-y-2"}>
             {['Option 1', 'Option 2', 'Option 3'].map((opt, index) => (
               <label key={index} className="inline-flex items-center">
                 <input
@@ -193,7 +192,7 @@ const InputTypeBase = ({
             maxSize={maxSize}
             onFileSelect={onFileSelect}
             disabled={disabled}
-            className={className}
+            className={`w-full ${className}`}
           />
         );
       case 'video':
@@ -211,7 +210,7 @@ const InputTypeBase = ({
             maxSize={maxSize}
             onFileSelect={onFileSelect}
             disabled={disabled}
-            className={className}
+            className={`w-full ${className}`}
           />
         );
       case 'audio':
@@ -229,7 +228,7 @@ const InputTypeBase = ({
             maxSize={maxSize}
             onFileSelect={onFileSelect}
             disabled={disabled}
-            className={className}
+            className={`w-full ${className}`}
           />
         );
       case 'phoneNumber':

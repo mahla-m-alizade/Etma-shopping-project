@@ -7,7 +7,7 @@ const AmountInput = ({
   error,
   value,
   onChange,
-  className
+  className = ''
 }) => {
   const formattedValue = value
     ? new Intl.NumberFormat('en-US').format(value)
@@ -32,7 +32,10 @@ const AmountInput = ({
       </div>
       <input
         id="amount"
-        className="bg-gray-50 text-gray-900 w-full rounded-md border-2 border-gray-200 active:border-gray-300 hover:border-gray-300"
+        className={
+          className ||
+          'bg-gray-50 text-gray-900 w-full rounded-md border-2 border-gray-200 active:border-gray-300 hover:border-gray-300'
+        }
         value={formattedValue}
         onChange={handleChange}
         type="tel"
