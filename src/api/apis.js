@@ -31,14 +31,11 @@ import {
 } from './bff';
 import { post } from './fetch';
 import {
+  browserCacheUrl,
   getAccountUrl,
   getAddressUrl,
-  getBrowserCacheUrl,
   getBusinessUrl,
   getCategoriesUrl,
-  getDocumentGroupUrl,
-  getDocumentRelationUrl,
-  getDocumentTypeUrl,
   getDocumentUrl,
   getFiltersUrl,
   getGeoUrl,
@@ -51,9 +48,6 @@ import {
   getSupplyRangeUrl,
   handelAccountUrl,
   handleAddressUrl,
-  handleDocumentGroupUrl,
-  handleDocumentRelationUrl,
-  handleDocumentTypeUrl,
   handleDocumentUrl,
   handleFormUrl,
   handlePricingUrl,
@@ -664,7 +658,6 @@ export const saveDocument = async ({ documentBase64 }) => {
     `${process.env.NEXT_PUBLIC_API_URL}${handleSaveDocumentUrl}`,
     {
       ...getCommonKeys(),
-      actcode: 5,
       DocumentBase64: documentBase64
     },
     { Authorization: `${process.env.NEXT_PUBLIC_API_AUTH_TOKEN}` }
@@ -674,7 +667,7 @@ export const saveDocument = async ({ documentBase64 }) => {
 
 export const getDocumentGroup = async ({ groupId = null }) => {
   const { result } = await post(
-    `${process.env.NEXT_PUBLIC_API_URL}${getDocumentGroupUrl}`,
+    `${process.env.NEXT_PUBLIC_API_URL}${getDocumentUrl}`,
     {
       ...getCommonKeys(),
       groupId
@@ -686,7 +679,7 @@ export const getDocumentGroup = async ({ groupId = null }) => {
 
 export const handleDocumentGroup = async ({ name, groupId = null, isDeleted = null }) => {
   const { result } = await post(
-    `${process.env.NEXT_PUBLIC_API_URL}${handleDocumentGroupUrl}`,
+    `${process.env.NEXT_PUBLIC_API_URL}${handleDocumentUrl}`,
     {
       ...getCommonKeys(),
       name,
@@ -700,7 +693,7 @@ export const handleDocumentGroup = async ({ name, groupId = null, isDeleted = nu
 
 export const getDocumentType = async ({ typeId = null }) => {
   const { result } = await post(
-    `${process.env.NEXT_PUBLIC_API_URL}${getDocumentTypeUrl}`,
+    `${process.env.NEXT_PUBLIC_API_URL}${getDocumentUrl}`,
     {
       ...getCommonKeys(),
       actcode: 2,
@@ -719,7 +712,7 @@ export const handleDocumentType = async ({
   isDeleted = null
 }) => {
   const { result } = await post(
-    `${process.env.NEXT_PUBLIC_API_URL}${handleDocumentTypeUrl}`,
+    `${process.env.NEXT_PUBLIC_API_URL}${handleDocumentUrl}`,
     {
       ...getCommonKeys(),
       actcode: 2,
@@ -736,7 +729,7 @@ export const handleDocumentType = async ({
 
 export const getDocumentRelation = async ({ groupId }) => {
   const { result } = await post(
-    `${process.env.NEXT_PUBLIC_API_URL}${getDocumentRelationUrl}`,
+    `${process.env.NEXT_PUBLIC_API_URL}${getDocumentUrl}`,
     {
       ...getCommonKeys(),
       actcode: 3,
@@ -753,7 +746,7 @@ export const handleDocumentRelation = async ({
   isDeleted = null
 }) => {
   const { result } = await post(
-    `${process.env.NEXT_PUBLIC_API_URL}${handleDocumentRelationUrl}`,
+    `${process.env.NEXT_PUBLIC_API_URL}${handleDocumentUrl}`,
     {
       ...getCommonKeys(),
       actcode: 3,
@@ -774,7 +767,7 @@ export const handleBrowserCache = async ({
   id = null
 }) => {
   const { result } = await post(
-    `${process.env.NEXT_PUBLIC_API_URL}${insertBrowserCacheUrl}`,
+    `${process.env.NEXT_PUBLIC_API_URL}${browserCacheUrl}`,
     {
       ...getCommonKeys(),
       actcode: 1,
@@ -790,9 +783,10 @@ export const handleBrowserCache = async ({
 
 export const getBrowserCache = async ({ controlId = null, method = null }) => {
   const result = await post(
-    `${process.env.NEXT_PUBLIC_API_URL}${getBrowserCacheUrl}`,
+    `${process.env.NEXT_PUBLIC_API_URL}${browserCacheUrl}`,
     {
       ...getCommonKeys(),
+      actcode: 2,
       controlId,
       method
     },
