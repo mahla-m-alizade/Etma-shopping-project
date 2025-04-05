@@ -3,7 +3,7 @@ import { NextResponse } from 'next/server';
 export function middleware(request) {
 
   // Only perform redirects in production mode
-  if (process.env.NODE_ENV === 'development') {
+  if (process.env.NODE_ENV === 'development') { 
     return NextResponse.next();
   }
 
@@ -21,7 +21,7 @@ export function middleware(request) {
   }
   const isDashboardRoute = request.nextUrl.pathname.startsWith('/dashboard');
   if (isDashboardRoute && !AccountToken) {
-    return NextResponse.redirect(new URL('/inaccessibility', request.url));
+    return NextResponse.redirect(new URL('/', request.url));
   }
 
   return NextResponse.next();

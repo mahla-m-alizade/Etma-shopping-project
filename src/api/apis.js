@@ -79,7 +79,8 @@ const getCommonKeys = () => {
 
   return {
     appToken: appToken || `${process.env.NEXT_PUBLIC_API_APP}`,
-    accountToken: `${process.env.NODE_ENV}` ? `${process.env.NODE_ENV}` : appToken,
+    // accountToken: `${process.env.NODE_ENV}` ? `${process.env.NODE_ENV}` : appToken, 
+    accountToken:"B81273F4-026B-4AEC-A876-BE8FB8013718", // TODO : i need that
     actcode: 1,
     lnID: 1
   };
@@ -855,6 +856,8 @@ export const getAccount = async ({ param = null }) => {
       Authorization: `${process.env.NEXT_PUBLIC_API_AUTH_TOKEN}`
     }
   );
+
+
 
   return getAccountBff(result);
 };
