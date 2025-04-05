@@ -1,5 +1,5 @@
 'use client';
-import { getDocumentTypes, handleDocumentType } from '@/api/apis';
+import { getDocumentType, handleDocumentType } from '@/api/apis';
 import DocumentTypeModal from '@/components/pages/document/type/DocumentTypeModal';
 import DocumentTypeTable from '@/components/pages/document/type/DocumentTypeTable';
 import Container from '@/components/pages/layout/container/Container';
@@ -20,7 +20,7 @@ export default function DocumentTypesPage() {
     loading,
     error,
     refetch
-  } = useFetch(getDocumentTypes, { idSelected: null });
+  } = useFetch(getDocumentType, { idSelected: null });
 
   const tableHeader = [
     { id: 0, name: '#', align: 'text-center' },

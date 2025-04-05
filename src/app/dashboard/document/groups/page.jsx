@@ -1,5 +1,5 @@
 'use client';
-import { getDocumentGroups, handleDocumentGroup } from '@/api/apis';
+import { getDocumentGroup, handleDocumentGroup } from '@/api/apis';
 import DocumentGroupModal from '@/components/pages/document/groups/DocumentGroupModal';
 import DocumentGroupTable from '@/components/pages/document/groups/DocumentGroupTable';
 import Container from '@/components/pages/layout/container/Container';
@@ -20,7 +20,7 @@ export default function DocumentGroupsPage() {
     loading,
     error,
     refetch
-  } = useFetch(getDocumentGroups, { idSelected: null });
+  } = useFetch(getDocumentGroup, { idSelected: null });
 
   const tableHeader = [
     { id: 0, name: '#', align: 'text-center' },

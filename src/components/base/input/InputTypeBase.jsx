@@ -28,7 +28,8 @@ const InputTypeBase = ({
   maxSize,
   onFileSelect,
   disabled,
-  className = ''
+  className = '',
+  checked
 }) => {
   const renderInput = () => {
     switch (type) {

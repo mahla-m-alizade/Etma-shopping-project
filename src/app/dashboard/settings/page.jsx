@@ -33,7 +33,6 @@ export default function Page() {
       setTimeout(() => {
         setIsLoading(false);
       }, 3000);
-      console.log(values);
     }
   });
 
