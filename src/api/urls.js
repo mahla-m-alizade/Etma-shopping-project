@@ -36,26 +36,10 @@ export const getProductSupplyRangeUrl = 'SpGetProductSupplyRangeUrl';
 // document
 export const getDocumentUrl = 'SpGetDocument';
 export const handleDocumentUrl = 'SpInsertEditDocument';
-
-// document-storage
 export const handleSaveDocumentUrl = 'SaveDocument';
-
-// document-group
-export const getDocumentGroupUrl = 'SpGetDocumentGroup';
-export const handleDocumentGroupUrl = 'SpInsertEditDocumentGroup';
-
-// document-type
-export const getDocumentTypeUrl = 'SpGetDocumentType';
-export const handleDocumentTypeUrl = 'SpInsertEditDocumentType';
-
-// document-relation
-export const handleDocumentRelationUrl = 'SpInsertEditDocumentRelationGroupType';
-export const getDocumentRelationUrl = 'SpGetDocumentRelation';
 
 // browser-cache
 export const browserCacheUrl = 'SpBrowserCache';
-export const handelBrowserCacheUrl = 'SpInsertBrowserCache';
-export const getBrowserCacheUrl = 'SpGetBrowserCache';
 
 // account management
 export const handelAccountUrl = 'SpInsertEditAccount';

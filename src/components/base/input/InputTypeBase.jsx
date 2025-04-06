@@ -3,15 +3,19 @@ import AddressSelect from '../select/AddressSelect';
 import SendingMethodSelect from '../select/SendingMethodSelect';
 import SupplyRangeSelect from '../select/SupplyRangeSelect';
 import AmountInput from './AmountInput';
-import PhoneNumberInput from './PhonenumberInput';
+import AudioInput from './AudioInput';
+import ImageInput from './ImageInput';
+import InputCheckbox from './InputCheckbox';
+import MultipleOptionInput from './MultipleOptionInput';
+import PhoneNumberInput from './PhoneNumberInput';
+import SingleOptionInput from './SingleOptionInput';
 import TextField from './TextField';
 import TextInput from './TextInput';
-import InputCheckbox from './InputCheckbox';
+import VideoInput from './VideoInput';
 
 const InputTypeBase = ({
   value,
   onChange = () => {},
-  checked,
   placeholder,
   title,
   label,
@@ -24,7 +28,8 @@ const InputTypeBase = ({
   maxSize,
   onFileSelect,
   disabled,
-  className
+  className = '',
+  checked
 }) => {
   const renderInput = () => {
     switch (type) {
@@ -123,49 +128,25 @@ const InputTypeBase = ({
         );
       case 'option':
         return (
-          <select
+          <SingleOptionInput
             value={value}
             onChange={onChange}
             placeholder={placeholder}
             label={label}
             required={required}
             error={error}
-            value={value}
-            rows={length}
+            length={length}
             disabled={disabled}
             className={className}
-          >
-            <option value="">Select an option</option>
-            <option value="option1">Option 1</option>
-            <option value="option2">Option 2</option>
-            <option value="option3">Option 3</option>
-          </select>
+          />
         );
       case 'MultipleOption':
         return (
-          <div className="flex flex-col space-y-2">
-            {['Option 1', 'Option 2', 'Option 3'].map((opt, index) => (
-              <label key={index} className="inline-flex items-center">
-                <input
-                  type="checkbox"
-                  value={opt}
-                  checked={value.includes(opt)}
-                  onChange={(e) => {
-                    const selected = [...value];
-                    if (e.target.checked) {
-                      selected.push(opt);
-                    } else {
-                      const idx = selected.indexOf(opt);
-                      if (idx > -1) selected.splice(idx, 1);
-                    }
-                    onChange(selected);
-                  }}
-                  className="form-checkbox h-5 w-5 text-blue-600"
-                />
-                <span className="ml-2 text-gray-700">{opt}</span>
-              </label>
-            ))}
-          </div>
+          <MultipleOptionInput
+            value={value}
+            onChange={onChange}
+            className={className}
+          />
         );
       case 'checkbox':
         return (
@@ -180,12 +161,9 @@ const InputTypeBase = ({
         );
       case 'image':
         return (
-          <input
-            type="file"
-            accept="image/*"
-            onChange={onChange}
-            type={'number'}
+          <ImageInput
             value={value}
+            onChange={onChange}
             label={label}
             required={required}
             error={error}
@@ -198,12 +176,9 @@ const InputTypeBase = ({
         );
       case 'video':
         return (
-          <input
-            type="file"
-            accept="video/*"
-            onChange={onChange}
-            type={'number'}
+          <VideoInput
             value={value}
+            onChange={onChange}
             label={label}
             required={required}
             error={error}
@@ -216,12 +191,9 @@ const InputTypeBase = ({
         );
       case 'audio':
         return (
-          <input
-            type="file"
-            accept="audio/*"
-            onChange={onChange}
-            type={'number'}
+          <AudioInput
             value={value}
+            onChange={onChange}
             label={label}
             required={required}
             error={error}

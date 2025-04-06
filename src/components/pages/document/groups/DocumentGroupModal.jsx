@@ -1,6 +1,6 @@
 'use client';
 
-import { getDocumentTypes, handleDocumentGroup } from '@/api/apis';
+import { getDocumentType, handleDocumentGroup } from '@/api/apis';
 import InputTypeBase from '@/components/base/input/InputTypeBase';
 import ButtonLoader from '@/components/base/loaders/ButtonLoader';
 import Modal from '@/components/base/modal/Modal';
@@ -12,7 +12,7 @@ import { useEffect, useState } from 'react';
 const DocumentGroupModal = ({ prevData, open, setOpen, id, refetch }) => {
   const [loading, setLoading] = useState(false);
   const { setError, setText } = useNotification();
-  const { data: types } = useFetch(getDocumentTypes, { idSelected: null });
+  const { data: types } = useFetch(getDocumentType, { idSelected: null });
 
   const formik = useFormik({
     initialValues: {

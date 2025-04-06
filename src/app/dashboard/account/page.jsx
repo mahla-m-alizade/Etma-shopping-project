@@ -1,9 +1,11 @@
 'use client';
+import { getAccount } from '@/api/apis';
 import FileUploaderInput from '@/components/base/input/FileUploaderInput';
+import BoxLoader from '@/components/base/loaders/BoxLoader';
 import EditModal from '@/components/base/modal/EditModal';
 import Container from '@/components/pages/layout/container/Container';
+import useFetch from '@/hooks/useFetch';
 import { useFormik } from 'formik';
-import * as Yup from 'yup';
 import Image from 'next/image';
 import React, { lazy, useEffect, useState } from 'react';
 import { getAccount, handleAccount } from '@/api/apis';
@@ -26,20 +28,6 @@ export default function Account() {
     email: '',
     birthDate: ''
   };
-
-  if (data && data?.length > 0) {
-    userData = data[0];
-  }
-
-  if (!loading && data?.length === 0) {
-    return (
-      <div className="flex flex-col gap-y-8 justify-center h-full items-center">
-        <div className="font-normal">
-          <h3> اطلاعات کاربر در دسترس نمی باشد </h3>
-        </div>
-      </div>
-    );
-  }
 
   const validationSchema = Yup.object({
     name: Yup.string().required('نام الزامی است'),
@@ -78,7 +66,6 @@ export default function Account() {
     onSubmit: (values) => {
       console.log('فرم ارسال شد:', values);
       setEditOpen(false);
-
       // if (Object.keys(formik.errors).length > 0) {
       //   setEditOpen(true);
       // }
@@ -107,6 +94,21 @@ export default function Account() {
     { key: 'email', label: 'ایمیل' },
     { key: 'birthDate', label: 'تاریخ تولد' }
   ];
+
+  if (data && data?.length > 0) {
+    userData = data[0];
+  }
+
+  if (!loading && data?.length === 0) {
+    return (
+      <div className="flex flex-col gap-y-8 justify-center h-full items-center">
+        <div className="font-normal">
+          <h3> اطلاعات کاربر در دسترس نمی باشد </h3>
+        </div>
+      </div>
+    );
+  }
+
   const headerActions = [
     <button
       key="Profile"
