@@ -1,3 +1,1 @@
-export const browserCacheController = (result) => {
-    return result?.[0];
-}; 
+export const browserCacheController = (result) => result?.[0];

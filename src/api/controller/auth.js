@@ -1,7 +1,3 @@
-export const getCodeController = (result) => {
-  return result?.[0];
-};
+export const getCodeController = result => result?.[0];
 
-export const getTokenController = (result) => {
-  return result?.[0];
-}; 
+export const getTokenController = result => result?.[0];

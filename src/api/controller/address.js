@@ -1,11 +1,5 @@
-export const getAddressController = (result) => {
-  return result?.[0];
-};
+export const getAddressController = (result) => result?.[0];
 
-export const handleAddressController = (result) => {
-  return result?.[0];
-};
+export const handleAddressController = (result) => result?.[0];
 
-export const getGeoController = (result) => {
-  return result?.[0];
-}; 
+export const getGeoController = (result) => result?.[0];

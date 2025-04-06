@@ -1,3 +1,1 @@
-export const getFiltersController = (result) => {
-    return result?.[0];
-}; 
+export const getFiltersController = (result) => result?.[0];

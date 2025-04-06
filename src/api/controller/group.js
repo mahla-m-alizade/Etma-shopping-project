@@ -1,3 +1,1 @@
-export const getGroupsController = (result) => {
-  return result?.[0];
-}; 
+export const getGroupsController = (result) => result?.[0];

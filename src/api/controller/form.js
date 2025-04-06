@@ -1,3 +1,1 @@
-export const handleFormController = (result) => {
-    return result?.[0];
-}; 
+export const handleFormController = (result) => result?.[0];
