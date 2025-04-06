@@ -5,11 +5,13 @@ import Container from '@/components/pages/layout/container/Container';
 import { useFormik } from 'formik';
 import * as Yup from 'yup';
 import Image from 'next/image';
-import React, { useEffect, useState } from 'react';
+import React, { lazy, useEffect, useState } from 'react';
 import { getAccount, handleAccount } from '@/api/apis';
 import useFetch from '@/hooks/useFetch';
 import BoxLoader from '@/components/base/loaders/BoxLoader';
-
+const AccountModal = lazy(
+  () => import('@/components/pages/account/AccountModal')
+);
 export default function Account() {
   const [editOpen, setEditOpen] = useState(false);
   const { data, loading, error, refetch } = useFetch(getAccount, {
@@ -51,15 +53,15 @@ export default function Account() {
     email: Yup.string()
       .email()
       .matches(/^(?!.*@[^,]*,)/, 'ایمیل معتبر نیست'),
-    birthDay: Yup.string()
-      .matches(/^\d{4}-\d{2}-\d{2}$/, 'تاریخ معتبر نیست')
-      .test('is-valid-date', 'تاریخ تولد نمی‌تواند در آینده باشد', (value) => {
-        if (!value) return false;
-        const inputDate = new Date(value);
-        return inputDate <= new Date();
-      })
-      .required('تاریخ تولد الزامی است'),
-    uploadedFile: Yup.mixed().required('تصویر پروفایل الزامی است')
+    birthDate: Yup.string()
+      // .matches(/^\d{4}-\d{2}-\d{2}$/, 'تاریخ معتبر نیست')
+      // .test('is-valid-date', 'تاریخ تولد نمی‌تواند در آینده باشد', (value) => {
+      //   if (!value) return false;
+      //   const inputDate = new Date(value);
+      //   return inputDate <= new Date();
+      // })
+      .required('تاریخ تولد الزامی است')
+    // uploadedFile: Yup.mixed()
   });
 
   const formik = useFormik({
@@ -69,16 +71,17 @@ export default function Account() {
       mobile: userData.mobile,
       nationalCode: userData.nationalCode,
       email: userData.email,
-      birthDate: userData.birthDate,
-      uploadedFile: null
+      birthDate: userData.birthDate
+      // uploadedFile: null
     },
     validationSchema,
     onSubmit: (values) => {
-      if (Object.keys(formik.errors).length > 0) {
-        setEditOpen(true);
-      }
       console.log('فرم ارسال شد:', values);
       setEditOpen(false);
+
+      // if (Object.keys(formik.errors).length > 0) {
+      //   setEditOpen(true);
+      // }
     }
   });
 
@@ -90,8 +93,8 @@ export default function Account() {
         mobile: data[0].mobile || '',
         nationalCode: data[0].nationalCode || '',
         email: data[0].email || '',
-        birthDate: data[0].birthDate || '',
-        uploadedFile: null
+        birthDate: data[0].birthDate || ''
+        // uploadedFile: null
       });
     }
   }, [data]);
@@ -127,69 +130,38 @@ export default function Account() {
           />
           <div className="w-full h-full rounded-md sm:px-4 sm:mx-5 sm:py-2 sm:my-2 grid sm:grid-cols-2 grid-cols-1">
             {HeaderProfile.map((item) => (
-              <React.Fragment key={item.key}>
+              <div
+                key={item.key}
+                className="flex flex-grow items-center gap-2 border-b border-gray-200 py-2"
+              >
                 {loading ? (
-                  <BoxLoader className="w-10 h-4" />
+                  <BoxLoader className="w-28 h-6 sm:h-8" />
                 ) : (
-                  <div
-                    key={item.key}
-                    className="flex flex-grow items-center gap-2 border-b border-gray-200 py-2"
-                  >
+                  <React.Fragment>
                     <div className="text-gray-600 text-xs sm:text-sm font-semibold text-right">
                       {`${item.label} : `}
                     </div>
                     <div className="text-gray-900 text-xs sm:text-sm text-right ">
                       {formik.values[item.key]?.length === 0
-                        ? '-----------'
+                        ? '------'
                         : formik.values[item.key]}
                     </div>
-                  </div>
-                )}
-              </React.Fragment>
-            ))}
-          </div>
-        </div>
-      </div>
-      <EditModal
-        title="پروفایل"
-        open={editOpen}
-        setOpen={setEditOpen}
-        widthModal="sm:max-w-4xl"
-        onConfirm={formik.handleSubmit}
-      >
-        <form className="w-full flex flex-col gap-y-4">
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 w-full">
-            {HeaderProfile.map((item) => (
-              <div className="flex flex-col gap-y-2" key={item.key}>
-                <label className="flex items-end text-xs sm:text-sm">
-                  {item.label}
-                </label>
-                <input
-                  type="text"
-                  className="rounded-md border-gray-300 text-xs sm:text-sm p-2"
-                  {...formik.getFieldProps(item.key)}
-                />
-                {formik.touched[item.key] && formik.errors[item.key] && (
-                  <div className="text-red-500 text-xs">
-                    {formik.errors[item.key]}
-                  </div>
+                  </React.Fragment>
                 )}
               </div>
             ))}
           </div>
-          <FileUploaderInput
-            className="w-full h-52"
-            onFileSelect={(file) => formik.setFieldValue('uploadedFile', file)}
-            label="تصویر پروفایل"
-            required
-          />
-          {formik.touched.uploadedFile && formik.errors.uploadedFile && (
-            <div className="text-red-500 text-xs">
-              {formik.errors.uploadedFile}
-            </div>
-          )}
-        </form>
-      </EditModal>
+        </div>
+      </div>
+      <AccountModal
+        HeaderProfile={HeaderProfile}
+        open={editOpen}
+        setOpen={setEditOpen}
+        onConfirm={formik.handleSubmit}
+        formik={formik}
+        refetch={refetch}
+        loading={loading}
+      />
     </Container>
   );
 }

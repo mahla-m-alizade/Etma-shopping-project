@@ -420,8 +420,9 @@ export const getAccountBff = async (data) => {
 };
 
 
-
-
 export const handleAccountBff = async (data) => {
-  return data?.result[0];
+  console.log("result in handleAccountBff:", data[0]); // ببین دقیقاً چیه
+
+  // return data?.result[0];  // TODO : 
+  return data?.[0];
 };

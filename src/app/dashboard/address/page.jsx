@@ -12,7 +12,6 @@ const AddressTable = lazy(
 const RegisterAddressModal = lazy(
   () => import('@/components/pages/addresses/AddressModal')
 );
-const DeleteModal = lazy(() => import('@/components/base/modal/DeleteModal'));
 
 export default function Page() {
   const [editOpen, setEditOpen] = useState(false);
@@ -114,41 +113,3 @@ export default function Page() {
     </Container>
   );
 }
-
-// =============getAddress
-
-// {
-//   "ID": 40,
-//   "Datetime": "2025-03-16T16:02:46.923",
-//   "AccountToken": "B81273F4-026B-4AEC-A876-BE8FB8013718",
-//   "Name": "سراسر کشور",
-//   "CountryID": 1,
-//   "CountryName": "ایران",
-//   "ProvinceID": 1,
-//   "ProvinceName": "آذربایجان شرقی",
-//   "CityID": 1,
-//   "CityName": "آب بر",
-//   "PlaceID": 1,
-//   "PlaceName": "حصاربوعلی",
-//   "Address": "sdffdsf",
-//   "AdditionalAddress": null,
-//   "ZipCode": "55454",
-//   "IsDeleted": 0
-// },
-// =============editAddress
-// {
-//   "actcode":1,
-//   "Name": "سراسر کشور",
-//   "CountryID":1,
-//   "ProvinceID":1,
-//   "CityID":1,
-//   "PlaceID":1,
-//   "Address":"sdffdsf",
-//   "AdditionalAddress":null,
-//   "ZipCode":55454,
-//   "IsDeleted":null,
-//   "IdSelected":1,
-//   "AccountToken":"B81273F4-026B-4AEC-A876-BE8FB8013718",
-//   "AppToken":"FC7501D5-23CC-4BC7-BB6B-93F3A00076D0",
-//   "LnID":1
-// }

@@ -77,13 +77,18 @@ const getCommonKeys = () => {
     }
   }
 
-  return {
-    appToken: appToken || `${process.env.NEXT_PUBLIC_API_APP}`,
-    // accountToken: `${process.env.NODE_ENV}` ? `${process.env.NODE_ENV}` : appToken, 
-    accountToken:"B81273F4-026B-4AEC-A876-BE8FB8013718", // TODO : i need that
-    actcode: 1,
-    lnID: 1
-  };
+ 
+    return {
+      appToken: appToken ||` ${process.env.NEXT_PUBLIC_APP_TOKEN}`,
+      accountToken: process.env.NEXT_PUBLIC_NODE_ENV === 'development' ? process.env.NEXT_PUBLIC_ACCOUNT_TOKEN : appToken,
+      actcode: 1,
+      lnID: 1
+    };
+    // appToken: appToken || `${process.env.NEXT_PUBLIC_API_APP}`,
+    // accountToken: process.env.NODE_ENV === 'development' ? process.env.ACCOUNT_TOKEN : appToken,
+    // // accountToken:"B81273F4-026B-4AEC-A876-BE8FB8013718", // TODO : i need that
+    // actcode: 1,
+    // lnID: 1
 };
 
 // Business Management APIs
@@ -841,6 +846,9 @@ export const handleAccount = async ({
       Authorization: `${process.env.NEXT_PUBLIC_API_AUTH_TOKEN}`
     }
   );
+  
+  console.log("result in handleAccount:", result); // ببین دقیقاً چیه
+  
 
   return handleAccountBff(result);
 };
