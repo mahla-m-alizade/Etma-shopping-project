@@ -834,6 +834,9 @@ export const handleAccount = async ({
       Authorization: `${process.env.NEXT_PUBLIC_API_AUTH_TOKEN}`
     }
   );
+  
+  console.log("result in handleAccount:", result); // ببین دقیقاً چیه
+  
 
   return handleAccountBff(result);
 };
