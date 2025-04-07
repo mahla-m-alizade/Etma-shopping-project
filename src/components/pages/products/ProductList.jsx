@@ -8,9 +8,9 @@ import { usePersistentState } from '@/hooks/usePersistentState';
 import { useParams } from 'next/navigation';
 import { useEffect, useRef, useState } from 'react';
 import ProductItem from './ProductItem';
-import { FaFilter } from 'react-icons/fa';
 import { PiSortAscending } from 'react-icons/pi';
 import Link from 'next/link';
+import { FilterMobile } from '../product-list/FilterMobile';
 
 const SORT_OPTIONS = [
   'مرتبط‌ترین',
@@ -82,9 +82,7 @@ const ProductList = ({ productsFilter, filters }) => {
           <div className="flex items-center gap-2 text-xs text-gray-500">
             <span>{productList?.length}</span>
             <span>کالا</span>
-            <button className="lg:hidden p-2 text-primary border-2 border-primary flex items-center">
-              <FaFilter />
-            </button>
+            <FilterMobile />
           </div>
         )}
       </div>

@@ -391,7 +391,6 @@ export const browserCacheBff = async (data) => {
 
 export const getAccountBff = async (data) => {
 
-
   // TODO : data?.result?.map   not true
   return data?.map(({  
     ID,
@@ -421,8 +420,6 @@ export const getAccountBff = async (data) => {
 
 
 export const handleAccountBff = async (data) => {
-  console.log("result in handleAccountBff:", data[0]); // ببین دقیقاً چیه
-
   // return data?.result[0];  // TODO : 
   return data?.[0];
 };

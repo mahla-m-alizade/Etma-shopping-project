@@ -1,5 +1,5 @@
 'use client';
-import { getAccount } from '@/api/apis';
+import * as Yup from 'yup';
 import FileUploaderInput from '@/components/base/input/FileUploaderInput';
 import BoxLoader from '@/components/base/loaders/BoxLoader';
 import EditModal from '@/components/base/modal/EditModal';
@@ -9,11 +9,10 @@ import { useFormik } from 'formik';
 import Image from 'next/image';
 import React, { lazy, useEffect, useState } from 'react';
 import { getAccount, handleAccount } from '@/api/apis';
-import useFetch from '@/hooks/useFetch';
-import BoxLoader from '@/components/base/loaders/BoxLoader';
 const AccountModal = lazy(
   () => import('@/components/pages/account/AccountModal')
 );
+
 export default function Account() {
   const [editOpen, setEditOpen] = useState(false);
   const { data, loading, error, refetch } = useFetch(getAccount, {
