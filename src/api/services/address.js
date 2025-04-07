@@ -1,72 +1,52 @@
-import { getAddressBff, getGeoBff, handleAddressBff } from '../controller/address';
-import { post } from '../fetch';
-import { getAddressUrl, getGeoUrl, handleAddressUrl } from '../routes/urls';
-import { getCommonKeys } from '../utils';
+import { AUTH_HEADER, config } from '../configs/constants';
+import { getAddressUrl, getGeoUrl, handleAddressUrl } from '../configs/urls';
+import { getAddressController, getGeoController, handleAddressController } from '../controllers/address';
+import { post } from '../utils/fetch';
+import { getCommonKeys } from '../utils/getCommonKeys';
 
-export const getGeo = async ({ actCode, IdSelected, businessId, parentId }) => {
+export const getGeo = async ({ ...params }) => {
     const { result } = await post(
-        `${process.env.NEXT_PUBLIC_API_URL}${getGeoUrl}`,
+        `${config.API_URL}${getGeoUrl}`,
         {
             ...getCommonKeys(),
-            actCode,
-            IdSelected,
-            businessId,
-            parentId
+            ...params
         },
         {
-            Authorization: `${process.env.NEXT_PUBLIC_API_AUTH_TOKEN}`
+            ...AUTH_HEADER
         }
     );
 
-    return getGeoBff(result);
+    return getGeoController(result);
 };
 
-export const getAddress = async ({ idSelected }) => {
+export const getAddress = async ({ ...params }) => {
     const { result } = await post(
-        `${process.env.NEXT_PUBLIC_API_URL}${getAddressUrl}`,
+        `${config.API_URL}${getAddressUrl}`,
         {
             ...getCommonKeys(),
-            idSelected
+            ...params
         },
         {
-            Authorization: `${process.env.NEXT_PUBLIC_API_AUTH_TOKEN}`
+            ...AUTH_HEADER
         }
     );
 
-    return getAddressBff(result);
+    return getAddressController(result);
 };
 
 export const handleAddress = async ({
-    title,
-    countryId,
-    provinceId,
-    cityId,
-    placeId,
-    address,
-    additionalAddress,
-    zipCode,
-    id,
-    isDeleted
+    ...params
 }) => {
     const result = await post(
-        `${process.env.NEXT_PUBLIC_API_URL}${handleAddressUrl}`,
+        `${config.API_URL}${handleAddressUrl}`,
         {
             ...getCommonKeys(),
-            title,
-            countryId,
-            provinceId,
-            cityId,
-            placeId,
-            address,
-            additionalAddress,
-            zipCode,
-            id,
-            isDeleted
+            ...params
         },
         {
-            Authorization: `${process.env.NEXT_PUBLIC_API_AUTH_TOKEN}`
+            ...AUTH_HEADER
         }
     );
 
-    return handleAddressBff(result);
+    return handleAddressController(result);
 }; 

@@ -8,7 +8,7 @@ import CountdownTimer from './CountdownTimer';
 
 const Login = ({ setOpen }) => {
   const [step, setStep] = useState(1);
-  const [PhoneNumber, setPhoneNumber] = useState('');
+  const [phoneNumber, setPhoneNumber] = useState('');
   const [otp, setOtp] = useState('');
   const [error, setError] = useState(false);
   const [id, setId] = useState();
@@ -17,11 +17,11 @@ const Login = ({ setOpen }) => {
   const [loading, setLoading] = useState(false);
   const { handleLogin, handleCode } = useAuth();
 
-  const handleGetCode = async (PhoneNumber) => {
+  const handleGetCode = async (phoneNumber) => {
     const phoneRegex = /^09\d{9}$/;
 
-    if (phoneRegex.test(PhoneNumber)) {
-      const res = await handleCode({ PhoneNumber });
+    if (phoneRegex.test(phoneNumber)) {
+      const res = await handleCode({ phoneNumber });
       if (res) {
         const { ID } = res.result[0];
         if (ID) {
@@ -34,7 +34,7 @@ const Login = ({ setOpen }) => {
 
   const handleSubmit = async () => {
     const res = await handleLogin({
-      PhoneNumber,
+      phoneNumber,
       id,
       otp
     });
@@ -90,7 +90,7 @@ const Login = ({ setOpen }) => {
       {step === 2 && (
         <div className=" flex flex-col items-center space-y-4 p-4">
           <div>
-            <p>{`کد ارسال شده به موبایل ${PhoneNumber} را وارد کنید `}</p>
+            <p>{`کد ارسال شده به موبایل ${phoneNumber} را وارد کنید `}</p>
           </div>
           <div>
             <button
@@ -131,7 +131,7 @@ const Login = ({ setOpen }) => {
           </div>
           <CountdownTimer
             text="ارسال مجدد کد"
-            handleGetCode={() => handleGetCode(PhoneNumber)}
+            handleGetCode={() => handleGetCode(phoneNumber)}
           />
         </div>
       )}
@@ -140,7 +140,7 @@ const Login = ({ setOpen }) => {
           <button
             type="button"
             onClick={() => {
-              handleGetCode(PhoneNumber);
+              handleGetCode(phoneNumber);
             }}
             className="inline-flex w-full justify-center rounded-md bg-primary text-sm font-semibold text-white shadow-sm hover:bg-primary"
           >

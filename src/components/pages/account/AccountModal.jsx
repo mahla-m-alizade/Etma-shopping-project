@@ -1,17 +1,17 @@
 'use client';
 
+import { handleAccount } from '@/api/apis';
+import FileUploaderInput from '@/components/base/input/FileUploaderInput';
+import ButtonLoader from '@/components/base/loaders/ButtonLoader';
+import { useNotification } from '@/context/notificationContext';
 import {
   Dialog,
   DialogBackdrop,
   DialogPanel,
   DialogTitle
 } from '@headlessui/react';
-import { HiOutlinePencilAlt } from 'react-icons/hi';
-import { handleAccount } from '@/api/apis';
-import { useNotification } from '@/context/notificationContext';
 import { useState } from 'react';
-import ButtonLoader from '@/components/base/loaders/ButtonLoader';
-import FileUploaderInput from '@/components/base/input/FileUploaderInput';
+import { HiOutlinePencilAlt } from 'react-icons/hi';
 
 export default function AccountModal({
   open,
@@ -60,7 +60,6 @@ export default function AccountModal({
         setError(res?.Meesage || 'خطایی وجود دارد');
       }
     } catch (error) {
-      console.log('خطای ارسال به سرور:', error);
     } finally {
       setSubmitting(false);
     }

@@ -1,30 +1,19 @@
-import { handleFormBff } from '../bff';
-import { handleFormUrl } from '../routes/urls';
+import { handleFormUrl } from '../configs/urls';
+import { handleFormTranslator } from '../translator/form';
 import { post } from '../utils/fetch';
-import { getCommonKeys } from '../utils/getCommonKeys';
 
-export const handleForm = async ({
-    businessId,
-    productId,
-    id,
-    value,
-    typeInput
-}) => {
+export const handleForm = async ({ productId, id, value, ...params }) => {
     const result = await post(
-        `${process.env.NEXT_PUBLIC_API_URL}${handleFormUrl}`,
+        `${config.API_URL}${handleFormUrl}`,
         {
             ...getCommonKeys(),
-            formType: 2,
-            businessId,
-            relationID: productId,
-            formDetailID: id,
-            selectedValues: value + '',
-            formData: null
+            ...params,
+            ...handleFormTranslator({ productId, id, value })
         },
         {
-            Authorization: `${process.env.NEXT_PUBLIC_API_AUTH_TOKEN}`
+            ...AUTH_HEADER
         }
     );
 
-    return handleFormBff(result);
+    return handleFormController(result);
 }; 

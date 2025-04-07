@@ -1,21 +1,21 @@
 'use client';
 import { getGroups } from '@/api/apis';
 import BoxLoader from '@/components/base/loaders/BoxLoader';
-import PromotionalSlider from '@/components/pages/Banners/PromotionalSlider';
 import PromotionalGrid from '@/components/pages/Banners/PromotionalGrid';
+import PromotionalSlider from '@/components/pages/Banners/PromotionalSlider';
 import CategoryLoading from '@/components/pages/category/CategoryLoading';
 import ProductSlider from '@/components/pages/product/ProductSlider';
 import useFetch from '@/hooks/useFetch';
 import { usePersistentState } from '@/hooks/usePersistentState';
-import img from '../../../../public/images/banner/502ec1850193a85f1571772ccaf185481d0771a3_1740982725.webp';
+import React from 'react';
 import img2 from '../../../../public/images/banner/42465d4bc1095a99a7658302bc4e7cfd402f8442_1741184501.webp';
-import img3 from '../../../../public/images/banner/b40a3ae2159bb075b56de636216436b78bd7a50a_1739089172.webp';
-import img4 from '../../../../public/images/banner/b96f9e019b57abc1955dabb9347e475f2a875523_1741615031.webp';
-import img5 from '../../../../public/images/banner/7a4824f56ee60743bbd764f4be14de98296bf9aa_1740981418.gif';
+import img from '../../../../public/images/banner/502ec1850193a85f1571772ccaf185481d0771a3_1740982725.webp';
 import img6 from '../../../../public/images/banner/71f5535b283c88fb8f4aeb9c51f3a8e8b824ba14_1741498743.webp';
+import img5 from '../../../../public/images/banner/7a4824f56ee60743bbd764f4be14de98296bf9aa_1740981418.gif';
 import img7 from '../../../../public/images/banner/847c3d366bcb2d95db3a8d2c90df35ef1f7f2c46_1741444442.webp';
 import img8 from '../../../../public/images/banner/abcc632ce7e8dc53f700eeff13c051c3b00d58ef_1741181351.webp';
-import React from 'react';
+import img3 from '../../../../public/images/banner/b40a3ae2159bb075b56de636216436b78bd7a50a_1739089172.webp';
+import img4 from '../../../../public/images/banner/b96f9e019b57abc1955dabb9347e475f2a875523_1741615031.webp';
 
 const ImagesBanner = [
   { id: 1, src: img },

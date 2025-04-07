@@ -1,3 +1,4 @@
+import Image from 'next/image';
 import React, { useState } from 'react';
 
 const ImageInput = ({
@@ -94,7 +95,7 @@ const ImageInput = ({
                 <button onClick={() => handleRemoveFile(index)}>حذف</button>
               </div>
               {urlPreview ? (
-                <img
+                <Image
                   src={urlPreview}
                   alt={file.name}
                   style={{ width: '100%', marginTop: '8px' }}

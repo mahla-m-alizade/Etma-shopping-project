@@ -1,43 +1,37 @@
-import { browserCacheBff } from '../controller/browserCache';
-import { post } from '../fetch';
-import { browserCacheUrl } from '../routes/urls';
-import { getCommonKeys } from '../utils';
+import { AUTH_HEADER, config } from '../configs/constants';
+import { browserCacheUrl } from '../configs/urls';
+import { browserCacheController } from '../controllers/browserCache';
+import { post } from '../utils/fetch';
+import { getCommonKeys } from '../utils/getCommonKeys';
 
 export const handleBrowserCache = async ({
-    controlId = null,
-    method = null,
-    data = null,
-    id = null
+    ...params
 }) => {
     const result = await post(
-        `${process.env.NEXT_PUBLIC_API_URL}${browserCacheUrl}`,
+        `${config.API_URL}${browserCacheUrl}`,
         {
             ...getCommonKeys(),
-            controlId,
-            method,
-            data,
-            id
+            ...params
         },
         {
-            Authorization: `${process.env.NEXT_PUBLIC_API_AUTH_TOKEN}`
+            ...AUTH_HEADER
         }
     );
 
-    return browserCacheBff(result);
+    return browserCacheController(result);
 };
 
-export const getBrowserCache = async ({ controlId = null, method = null }) => {
+export const getBrowserCache = async ({ ...params }) => {
     const { result } = await post(
-        `${process.env.NEXT_PUBLIC_API_URL}${browserCacheUrl}`,
+        `${config.API_URL}${browserCacheUrl}`,
         {
             ...getCommonKeys(),
-            controlId,
-            method
+            ...params
         },
         {
-            Authorization: `${process.env.NEXT_PUBLIC_API_AUTH_TOKEN}`
+            ...AUTH_HEADER
         }
     );
 
-    return browserCacheBff(result);
+    return browserCacheController(result);
 }; 

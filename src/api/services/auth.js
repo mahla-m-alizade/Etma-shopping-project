@@ -1,79 +1,54 @@
-import { getCodeBff, getTokenBff } from '../controller/auth';
-import { handleProductSendingMethodBff } from '../controller/product';
-import { post } from '../fetch';
-import { handleSendMessageUrl } from '../routes/urls';
-import { getCommonKeys } from '../utils';
+import { AUTH_HEADER, config } from '../configs/constants';
+import { handleSendMessageUrl } from '../configs/urls';
+import { getCodeController, getTokenController } from '../controllers/auth';
+import { handleProductSendingMethodController } from '../controllers/product';
+import { getTokenTranslator, sendMessageTranslator } from '../translator/auth';
+import { post } from '../utils/fetch';
 
-export const sendMessage = async ({ PhoneNumber }) => {
+export const sendMessage = async ({ phoneNumber, message, id, param, userID, ...params }) => {
     const result = await post(
-        `${process.env.NEXT_PUBLIC_API_URL}${handleSendMessageUrl}`,
+        `${config.API_URL}${handleSendMessageUrl}`,
         {
             ...getCommonKeys(),
-            accountToken: null,
-            actcode: 1,
-            mobile: PhoneNumber,
-            message: Msg || 'پیام تستی پیش‌فرض',
-            typeMessage: 1,
-            deviceType: 1,
-            idSelected: null,
-            param: null,
-            userID: null
+            ...params,
+            ...sendMessageTranslator({ phoneNumber, message, id, param, userID })
         },
         {
-            Authorization: `${process.env.NEXT_PUBLIC_API_AUTH_TOKEN}`
+            ...AUTH_HEADER
         }
     );
 
-    return handleProductSendingMethodBff(result);
+    return handleProductSendingMethodController(result);
 };
 
-export const getCode = async ({ PhoneNumber }) => {
-    const { accountToken, ...restOfCommonKeys } = getCommonKeys();
-
-    const requestBody = {
-        ...restOfCommonKeys,
-        actcode: 2,
-        mobile: PhoneNumber,
-        message: `اتما\ncode:******\nبرای دیگران نفرستید.`,
-        typeMessage: 1,
-        deviceType: 1,
-        idSelected: null,
-        param: null,
-        userID: 0
-    };
-
+export const getCode = async ({ phoneNumber, id, param, userID, ...params }) => {
     const result = await post(
-        `${process.env.NEXT_PUBLIC_API_URL}${handleSendMessageUrl}`,
-        requestBody,
+        `${config.API_URL}${handleSendMessageUrl}`,
         {
-            Authorization: `${process.env.NEXT_PUBLIC_API_AUTH_TOKEN}`
+            ...getCommonKeys(),
+            ...params,
+            ...getCodeTranslator({ phoneNumber, id, param, userID, ...params })
+        },
+        {
+            ...AUTH_HEADER
         }
     );
 
-    return getCodeBff(result);
+    return getCodeController(result);
 };
 
-export const getToken = async ({ PhoneNumber, id, otp }) => {
-    const requestBody = {
-        ...getCommonKeys(),
-        accountToken: null,
-        actcode: 3,
-        mobile: PhoneNumber,
-        message: 'تست پیامک******',
-        typeMessage: 1,
-        deviceType: 1,
-        idSelected: id,
-        param: otp,
-        UserID: 0
-    };
-
+export const getToken = async ({ phoneNumber, id, otp, ...params }) => {
     const result = await post(
-        `${process.env.NEXT_PUBLIC_API_URL}${handleSendMessageUrl}`,
-        requestBody,
+        `${config.API_URL}${handleSendMessageUrl}`,
         {
-            Authorization: `${process.env.NEXT_PUBLIC_API_AUTH_TOKEN}`
+            ...getCommonKeys(),
+            ...params,
+            ...getTokenTranslator({ phoneNumber, id, otp })
+        },
+        {
+            ...AUTH_HEADER
         }
     );
 
-    return getTokenBff(result);
+    return getTokenController(result);
 }; 

@@ -42,5 +42,5 @@ export const handleSaveDocumentUrl = 'SaveDocument';
 export const browserCacheUrl = 'SpBrowserCache';
 
 // account management
-export const handelAccountUrl = 'SpInsertEditAccount';
+export const handleAccountUrl = 'SpInsertEditAccount';
 export const getAccountUrl = 'SpGetAccount';

@@ -1,60 +1,52 @@
-import { getSupplyRangeBff, handleSupplyRangeBff } from '../bff';
-import { getSupplyRangeUrl, handleSupplyRangeUrl } from '../routes/urls';
+import { AUTH_HEADER, config } from '../configs/constants';
+import { getSupplyRangeUrl, handleSupplyRangeUrl } from '../configs/urls';
+import { getSupplyRangeController, handleSupplyRangeController } from '../controllers/supplyRange';
+import { deleteSupplyRangeTranslator } from '../translator/supplyRange';
 import { post } from '../utils/fetch';
 import { getCommonKeys } from '../utils/getCommonKeys';
 
-export const getSupplyRange = async ({ id }) => {
+export const getSupplyRange = async ({ ...params }) => {
     const { result } = await post(
-        `${process.env.NEXT_PUBLIC_API_URL}${getSupplyRangeUrl}`,
+        `${config.API_URL}${getSupplyRangeUrl}`,
         {
             ...getCommonKeys(),
-            id
+            ...params
         },
         {
-            Authorization: `${process.env.NEXT_PUBLIC_API_AUTH_TOKEN}`
+            ...AUTH_HEADER
         }
     );
 
-    return getSupplyRangeBff(result);
+    return getSupplyRangeController(result);
 };
 
-export const handleSupplyRange = async ({
-    name,
-    provincesIds,
-    cityIds,
-    placeIds,
-    id
-}) => {
+export const handleSupplyRange = async ({ ...params }) => {
     const result = await post(
-        `${process.env.NEXT_PUBLIC_API_URL}${handleSupplyRangeUrl}`,
+        `${config.API_URL}${handleSupplyRangeUrl}`,
         {
             ...getCommonKeys(),
-            name,
-            provincesIds,
-            cityIds,
-            placeIds,
-            id
+            ...params
         },
         {
-            Authorization: `${process.env.NEXT_PUBLIC_API_AUTH_TOKEN}`
+            ...AUTH_HEADER
         }
     );
 
-    return handleSupplyRangeBff(result);
+    return handleSupplyRangeController(result);
 };
 
-export const deleteSupplyRange = async ({ id }) => {
+export const deleteSupplyRange = async ({ ...params }) => {
     const result = await post(
-        `${process.env.NEXT_PUBLIC_API_URL}${handleSupplyRangeUrl}`,
+        `${config.API_URL}${handleSupplyRangeUrl}`,
         {
             ...getCommonKeys(),
-            id,
-            isDeleted: true
+            ...params,
+            ...deleteSupplyRangeTranslator()
         },
         {
-            Authorization: `${process.env.NEXT_PUBLIC_API_AUTH_TOKEN}`
+            ...AUTH_HEADER
         }
     );
 
-    return handleSupplyRangeBff(result);
+    return handleSupplyRangeController(result);
 }; 

@@ -1,6 +1,5 @@
 'use client';
 import { getAddress, handleAddress } from '@/api/apis';
-import BoxLoader from '@/components/base/loaders/BoxLoader';
 import Container from '@/components/pages/layout/container/Container';
 import { useNotification } from '@/context/notificationContext';
 import useFetch from '@/hooks/useFetch';
@@ -12,6 +11,7 @@ const AddressTable = lazy(
 const RegisterAddressModal = lazy(
   () => import('@/components/pages/addresses/AddressModal')
 );
+const DeleteModal = lazy(() => import('@/components/base/modal/DeleteModal'));
 
 export default function Page() {
   const [editOpen, setEditOpen] = useState(false);

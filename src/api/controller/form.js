@@ -1,1 +1,0 @@
-export const handleFormController = (result) => result?.[0];

@@ -1,14 +1,4 @@
-import {
-    getProductBff,
-    getProductPricingBff,
-    getProductSendingMethodBff,
-    getProductsBff,
-    getSendingMethodBff,
-    handleProductBff,
-    handleProductPricingBff,
-    handleProductSendingMethodBff
-} from '../controller/product';
-import { post } from '../fetch';
+import { AUTH_HEADER, config } from '../configs/constants';
 import {
     getPricingUrl,
     getProductSendingMethodUrl,
@@ -18,234 +8,179 @@ import {
     handlePricingUrl,
     handleProductSendingMethodUrl,
     handleProductUrl
-} from '../routes/urls';
-import { getCommonKeys } from '../utils';
+} from '../configs/urls';
+import {
+    getProductController,
+    getProductPricingController,
+    getProductSendingMethodController,
+    getProductsController,
+    getSendingMethodController,
+    handleProductController,
+    handleProductPricingController,
+    handleProductSendingMethodController
+} from '../controllers/product';
+import { deleteProductPricingTranslator } from '../translator/product';
+import { post } from '../utils/fetch';
+import { getCommonKeys } from '../utils/getCommonKeys';
 
 export const getProducts = async ({
-    businessId,
-    productId,
-    categoryId,
-    selectedItems,
-    minPrice,
-    maxPrice,
-    search,
-    pageIndex,
-    pageCount = 10,
-    isExist = 1,
-    country,
-    province,
-    city
+    ...params
 }) => {
     const { result } = await post(
-        `${process.env.NEXT_PUBLIC_API_URL}${getProductsUrl}`,
+        `${config.API_URL}${getProductsUrl}`,
         {
             ...getCommonKeys(),
-            businessId,
-            categoryId: +categoryId,
-            searchArray: selectedItems,
-            minPrice,
-            maxPrice,
-            search,
-            pageIndex,
-            pageCount,
-            isExist,
-            country,
-            province,
-            city
+            ...params,
+            ...getProductsTranslator(params)
         },
         {
-            Authorization: `${process.env.NEXT_PUBLIC_API_AUTH_TOKEN}`
+            ...AUTH_HEADER
         }
     );
 
-    return getProductsBff(result);
+    return getProductsController(result);
 };
 
-export const getProduct = async ({ businessId, productId }) => {
+export const getProduct = async ({ ...params }) => {
     const { result } = await post(
-        `${process.env.NEXT_PUBLIC_API_URL}${getProductUrl}`,
+        `${config.API_URL}${getProductUrl}`,
         {
             ...getCommonKeys(),
-            businessId,
-            productId
+            ...params
         },
         {
-            Authorization: `${process.env.NEXT_PUBLIC_API_AUTH_TOKEN}`
+            ...AUTH_HEADER
         }
     );
 
-    return getProductBff(result);
+
+    return getProductController(result);
 };
 
 export const handleProduct = async ({
-    businessId,
-    categoryId,
-    productType,
-    productName,
-    productMemo,
-    mainPhotoLink,
-    id
+    ...params
 }) => {
     const result = await post(
-        `${process.env.NEXT_PUBLIC_API_URL}${handleProductUrl}`,
+        `${config.API_URL}${handleProductUrl}`,
         {
             ...getCommonKeys(),
-            businessId,
-            categoryId,
-            productType,
-            productName,
-            productMemo,
-            mainPhotoLink,
-            id
+            ...params
         },
         {
-            Authorization: `${process.env.NEXT_PUBLIC_API_AUTH_TOKEN}`
+            ...AUTH_HEADER
         }
     );
 
-    return handleProductBff(result);
+    return handleProductController(result);
 };
 
-export const getProductPricing = async ({ productId, businessId }) => {
+export const getProductPricing = async ({ ...params }) => {
     const { result } = await post(
-        `${process.env.NEXT_PUBLIC_API_URL}${getPricingUrl}`,
+        `${config.API_URL}${getPricingUrl}`,
         {
             ...getCommonKeys(),
-            productId,
-            businessId
+            ...params
         },
         {
-            Authorization: `${process.env.NEXT_PUBLIC_API_AUTH_TOKEN}`
+            ...AUTH_HEADER
         }
     );
 
-    return getProductPricingBff(result);
+    return getProductPricingController(result);
 };
 
 export const handleProductPricing = async ({
-    id,
-    productId,
-    originalPrice,
-    price,
-    parameters,
-    code,
-    count,
-    businessId,
-    memo
+    ...params
 }) => {
     const result = await post(
-        `${process.env.NEXT_PUBLIC_API_URL}${handlePricingUrl}`,
+        `${config.API_URL}${handlePricingUrl}`,
         {
             ...getCommonKeys(),
-            id,
-            productId,
-            originalPrice,
-            price,
-            parameters,
-            code,
-            count,
-            businessId,
-            memo
+            ...params
         },
         {
-            Authorization: `${process.env.NEXT_PUBLIC_API_AUTH_TOKEN}`
+            ...AUTH_HEADER
         }
     );
 
-    return handleProductPricingBff(result);
+    return handleProductPricingController(result);
 };
 
-export const deleteProductPricing = async ({ id }) => {
+export const deleteProductPricing = async ({ ...params }) => {
     const result = await post(
-        `${process.env.NEXT_PUBLIC_API_URL}${handlePricingUrl}`,
+        `${config.API_URL}${handlePricingUrl}`,
         {
             ...getCommonKeys(),
-            id,
-            isDeleted: true
+            ...params,
+            ...deleteProductPricingTranslator()
         },
         {
-            Authorization: `${process.env.NEXT_PUBLIC_API_AUTH_TOKEN}`
+            ...AUTH_HEADER
         }
     );
 
-    return handleProductPricingBff(result);
+    return handleProductPricingController(result);
 };
 
-export const getSendingMethod = async ({ id, productId }) => {
+export const getSendingMethod = async ({ ...params }) => {
     const { result } = await post(
-        `${process.env.NEXT_PUBLIC_API_URL}${getSendingMethodUrl}`,
+        `${config.API_URL}${getSendingMethodUrl}`,
         {
             ...getCommonKeys(),
-            id,
-            productId
+            ...params
         },
         {
-            Authorization: `${process.env.NEXT_PUBLIC_API_AUTH_TOKEN}`
+            ...AUTH_HEADER
         }
     );
 
-    return getSendingMethodBff(result);
+    return getSendingMethodController(result);
 };
 
-export const getProductSendingMethod = async ({ id, productId }) => {
+export const getProductSendingMethod = async ({ ...params }) => {
     const { result } = await post(
-        `${process.env.NEXT_PUBLIC_API_URL}${getProductSendingMethodUrl}`,
+        `${config.API_URL}${getProductSendingMethodUrl}`,
         {
             ...getCommonKeys(),
-            id,
-            productId
+            ...params
         },
         {
-            Authorization: `${process.env.NEXT_PUBLIC_API_AUTH_TOKEN}`
+            ...AUTH_HEADER
         }
     );
 
-    return getProductSendingMethodBff(result);
+    return getProductSendingMethodController(result);
 };
 
 export const handleProductSendingMethod = async ({
-    businessId,
-    productId,
-    addressId,
-    sendingMethodId,
-    periodSending,
-    cost,
-    supplyRangeId,
-    id
+    ...params
 }) => {
     const result = await post(
-        `${process.env.NEXT_PUBLIC_API_URL}${handleProductSendingMethodUrl}`,
+        `${config.API_URL}${handleProductSendingMethodUrl}`,
         {
             ...getCommonKeys(),
-            businessId,
-            productId,
-            addressId,
-            sendingMethodId,
-            periodSending,
-            cost,
-            supplyRangeId,
-            id
+            ...params
         },
         {
-            Authorization: `${process.env.NEXT_PUBLIC_API_AUTH_TOKEN}`
+            ...AUTH_HEADER
         }
     );
 
-    return handleProductSendingMethodBff(result);
+    return handleProductSendingMethodController(result);
 };
 
-export const deleteProductSendingMethod = async ({ id }) => {
+export const deleteProductSendingMethod = async ({ ...params }) => {
     const result = await post(
-        `${process.env.NEXT_PUBLIC_API_URL}${handleProductSendingMethodUrl}`,
+        `${config.API_URL}${handleProductSendingMethodUrl}`,
         {
             ...getCommonKeys(),
-            id,
-            isDeleted: true
+            ...params,
+            ...deleteProductSendingMethodTranslator()
         },
         {
-            Authorization: `${process.env.NEXT_PUBLIC_API_AUTH_TOKEN}`
+            ...AUTH_HEADER
         }
     );
 
-    return handleProductSendingMethodBff(result);
+    return handleProductSendingMethodController(result);
 }; 

@@ -1,34 +1,36 @@
-import { getAccountController, handleAccountController } from '../controller/account';
-import { post } from '../fetch';
-import { getAccountUrl, handelAccountUrl } from '../routes/urls';
-import { getCommonKeys } from '../utils';
+import { AUTH_HEADER, config } from '../configs/constants';
+import { getAccountUrl, handleAccountUrl } from '../configs/urls';
+import { getAccountController, handleAccountController } from '../controllers/account';
+import { post } from '../utils/fetch';
+import { getCommonKeys } from '../utils/getCommonKeys';
 
-export const handleAccount = async (param) => {
+
+export const handleAccount = async ({ ...params }) => {
     const result = await post(
-        `${process.env.NEXT_PUBLIC_API_URL}${handelAccountUrl}`,
+        `${config.API_URL}${handleAccountUrl}`,
         {
             ...getCommonKeys(),
-            ...param
+            ...params
         },
         {
-            Authorization: `${process.env.NEXT_PUBLIC_API_AUTH_TOKEN}`
+            ...AUTH_HEADER
         }
     );
 
     return handleAccountController(result);
 };
 
-export const getAccount = async ({ param = null }) => {
+export const getAccount = async ({ ...params }) => {
     const { result } = await post(
-        `${process.env.NEXT_PUBLIC_API_URL}${getAccountUrl}`,
+        `${config.API_URL}${getAccountUrl}`,
         {
             ...getCommonKeys(),
-            ...param
+            ...params
         },
         {
-            Authorization: `${process.env.NEXT_PUBLIC_API_AUTH_TOKEN}`
+            ...AUTH_HEADER
         }
     );
 
     return getAccountController(result);
-}; 
+};

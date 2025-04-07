@@ -1,19 +1,19 @@
-import { getGroupsBff } from '../bff';
-import { getGroupsUrl } from '../routes/urls';
+import { AUTH_HEADER, config } from '../configs/constants';
+import { getGroupsUrl } from '../configs/urls';
+import { getGroupsController } from '../controllers/group';
 import { post } from '../utils/fetch';
 import { getCommonKeys } from '../utils/getCommonKeys';
 
-export const getGroups = async ({ businessId }) => {
+export const getGroups = async ({ ...params }) => {
     const { result } = await post(
-        `${process.env.NEXT_PUBLIC_API_URL}${getGroupsUrl}`,
+        `${config.API_URL}${getGroupsUrl}`,
         {
             ...getCommonKeys(),
-            businessId
+            ...params
         },
         {
-            Authorization: `${process.env.NEXT_PUBLIC_API_AUTH_TOKEN}`
+            ...AUTH_HEADER
         }
     );
-
-    return getGroupsBff(result);
-}; 
+    return getGroupsController(result);
+};

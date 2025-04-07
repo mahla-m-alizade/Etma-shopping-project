@@ -1,20 +1,20 @@
-import { getFiltersBff } from '../bff';
-import { post } from '../fetch';
-import { getFiltersUrl } from '../routes/urls';
+import { AUTH_HEADER, config } from '../configs/constants';
+import { getFiltersUrl } from '../configs/urls';
+import { getFiltersController } from '../controllers/filter';
+import { post } from '../utils/fetch';
 import { getCommonKeys } from '../utils/getCommonKeys';
 
-export const getFilters = async ({ categoryId, productId }) => {
+export const getFilters = async ({ ...params }) => {
     const { result } = await post(
-        `${process.env.NEXT_PUBLIC_API_URL}${getFiltersUrl}`,
+        `${config.API_URL}${getFiltersUrl}`,
         {
             ...getCommonKeys(),
-            categoryId,
-            productId
+            ...params
         },
         {
-            Authorization: `${process.env.NEXT_PUBLIC_API_AUTH_TOKEN}`
+            ...AUTH_HEADER
         }
     );
 
-    return getFiltersBff(result);
+    return getFiltersController(result);
 }; 

@@ -1,16 +1,17 @@
+import { getCategoriesController } from "../controllers/category";
+
 // Category Management APIs
-export const getCategories = async ({ businessId, categoryId }) => {
-    const { result } = await post(
-        `${process.env.NEXT_PUBLIC_API_URL}${getCategoriesUrl}`,
+export const getCategories = async ({ ...params }) => {
+    const result = await post(
+        `${config.API_URL}${getCategoriesUrl}`,
         {
             ...getCommonKeys(),
-            businessId,
-            categoryId
+            ...params
         },
         {
-            Authorization: `${process.env.NEXT_PUBLIC_API_AUTH_TOKEN}`
+            ...AUTH_HEADER
         }
     );
 
-    return getCategoriesBff(result);
+    return getCategoriesController(result);
 };

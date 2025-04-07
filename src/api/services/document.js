@@ -1,195 +1,159 @@
+import { AUTH_HEADER, config } from '../configs/constants';
 import {
-    getDocumentBff,
-    getDocumentGroupBff,
-    getDocumentRelationBff,
-    getDocumentTypeBff,
-    handleDocumentBff,
-    handleDocumentGroupBff,
-    handleDocumentRelationBff,
-    handleDocumentTypeBff
-} from '../controller/document';
-import { post } from '../fetch';
-import {
-    getDocumentGroupUrl,
-    getDocumentRelationUrl,
-    getDocumentTypeUrl,
     getDocumentUrl,
-    handleDocumentGroupUrl,
-    handleDocumentRelationUrl,
-    handleDocumentTypeUrl,
     handleDocumentUrl,
     handleSaveDocumentUrl
-} from '../routes/urls';
-import { getCommonKeys } from '../utils';
+} from '../configs/urls';
+import {
+    getDocumentController,
+    getDocumentGroupController,
+    getDocumentRelationController,
+    getDocumentTypeController,
+    handleDocumentController,
+    handleDocumentGroupController,
+    handleDocumentRelationController,
+    handleDocumentTypeController
+} from '../controllers/document';
+import { post } from '../utils/fetch';
+import { getCommonKeys } from '../utils/getCommonKeys';
 
-export const getDocument = async ({ groupId, relationId }) => {
+export const getDocument = async ({ ...params }) => {
     const { result } = await post(
-        `${process.env.NEXT_PUBLIC_API_URL}${getDocumentUrl}`,
+        `${config.API_URL}${getDocumentUrl}`,
         {
             ...getCommonKeys(),
-            groupId,
-            relationId
+            ...params
         },
         {
-            Authorization: `${process.env.NEXT_PUBLIC_API_AUTH_TOKEN}`
+            ...AUTH_HEADER
         }
     );
 
-    return getDocumentBff(result);
+    return getDocumentController(result);
 };
 
 export const handleDocument = async ({
-    name,
-    format,
-    groupId = null,
-    typeId = null,
-    relationId,
-    host,
-    linkUrl,
-    isDeleted = null,
-    id = null
+    ...params
 }) => {
     const result = await post(
-        `${process.env.NEXT_PUBLIC_API_URL}${handleDocumentUrl}`,
+        `${config.API_URL}${handleDocumentUrl}`,
         {
             ...getCommonKeys(),
-            name,
-            format,
-            groupId,
-            typeId,
-            relationId,
-            host,
-            linkUrl,
-            isDeleted,
-            id
+            ...params
         },
         {
-            Authorization: `${process.env.NEXT_PUBLIC_API_AUTH_TOKEN}`
+            ...AUTH_HEADER
         }
     );
 
-    return handleDocumentBff(result);
+    return handleDocumentController(result);
 };
 
-export const saveDocument = async ({ documentBase64 }) => {
+export const saveDocument = async ({ ...params }) => {
     const result = await post(
-        `${process.env.NEXT_PUBLIC_API_URL}${handleSaveDocumentUrl}`,
+        `${config.API_URL}${handleSaveDocumentUrl}`,
         {
             ...getCommonKeys(),
-            documentBase64
+            ...params
         },
         {
-            Authorization: `${process.env.NEXT_PUBLIC_API_AUTH_TOKEN}`
+            ...AUTH_HEADER
         }
     );
 
-    return handleDocumentBff(result);
+    return handleDocumentController(result);
 };
 
-export const getDocumentGroup = async ({ groupId = null }) => {
+export const getDocumentGroup = async ({ ...params }) => {
     const { result } = await post(
-        `${process.env.NEXT_PUBLIC_API_URL}${getDocumentGroupUrl}`,
+        `${config.API_URL}${getDocumentUrl}`,
         {
             ...getCommonKeys(),
-            groupId
+            ...params
         },
         {
-            Authorization: `${process.env.NEXT_PUBLIC_API_AUTH_TOKEN}`
+            ...AUTH_HEADER
         }
     );
 
-    return getDocumentGroupBff(result);
+    return getDocumentGroupController(result);
 };
 
-export const handleDocumentGroup = async ({ name, groupId = null, isDeleted = null }) => {
+export const handleDocumentGroup = async ({ ...params }) => {
     const result = await post(
-        `${process.env.NEXT_PUBLIC_API_URL}${handleDocumentGroupUrl}`,
+        `${config.API_URL}${handleDocumentUrl}`,
         {
             ...getCommonKeys(),
-            name,
-            groupId,
-            isDeleted
+            ...params
         },
         {
-            Authorization: `${process.env.NEXT_PUBLIC_API_AUTH_TOKEN}`
+            ...AUTH_HEADER
         }
     );
 
-    return handleDocumentGroupBff(result);
+    return handleDocumentGroupController(result);
 };
 
-export const getDocumentType = async ({ typeId = null }) => {
+export const getDocumentType = async ({ ...params }) => {
     const { result } = await post(
-        `${process.env.NEXT_PUBLIC_API_URL}${getDocumentTypeUrl}`,
+        `${config.API_URL}${getDocumentUrl}`,
         {
             ...getCommonKeys(),
-            typeId
+            ...params
         },
         {
-            Authorization: `${process.env.NEXT_PUBLIC_API_AUTH_TOKEN}`
+            ...AUTH_HEADER
         }
     );
 
-    return getDocumentTypeBff(result);
+    return getDocumentTypeController(result);
 };
 
 export const handleDocumentType = async ({
-    name,
-    typeId = null,
-    multiImportStatus = null,
-    format = null,
-    isDeleted = null
+    ...params
 }) => {
     const result = await post(
-        `${process.env.NEXT_PUBLIC_API_URL}${handleDocumentTypeUrl}`,
+        `${config.API_URL}${handleDocumentUrl}`,
         {
             ...getCommonKeys(),
-            name,
-            typeId,
-            multiImportStatus,
-            format,
-            isDeleted
+            ...params
         },
         {
-            Authorization: `${process.env.NEXT_PUBLIC_API_AUTH_TOKEN}`
+            ...AUTH_HEADER
         }
     );
 
-    return handleDocumentTypeBff(result);
+    return handleDocumentTypeController(result);
 };
 
-export const getDocumentRelation = async ({ groupId }) => {
+export const getDocumentRelation = async ({ ...params }) => {
     const { result } = await post(
-        `${process.env.NEXT_PUBLIC_API_URL}${getDocumentRelationUrl}`,
+        `${config.API_URL}${getDocumentUrl}`,
         {
             ...getCommonKeys(),
-            groupId
+            ...params
         },
         {
-            Authorization: `${process.env.NEXT_PUBLIC_API_AUTH_TOKEN}`
+            ...AUTH_HEADER
         }
     );
 
-    return getDocumentRelationBff(result);
+    return getDocumentRelationController(result);
 };
 
 export const handleDocumentRelation = async ({
-    groupId,
-    typeId,
-    isDeleted = null
+    ...params
 }) => {
     const result = await post(
-        `${process.env.NEXT_PUBLIC_API_URL}${handleDocumentRelationUrl}`,
+        `${config.API_URL}${handleDocumentUrl}`,
         {
             ...getCommonKeys(),
-            groupId,
-            typeId,
-            isDeleted
+            ...params
         },
         {
-            Authorization: `${process.env.NEXT_PUBLIC_API_AUTH_TOKEN}`
+            ...AUTH_HEADER
         }
     );
 
-    return handleDocumentRelationBff(result);
+    return handleDocumentRelationController(result);
 }; 

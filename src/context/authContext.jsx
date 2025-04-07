@@ -9,6 +9,7 @@ import React, {
   useState
 } from 'react';
 import { useNotification } from './notificationContext';
+import { messages } from '@/api/configs/constants';
 
 const AuthContext = createContext();
 
@@ -45,8 +46,8 @@ export const AuthProvider = ({ children }) => {
     return cookies[name] || null;
   };
 
-  const handleCode = async ({ PhoneNumber }) => {
-    const res = await getCode({ PhoneNumber });
+  const handleCode = async ({ phoneNumber }) => {
+    const res = await getCode({ phoneNumber });
 
     if (res?.result[0].ID) {
       setText(res?.Msg || 'پیام ارسال شد');
@@ -58,15 +59,15 @@ export const AuthProvider = ({ children }) => {
     }
   };
 
-  const handleLogin = async ({ PhoneNumber, id, otp }) => {
+  const handleLogin = async ({ phoneNumber, id, otp }) => {
     try {
-      const { result } = await getToken({ PhoneNumber, id, otp });
+      const { result } = await getToken({ phoneNumber, id, otp });
 
       const { RequestBody, Status, Msg } = result[0];
       if (Status === 1) {
         document.cookie = `tokens=${RequestBody}; path=/;`;
         setIsLoggedIn(true);
-        setText(Msg || 'ورود موفقیت‌آمیز بود');
+        setText(Msg || messages.successfulLogin);
         return true;
       }
       if (Status === 0) {

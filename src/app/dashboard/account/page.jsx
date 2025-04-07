@@ -1,16 +1,13 @@
 'use client';
 import { getAccount } from '@/api/apis';
-import FileUploaderInput from '@/components/base/input/FileUploaderInput';
 import BoxLoader from '@/components/base/loaders/BoxLoader';
-import EditModal from '@/components/base/modal/EditModal';
 import Container from '@/components/pages/layout/container/Container';
 import useFetch from '@/hooks/useFetch';
 import { useFormik } from 'formik';
 import Image from 'next/image';
 import React, { lazy, useEffect, useState } from 'react';
-import { getAccount, handleAccount } from '@/api/apis';
-import useFetch from '@/hooks/useFetch';
-import BoxLoader from '@/components/base/loaders/BoxLoader';
+import * as Yup from 'yup';
+
 const AccountModal = lazy(
   () => import('@/components/pages/account/AccountModal')
 );
@@ -64,7 +61,6 @@ export default function Account() {
     },
     validationSchema,
     onSubmit: (values) => {
-      console.log('فرم ارسال شد:', values);
       setEditOpen(false);
       // if (Object.keys(formik.errors).length > 0) {
       //   setEditOpen(true);

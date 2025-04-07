@@ -1,12 +1,21 @@
+import { AUTH_HEADER, config } from "../configs/constants";
+import { getBusinessUrl } from "../configs/urls";
+import { getBusinessController } from "../controllers/business";
+import { post } from "../utils/fetch";
+import { getCommonKeys } from "../utils/getCommonKeys";
+
 // Business Management APIs
-export const getBusiness = async ({ businessId }) => {
-    const { result } = await post(
-        `${process.env.NEXT_PUBLIC_API_URL}${getBusinessUrl}`,
+export const getBusiness = async ({ ...params }) => {
+    const result = await post(
+        `${config.API_URL}${getBusinessUrl}`,
         {
             ...getCommonKeys(),
-            BusinessID: businessId
+            ...params
         },
-        { Authorization: `${process.env.NEXT_PUBLIC_API_AUTH_TOKEN}` }
+        {
+            ...AUTH_HEADER
+        }
     );
-    return getBusinessBff(result);
+
+    return await getBusinessController(result);
 };
