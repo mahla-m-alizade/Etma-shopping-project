@@ -1,10 +1,7 @@
 'use client';
-import ContainerLoader from '@/components/base/loaders/ContainerLoader';
 
 export default function Container({ children, title, headerActions, loading }) {
-  return loading ? (
-    <ContainerLoader />
-  ) : (
+  return (
     <div className="text-black flex flex-col h-full">
       <div className="flex items-center justify-between">
         <h1 className="font-bold text-base sm:text-2xl">{title}</h1>

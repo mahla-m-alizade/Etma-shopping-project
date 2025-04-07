@@ -1,30 +1,53 @@
 'use client';
 
+import SidebarDesktop from '@/components/pages/layout/Sidebar/SidebarDesktop';
+import { useAuth } from '@/context/authContext';
 import { Menu, MenuButton, MenuItem, MenuItems } from '@headlessui/react';
 import Image from 'next/image';
-import { useEffect, useState } from 'react';
+import Link from 'next/link';
+import { usePathname, useRouter } from 'next/navigation';
+import { useState } from 'react';
+import { BsBoxes } from 'react-icons/bs';
+import { FaMapMarkerAlt } from 'react-icons/fa';
 import {
   HiChevronDown,
   HiOutlineBell,
   HiOutlineHome,
   HiOutlineMap,
   HiOutlineMenuAlt3,
-  HiOutlineUser
+  HiOutlineTag,
+  HiOutlineUser,
+  HiOutlineViewBoards
 } from 'react-icons/hi';
-import { BsBoxes } from 'react-icons/bs';
-import { FaMapMarkerAlt } from 'react-icons/fa';
 import { HiMagnifyingGlass } from 'react-icons/hi2';
-import Link from 'next/link';
-import { usePathname } from 'next/navigation';
-import { useAuth } from '@/context/authContext';
-import { useRouter } from 'next/navigation';
-import SidebarDesktop from '@/components/pages/layout/Sidebar/SidebarDesktop';
 
 const navigation = [
   {
     name: 'پیشخوان',
     href: '/dashboard',
     icon: HiOutlineHome
+  },
+  {
+    name: 'مدیریت تصاویر',
+    href: '',
+    icon: HiOutlineViewBoards,
+    subMenu: [
+      {
+        name: 'گروه',
+        href: '/dashboard/document/groups',
+        icon: HiOutlineTag
+      },
+      {
+        name: 'نوع',
+        href: '/dashboard/document/types',
+        icon: HiOutlineTag
+      },
+      {
+        name: 'روابط',
+        href: '/dashboard/document/relations',
+        icon: HiOutlineTag
+      }
+    ]
   },
   {
     name: 'محصولات',
@@ -43,7 +66,7 @@ const navigation = [
   },
   {
     name: 'اطلاعات کاربری',
-    href: '/dashboard/profile',
+    href: '/dashboard/account',
     icon: HiOutlineUser
   }
 ];
@@ -51,8 +74,13 @@ const teams = [
   { id: 1, name: 'فروشگاه', href: '/', initial: 'ف', current: false }
 ];
 const userNavigation = [
-  { name: 'پروفایل', href: '/dashboard/profile' },
+  { name: 'حساب کاربری', href: '/dashboard/account' },
   { name: 'خروج', href: '#' }
+];
+
+const userNotifications = [
+  { name: 'آیتم اول', href: '#' },
+  { name: 'آیتم دوم', href: '#' }
 ];
 
 function classNames(...classes) {
@@ -65,35 +93,6 @@ export default function Layout({ children }) {
   const pathname = usePathname();
   const router = useRouter();
   const [isAuthChecked, setIsAuthChecked] = useState(false);
-
-  useEffect(() => {
-    if (isLoggedIn === undefined || isLoggedIn === null) {
-      setIsAuthChecked(false);
-    } else {
-      setIsAuthChecked(true);
-      if (!isLoggedIn) {
-        router.push('/inaccessibility');
-      }
-    }
-
-    if (isLoggedIn) {
-      router.push('/dashboard');
-    }
-  }, [isLoggedIn, router]);
-
-  if (!isAuthChecked)
-    return (
-      <h3 className="flex h-full justify-center items-center">
-        در حال بررسی اطلاعات ...
-      </h3>
-    );
-
-  if (isAuthChecked && !isLoggedIn)
-    return (
-      <h3 className="flex h-full justify-center items-center">
-        در حال بررسی اطلاعات ...
-      </h3>
-    );
 
   return (
     <div className=" h-full inset-y-0 left-0">
@@ -117,10 +116,10 @@ export default function Layout({ children }) {
             </button>
 
             {/* Separator */}
-            <div
+            {/* <div
               aria-hidden="true"
-              className="h-6 w-px bg-gray-200 lg:hidden"
-            />
+              className="h-6 w-1/12 bg-gray-200 lg:hidden"
+            /> */}
             <div className="flex flex-1 gap-x-4 self-stretch lg:gap-x-6">
               <div className="w-3/12 ml-auto flex align-middle">
                 <form
@@ -145,13 +144,27 @@ export default function Layout({ children }) {
                 </form>
               </div>
               <div className="flex items-center gap-x-4 lg:gap-x-6">
-                <button
-                  type="button"
-                  className="-m-2.5 p-2.5 text-gray-400 hover:text-gray-600"
-                >
-                  <span className="sr-only">View notifications</span>
-                  <HiOutlineBell aria-hidden="true" className="h-6 w-6" />
-                </button>
+                {/* Notifaction dropdown */}
+                <Menu as="div" className="relative">
+                  <MenuButton className="flex items-center text-gray-400 hover:text-gray-600 p-0">
+                    <HiOutlineBell aria-hidden="true" className="h-6 w-6" />
+                  </MenuButton>
+                  <MenuItems
+                    transition
+                    className="absolute left-2 z-10 mt-2.5 w-32 origin-top-right rounded-md bg-white py-2 shadow-lg ring-1 ring-gray-900/5 transition focus:outline-none data-[closed]:scale-95 data-[closed]:transform data-[closed]:opacity-0 data-[enter]:duration-100 data-[leave]:duration-75 data-[enter]:ease-out data-[leave]:ease-in"
+                  >
+                    {userNotifications.map((item, index) => (
+                      <MenuItem key={index}>
+                        <Link
+                          href={item.href}
+                          className="block px-3 py-1 text-sm leading-6 text-gray-500 data-[focus]:bg-gray-50"
+                        >
+                          {item.name}
+                        </Link>
+                      </MenuItem>
+                    ))}
+                  </MenuItems>
+                </Menu>
 
                 {/* Separator */}
                 <div
@@ -159,10 +172,9 @@ export default function Layout({ children }) {
                   className="hidden lg:block lg:h-6 lg:w-px lg:bg-gray-200"
                 />
 
-                {/* Profile dropdown */}
+                {/* Account dropdown */}
                 <Menu as="div" className="relative">
                   <MenuButton className="-m-1.5 flex items-center gap-2 p-1.5">
-                    <span className="sr-only">Open user menu</span>
                     <Image
                       alt=""
                       width={50}
@@ -191,15 +203,17 @@ export default function Layout({ children }) {
                       <MenuItem key={index}>
                         {item.name === 'خروج' ? (
                           <button
-                            onClick={handleLogout}
-                            className="block px-3 py-1 text-sm leading-6 text-red-500 data-[focus]:bg-gray-50"
+                            onClick={() => {
+                              handleLogout();
+                            }}
+                            className="block px-3 py-1 text-sm leading-6 text-red-500 data-[focus]:bg-gray-50 cursor-pointer"
                           >
                             {item.name}
                           </button>
                         ) : (
                           <Link
                             href={item.href}
-                            className="block px-3 py-1 text-sm leading-6 text-gray-500 data-[focus]:bg-gray-50"
+                            className="block px-3 py-1 text-sm leading-6 text-gray-500 data-[focus]:bg-gray-50 cursor-pointer"
                           >
                             {item.name}
                           </Link>

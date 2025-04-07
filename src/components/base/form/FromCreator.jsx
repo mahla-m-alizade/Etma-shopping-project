@@ -5,17 +5,12 @@ import Select from '../select/Select';
 const FromCreator = ({
   productId,
   businessId,
-  value,
   onChange,
   isEffectiveInPrice = false
 }) => {
   const { data: filters, refetch } = useFetch(getFilters, {
     productId
   });
-
-  const selectedValue = (items) => {
-    return value?.find((v) => items?.map((item) => item.ID).includes(v));
-  };
 
   return (
     <div className="flex-1 flex flex-col gap-y-4 w-full">

@@ -11,6 +11,6 @@
     "checkJs": false,
     "skipLibCheck": true
   },
-  "include": ["src/**/*"],
+  "include": ["src/**/*", "src/middleware.js"],
   "exclude": ["node_modules", "**/*.ts", "**/*.tsx"]
 }

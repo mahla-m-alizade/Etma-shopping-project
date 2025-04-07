@@ -23,7 +23,7 @@ const NavbarCardItem = ({ src, itemTitle, priceItem }) => {
           <p className="max-h-4 pr-2 text-gray-800 text-sm "> {itemTitle} </p>
         </div>
         <div className=" w-full flex flex-row justify-between items-center">
-          <div className="flex justify-center items-center w-6/12 sm:w-4/12  gap-2 px-4 py-1 rounded-lg border bg-primary text-white">
+          <div className="flex justify-center items-center w-4/12 sm:w-1/4  gap-1 px-2 py-1 rounded-lg border bg-primary text-white">
             <button
               className=" p-1 font-bold transition "
               onClick={() => setCount(count + 1)}
@@ -38,7 +38,7 @@ const NavbarCardItem = ({ src, itemTitle, priceItem }) => {
               {count > 1 ? (
                 <HiMinus className="text-white" />
               ) : (
-                <HiOutlineTrash className="text-white" />
+                <HiOutlineTrash className="text-white mb-[4px]" />
               )}
             </button>
           </div>

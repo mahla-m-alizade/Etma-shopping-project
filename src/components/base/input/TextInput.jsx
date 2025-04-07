@@ -6,7 +6,8 @@ const TextInput = ({
   value = '',
   onChange = () => {},
   className = '',
-  disabled = false
+  disabled = false,
+  placeholder = ''
 }) => {
   const handleChange = (e) => {
     let newValue = e.target.value;
@@ -22,7 +23,7 @@ const TextInput = ({
   };
 
   return (
-    <div className={`text-right ${className} flex flex-col gap-y-2`}>
+    <div className="text-right flex flex-col gap-y-2">
       <div className="flex flex-row justify-between">
         <label
           htmlFor="text-input"
@@ -35,7 +36,7 @@ const TextInput = ({
       </div>
       <input
         id="text-input"
-        className={`bg-gray-50 text-gray-900 w-full rounded-md border-2 border-gray-200 active:border-gray-300 hover:border-gray-300 ${
+        className={className || `bg-gray-50 mt-2 text-gray-900 w-full rounded-md border-2 border-gray-200 active:border-gray-300 hover:border-gray-300 ${
           disabled ? 'bg-gray-500 cursor-not-allowed' : ''
         }`}
         value={
@@ -46,6 +47,7 @@ const TextInput = ({
         onChange={handleChange}
         type={type}
         disabled={disabled}
+        placeholder={placeholder}
       />
     </div>
   );

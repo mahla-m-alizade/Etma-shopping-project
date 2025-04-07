@@ -1,20 +1,33 @@
 'use client';
 
+import TableLoader from '@/components/base/loaders/TableLoader';
+import Pagination from '@/components/base/pagination/Pagination';
 import Link from 'next/link';
+import { useState } from 'react';
 import { MdDelete, MdEdit } from 'react-icons/md';
 
 export default function SupplyRangeTable({
   tableBody,
   tableHeader,
   handleEdit,
-  handleDelete
+  handleDelete,
+  setId,
+  setEditOpen,
+  setSelectedData,
+  loading
 }) {
+  const [pageIndex, setPageIndex] = useState(1);
+  const itemsPerPage = 5;
+  const startIndex = (pageIndex - 1) * itemsPerPage;
+  const endIndex = startIndex + itemsPerPage;
+  const currentItems = tableBody?.slice(startIndex, endIndex);
+
   const truncateText = (text, maxLength = 40) => {
     if (!text) return '';
     return text.length > maxLength ? `${text.slice(0, maxLength)}...` : text;
   };
 
-  if (!tableBody || tableBody?.length === 0) {
+  if (!loading && tableBody?.length === 0) {
     return (
       <div className="flex flex-col gap-y-8 justify-center h-full items-center">
         <div className="font-normal">
@@ -22,9 +35,13 @@ export default function SupplyRangeTable({
         </div>
         <div className="">
           <button
-            key="add-product"
+            key="add-address"
             className="bg-primary text-white px-3 py-2 shadow-lg"
-            onClick={() => router.push('/dashboard/products/add-product')}
+            onClick={() => {
+              setId(null);
+              setEditOpen(true);
+              setSelectedData(null);
+            }}
           >
             افزودن محدوده عرضه
           </button>
@@ -34,30 +51,50 @@ export default function SupplyRangeTable({
   }
 
   return (
-    <div className="sm:mx-6 lg:mx-2 py-4 flex flex-col h-full overflow-x-auto z-[99999996999]">
-      <div className="w-full h-full">
-        <table className="min-w-full divide-y divide-gray-300">
-          <thead>
-            <tr>
-              {tableHeader?.map(({ name, align, id }) => (
-                <th
-                  key={id}
-                  className={`py-3.5 px-3 ${align} text-sm font-semibold text-gray-900`}
-                >
-                  {name}
-                </th>
-              ))}
-            </tr>
-          </thead>
-          <tbody className="divide-y divide-gray-300">
-            {tableBody?.map(
-              (
-                { id, name, provinceArrayName, cityArrayName, placeArrayName },
-                index
-              ) => (
-                <tr key={id}>
-                  {[name, provinceArrayName, cityArrayName, placeArrayName].map(
-                    (text, i) => (
+    <div className="sm:mx-6 lg:mx-2 py-4 flex flex-col h-full  z-[99999996999]">
+      {loading ? (
+        <TableLoader tableHeader={tableHeader} />
+      ) : (
+        <div className="w-full h-full">
+          <table className="min-w-full divide-y divide-gray-300">
+            <thead>
+              <tr>
+                {tableHeader?.map(({ name, align, id }) => (
+                  <th
+                    key={id}
+                    className={`py-3.5 px-3 ${align} text-sm font-semibold text-gray-900`}
+                  >
+                    {name}
+                  </th>
+                ))}
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-gray-300">
+              {currentItems?.map(
+                (
+                  {
+                    id,
+                    name,
+                    provinceArrayName,
+                    cityArrayName,
+                    placeArrayName
+                  },
+                  index
+                ) => (
+                  <tr key={id}>
+                    <td className="px-3 py-6 text-sm text-center text-gray-500">
+                      <div className="text-right flex">
+                        <div className="text-gray-500 text-sm">
+                          {index + 1}{' '}
+                        </div>
+                      </div>
+                    </td>
+                    {[
+                      name,
+                      provinceArrayName,
+                      cityArrayName,
+                      placeArrayName
+                    ].map((text, i) => (
                       <td
                         key={i}
                         className="relative px-3 text-sm text-gray-500 text-right"
@@ -71,32 +108,40 @@ export default function SupplyRangeTable({
                           )}
                         </div>
                       </td>
-                    )
-                  )}
-                  <td className="py-2 px-3 text-sm text-left">
-                    <div className="flex justify-end gap-4">
-                      <Link
-                        href="#"
-                        className="text-primary hover:text-indigo-900"
-                        onClick={() => handleEdit(id)}
-                      >
-                        <MdEdit size={22} />
-                      </Link>
-                      <Link
-                        href="#"
-                        className="text-primary hover:text-indigo-900"
-                        onClick={() => handleDelete(id)}
-                      >
-                        <MdDelete size={22} />
-                      </Link>
-                    </div>
-                  </td>
-                </tr>
-              )
-            )}
-          </tbody>
-        </table>
-      </div>
+                    ))}
+                    <td className="py-2 px-3 text-sm text-left">
+                      <div className="flex justify-end gap-4">
+                        <Link
+                          href="#"
+                          className="text-primary hover:text-indigo-900"
+                          onClick={() => handleEdit(id)}
+                        >
+                          <MdEdit size={22} />
+                        </Link>
+                        <Link
+                          href="#"
+                          className="text-primary hover:text-indigo-900"
+                          onClick={() => handleDelete(id)}
+                        >
+                          <MdDelete size={22} />
+                        </Link>
+                      </div>
+                    </td>
+                  </tr>
+                )
+              )}
+            </tbody>
+          </table>
+        </div>
+      )}
+      {tableBody?.length > itemsPerPage && (
+        <div className="w-full md:w-4/12 mx-auto mt-auto">
+          <Pagination
+            totalPages={Math.ceil(tableBody?.length / itemsPerPage)}
+            setPageIndex={setPageIndex}
+          />
+        </div>
+      )}
     </div>
   );
 }

@@ -3,23 +3,33 @@ import AddressSelect from '../select/AddressSelect';
 import SendingMethodSelect from '../select/SendingMethodSelect';
 import SupplyRangeSelect from '../select/SupplyRangeSelect';
 import AmountInput from './AmountInput';
-import PhoneNumberInput from './PhonenumberInput';
+import AudioInput from './AudioInput';
+import ImageInput from './ImageInput';
+import InputCheckbox from './InputCheckbox';
+import MultipleOptionInput from './MultipleOptionInput';
+import PhoneNumberInput from './PhoneNumberInput';
+import SingleOptionInput from './SingleOptionInput';
 import TextField from './TextField';
 import TextInput from './TextInput';
+import VideoInput from './VideoInput';
 
 const InputTypeBase = ({
   value,
   onChange = () => {},
   placeholder,
+  title,
   label,
   required,
   type,
+  onBlur,
   error,
   length,
   acceptedFormats,
   maxSize,
   onFileSelect,
-  disabled
+  disabled,
+  className = '',
+  checked
 }) => {
   const renderInput = () => {
     switch (type) {
@@ -34,6 +44,7 @@ const InputTypeBase = ({
             required={required}
             error={error}
             disabled={disabled}
+            className={className}
           />
         );
       case 'langText':
@@ -49,7 +60,8 @@ const InputTypeBase = ({
             value={value}
             rows={length}
             disabled={disabled}
-          ></TextField>
+            className={className}
+          />
         );
       case 'number':
         return (
@@ -63,6 +75,7 @@ const InputTypeBase = ({
             error={error}
             value={value}
             rows={length}
+            className={className}
           />
         );
       case 'amount':
@@ -78,6 +91,7 @@ const InputTypeBase = ({
             value={value}
             rows={length}
             disabled={disabled}
+            className={className}
           />
         );
       case 'date':
@@ -93,6 +107,7 @@ const InputTypeBase = ({
             value={value}
             rows={length}
             disabled={disabled}
+            className={className}
           />
         );
       case 'color':
@@ -108,61 +123,47 @@ const InputTypeBase = ({
             value={value}
             rows={length}
             disabled={disabled}
+            className={className}
           />
         );
       case 'option':
         return (
-          <select
+          <SingleOptionInput
             value={value}
             onChange={onChange}
             placeholder={placeholder}
             label={label}
             required={required}
             error={error}
-            value={value}
-            rows={length}
+            length={length}
             disabled={disabled}
-          >
-            <option value="">Select an option</option>
-            <option value="option1">Option 1</option>
-            <option value="option2">Option 2</option>
-            <option value="option3">Option 3</option>
-          </select>
+            className={className}
+          />
         );
       case 'MultipleOption':
         return (
-          <div className="flex flex-col space-y-2">
-            {['Option 1', 'Option 2', 'Option 3'].map((opt, index) => (
-              <label key={index} className="inline-flex items-center">
-                <input
-                  type="checkbox"
-                  value={opt}
-                  checked={value.includes(opt)}
-                  onChange={(e) => {
-                    const selected = [...value];
-                    if (e.target.checked) {
-                      selected.push(opt);
-                    } else {
-                      const idx = selected.indexOf(opt);
-                      if (idx > -1) selected.splice(idx, 1);
-                    }
-                    onChange(selected);
-                  }}
-                  className="form-checkbox h-5 w-5 text-blue-600"
-                />
-                <span className="ml-2 text-gray-700">{opt}</span>
-              </label>
-            ))}
-          </div>
+          <MultipleOptionInput
+            value={value}
+            onChange={onChange}
+            className={className}
+          />
+        );
+      case 'checkbox':
+        return (
+          <InputCheckbox
+            title={title}
+            value={value}
+            checked={checked}
+            onChange={onChange}
+            onBlur={onBlur}
+            label={label}
+          />
         );
       case 'image':
         return (
-          <input
-            type="file"
-            accept="image/*"
-            onChange={onChange}
-            type={'number'}
+          <ImageInput
             value={value}
+            onChange={onChange}
             label={label}
             required={required}
             error={error}
@@ -170,17 +171,14 @@ const InputTypeBase = ({
             maxSize={maxSize}
             onFileSelect={onFileSelect}
             disabled={disabled}
-            className="w-full"
+            className={className}
           />
         );
       case 'video':
         return (
-          <input
-            type="file"
-            accept="video/*"
-            onChange={onChange}
-            type={'number'}
+          <VideoInput
             value={value}
+            onChange={onChange}
             label={label}
             required={required}
             error={error}
@@ -188,16 +186,14 @@ const InputTypeBase = ({
             maxSize={maxSize}
             onFileSelect={onFileSelect}
             disabled={disabled}
+            className={className}
           />
         );
       case 'audio':
         return (
-          <input
-            type="file"
-            accept="audio/*"
-            onChange={onChange}
-            type={'number'}
+          <AudioInput
             value={value}
+            onChange={onChange}
             label={label}
             required={required}
             error={error}
@@ -205,6 +201,7 @@ const InputTypeBase = ({
             maxSize={maxSize}
             onFileSelect={onFileSelect}
             disabled={disabled}
+            className={className}
           />
         );
       case 'phoneNumber':
@@ -220,6 +217,7 @@ const InputTypeBase = ({
             error={error}
             value={value}
             disabled={disabled}
+            className={className}
           />
         );
       case 'file':
@@ -234,6 +232,7 @@ const InputTypeBase = ({
             required={required}
             error={error}
             disabled={disabled}
+            className={className}
           />
         );
       case 'address':
@@ -247,6 +246,7 @@ const InputTypeBase = ({
             required={required}
             error={error}
             disabled={disabled}
+            className={className}
           />
         );
       case 'sending-method':
@@ -259,6 +259,7 @@ const InputTypeBase = ({
             required={required}
             error={error}
             disabled={disabled}
+            className={className}
           />
         );
       case 'supply-range':
@@ -271,6 +272,7 @@ const InputTypeBase = ({
             required={required}
             error={error}
             disabled={disabled}
+            className={className}
           />
         );
       default:

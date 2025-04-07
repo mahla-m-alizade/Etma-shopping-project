@@ -1,6 +1,5 @@
 'use client';
 import { getAddress, handleAddress } from '@/api/apis';
-import BoxLoader from '@/components/base/loaders/BoxLoader';
 import Container from '@/components/pages/layout/container/Container';
 import { useNotification } from '@/context/notificationContext';
 import useFetch from '@/hooks/useFetch';
@@ -28,14 +27,15 @@ export default function Page() {
   } = useFetch(getAddress, { idSelected: null });
 
   const tableHeader = [
-    { id: 1, name: 'عنوان', align: 'text-right' },
+    { id: 0, name: '#', align: 'text-center' },
+    { id: 1, name: 'عنوان', align: 'text-center' },
     { id: 2, name: 'کد پستی', align: 'text-center' },
     { id: 3, name: 'کشور', align: 'text-center' },
     { id: 4, name: 'استان', align: 'text-center' },
     { id: 5, name: 'شهر', align: 'text-center' },
     { id: 6, name: 'محله', align: 'text-center' },
     { id: 7, name: 'آدرس', align: 'text-center' },
-    { id: 8, name: 'عملیات', align: 'pl-8 text-left' }
+    { id: 8, name: 'عملیات', align: 'pr-8 text-center' }
   ];
 
   const handleEdit = (id) => {
@@ -88,6 +88,9 @@ export default function Page() {
           handleEdit={handleEdit}
           handleDelete={handleDelete}
           loading={loading}
+          setId={setId}
+          setEditOpen={setEditOpen}
+          setSelectedData={setSelectedData}
         />
       </Suspense>
       <Suspense fallback={<div>Loading modal...</div>}>

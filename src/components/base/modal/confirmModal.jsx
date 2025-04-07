@@ -6,10 +6,10 @@ export const ConfirmModal = ({ open, setOpen }) => {
 
   return (
     <Modal title="تایید پرداخت سفارش" open={open} setOpen={setOpen}>
-      <div className="w-full ">
-        <div className="w-full flex  justify-center">
+      <div className="w-full p-4">
+        <div className="w-full p-8 flex  justify-center">
           <p className="text-base  font-bold  text-gray-700">
-            {` از تکمیل سفارش خود مطمئن هستید ؟  `}
+            {` از تکمیل سفارش خود مطمئن هستید ؟`}
           </p>
         </div>
         <div className="w-full flex  justify-center  mt-5 text-left sm:ml-10 sm:mt-10 sm:flex sm:pl-4 gap-4">

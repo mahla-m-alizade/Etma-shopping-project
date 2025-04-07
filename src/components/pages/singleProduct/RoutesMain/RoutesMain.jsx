@@ -22,10 +22,7 @@ const RoutesMain = () => {
                   >
                     {icon}
                   </div>
-                  <span
-                    className="text-xs font-normal sm:font-medium text-gray-400  "
-                    style={{ fontSize: '10px' }}
-                  >
+                  <span className="text-sm font-normal sm:font-medium text-gray-400  ">
                     {title}
                   </span>
                 </div>

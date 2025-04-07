@@ -1,9 +1,11 @@
-import { getProduct, handleProduct } from '@/api/apis';
+import { getProduct, handleProduct, saveDocument } from '@/api/apis';
+import DocumentUploaderInput from '@/components/base/input/DocumentUploaderInput';
 import FileUploaderInput from '@/components/base/input/FileUploaderInput';
 import InputTypeBase from '@/components/base/input/InputTypeBase';
 import BusinessSelect from '@/components/base/select/BusinessSelect';
 import CategorySelect from '@/components/base/select/CategorySelect';
 import ProductTypeSelect from '@/components/base/select/PorductTypeSelect';
+import useFetch from '@/hooks/useFetch';
 import { useFormik } from 'formik';
 import { useEffect, useImperativeHandle } from 'react';
 import * as Yup from 'yup';
@@ -17,6 +19,10 @@ const DetailStep = ({
   setProductName,
   ref
 }) => {
+  const { data: product, loading: productLoading } = useFetch(getProduct, {
+    productId
+  });
+
   const formik = useFormik({
     initialValues: {
       businessId: null,
@@ -24,7 +30,8 @@ const DetailStep = ({
       productType: null,
       productName: '',
       productMemo: '',
-      uploadedFile: null
+      uploadedFile: null,
+      documentFile: null
     },
     validationSchema: Yup.object({
       businessId: Yup.string().required('کسب و کار الزامی است'),
@@ -38,10 +45,23 @@ const DetailStep = ({
     onSubmit: async (values) => {
       handleLoading(true);
       try {
-        const res = await handleProduct(values);
-        if (res.result[0].Status) {
+        let documentBase64 = null;
+        if (values.documentFile) {
+          const reader = new FileReader();
+          documentBase64 = await new Promise((resolve, reject) => {
+            reader.onload = () => resolve(reader.result.split(',')[1]);
+            reader.onerror = reject;
+            reader.readAsDataURL(values.documentFile);
+          });
+        }
+
+        const res = await handleProduct({ ...values, id: productId });
+        if (res.Status) {
+          if (documentBase64) {
+            await saveDocument({ documentBase64 });
+          }
           formik.resetForm();
-          handleProductId(res.result[0].ProductID);
+          handleProductId(res.ProductID);
           handleStep(2);
         } else {
           formik.setFieldError('general', res.error.message || '');
@@ -55,17 +75,41 @@ const DetailStep = ({
   });
 
   useEffect(() => {
-    if (!productId) return;
-    (async () => {
-      const productData = await getProduct({ ProductID: productId });
-    })();
-  }, [productId]);
+    if (!product) return;
+    const { productMaster } = product || {};
+
+    if (productMaster) {
+      const {
+        BusinessID,
+        CategoryIDLevel3,
+        ProductType,
+        Name,
+        Memo,
+        MainPhotoLink
+      } = productMaster;
+
+      formik.setValues({
+        businessId: BusinessID,
+        categoryId: CategoryIDLevel3,
+        productType: ProductType,
+        productName: Name,
+        productMemo: Memo,
+        uploadedFile: MainPhotoLink,
+        documentFile: null
+      });
+
+      setProductName(Name);
+      handleBusinessId(productMaster.BusinessID);
+    }
+  }, [product]);
 
   useImperativeHandle(ref, () => ({
     handleInfo: formik.handleSubmit
   }));
 
   const handleFileSelect = (file) => formik.setFieldValue('uploadedFile', file);
+  const handleDocumentSelect = (file) =>
+    formik.setFieldValue('documentFile', file);
 
   return (
     <div className="flex-1">

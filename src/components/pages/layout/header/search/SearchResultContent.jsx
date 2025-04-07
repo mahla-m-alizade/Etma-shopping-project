@@ -1,25 +1,54 @@
+import { getProducts } from '@/api/apis';
+import useFetch from '@/hooks/useFetch';
+import { usePersistentState } from '@/hooks/usePersistentState';
 import SearchResultItem from './SearchResultItem';
 
-const SearchResultContent = () => {
+const SearchSkeleton = () => {
   return (
     <div className="flex flex-col items-end content-start h-full min-w-full gap-y-2 rounded-md">
-      <SearchResultItem />
-      <SearchResultItem />
-      <SearchResultItem />
-      <SearchResultItem />
-      <SearchResultItem />
-      <SearchResultItem />
-      <SearchResultItem />
-      <SearchResultItem />
-      <SearchResultItem />
-      <SearchResultItem />
-      <SearchResultItem />
-      <SearchResultItem />
-      <SearchResultItem />
-      <SearchResultItem />
-      <SearchResultItem />
-      <SearchResultItem />
-      <SearchResultItem />
+      {[...Array(3)].map((_, index) => (
+        <div
+          key={index}
+          className="w-full flex items-center gap-x-2 p-2 rounded-md bg-gray-100 animate-pulse"
+        >
+          <div className="h-12 w-12 rounded-md bg-gray-200"></div>
+          <div className="flex-1">
+            <div className="h-4 w-3/4 bg-gray-200 rounded mb-2"></div>
+          </div>
+        </div>
+      ))}
+    </div>
+  );
+};
+
+const SearchResultContent = ({ value, handelOpen }) => {
+  const { value: businessId } = usePersistentState('businessId');
+  const { data: productList, loading } = useFetch(getProducts, {
+    search: value,
+    businessId,
+    pageIndex: 1,
+    pageCount: 10
+  });
+
+  if (loading || !productList) {
+    return <SearchSkeleton />;
+  }
+
+  return productList?.length > 0 ? (
+    <div className="flex flex-col items-end content-start h-full min-w-full gap-y-2 rounded-md">
+      {productList?.map(({ id, name, mainPhoto }) => (
+        <SearchResultItem
+          key={id}
+          name={name}
+          mainPhoto={mainPhoto}
+          id={id}
+          handelOpen={handelOpen}
+        />
+      ))}
+    </div>
+  ) : (
+    <div className="flex flex-col items-end content-start h-full min-w-full gap-y-2 rounded-md">
+      <p className="text-gray-500 text-sm">محصولی یافت نشد</p>
     </div>
   );
 };

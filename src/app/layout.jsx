@@ -8,9 +8,7 @@ import { NotificationProvider } from '@/context/notificationContext';
 export default function RootLayout({ children }) {
   return (
     <html lang="fa" className="h-full bg-white">
-      <body
-        className={` ${iranSansX.variable} h-full bg-white overflow-y-scroll`}
-      >
+      <body className={` ${iranSansX.variable} h-full bg-white`}>
         <NotificationProvider>
           <AuthProvider>{children}</AuthProvider>
         </NotificationProvider>

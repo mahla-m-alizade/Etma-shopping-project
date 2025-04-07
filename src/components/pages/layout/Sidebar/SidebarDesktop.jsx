@@ -5,13 +5,9 @@ import {
   TransitionChild
 } from '@headlessui/react';
 import Image from 'next/image';
-import { useEffect } from 'react';
-import { HiOutlineCog, HiOutlineX } from 'react-icons/hi';
 import Link from 'next/link';
-
-function classNames(...classes) {
-  return classes.filter(Boolean).join(' ');
-}
+import { useEffect, useState } from 'react';
+import { HiChevronDown, HiOutlineCog, HiOutlineX } from 'react-icons/hi';
 
 function SidebarDesktop({
   sidebarOpen,
@@ -20,9 +16,111 @@ function SidebarDesktop({
   navigation,
   teams
 }) {
+  const [openMenus, setOpenMenus] = useState({});
+
   useEffect(() => {
     setSidebarOpen(false);
   }, [pathname]);
+
+  function classNames(...classes) {
+    return classes.filter(Boolean).join(' ');
+  }
+
+  const renderNavigationItem = (item, index) => {
+    const isActive = pathname === item.href;
+    const hasSubMenu = item.subMenu && item.subMenu.length > 0;
+
+    if (hasSubMenu) {
+      return (
+        <div>
+          <button
+            onClick={() =>
+              setOpenMenus((prev) => ({
+                ...prev,
+                [index]: !prev[index]
+              }))
+            }
+            className={classNames(
+              isActive
+                ? 'bg-gray-50 text-primary'
+                : 'text-gray-400 hover:text-white',
+              'group flex w-full items-center justify-between gap-x-3 rounded-md p-2 text-sm font-semibold leading-6'
+            )}
+          >
+            <div className="flex gap-x-3">
+              <item.icon
+                aria-hidden="true"
+                className={classNames(
+                  item.current
+                    ? 'text-primary'
+                    : `text-gray-400 ${isActive ? 'group-hover:text-primary' : ' group-hover:text-white'}`,
+                  'h-6 w-6 shrink-0'
+                )}
+              />
+              {item.name}
+            </div>
+            <HiChevronDown
+              className={`${openMenus[index] ? 'rotate-180' : ''} h-5 w-5 transition-transform duration-200`}
+            />
+          </button>
+          {openMenus[index] && (
+            <ul className="mt-1 space-y-1 pr-7">
+              {item.subMenu.map((subItem, subIndex) => {
+                const isSubActive = pathname === subItem.href;
+                return (
+                  <li key={subIndex}>
+                    <Link
+                      href={subItem.href}
+                      className={classNames(
+                        isSubActive
+                          ? 'bg-gray-50 text-primary'
+                          : 'text-gray-400 hover:text-white',
+                        'group flex gap-x-3 rounded-md p-2 text-sm font-semibold leading-6'
+                      )}
+                    >
+                      <subItem.icon
+                        aria-hidden="true"
+                        className={classNames(
+                          subItem.current
+                            ? 'text-primary'
+                            : `text-gray-400 ${isSubActive ? 'group-hover:text-primary' : ' group-hover:text-white'}`,
+                          'h-6 w-6 shrink-0'
+                        )}
+                      />
+                      {subItem.name}
+                    </Link>
+                  </li>
+                );
+              })}
+            </ul>
+          )}
+        </div>
+      );
+    }
+
+    return (
+      <Link
+        href={item.href}
+        className={classNames(
+          isActive
+            ? 'bg-gray-50 text-primary'
+            : 'text-gray-400 hover:text-white',
+          'group flex gap-x-3 rounded-md p-2 text-sm font-semibold leading-6'
+        )}
+      >
+        <item.icon
+          aria-hidden="true"
+          className={classNames(
+            item.current
+              ? 'text-primary'
+              : `text-gray-400 ${isActive ? 'group-hover:text-primary' : ' group-hover:text-white'}`,
+            'h-6 w-6 shrink-0'
+          )}
+        />
+        {item.name}
+      </Link>
+    );
+  };
 
   return (
     <>
@@ -57,15 +155,19 @@ function SidebarDesktop({
             {/* Sidebar component, swap this element with another sidebar if you like */}
             <div className="flex flex-col grow gap-y-5 overflow-y-auto bg-gray-900 px-6 pb-4">
               {/* Logo Section */}
-              <div className="flex flex-col gap-y-4 items-center justify-center h-32 shrink-0 pt-8">
-                <Image
-                  alt="Your Company"
-                  width={100}
-                  height={100}
-                  src="/images/logo/logo.png"
-                  className="h-12 w-auto"
-                />
-                <p className="text-white text-sm">سامانه جامع فروشگاهی اتما</p>
+              <div className="flex flex-col gap-4 items-center justify-center shrink-0 bg-gray-400 py-6 mt-14 rounded-md ">
+                <Link href="/" className="cursor-pointer ">
+                  <Image
+                    alt="Your Company"
+                    width={100}
+                    height={100}
+                    src="/images/logo/logo.png"
+                    className="h-12 w-auto"
+                  />
+                </Link>
+                <p className="text-gray-800 font-normal text-sm">
+                  سامانه جامع فروشگاهی اتما
+                </p>
               </div>
 
               {/* Navigation */}
@@ -74,36 +176,11 @@ function SidebarDesktop({
                   {/* Main Navigation Items */}
                   <li>
                     <ul role="list" className="-mx-2 space-y-1">
-                      {navigation.map((item, index) => {
-                        const isActive = pathname === item.href;
-                        return (
-                          <li key={index}>
-                            <Link
-                              href={item.href}
-                              className={classNames(
-                                isActive
-                                  ? 'bg-gray-50 text-primary'
-                                  : 'text-gray-400 hover:text-white',
-                                'group flex gap-x-3 rounded-md p-2 text-sm font-semibold leading-6'
-                              )}
-                            >
-                              <item.icon
-                                aria-hidden="true"
-                                className={classNames(
-                                  item.current
-                                    ? 'text-primary'
-                                    : `text-gray-400 ${isActive ? 'group-hover:text-primary' : ' group-hover:text-white'}`,
-                                  'h-6 w-6 shrink-0'
-                                )}
-                              />
-                              {item.name}
-                            </Link>
-                          </li>
-                        );
-                      })}
+                      {navigation.map((item, index) => (
+                        <li key={index}>{renderNavigationItem(item, index)}</li>
+                      ))}
                     </ul>
                   </li>
-
                   {/* Team Section */}
                   <li>
                     <div className="text-xs font-semibold leading-6 text-gray-400">
@@ -161,47 +238,28 @@ function SidebarDesktop({
       <div className="hidden lg:fixed lg:inset-y-0 lg:z-50 lg:flex lg:w-72 lg:flex-col min-h-full">
         {/* Sidebar component, swap this element with another sidebar if you like */}
         <div className="py-10 flex grow flex-col gap-y-5 overflow-y-auto border-r border-gray-200 bg-gray-900 px-6 pb-4">
-          <div className="flex h-16 flex-col gap-4 text-white shrink-0 items-center justify-center mb-8 mt-4">
-            <Image
-              alt="Your Company"
-              width={50}
-              height={50}
-              src="/images/logo/logo.png"
-              className="h-14 w-auto"
-            />
-            <p className="text-white text-sm">سامانه جامع فروشگاهی اتما</p>
+          {/* <div className="flex h-20 flex-col gap-4 text-white shrink-0 items-center justify-center mb-8 mt-4 "> */}
+          <div className="flex flex-col gap-4 text-white shrink-0 items-center justify-center bg-gray-400 py-6 rounded-md">
+            <Link href="/" className="cursor-pointer ">
+              <Image
+                alt="Your Company"
+                width={50}
+                height={50}
+                src="/images/logo/logo.png"
+                className="h-14 w-auto"
+              />
+            </Link>
+            <p className="text-gray-800 font-normal text-sm">
+              سامانه جامع فروشگاهی اتما
+            </p>
           </div>
           <nav className="flex flex-1 flex-col">
             <ul role="list" className="flex flex-1 flex-col gap-y-7">
               <li>
                 <ul role="list" className="-mx-2 space-y-1">
-                  {navigation.map((item, index) => {
-                    const isActive = pathname === item.href;
-                    return (
-                      <li key={index}>
-                        <Link
-                          href={item.href}
-                          className={classNames(
-                            isActive
-                              ? 'bg-gray-50 text-primary'
-                              : 'text-gray-400 hover:text-white',
-                            'group flex gap-x-3 rounded-md p-2 text-sm font-semibold leading-6'
-                          )}
-                        >
-                          <item.icon
-                            aria-hidden="true"
-                            className={classNames(
-                              item.current
-                                ? 'text-primary'
-                                : `text-gray-400 ${isActive ? 'group-hover:text-primary' : ' group-hover:text-white'}`,
-                              'h-6 w-6 shrink-0'
-                            )}
-                          />
-                          {item.name}
-                        </Link>
-                      </li>
-                    );
-                  })}
+                  {navigation.map((item, index) => (
+                    <li key={index}>{renderNavigationItem(item, index)}</li>
+                  ))}
                 </ul>
               </li>
               <li>

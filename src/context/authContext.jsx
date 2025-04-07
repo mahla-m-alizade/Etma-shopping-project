@@ -1,5 +1,6 @@
 'use client';
 import { getCode, getToken } from '@/api/apis';
+import { useRouter } from 'next/navigation';
 import React, {
   createContext,
   useContext,
@@ -8,10 +9,12 @@ import React, {
   useState
 } from 'react';
 import { useNotification } from './notificationContext';
+import { messages } from '@/api/configs/constants';
 
 const AuthContext = createContext();
 
 export const AuthProvider = ({ children }) => {
+  const router = useRouter();
   const [isLoggedIn, setIsLoggedIn] = useState(false);
   const { setError, setText } = useNotification();
 
@@ -43,39 +46,59 @@ export const AuthProvider = ({ children }) => {
     return cookies[name] || null;
   };
 
-  const handleCode = async ({ PhoneNumber }) => {
-    const res = await getCode({ PhoneNumber });
+  const handleCode = async ({ phoneNumber }) => {
+    const res = await getCode({ phoneNumber });
 
-    if (res?.result[0]?.ID) {
-      setText(res?.result[0]?.Msg || 'پیام ارسال شد');
+    if (res?.result[0].ID) {
+      setText(res?.Msg || 'پیام ارسال شد');
 
       return res;
     }
-    if (res?.result[0]?.Status === 0) {
+    if (res?.Status === 0) {
       setError(res?.result[0]?.Msg);
     }
   };
 
-  const handleLogin = async ({ PhoneNumber, id, otp }) => {
+  const handleLogin = async ({ phoneNumber, id, otp }) => {
     try {
-      const res = await getToken({ PhoneNumber, id, otp });
+      const { result } = await getToken({ phoneNumber, id, otp });
 
-      if (res?.result[0]?.RequestBody) {
-        document.cookie = `tokens=${res?.result[0]?.RequestBody}; path=/;`;
+      const { RequestBody, Status, Msg } = result[0];
+      if (Status === 1) {
+        document.cookie = `tokens=${RequestBody}; path=/;`;
         setIsLoggedIn(true);
-        setText(res?.result[0]?.Msg || 'ورود موفقیت‌آمیز بود');
+        setText(Msg || messages.successfulLogin);
+        return true;
       }
-      if (res?.result[0]?.Status === 0) {
-        setError(res?.result[0]?.Msg);
+      if (Status === 0) {
+        setError(Msg);
       }
     } catch (error) {
       console.error('Error fetching token:', error);
     }
   };
 
-  const handleLogout = () => {
-    document.cookie = 'tokens=; path=/; expires=Thu, 01 Jan 1970 00:00:00 UTC;';
-    setIsLoggedIn(false);
+  const handleLogout = async () => {
+    try {
+      // Clear the cookie from server-side
+      await fetch('/api/auth/logout', {
+        method: 'POST',
+        credentials: 'include'
+      });
+
+      // Also attempt to clear from client-side for redundancy
+      document.cookie =
+        'tokens=; path=/; expires=Thu, 01 Jan 1970 00:00:00 GMT; domain=' +
+        window.location.hostname +
+        '; SameSite=Lax';
+      document.cookie =
+        'tokens=; path=/; expires=Thu, 01 Jan 1970 00:00:00 GMT';
+
+      setIsLoggedIn(false);
+      router.push('/');
+    } catch (error) {
+      console.error('Logout error:', error);
+    }
   };
 
   const contextValue = useMemo(

@@ -71,11 +71,11 @@ export const GalleryDesktop = ({ Images }) => {
                   src={Images[3].src}
                   width={100}
                   height={100}
-                  className="aspect-square object-contain filter blur-md"
+                  className="aspect-square object-contain filter blur-md cursor-pointer"
                   alt={Images[2].name || 'Gallery image'}
                 />
-                <span className="text-xl text-gray-600 font-semibold absolute">
-                  <MdMoreHoriz className="w-6 h-6 text-[var(--color-icon-high-emphasis)]" />
+                <span className="text-xl text-gray-600 font-semibold absolute cursor-pointer">
+                  <MdMoreHoriz className="w-6 h-6 text-[var(--color-icon-high-emphasis)] cursor-pointer" />
                 </span>
               </div>
             )}

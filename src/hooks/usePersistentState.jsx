@@ -8,7 +8,15 @@ export function usePersistentState(key, initialValue = '') {
   useEffect(() => {
     if (typeof window !== 'undefined') {
       const storedValue = localStorage.getItem(key);
-      setValue(storedValue !== null ? JSON.parse(storedValue) : initialValue);
+      if (storedValue !== null) {
+        try {
+          setValue(JSON.parse(storedValue));
+        } catch (error) {
+          setValue(initialValue);
+        }
+      } else {
+        setValue(initialValue);
+      }
       setIsInitialized(true);
     }
   }, [key, initialValue]);
