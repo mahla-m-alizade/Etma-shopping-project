@@ -37,7 +37,7 @@ export default function Store() {
 
   return (
     <div className="flex flex-col justify-center w-full ">
-      <div className="w-screen !max-w-full top-0 h-full">
+      <div className="w-screen !max-w-full">
         <PromotionalSlider ImagesBanner={ImagesBanner} SlidesNumber={4} />
       </div>
 
