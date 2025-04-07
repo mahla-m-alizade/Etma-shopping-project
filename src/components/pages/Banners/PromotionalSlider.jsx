@@ -4,7 +4,7 @@ import Image from 'next/image';
 import React from 'react';
 import 'swiper/css';
 import 'swiper/css/pagination';
-import { Pagination } from 'swiper/modules';
+import { Pagination, Autoplay } from 'swiper/modules';
 import { Swiper, SwiperSlide } from 'swiper/react';
 
 const PromotionalSlider = ({ ImagesBanner, SlidesNumber }) => {
@@ -23,8 +23,9 @@ const PromotionalSlider = ({ ImagesBanner, SlidesNumber }) => {
           top: '0px'
         }}
         loop={true}
+        autoplay={{ delay: 2000, disableOnInteraction: false }}
         pagination={{ clickable: true }}
-        modules={[Pagination]}
+        modules={[Pagination, Autoplay]}
         className="mySwiper w-full"
       >
         {newImagesBanner?.map((image, index) => (

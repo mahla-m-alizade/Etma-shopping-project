@@ -18,7 +18,6 @@ export const FilterMobile = () => {
       <Drawer
         placement="bottom"
         open={openFilter}
-        // onClose={() => setOpenFilter(false)}
         className={`bg-white mb-0 mt-6  ${openFilter ? '!h-auto !max-h-full  !z-50  rounded-t-2xl' : 'hidden'} `}
         overlayProps={{
           className: 'fixed !z-50'
