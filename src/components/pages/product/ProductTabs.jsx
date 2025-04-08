@@ -53,14 +53,7 @@ const ProductTabs = ({
       {/* description */}
       {activeTab === tabs[1] && (
         <div className="mt-8 w-12/12">
-          <div className="text-right cursor-pointer">
-            <h3 className="font-semibold text-sm text-gray-700 dark:text-gray-300">
-              {loading ? <BoxLoader size="smTitle" /> : tabs[1]}
-            </h3>
-          </div>
-          <div>
-            <ProductReview memo={memo} />
-          </div>
+          {loading ? <BoxLoader /> : <ProductReview />}
         </div>
       )}
       {/* comment */}

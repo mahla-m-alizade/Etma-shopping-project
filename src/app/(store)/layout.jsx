@@ -9,7 +9,7 @@ export const metadata = {
 
 export default function Layout({ children }) {
   return (
-    <div className="flex flex-col min-h-screen justify-start">
+    <div className="flex flex-col min-h-screen ">
       <Header />
       <div className="flex justify-center">
         <div className="min-h-[600px] sm:mx-2 w-full sm:w-12/12 ">

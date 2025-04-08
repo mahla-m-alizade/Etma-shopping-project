@@ -7,10 +7,10 @@ import { useFormik } from 'formik';
 import Image from 'next/image';
 import React, { lazy, useEffect, useState } from 'react';
 import * as Yup from 'yup';
-
 const AccountModal = lazy(
   () => import('@/components/pages/account/AccountModal')
 );
+
 export default function Account() {
   const [editOpen, setEditOpen] = useState(false);
   const { data, loading, error, refetch } = useFetch(getAccount, {

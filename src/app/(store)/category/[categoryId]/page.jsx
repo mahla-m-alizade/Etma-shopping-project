@@ -2,7 +2,7 @@
 
 import { getCategories, getFilters } from '@/api/apis';
 import BoxLoader from '@/components/base/loaders/BoxLoader';
-import FiltersComponent from '@/components/pages/product-list/FiltersComponent';
+import { FilterDesktop } from '@/components/pages/product-list/FilterDesktop';
 import ProductList from '@/components/pages/products/ProductList';
 import useFetch from '@/hooks/useFetch';
 import { usePersistentState } from '@/hooks/usePersistentState';
@@ -66,11 +66,7 @@ export default function Products() {
           <section aria-labelledby="products-heading" className="md:pt-6 pt-1">
             <div className="w-12/12 flex flex-row gap-4">
               <div className={`hidden lg:block w-2/12`}>
-                {loading ? (
-                  <BoxLoader size="filterList" />
-                ) : (
-                  <FiltersComponent />
-                )}
+                {loading ? <BoxLoader size="filterList" /> : <FilterDesktop />}
               </div>
               <div className="flex-1 w-10/12">
                 <div className="bg-white ">

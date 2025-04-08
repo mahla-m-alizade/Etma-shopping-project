@@ -17,7 +17,7 @@ export default function AddressTable({
   setSelectedData
 }) {
   const [pageIndex, setPageIndex] = useState(1);
-  const itemsPerPage = 6;
+  const itemsPerPage = 5;
   const startIndex = (pageIndex - 1) * itemsPerPage;
   const endIndex = startIndex + itemsPerPage;
   const currentItems = tableBody?.slice(startIndex, endIndex);

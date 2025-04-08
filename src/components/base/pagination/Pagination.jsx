@@ -32,7 +32,7 @@ export default function PaginationComponent({ totalPages, setPageIndex }) {
   return (
     <div className="flex items-center justify-center space-x-2 mt-4">
       <button
-        className={`px-3 py-1 border flex items-center rounded-2xl font-normal ${currentPage === 1 ? 'opacity-50 cursor-not-allowed' : ''}`}
+        className={`px-2 py-2  border border-gray-400 text-gray-700  flex items-center rounded-2xl font-normal ${currentPage === 1 ? 'opacity-50 cursor-not-allowed' : ''}`}
         onClick={() => handlePageChange(currentPage - 1)}
         disabled={currentPage === 1}
       >
@@ -42,16 +42,16 @@ export default function PaginationComponent({ totalPages, setPageIndex }) {
         {renderPageNumbers()?.map((page, index) => (
           <button
             key={index}
-            className={`px-3 py-1 rounded ${currentPage === page ? 'text-blue-600 font-bold' : 'text-gray-600'} ${page === '...' ? 'cursor-default bg-black' : ''}`}
+            className={`px-3 py-1 rounded ${currentPage === page ? 'text-blue-600 font-bold text-lg' : 'text-gray-600'} ${page === '...' ? 'cursor-default' : ''}`}
             onClick={() => typeof page === 'number' && handlePageChange(page)}
-            disabled={page === '...'}
+            // disabled={page === '...'}
           >
             {page}
           </button>
         ))}
       </div>
       <button
-        className={`px-3 py-1 border flex items-center rounded-2xl font-normal ${currentPage === totalPages ? 'opacity-50 cursor-not-allowed' : ''}`}
+        className={`px-2 py-2 border border-gray-400 text-gray-700 flex items-center rounded-2xl font-normal ${currentPage === totalPages ? 'opacity-50 cursor-not-allowed' : ''}`}
         onClick={() => handlePageChange(currentPage + 1)}
         disabled={currentPage === totalPages}
       >

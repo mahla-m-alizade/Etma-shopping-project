@@ -32,8 +32,7 @@ const FiltersComponent = () => {
   };
 
   return (
-    <div className="p-4 bg-white shadow-xl shadow-gray-300 rounded-md w-full">
-      <div className="text-sm font-semibold mb-4 text-gray-700">فیلترها</div>
+    <>
       <div className="flex flex-col gap-y-4 divide-y divide-gray-100">
         <CheckboxGroup
           title={{
@@ -108,7 +107,7 @@ const FiltersComponent = () => {
           toggleFilter={toggleFilter}
         />
       </div>
-    </div>
+    </>
   );
 };
 

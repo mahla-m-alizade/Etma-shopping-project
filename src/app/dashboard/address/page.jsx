@@ -1,5 +1,6 @@
 'use client';
 import { getAddress, handleAddress } from '@/api/apis';
+import DeleteModal from '@/components/base/modal/DeleteModal';
 import Container from '@/components/pages/layout/container/Container';
 import { useNotification } from '@/context/notificationContext';
 import useFetch from '@/hooks/useFetch';
