@@ -26,12 +26,13 @@ export default function Products() {
     maxPrice: null,
     pageIndex: 1,
     pageCount: 10,
-    isExist: true,
+    isExist: 1,
     countryArray: [1],
     provincesArray: null,
     cityArray: null,
     PlaceArray: null,
-    byPrice: false,
+    minAmount: null,
+    maxAmount: null,
     businessID: 1
   });
 

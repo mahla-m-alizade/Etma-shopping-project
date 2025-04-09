@@ -2,7 +2,6 @@ import { AUTH_HEADER, config } from '../configs/constants';
 import {
     getPricingUrl,
     getProductSendingMethodUrl,
-    getProductUrl,
     getProductsUrl,
     getSendingMethodUrl,
     handlePricingUrl,
@@ -10,7 +9,6 @@ import {
     handleProductUrl
 } from '../configs/urls';
 import {
-    getProductController,
     getProductPricingController,
     getProductSendingMethodController,
     getProductsController,
@@ -19,11 +17,17 @@ import {
     handleProductPricingController,
     handleProductSendingMethodController
 } from '../controllers/product';
-import { deleteProductPricingTranslator } from '../translator/product';
+import { deleteProductPricingTranslator, getProductsTranslator } from '../translator/product';
 import { post } from '../utils/fetch';
 import { getCommonKeys } from '../utils/getCommonKeys';
 
 export const getProducts = async ({
+    pageCount,
+    isExist,
+    pageIndex,
+    businessId,
+    selectedItems,
+    search,
     ...params
 }) => {
     const { result } = await post(
@@ -31,31 +35,18 @@ export const getProducts = async ({
         {
             ...getCommonKeys(),
             ...params,
-            ...getProductsTranslator(params)
+            ...getProductsTranslator({ pageCount, isExist, pageIndex, businessId, selectedItems, search  })
         },
         {
             ...AUTH_HEADER
         }
     );
+
+    console.log(result)
 
     return getProductsController(result);
 };
 
-export const getProduct = async ({ ...params }) => {
-    const { result } = await post(
-        `${config.API_URL}${getProductUrl}`,
-        {
-            ...getCommonKeys(),
-            ...params
-        },
-        {
-            ...AUTH_HEADER
-        }
-    );
-
-
-    return getProductController(result);
-};
 
 export const handleProduct = async ({
     ...params

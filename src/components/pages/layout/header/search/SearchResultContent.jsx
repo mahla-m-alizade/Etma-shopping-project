@@ -27,7 +27,8 @@ const SearchResultContent = ({ value, handelOpen }) => {
     search: value,
     businessId,
     pageIndex: 1,
-    pageCount: 10
+    pageCount: 10,
+    isExist: null
   });
 
   if (loading || !productList) {

@@ -11,7 +11,9 @@ export default function Page({ children, title }) {
   const { value: businessId } = usePersistentState('businessId');
   const { data: tableBody, loading } = useFetch(getProducts, {
     businessId,
-    isExist: true
+    isExist: 1,
+    pageIndex: 1,
+    pageCount: null
   });
 
   const tableHeader = [

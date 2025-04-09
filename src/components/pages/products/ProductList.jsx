@@ -1,16 +1,14 @@
 'use client';
 
 import { getProducts } from '@/api/apis';
-import CardLoader from '@/components/base/loaders/CardLoader';
 import BoxLoader from '@/components/base/loaders/BoxLoader';
+import CardLoader from '@/components/base/loaders/CardLoader';
 import useFetch from '@/hooks/useFetch';
 import { usePersistentState } from '@/hooks/usePersistentState';
-import { useParams } from 'next/navigation';
 import { useEffect, useRef, useState } from 'react';
-import ProductItem from './ProductItem';
 import { PiSortAscending } from 'react-icons/pi';
-import Link from 'next/link';
 import { FilterMobile } from '../product-list/FilterMobile';
+import ProductItem from './ProductItem';
 
 const SORT_OPTIONS = [
   'مرتبط‌ترین',
@@ -27,7 +25,10 @@ const ProductList = ({ productsFilter, filters }) => {
   const { value: businessId } = usePersistentState('businessId');
   const { data: productList, loading } = useFetch(getProducts, {
     ...productsFilter,
-    businessId
+    businessId,
+    pageIndex: 1,
+    pageCount: 10,
+    isExist: null
   });
   const [isDropdownOpen, setIsDropdownOpen] = useState(false);
   const dropdownRef = useRef();
