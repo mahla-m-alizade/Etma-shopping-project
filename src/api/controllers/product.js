@@ -1,4 +1,6 @@
+
 export const getProductController = async (data) => {
+
     const parsedData = data?.map(
         ({ ProductMaster, ProductParametr, SallerDetail, GroupDetail }) => {
             return {
@@ -15,7 +17,9 @@ export const getProductController = async (data) => {
 };
 
 export const getProductsController = async (data) => {
-    return data?.map(
+
+
+    return data?.result?.map(
         ({
             ID,
             Datetime,

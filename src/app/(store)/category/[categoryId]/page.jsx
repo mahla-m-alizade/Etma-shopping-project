@@ -14,26 +14,36 @@ export default function Products() {
   const categoryId = pathname.split('/').pop();
   const { value: businessId } = usePersistentState('businessId');
   const [isFilterOpen, setFilterProductDialogOpen] = useState(true);
-  const { data: filters, loading } = useFetch(getFilters);
+  const { data: filters, loading } = useFetch(getFilters, {});
   const { data: categoryList, refetch } = useFetch(getCategories, {
     businessId,
     categoryId
   });
 
+  const title = categoryList?.find((obj) => obj.id == categoryId);
   const [productsFilter, setProductsFilter] = useState({
-    selectedItems: [],
-    minPrice: null,
-    maxPrice: null,
-    pageIndex: 1,
-    pageCount: 10,
-    isExist: true,
-    countryArray: [1],
-    provincesArray: null,
+    categoryID: null,
+    pageSize: 2,
+    pageSelected: 1,
+    existStatus: null,
+    param: null,
+    minAmount: null,
+    maxAmount: null,
+    searchArray: null,
+    serachPlaceArray: null,
+    countryArray: null,
+    provinesArray: null,
     cityArray: null,
-    PlaceArray: null,
-    byPrice: false,
-    businessID: 1
+    placeArray: null
   });
+
+  const handleFilterChange = (newFilters) => {
+    setProductsFilter((prev) => ({
+      ...prev,
+      ...newFilters,
+      pageSelected: 1
+    }));
+  };
 
   useEffect(() => {
     const handleResize = () => {
@@ -58,15 +68,17 @@ export default function Products() {
         <div className="w-full">
           <div className="flex items-baseline justify-between  md:pb-6 md:pt-12 pt-8 pb-2">
             <h1 className="text-lg md:text-2xl font-bold tracking-tight text-primary mt-0">
-              {categoryList?.[0]?.title
-                ? ` محصولات   ${categoryList?.[0]?.title}`
-                : 'همه محصولات'}
+              {title?.title ? ` محصولات   ${title?.title}` : 'همه محصولات'}
             </h1>
           </div>
           <section aria-labelledby="products-heading" className="md:pt-6 pt-1">
             <div className="w-12/12 flex flex-row gap-4">
               <div className={`hidden lg:block w-2/12`}>
-                {loading ? <BoxLoader size="filterList" /> : <FilterDesktop />}
+                {loading ? (
+                  <BoxLoader size="filterList" />
+                ) : (
+                  <FilterDesktop onFilterChange={handleFilterChange} />
+                )}
               </div>
               <div className="flex-1 w-10/12">
                 <div className="bg-white ">
@@ -76,6 +88,7 @@ export default function Products() {
                       filters={filters}
                       isFilterOpen={isFilterOpen}
                       setFilterProductDialogOpen={setFilterProductDialogOpen}
+                      onFilterChange={handleFilterChange}
                     />
                   </div>
                 </div>

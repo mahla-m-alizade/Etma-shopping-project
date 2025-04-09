@@ -19,14 +19,14 @@ import {
     handleProductPricingController,
     handleProductSendingMethodController
 } from '../controllers/product';
-import { deleteProductPricingTranslator } from '../translator/product';
+import { deleteProductPricingTranslator, getProductsTranslator } from '../translator/product';
 import { post } from '../utils/fetch';
 import { getCommonKeys } from '../utils/getCommonKeys';
 
 export const getProducts = async ({
     ...params
 }) => {
-    const { result } = await post(
+    const result  = await post(
         `${config.API_URL}${getProductsUrl}`,
         {
             ...getCommonKeys(),
@@ -37,7 +37,7 @@ export const getProducts = async ({
             ...AUTH_HEADER
         }
     );
-
+    
     return getProductsController(result);
 };
 
@@ -52,8 +52,6 @@ export const getProduct = async ({ ...params }) => {
             ...AUTH_HEADER
         }
     );
-
-
     return getProductController(result);
 };
 

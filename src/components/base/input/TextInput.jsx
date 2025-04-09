@@ -18,7 +18,6 @@ const TextInput = ({
         newValue = Number(newValue);
       }
     }
-
     onChange(newValue);
   };
 
@@ -36,9 +35,12 @@ const TextInput = ({
       </div>
       <input
         id="text-input"
-        className={className || `bg-gray-50 mt-2 text-gray-900 w-full rounded-md border-2 border-gray-200 active:border-gray-300 hover:border-gray-300 ${
-          disabled ? 'bg-gray-500 cursor-not-allowed' : ''
-        }`}
+        className={
+          className ||
+          `bg-gray-50 mt-2 text-gray-900 w-full rounded-md border-2 border-gray-200 active:border-gray-300 hover:border-gray-300 ${
+            disabled ? 'bg-gray-500 cursor-not-allowed' : ''
+          }`
+        }
         value={
           type === 'number' && !isNaN(value) && value !== ''
             ? value.toLocaleString('en-US')

@@ -4,7 +4,7 @@ import { FaFilter } from 'react-icons/fa';
 import FiltersComponent from './FiltersComponent';
 import { HiOutlineX } from 'react-icons/hi';
 
-export const FilterMobile = () => {
+export const FilterMobile = ({ onFilterChange }) => {
   const [openFilter, setOpenFilter] = useState(false);
 
   return (
@@ -35,7 +35,7 @@ export const FilterMobile = () => {
             </div>
           </div>
           <div className="w-full  max-h-[88vh] overflow-y-scroll px-8 pb-12">
-            <FiltersComponent />
+            <FiltersComponent onFilterChange={onFilterChange} />
           </div>
         </div>
       </Drawer>
