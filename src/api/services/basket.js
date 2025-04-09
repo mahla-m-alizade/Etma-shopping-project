@@ -17,7 +17,7 @@ import {
 import { post } from "../utils/fetch";
 import { getCommonKeys } from "../utils/getCommonKeys";
 
-export const getBasket = async ({ ...params }) => {
+export const getBasket = async (params = {}) => {
     const result = await post(
         `${config.API_URL}${browserCacheUrl}`,
         {

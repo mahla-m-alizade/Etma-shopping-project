@@ -13,5 +13,7 @@ export const getCategories = async ({ ...params }) => {
         }
     );
 
+    console.log(result)
+
     return getCategoriesController(result);
 };

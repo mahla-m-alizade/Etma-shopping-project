@@ -2,37 +2,24 @@
 import { useCallback, useEffect, useState } from 'react';
 
 export function usePersistentState(key, initialValue = '') {
-  const [value, setValue] = useState(initialValue);
-  const [isInitialized, setIsInitialized] = useState(false);
+  const [value, setValue] = useState(() => {
+    if (typeof window === 'undefined') return initialValue;
+    const storedValue = localStorage.getItem(key);
+    try {
+      return storedValue !== null ? JSON.parse(storedValue) : initialValue;
+    } catch (e) {
+      console.error(`Error parsing localStorage key "${key}":`, e);
+      return initialValue;
+    }
+  });
 
   useEffect(() => {
-    if (typeof window !== 'undefined') {
-      const storedValue = localStorage.getItem(key);
-      if (storedValue !== null) {
-        try {
-          setValue(JSON.parse(storedValue));
-        } catch (error) {
-          setValue(initialValue);
-        }
-      } else {
-        setValue(initialValue);
-      }
-      setIsInitialized(true);
-    }
-  }, [key, initialValue]);
-
-  useEffect(() => {
-    if (isInitialized) {
-      localStorage.setItem(key, JSON.stringify(value));
-    }
-  }, [key, value, isInitialized]);
+    localStorage.setItem(key, JSON.stringify(value));
+  }, [key, value]);
 
   const updateValue = useCallback((newValue) => {
     setValue(newValue);
   }, []);
 
-  return {
-    value,
-    updateValue
-  };
+  return { value, updateValue };
 }

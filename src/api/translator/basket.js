@@ -1,8 +1,10 @@
+import { getOrCreateControlID } from "@/utils/utils";
+
 export const getBasketTranslator = () => {
     return {
-        actcode: 1,
+        actcode: 3,
         idSelected: null,
-        controlID: Math.random().toString(36).substring(2) + Date.now().toString(36),
+        controlID: getOrCreateControlID(),
         method: "basket"
     }
 };
@@ -11,7 +13,7 @@ export const getBasketTranslatorById = ({ id }) => {
     return {
         actcode: 1,
         idSelected: id,
-        controlID: Math.random().toString(36).substring(2) + Date.now().toString(36),
+        controlID: getOrCreateControlID(),
         method: "basket"
     }
 };
@@ -20,7 +22,7 @@ export const createBasketTranslator = ({ name, price, count, productId, descript
     return {
         actcode: 1,
         idSelected: null,
-        controlID: Math.random().toString(36).substring(2) + Date.now().toString(36),
+        controlID: getOrCreateControlID(),
         method: "basket",
         Data: {
             productId,
@@ -37,7 +39,7 @@ export const updateBasketTranslator = ({ name, price, count, productId, id, desc
     return {
         actcode: 1,
         idSelected: id,
-        controlID: Math.random().toString(36).substring(2) + Date.now().toString(36),
+        controlID: getOrCreateControlID(),
         method: "basket",
         Data: {
             productId,
@@ -54,7 +56,7 @@ export const deleteBasketTranslator = ({ id }) => {
     return {
         actcode: 1,
         idSelected: id,
-        controlID: Math.random().toString(36).substring(2) + Date.now().toString(36),
+        controlID: getOrCreateControlID(),
         method: "basket"
     }
 };

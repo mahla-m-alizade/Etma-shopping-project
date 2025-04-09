@@ -6,7 +6,7 @@ import { getCommonKeys } from "../utils/getCommonKeys";
 
 // Business Management APIs
 export const getBusiness = async ({ ...params }) => {
-    const result = await post(
+    const { result } = await post(
         `${config.API_URL}${getBusinessUrl}`,
         {
             ...getCommonKeys(),
@@ -16,6 +16,7 @@ export const getBusiness = async ({ ...params }) => {
             ...AUTH_HEADER
         }
     );
+
 
     return await getBusinessController(result);
 };
