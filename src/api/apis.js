@@ -55,11 +55,14 @@ export {
   handleAccount
 } from './services/account';
 
-// Browser Cache Management APIs
+// Basket Management APIs
 export {
-  getBrowserCache,
-  handleBrowserCache
-} from './services/browserCache';
+  createBasket,
+  deleteBasket,
+  getBasket,
+  getBasketById,
+  updateBasket
+} from './services/basket';
 
 // Form Management APIs
 export {

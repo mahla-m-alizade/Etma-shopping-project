@@ -35,8 +35,6 @@ export const getCode = async ({ phoneNumber, id, param, userID, ...params }) => 
         }
     );
 
-    console.log(result)
-
     return getCodeController(result);
 };
 
@@ -52,8 +50,6 @@ export const getToken = async ({ phoneNumber, id, otp, ...params }) => {
             ...AUTH_HEADER
         }
     );
-
-    console.log(result)
 
     return getTokenController(result);
 }; 

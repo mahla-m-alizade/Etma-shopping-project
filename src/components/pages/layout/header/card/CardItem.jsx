@@ -13,7 +13,7 @@ const NavbarCardItem = ({
   id
 }) => {
   const [count, setCount] = useState(initialCount);
-  const { handleUpdateBasket } = useBasket();
+  const { handleUpdateBasket, basketData } = useBasket();
 
   const handleCountChange = async (newCount) => {
     if (newCount < 1) {
@@ -21,10 +21,23 @@ const NavbarCardItem = ({
       return;
     }
     setCount(newCount);
-    await handleUpdateBasket({
-      id,
-      count: newCount
-    });
+
+    // Find the current basket item to preserve all its data
+    const currentItem = basketData.find((item) => item.id === id);
+    if (currentItem) {
+      // Update the count while preserving all other properties
+      await handleUpdateBasket({
+        ...currentItem,
+        id,
+        count: newCount
+      });
+    } else {
+      // Fallback if item not found
+      await handleUpdateBasket({
+        id,
+        count: newCount
+      });
+    }
   };
 
   return (
@@ -33,7 +46,7 @@ const NavbarCardItem = ({
         <div className="w-full h-auto aspect-square overflow-hidden rounded-md bg-gray-200 md:aspect-1 group-hover:opacity-75">
           <Image
             src={src}
-            alt={itemTitle}
+            alt={itemTitle || ''}
             width={100}
             height={100}
             className="h-full w-full object-cover object-center md:h-full md:w-full"
