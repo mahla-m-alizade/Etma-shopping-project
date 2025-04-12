@@ -91,6 +91,7 @@ export const handleDocumentGroup = async ({ ...params }) => {
         }
     );
 
+
     return handleDocumentGroupController(result);
 };
 
