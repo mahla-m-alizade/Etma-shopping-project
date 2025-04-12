@@ -22,8 +22,6 @@ const SearchSkeleton = () => {
 };
 
 const SearchResultContent = ({ value, handelOpen }) => {
-  console.log('value ===>', value);
-
   const { value: businessId } = usePersistentState('businessId');
   const { data: productList, loading } = useFetch(getProducts, {
     // search: value, //TODO: WE DONT NEED THAT
@@ -32,15 +30,11 @@ const SearchResultContent = ({ value, handelOpen }) => {
     // pageCount: 10//TODO: WE DONT NEED THAT
   });
 
-  console.log('productList =======>', productList);
-
   const resultSearch = value
     ? productList?.filter((item) =>
         item?.name?.toLowerCase().includes(value.toLowerCase())
       )
     : productList;
-
-  console.log('resultSearch ========>', resultSearch);
 
   if (loading || !productList) {
     return <SearchSkeleton />;

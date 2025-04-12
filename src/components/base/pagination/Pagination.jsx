@@ -44,7 +44,6 @@ export default function PaginationComponent({ totalPages, setPageIndex }) {
             key={index}
             className={`px-3 py-1 rounded ${currentPage === page ? 'text-blue-600 font-bold text-lg' : 'text-gray-600'} ${page === '...' ? 'cursor-default' : ''}`}
             onClick={() => typeof page === 'number' && handlePageChange(page)}
-            // disabled={page === '...'}
           >
             {page}
           </button>

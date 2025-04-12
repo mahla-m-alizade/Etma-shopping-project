@@ -92,7 +92,7 @@ export const getProductPricing = async ({ ...params }) => {
         {
             ...AUTH_HEADER
         }
-    );
+    );    
 
     return getProductPricingController(result);
 };

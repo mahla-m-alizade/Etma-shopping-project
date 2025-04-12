@@ -1,13 +1,23 @@
 import Image from 'next/image';
 import { useRouter } from 'next/navigation';
+import { usePathname } from 'next/navigation';
 const SearchResultItem = ({ id, name, mainPhoto, handelOpen }) => {
+  const pathname = usePathname();
   const router = useRouter();
+
+  const handlerRouter = () => {
+    if (pathname.includes('/dashboard')) {
+      router.push(`/dashboard/products/${id}`);
+    } else {
+      router.push(`/category/product/${id}`);
+    }
+    if (handelOpen) handelOpen();
+  };
+
   return (
     <div
       className="flex w-full align-center items-center justify-start cursor-pointer gap-x-2 py-2"
-      onClick={() => {
-        router.push(`/category/product/${id}`);
-      }}
+      onClick={handlerRouter}
     >
       <div className="aspect-h-1 aspect-w-1 w-14 h-14 md:aspect-1 md:h-14 ">
         <Image
