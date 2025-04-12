@@ -54,7 +54,7 @@ export default function DocumentGroupTable({
               </tr>
             </thead>
             <tbody className="bg-white divide-y divide-gray-200">
-              {tableBody.map((item, index) => (
+              {tableBody?.map((item, index) => (
                 <tr key={item.id}>
                   <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500 text-center">
                     {index + 1}
@@ -66,7 +66,7 @@ export default function DocumentGroupTable({
                     {item.typeTitle}
                   </td>
                   <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500 text-center">
-                    {textShortener(item.description, 50)}
+                    {textShortener(item?.description, 50)}
                   </td>
                   <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500 text-center">
                     <div className="flex justify-center gap-4">

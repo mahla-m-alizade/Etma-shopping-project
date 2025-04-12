@@ -22,6 +22,8 @@ export const getDocumentGroupController = async (data) => {
 };
 
 export const handleDocumentGroupController = async (data) => {
+    console.log('data handleDocumentGroup ======> ' , data );
+
     return data?.result[0];
 };
 

@@ -83,8 +83,8 @@ export function amountFormatter(number) {
 }
 
 export function textShortener(str, num) {
-  if (str.length > num) {
-    return str.slice(0, num) + '...';
+  if (str?.length > num) {
+    return str?.slice(0, num) + '...';
   }
   return str;
 }

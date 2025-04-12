@@ -34,7 +34,7 @@ export const FilterMobile = ({ onFilterChange }) => {
               </div>
             </div>
           </div>
-          <div className="w-full  max-h-[88vh] overflow-y-scroll px-8 pb-12">
+          <div className="w-full  max-h-[88vh] overflow-y-scroll px-8 pb-20 sm:pb-14">
             <FiltersComponent onFilterChange={onFilterChange} />
           </div>
         </div>

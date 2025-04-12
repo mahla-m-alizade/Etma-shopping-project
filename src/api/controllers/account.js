@@ -26,6 +26,6 @@ export const getAccountController = async (data) => {
 };
 
 
-export const handleAccountController = async (data) => {
-    return data?.[0];
+export const handleAccountController = async (data) => {    
+    return data?.result?.[0];
 };

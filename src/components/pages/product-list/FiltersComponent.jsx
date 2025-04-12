@@ -76,14 +76,14 @@ const FiltersComponent = ({ onFilterChange }) => {
             <input
               type="text"
               placeholder="حداقل"
-              value={amountFormatter(filters.minAmount)}
+              value={filters.minAmount}
               onChange={(e) => handleInputChange('minAmount', e.target.value)}
               className="border border-gray-300 rounded-md p-2 w-full text-right"
             />
             <input
               type="text"
               placeholder="حداکثر"
-              value={amountFormatter(filters.maxAmount)}
+              value={filters.maxAmount}
               onChange={(e) => handleInputChange('maxAmount', e.target.value)}
               className="border border-gray-300 rounded-md p-2 w-full text-right"
             />
