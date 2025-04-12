@@ -54,7 +54,7 @@ export default function DocumentTypeTable({
               </tr>
             </thead>
             <tbody className="bg-white divide-y divide-gray-200">
-              {tableBody.map((item, index) => (
+              {tableBody?.map((item, index) => (
                 <tr key={item.id}>
                   <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500 text-center">
                     {index + 1}

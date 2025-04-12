@@ -17,7 +17,7 @@ const Header = () => {
         <div className="w-6/12 sm:w-5/12 flex justify-center">
           <Search />
         </div>
-        <div className="sm:w-2/12 flex  items-center justify-around ">
+        <div className="sm:w-2/12 flex  items-center justify-around lg:justify-center lg:gap-x-4 ">
           <div>
             <AuthButton />
           </div>

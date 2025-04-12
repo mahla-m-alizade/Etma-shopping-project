@@ -1,6 +1,6 @@
 import { AUTH_HEADER, config } from '../configs/constants';
 import { handleSendMessageUrl } from '../configs/urls';
-import { getCodeController, getTokenController } from '../controllers/auth';
+import { getCodeController, getTokenController, sendMessageController } from '../controllers/auth';
 import { handleProductSendingMethodController } from '../controllers/product';
 import { getTokenTranslator, sendMessageTranslator } from '../translator/auth';
 import { post } from '../utils/fetch';
@@ -18,7 +18,7 @@ export const sendMessage = async ({ phoneNumber, message, id, param, userID, ...
         }
     );
 
-    return handleProductSendingMethodController(result);
+    return sendMessageController(result);
 };
 
 export const getCode = async ({ phoneNumber, id, param, userID, ...params }) => {

@@ -10,8 +10,8 @@ export default function Page({ children, title }) {
   const router = useRouter();
   const { value: businessId } = usePersistentState('businessId');
   const { data: tableBody, loading } = useFetch(getProducts, {
-    businessId,
-    isExist: true
+    businessId
+    // isExist: true
   });
 
   const tableHeader = [

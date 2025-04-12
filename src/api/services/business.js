@@ -17,5 +17,6 @@ export const getBusiness = async ({ ...params }) => {
         }
     );
 
+    
     return await getBusinessController(result);
 };
