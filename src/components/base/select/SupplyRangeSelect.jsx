@@ -1,3 +1,5 @@
+'use client';
+
 import { getSupplyRange } from '@/api/apis';
 import useFetch from '@/hooks/useFetch';
 import { useEffect, useRef, useState } from 'react';

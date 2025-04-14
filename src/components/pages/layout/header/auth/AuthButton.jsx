@@ -12,7 +12,7 @@ const AuthButton = () => {
   const { isLoggedIn, handleLogout } = useAuth();
 
   return (
-    <div className="w-full h-full flex max-sm:hidden gap-4">
+    <div className="w-full h-full flex max-md:hidden gap-4">
       {isLoggedIn ? (
         <div className="flex flex-row cursor-pointer truncate rounded h-auto">
           <Menu open={openMenu} handler={setOpenMenu} placement="bottom">

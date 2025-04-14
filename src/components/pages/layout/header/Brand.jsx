@@ -9,7 +9,7 @@ const Brand = () => {
         alt="Logo"
         width={100}
         height={100}
-        className="rounded-lg w-14 h-11 sm:w-9 sm:h-7 md:w-full md:h-11"
+        className="rounded-lg w-14 h-11 sm:w-14 sm:h-12 md:w-full md:h-11"
       />
     </Link>
   );
