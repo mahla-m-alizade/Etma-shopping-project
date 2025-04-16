@@ -24,25 +24,19 @@ const SearchSkeleton = () => {
 const SearchResultContent = ({ value, handelOpen }) => {
   const { value: businessId } = usePersistentState('businessId');
   const { data: productList, loading } = useFetch(getProducts, {
-    // search: value, //TODO: WE DONT NEED THAT
-    businessId
-    // pageIndex: 1,//TODO: WE DONT NEED THAT
-    // pageCount: 10//TODO: WE DONT NEED THAT
+    search: value,
+    businessId,
+    pageIndex: 1,
+    pageCount: 10
   });
-
-  const resultSearch = value
-    ? productList?.filter((item) =>
-        item?.name?.toLowerCase().includes(value.toLowerCase())
-      )
-    : productList;
 
   if (loading || !productList) {
     return <SearchSkeleton />;
   }
 
-  return resultSearch?.length > 0 ? (
+  return productList?.length > 0 ? (
     <div className="flex flex-col items-end content-start h-full min-w-full gap-y-6 py-6 rounded-md">
-      {resultSearch?.map(({ id, name, mainPhoto }) => (
+      {productList?.map(({ id, name, mainPhoto }) => (
         <SearchResultItem
           key={id}
           name={name}
