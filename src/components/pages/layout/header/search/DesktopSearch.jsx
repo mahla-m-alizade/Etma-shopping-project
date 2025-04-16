@@ -5,7 +5,6 @@ import { useState } from 'react';
 import { IoIosSearch } from 'react-icons/io';
 
 export default function DesktopSearch() {
-  const [openMenu, setOpenMenu] = useState(false);
   const [searchValue, setSearchValue] = useState('');
   const [open, setOpen] = useState(false);
 

@@ -142,7 +142,8 @@ const PricingStep = ({
         handleRefetch={handleRefetch}
         productId={productId}
         categoryID={categoryId}
-        productPricing={productPricing?.find(({ ID }) => ID === id)}
+        // productPricing={productPricing?.find((item) => item?.ID === id)}
+        productPricing={productPricing?.ID === id ? productPricing : null}
         setOpen={() => setEditOpen(false)}
       />
       <DeleteModal

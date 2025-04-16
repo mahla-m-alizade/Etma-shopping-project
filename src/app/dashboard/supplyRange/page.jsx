@@ -8,12 +8,6 @@ import { useNotification } from '@/context/notificationContext';
 import useFetch from '@/hooks/useFetch';
 import { Suspense, lazy, useState } from 'react';
 
-// const AddressTable = lazy(
-//   () => import('@/components/pages/addresses/AddressTable')
-// );
-// const RegisterAddressModal = lazy(
-//   () => import('@/components/pages/addresses/AddressModal')
-// );
 const DeleteModal = lazy(() => import('@/components/base/modal/DeleteModal'));
 
 export default function Page() {

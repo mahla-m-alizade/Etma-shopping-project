@@ -51,8 +51,6 @@ const comments = [
 
 const CommentsSection = () => {
   const [allComents, setAllComments] = useState(false);
-  console.log(comments.length);
-
   let number = 2;
   if (allComents) {
     number = comments.length;

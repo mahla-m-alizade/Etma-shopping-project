@@ -18,7 +18,7 @@ const NavbarManu = () => {
   }, []);
 
   return (
-    <div className="hidden sm:block w-full xl:w-9/12">
+    <div className="hidden md:block w-full xl:w-9/12">
       <div className="w-full flex items-center justify-around lg:justify-center lg:gap-x-8   mx-auto  text-md  lg:font-medium  text-white ">
         <NavbarManuItem
           href="/category/product"

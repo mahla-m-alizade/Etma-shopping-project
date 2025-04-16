@@ -27,8 +27,7 @@ const SearchResultContent = ({ value, handelOpen }) => {
     search: value,
     businessId,
     pageIndex: 1,
-    pageCount: 10,
-    isExist: null
+    pageCount: 10
   });
 
   if (loading || !productList) {
@@ -36,7 +35,7 @@ const SearchResultContent = ({ value, handelOpen }) => {
   }
 
   return productList?.length > 0 ? (
-    <div className="flex flex-col items-end content-start h-full min-w-full gap-y-2 rounded-md">
+    <div className="flex flex-col items-end content-start h-full min-w-full gap-y-6 py-6 rounded-md">
       {productList?.map(({ id, name, mainPhoto }) => (
         <SearchResultItem
           key={id}
@@ -48,7 +47,7 @@ const SearchResultContent = ({ value, handelOpen }) => {
       ))}
     </div>
   ) : (
-    <div className="flex flex-col items-end content-start h-full min-w-full gap-y-2 rounded-md">
+    <div className="flex flex-col items-center content-start h-full min-w-full gap-y-2 rounded-md">
       <p className="text-gray-500 text-sm">محصولی یافت نشد</p>
     </div>
   );

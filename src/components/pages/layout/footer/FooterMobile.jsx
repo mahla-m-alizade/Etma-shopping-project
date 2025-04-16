@@ -14,6 +14,7 @@ import {
 import LoginDrawer from '../../auth/LoginDrawer';
 import CategoryDrawer from '../../category/CategoryDrawer';
 import FooterManuItem from './footerMobile/FooterManuItem';
+import Footer from './footerMobile/Footer';
 
 const FooterMobile = () => {
   const router = useRouter();
@@ -117,36 +118,39 @@ const FooterMobile = () => {
   };
 
   return (
-    <div className="sm:hidden fixed z-50 w-screen">
-      <div className="h-14 bg-gray-900 flex items-center justify-center gap-1 px-2 fixed right-0 left-0 bottom-0">
-        {menuItems.map((item) => (
-          <FooterManuItem
-            key={item.id}
-            title={item.title}
-            icon={item.icon}
-            onClick={() => {
-              if (item.id === 1) {
-                router.push(item.link);
-              }
-              if (item.id === 2) {
-                router.push(item.link);
-              }
-              if (item.id === 3) {
-                setCategoryOpen(true);
-              }
-              if (item.id === 4) {
-                isLoggedIn ? setLoginOpen(false) : setLoginOpen(true);
-              }
-            }}
-          />
-        ))}
+    <>
+      <Footer />
+      <div className="md:hidden fixed z-50 w-screen">
+        <div className="h-14 bg-gray-900 flex items-center justify-center gap-1 px-2 fixed right-0 left-0 bottom-0">
+          {menuItems.map((item) => (
+            <FooterManuItem
+              key={item.id}
+              title={item.title}
+              icon={item.icon}
+              onClick={() => {
+                if (item.id === 1) {
+                  router.push(item.link);
+                }
+                if (item.id === 2) {
+                  router.push(item.link);
+                }
+                if (item.id === 3) {
+                  setCategoryOpen(true);
+                }
+                if (item.id === 4) {
+                  isLoggedIn ? setLoginOpen(false) : setLoginOpen(true);
+                }
+              }}
+            />
+          ))}
+        </div>
+        <CategoryDrawer
+          open={categoryOpen}
+          handleClose={() => setCategoryOpen(false)}
+        />
+        <LoginDrawer open={loginOpen} handleClose={handleClose} />
       </div>
-      <CategoryDrawer
-        open={categoryOpen}
-        handleClose={() => setCategoryOpen(false)}
-      />
-      <LoginDrawer open={loginOpen} handleClose={handleClose} />
-    </div>
+    </>
   );
 };
 

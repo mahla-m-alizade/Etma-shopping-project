@@ -1,6 +1,7 @@
 'use client';
 
 import InputTypeBase from '@/components/base/input/InputTypeBase';
+import ModalSearchDesktop from '@/components/base/modal/ModalSearchDesktop';
 import SidebarDesktop from '@/components/pages/layout/Sidebar/SidebarDesktop';
 import { useAuth } from '@/context/authContext';
 import { Menu, MenuButton, MenuItem, MenuItems } from '@headlessui/react';
@@ -92,6 +93,7 @@ export default function Layout({ children }) {
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const [isAuthChecked, setIsAuthChecked] = useState(false);
   const [searchValue, setSearchValue] = useState('');
+  const [open, setOpen] = useState(false);
   const { isLoggedIn, handleLogout } = useAuth();
   const pathname = usePathname();
   const router = useRouter();
@@ -125,21 +127,26 @@ export default function Layout({ children }) {
             <div className="flex flex-1 gap-x-4 self-stretch lg:gap-x-6">
               <div className="w-3/12 ml-auto flex align-middle">
                 <div className="flex">
-                  <div className="w-full flex items-center flex-1 border-1 border-gray-500">
-                    <InputTypeBase
-                      type="text"
-                      value={searchValue}
-                      onChange={(value) => setSearchValue(value)}
-                      id="default-search"
-                      className="w-full text-xs block h-full border-0 py-0 pl-8 pr-0 text-gray-900 placeholder:text-gray-400 focus:ring-0 sm:text-sm"
-                      placeholder="جستجوی صفحه مورد نظر..."
-                      autoComplete="off"
-                    />
-                    <HiMagnifyingGlass
-                      aria-hidden="true"
-                      className="pointer-events-none  inset-y-0 left-0 h-full w-5 text-gray-500"
-                    />
-                  </div>
+                  {!open && (
+                    <div
+                      className="w-full flex items-center flex-1 border-1 border-gray-500"
+                      onClick={() => setOpen(true)}
+                    >
+                      <InputTypeBase
+                        type="text"
+                        value={searchValue}
+                        onChange={(value) => setSearchValue(value)}
+                        id="default-search"
+                        className="w-full text-xs block h-full border-0 py-0 pl-8 pr-0 text-gray-900 placeholder:text-gray-400 focus:ring-0 sm:text-sm"
+                        placeholder="جستجوی صفحه مورد نظر..."
+                        autoComplete="off"
+                      />
+                      <HiMagnifyingGlass
+                        aria-hidden="true"
+                        className="pointer-events-none  inset-y-0 left-0 h-full w-5 text-gray-500"
+                      />
+                    </div>
+                  )}
                 </div>
                 {/* <form
                   action="#"
@@ -251,6 +258,12 @@ export default function Layout({ children }) {
           </div>
         </main>
       </div>
+      <ModalSearchDesktop
+        open={open}
+        handleOpen={(value) => setOpen(value)}
+        value={searchValue}
+        onChange={(value) => setSearchValue(value)}
+      />
     </div>
   );
 }
