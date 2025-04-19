@@ -18,7 +18,6 @@ const TextInput = ({
         newValue = Number(newValue);
       }
     }
-
     onChange(newValue);
   };
 

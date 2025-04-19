@@ -9,8 +9,8 @@ const useFetch = (fetchFunction, params = {}) => {
   const paramsRef = useRef(params);
 
   const fetchData = async (body) => {
+    const result = await fetchFunction(body);
     try {
-      const result = await fetchFunction(body);
       setData(result);
     } catch (err) {
       setError(err);

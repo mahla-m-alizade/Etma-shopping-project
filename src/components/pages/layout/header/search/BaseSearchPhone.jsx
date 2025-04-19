@@ -6,6 +6,7 @@ import { useState } from 'react';
 export const BaseSearchPhone = ({ closeDrawer }) => {
   const [searchValue, setSearchValue] = useState('');
 
+
   return (
     <div className="relative h-screen flex flex-col">
       <div className="flex justify-center relative bg-white w-full p-4">

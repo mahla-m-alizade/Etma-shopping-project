@@ -16,9 +16,9 @@ export const handleAccount = async ({ ...params }) => {
             ...AUTH_HEADER
         }
     );
-
     return handleAccountController(result);
 };
+
 
 export const getAccount = async ({ ...params }) => {
     const { result } = await post(

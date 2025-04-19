@@ -1,5 +1,7 @@
 export const getFiltersController = async (data) => {
-    const filterData = data.map(
+
+
+    const filterData = data?.result?.map(
         ({
             ID,
             Title,

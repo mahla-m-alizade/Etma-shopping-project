@@ -4,7 +4,6 @@ import { getCategoriesController } from "../controllers/category";
 import { post } from "../utils/fetch";
 import { getCommonKeys } from "../utils/getCommonKeys";
 
-
 // Category Management APIs
 export const getCategories = async ({ ...params }) => {
     const { result } = await post(
@@ -17,6 +16,5 @@ export const getCategories = async ({ ...params }) => {
             ...AUTH_HEADER
         }
     );
-
     return getCategoriesController(result);
 };

@@ -26,8 +26,9 @@ import { getCommonKeys } from '../utils/getCommonKeys';
 export const getProduct = async ({
     ...params
 }) => {
-    const { result } = await post(
-        `${config.API_URL}${getProductUrl}`,
+
+    const result  = await post(
+        `${config.API_URL}${getProductsUrl}`,
         {
             ...getCommonKeys(),
             ...params
@@ -38,6 +39,7 @@ export const getProduct = async ({
     );
 
     return getProductController(result);
+
 };
 
 export const getProducts = async ({
@@ -61,7 +63,9 @@ export const getProducts = async ({
         }
     );
 
+
     return getProductsController(result);
+
 };
 
 

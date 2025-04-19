@@ -5,7 +5,7 @@ import { post } from '../utils/fetch';
 import { getCommonKeys } from '../utils/getCommonKeys';
 
 export const getFilters = async ({ ...params }) => {
-    const { result } = await post(
+    const  result  = await post(
         `${config.API_URL}${getFiltersUrl}`,
         {
             ...getCommonKeys(),
@@ -14,7 +14,7 @@ export const getFilters = async ({ ...params }) => {
         {
             ...AUTH_HEADER
         }
-    );
+    );    
 
     return getFiltersController(result);
 }; 

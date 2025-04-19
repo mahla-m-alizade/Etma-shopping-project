@@ -5,6 +5,8 @@ export const getProductsTranslator = ({ pageCount, isExist, pageIndex, businessI
     businessID: businessId,
     searchArray: selectedItems,
     param: search
+
+
 });
 
 export const deleteProductPricingTranslator = () => ({
