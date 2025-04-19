@@ -38,6 +38,9 @@ export const getProduct = async ({
         }
     );
 
+    console.log('data getProduct ======>' , result );
+
+    
     return getProductController(result);
 
 };

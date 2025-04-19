@@ -1,6 +1,9 @@
 
 export const getProductController = async (data) => {
 
+    console.log('data getProductController ======>' , data );
+    
+
     const parsedData = data?.map(
         ({ ProductMaster, ProductParametr, SallerDetail, GroupDetail }) => {
             return {
