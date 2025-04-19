@@ -19,7 +19,7 @@ export const getProductController = async (data) => {
 export const getProductsController = async (data) => {
 
 
-    return data?.result?.map(
+    return data?.map(
         ({
             ID,
             Datetime,

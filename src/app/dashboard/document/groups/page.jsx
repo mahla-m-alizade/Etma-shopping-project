@@ -22,8 +22,6 @@ export default function DocumentGroupsPage() {
     refetch
   } = useFetch(getDocumentGroup, { idSelected: null });
 
-  console.log('tableBody ===>', tableBody);
-
   const tableHeader = [
     { id: 0, name: '#', align: 'text-center' },
     { id: 1, name: 'عنوان', align: 'text-center' },
