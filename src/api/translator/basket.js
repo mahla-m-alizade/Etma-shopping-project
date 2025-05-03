@@ -9,55 +9,28 @@ export const getBasketTranslator = () => {
     }
 };
 
-export const getBasketTranslatorById = ({ id }) => {
-    return {
-        actcode: 1,
-        idSelected: id,
-        controlID: getOrCreateControlID(),
-        method: "basket"
-    }
-};
-
-export const createBasketTranslator = ({ name, price, count, productId, description, picture }) => {
+export const createBasketTranslator = ({ product }) => {
     return {
         actcode: 1,
         idSelected: null,
         controlID: getOrCreateControlID(),
         method: "basket",
         Data: {
-            productId,
-            name,
-            price,
-            count,
-            description,
-            picture
+            ...product,
+            count: 1
         }
     }
 };
 
-export const updateBasketTranslator = ({ name, price, count, productId, id, description, picture }) => {
+export const updateBasketTranslator = ({ id, count, product }) => {
     return {
         actcode: 1,
         idSelected: id,
         controlID: getOrCreateControlID(),
         method: "basket",
-        Data: {
-            productId,
-            name,
-            price,
-            count,
-            description,
-            picture
+        data: {
+            ...product,
+            count: count
         }
     }
 };
-
-export const deleteBasketTranslator = ({ id }) => {
-    return {
-        actcode: 1,
-        idSelected: id,
-        controlID: getOrCreateControlID(),
-        method: "basket"
-    }
-};
-

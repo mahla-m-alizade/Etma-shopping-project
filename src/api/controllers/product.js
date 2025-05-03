@@ -1,10 +1,11 @@
-
 export const getProductController = async (data) => {
+    console.log('data getProductController ======>', data);
 
-    console.log('data getProductController ======>' , data );
-    
+    if (!data) return null;
 
-    const parsedData = data?.map(
+    const dataArray = Array.isArray(data) ? data : [data];
+
+    const parsedData = dataArray.map(
         ({ ProductMaster, ProductParametr, SallerDetail, GroupDetail }) => {
             return {
                 productMaster: ProductMaster ? JSON.parse(ProductMaster)[0] : null,

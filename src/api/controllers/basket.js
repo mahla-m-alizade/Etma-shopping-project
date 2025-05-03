@@ -23,22 +23,12 @@ export const getBasketController = async ({ result }) => {
     }));
 };
 
-export const getBasketByIdController = async (data) => {
-    if (!data?.result) return null;
-    return Array.isArray(data.result) ? data.result[0] : data.result;
-};
-
 export const createBasketController = async (data) => {
     if (!data?.result) return null;
     return Array.isArray(data.result) ? data.result[0] : data.result;
 };
 
 export const updateBasketController = async (data) => {
-    if (!data?.result) return null;
-    return Array.isArray(data.result) ? data.result[0] : data.result;
-};
-
-export const deleteBasketController = async (data) => {
     if (!data?.result) return null;
     return Array.isArray(data.result) ? data.result[0] : data.result;
 };

@@ -57,12 +57,8 @@ export {
 
 // Basket Management APIs
 export {
-  createBasket,
-  deleteBasket,
-  getBasket,
-  getBasketById,
-  updateBasket
-} from './services/basket';
+  getBasket, getBaskets, handleBasket
+} from './services/basket.js';
 
 // Form Management APIs
 export {

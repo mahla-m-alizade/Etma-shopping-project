@@ -1,8 +1,7 @@
-import { useBasket } from '@/context/basketContext';
 import { useNotification } from '@/context/notificationContext';
 import { amountFormatter } from '@/utils/utils';
 import Image from 'next/image';
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import { AiOutlineCheckCircle } from 'react-icons/ai';
 import { BiCartAdd } from 'react-icons/bi';
 import { CgSpinner } from 'react-icons/cg';
@@ -10,32 +9,14 @@ import { GoPlus } from 'react-icons/go';
 import { RiDeleteBin6Line, RiShoppingBag3Line } from 'react-icons/ri';
 
 const SingleCardSeller = ({ main, seller, title, sellers, productId }) => {
-  const { handleCreateBasket, handleDeleteBasket, basketData } = useBasket();
   const { setText, setError } = useNotification();
   const [isLoading, setIsLoading] = useState(false);
   const [isDeleting, setIsDeleting] = useState(false);
   const [number, setNumber] = useState(null);
 
-  // Initialize number from basket data
-  useEffect(() => {
-    const basketItem = basketData.find((item) => item.productId === productId);
-    if (basketItem) {
-      setNumber(basketItem.count);
-    }
-  }, [basketData, productId]);
-
   const handleAddToBasket = async () => {
     try {
       setIsLoading(true);
-      await handleCreateBasket({
-        productId,
-        name: seller.name,
-        price: seller.price,
-        count: 1,
-        description: seller.description,
-        picture: seller.picture
-      });
-      setNumber(1);
       setText('محصول با موفقیت به سبد خرید اضافه شد');
     } catch (error) {
       console.error('Error adding to basket:', error);
@@ -48,8 +29,6 @@ const SingleCardSeller = ({ main, seller, title, sellers, productId }) => {
   const handleDeleteCard = async () => {
     try {
       setIsDeleting(true);
-      await handleDeleteBasket(seller.id);
-      setNumber(null);
       setText('محصول با موفقیت از سبد خرید حذف شد');
     } catch (error) {
       console.error('Error deleting from basket:', error);
@@ -106,8 +85,6 @@ const SingleCardSeller = ({ main, seller, title, sellers, productId }) => {
         </div>
 
         <hr className="w-11/12 h-2 flex justify-center items-center mx-auto my-1 text-gray-800" />
-
-        {/* ---------- Price number & cartIcon -------- */}
 
         <div className="flex flex-col w-auto justify-end gap-y-4">
           <div className="w-full flex justify-end items-center flex-col text-left ">

@@ -1,5 +1,4 @@
 import { AuthProvider } from '@/context/authContext';
-import { BasketProvider } from '@/context/basketContext';
 import { NotificationProvider } from '@/context/notificationContext';
 import 'swiper/css';
 import 'swiper/css/pagination';
@@ -12,7 +11,7 @@ export default function RootLayout({ children }) {
       <body className={` ${iranSansX.variable} h-full bg-white`}>
         <NotificationProvider>
           <AuthProvider>
-            <BasketProvider>{children}</BasketProvider>
+            {children}
           </AuthProvider>
         </NotificationProvider>
       </body>
