@@ -85,13 +85,13 @@ const ProductList = ({ productsFilter, filters, onFilterChange }) => {
                 className="cursor-pointer h-6 w-6"
                 onClick={() => isMobile && setIsDropdownOpen(!isDropdownOpen)}
               />
-              <span className="hidden lg:block font-bold text-xs">
+              <span className="hidden lg:block font-bold text-sm">
                 مرتب سازی:
               </span>
               {SORT_OPTIONS.map((option) => (
                 <div
                   key={option}
-                  className="hidden font-medium lg:block text-xs hover:text-blue-600 cursor-pointer"
+                  className="hidden font-medium lg:block text-xs hover:text-red-500 cursor-pointer"
                 >
                   {option}
                 </div>

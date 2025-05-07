@@ -29,10 +29,10 @@ const Card = () => {
 
   return (
     <div className="w-full z-50">
-      <div className="md:p-3">
+      <div className="">
         <div className="flex h-0 justify-center">
           <div className="relative top-0 ">
-            <div className="flex flex-row cursor-pointer truncate p-2 pt-3 rounded">
+            <div className="flex flex-row cursor-pointer truncate p-2 rounded">
               <div
                 className="flex items-center space-x-3 w-full pb-4 sm:hidden"
                 onClick={openDrawer}
@@ -58,7 +58,7 @@ const Card = () => {
                     </div>
                   </div>
                 </MenuHandler>
-                <MenuList className="h-auto  !z-[9999] min-w-[500px] shadow-2xl !top-[97px]  ">
+                <MenuList className="h-auto !z-[9999] min-w-[500px] shadow-2xl !top-[97px]  ">
                   <div className="w-full z-50 px-1 focus-visible:outline-none">
                     <CardContent
                       openMenu={openMenu}

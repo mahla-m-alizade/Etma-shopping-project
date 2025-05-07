@@ -1,7 +1,9 @@
 const CardCount = () => {
   return (
-    <div className="absolute text-xs rounded-full -mt-1 -mr-2 px-1 font-extrabold top-0 right-0 bg-white text-primary">
-      3
+    <div className="relative flex items-center">
+      <div className="absolute top-32 right-0 text-xs rounded-md px-2 py-1 font-extrabold bg-red-500 text-white">
+        3
+      </div>
     </div>
   );
 };
