@@ -3,6 +3,8 @@
 import { amountFormatter } from '@/utils/utils';
 import { useRouter } from 'next/navigation';
 import { useEffect, useState } from 'react';
+import NavbarCardItem from './CardItem';
+import ImgShop from 'public/images/product-image.jpg';
 
 const CardContent = ({ openMenu, setOpenMenu, open, setOpen }) => {
   const router = useRouter();
@@ -36,10 +38,17 @@ const CardContent = ({ openMenu, setOpenMenu, open, setOpen }) => {
 
   return (
     <div className="w-full h-full flex flex-col">
-      <div className="w-full h-[calc(100vh-200px)] overflow-y-auto">
-        <div className="flex flex-col items-center justify-center h-full text-gray-500">
+      <div className="w-full h-[calc(100vh-400px)] overflow-y-auto">
+        <NavbarCardItem
+          src={ImgShop}
+          itemTitle="پیراهن"
+          priceItem={123000}
+          count={12}
+          id={12}
+        />
+        {/* <div className="flex flex-col items-center justify-center h-full text-gray-500">
           <p className="text-lg">سبد خرید شما خالی است</p>
-        </div>
+        </div> */}
       </div>
       <div className="w-full h-20 border-t border-gray-200 flex flex-col justify-center items-center">
         <div className="w-full flex justify-between items-center px-4">

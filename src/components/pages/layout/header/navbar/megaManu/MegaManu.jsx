@@ -34,15 +34,15 @@ const MegaMenu = () => {
       >
         <MenuHandler>
           <div className="text-gray-900 cursor-pointer flex items-center text-xs lg:text-base lg:font-medium py-1 gap-1 h-10 relative group">
-            <span className="flex items-center gap-1">
-              <BiCategory className="text-xl" />
+            <span className="flex items-center justify-center gap-1">
+              <BiCategory size={24} className="text-primary ml-2" />
               دسته‌بندی
-              <HiOutlineChevronDown className="text-xl" />
+              <HiOutlineChevronDown size={20} className="text-primary mr-1" />
             </span>
-            <span className="absolute bottom-0 left-0 w-0 h-0.5 bg-red-500 group-hover:w-full transition-all duration-500"></span>
+            <span className="absolute bottom-0 left-0 w-0 h-0.5 bg-gray-700  group-hover:w-full transition-all duration-500"></span>
           </div>
         </MenuHandler>
-        <MenuList className="!top-24  w-8/12 max-xl:w-9/12 max-lg:w-full p-0 shadow-2xl rounded-md  !-z-50">
+        <MenuList className="sm:!top-36  w-8/12 max-xl:w-9/12 max-lg:w-full p-0 shadow-2xl rounded-md  !-z-50">
           <div className="flex flex-row w-full min-h-96 !z-50">
             <div className="w-1/5 max-lg:w-2/6 bg-primary text-gray-200 p-5 rounded-r-md !z-50">
               {step1Categories?.map((cat) => (
