@@ -37,7 +37,7 @@
   },
   "plugins": ["react", "react-hooks", "jsx-a11y"],
   "rules": {
-    "no-console": ["warn", { "allow": ["error", "warn"] }],
+    // "no-console": ["warn", { "allow": ["error", "warn"] }],
     "linebreak-style": "off",
     "react/jsx-filename-extension": "off",
     "comma-dangle": ["error", "never"],

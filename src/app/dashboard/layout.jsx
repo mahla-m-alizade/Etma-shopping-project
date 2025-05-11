@@ -3,6 +3,7 @@
 import InputTypeBase from '@/components/base/input/InputTypeBase';
 import ModalSearchDesktop from '@/components/base/modal/ModalSearchDesktop';
 import SidebarDesktop from '@/components/pages/layout/Sidebar/SidebarDesktop';
+import SidebarContainer from '@/components/pages/Sidebar/SidebarContainer';
 import { useAuth } from '@/context/authContext';
 import { Menu, MenuButton, MenuItem, MenuItems } from '@headlessui/react';
 import Image from 'next/image';
@@ -100,13 +101,20 @@ export default function Layout({ children }) {
 
   return (
     <div className=" h-full inset-y-0 left-0">
-      <SidebarDesktop
+      <SidebarContainer
         sidebarOpen={sidebarOpen}
         setSidebarOpen={setSidebarOpen}
         pathname={pathname}
         navigation={navigation}
         teams={teams}
       />
+      {/* <SidebarDesktop
+        sidebarOpen={sidebarOpen}
+        setSidebarOpen={setSidebarOpen}
+        pathname={pathname}
+        navigation={navigation}
+        teams={teams}
+      /> */}
       <div className="lg:pr-72 h-full">
         <div className="sticky top-0 z-40 lg:mx-auto lg:px-8">
           <div className="flex h-16 items-center gap-x-4 border-b border-gray-300 bg-white px-4 shadow-sm sm:gap-x-6 sm:px-6 lg:px-0 lg:shadow-none">
