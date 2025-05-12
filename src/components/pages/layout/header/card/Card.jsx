@@ -38,8 +38,7 @@ const Card = () => {
                 onClick={openDrawer}
               >
                 <div slot="icon" className="relative">
-                  <CardCount />
-                  <CardIcon />
+                  <CardCount count={4} />
                 </div>
               </div>
               <Menu
@@ -53,8 +52,7 @@ const Card = () => {
                 <MenuHandler>
                   <div className="flex items-center space-x-3 w-full max-md:pb-5 max-sm:hidden ">
                     <div slot="icon" className="relative">
-                      <CardCount />
-                      <CardIcon />
+                      <CardCount count={8} />
                     </div>
                   </div>
                 </MenuHandler>

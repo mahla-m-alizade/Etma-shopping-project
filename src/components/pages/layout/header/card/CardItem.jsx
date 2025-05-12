@@ -40,18 +40,27 @@ const NavbarCardItem = ({
         </div>
       </div>
       <div className="flex items-center gap-2">
-        <button
-          onClick={() => handleCountChange(count - 1)}
-          className="p-1 text-gray-500 hover:text-gray-700"
-        >
-          <HiMinus className="w-5 h-5" />
-        </button>
+        {count == 1 ? (
+          <button
+            onClick={() => handleCountChange(count - 1)}
+            className="p-1 text-gray-500 hover:text-gray-700"
+          >
+            <HiOutlineTrash className="w-5 h-5" />
+          </button>
+        ) : (
+          <button
+            onClick={() => handleCountChange(count - 1)}
+            className="p-1 text-gray-500 hover:text-gray-700"
+          >
+            <HiMinus className="w-5 h-5" />
+          </button>
+        )}
         <span className="text-sm font-medium">{count}</span>
         <button
           onClick={() => handleCountChange(count + 1)}
           className="p-1 text-gray-500 hover:text-gray-700"
         >
-          <HiOutlineTrash className="w-5 h-5" />
+          +
         </button>
       </div>
     </div>

@@ -20,7 +20,7 @@ export default function DesktopSearch() {
             autoComplete="off"
           />
           <button className="text-white absolute right-0.5 bottom-0.5 focus:ring-4 focus:outline-none font-medium px-1 py-2.5 text-xs lg:text-base">
-            <IoIosSearch className=" text-primary " size={24} />
+            <IoIosSearch className=" text-gray-500 " size={24} />
           </button>
         </div>
       )}

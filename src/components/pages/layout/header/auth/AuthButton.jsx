@@ -49,13 +49,13 @@ const AuthButton = () => {
           </Menu>
         </div>
       ) : (
-        <div className="h-full flex items-center">
+        <div className="h-full">
           <Button
             variant="text"
-            className="border-2 border-gray-600 w-16 font-bold h-10 text-gray-600 p-0"
+            className="flex items-center justify-center border font-bold text-sm border-gray-300 pb-4  text-gray-500 "
             onClick={() => setOpen(true)}
           >
-            ورود
+            ورود | ثبت‌نام{' '}
           </Button>
         </div>
       )}

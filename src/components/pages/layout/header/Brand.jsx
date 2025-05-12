@@ -14,7 +14,7 @@ const Brand = () => {
         />
       </div>
       <div>
-        <p className="text-gray-900 text-xl font-bold">
+        <p className="text-primary text-xl font-bold hidden sm:block w-full">
           فروشگاه اتما
         </p>
       </div>
