@@ -1,4 +1,3 @@
-// components/layout/SearchBar.jsx
 import { HiMagnifyingGlass } from 'react-icons/hi2';
 import InputTypeBase from '@/components/base/input/InputTypeBase';
 

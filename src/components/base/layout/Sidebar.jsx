@@ -1,4 +1,3 @@
-// components/layout/Sidebar.jsx
 import SidebarContainer from '@/components/pages/Sidebar/SidebarContainer';
 import {
   HiOutlineHome,

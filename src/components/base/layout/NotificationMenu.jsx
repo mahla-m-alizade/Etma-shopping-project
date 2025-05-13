@@ -1,4 +1,3 @@
-// components/layout/NotificationMenu.jsx
 import Link from 'next/link';
 import { Menu, MenuButton, MenuItem, MenuItems } from '@headlessui/react';
 import { HiOutlineBell } from 'react-icons/hi';

@@ -19,7 +19,6 @@ const PromotionalSlider = ({ ImagesBanner, SlidesNumber }) => {
           zIndex: '0',
           maxWidth: '100%',
           height: 'auto',
-          // height: '300px',
           top: '0px'
         }}
         loop={true}

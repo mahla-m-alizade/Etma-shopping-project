@@ -145,24 +145,8 @@ function SidebarDesktop({
                 </button>
               </div>
             </TransitionChild>
-            {/* Sidebar component, swap this element with another sidebar if you like-----------------------------------------------------سایدبار موبایل---------------------------------------------------------- */}
+            {/* Sidebar component, swap this element with another sidebar if you like---------------سایدبار موبایل------------- */}
             <div className="flex flex-col grow gap-y-5 overflow-y-auto bg-gray-900 px-6 pb-4">
-              {/* Logo Section */}
-              {/* <div className="flex flex-col gap-4 items-center justify-center shrink-0 bg-gray-400 py-6 mt-14 rounded-md ">
-                <Link href="/" className="cursor-pointer ">
-                  <Image
-                    alt="Your Company"
-                    width={100}
-                    height={100}
-                    src="/images/logo/logo.png"
-                    className="h-12 w-auto"
-                  />
-                </Link>
-                <p className="text-gray-800 font-normal text-sm">
-                  سامانه جامع فروشگاهی اتما
-                </p>
-              </div> */}
-
               {/* Navigation */}
               <nav className="flex flex-1 flex-col">
                 <ul role="list" className="flex flex-1 flex-col gap-y-7">
@@ -229,25 +213,10 @@ function SidebarDesktop({
           </DialogPanel>
         </div>
       </Dialog>
-      {/* -----------------------------------------------------------------------------------------------------------لپ تاب ----------------------------------------------- */}
-      {/* Static sidebar for desktop */}
+      {/* Static sidebar for desktop -------------------------------------*/}
       <div className="hidden lg:fixed lg:inset-y-0 lg:z-50 lg:flex lg:w-72 lg:flex-col min-h-full">
         {/* Sidebar component, swap this element with another sidebar if you like */}
         <div className="py-10 flex grow flex-col gap-y-5 overflow-y-auto border border-gray-200  px-6 pb-4">
-          {/* <div className="flex flex-col gap-4 text-white shrink-0 items-center justify-center bg-gray-400 py-6 rounded-md">
-            <Link href="/" className="cursor-pointer ">
-              <Image
-                alt="Your Company"
-                width={50}
-                height={50}
-                src="/images/logo/logo.png"
-                className="h-14 w-auto"
-              />
-            </Link>
-            <p className="text-gray-800 font-normal text-sm">
-              سامانه جامع فروشگاهی اتما
-            </p>
-          </div> */}
           <nav className="flex flex-1 flex-col">
             <ul role="list" className="flex flex-1 flex-col gap-y-8">
               <li className="mt-8">
