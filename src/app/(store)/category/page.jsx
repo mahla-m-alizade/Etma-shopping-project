@@ -41,13 +41,13 @@ export default function Store() {
         <PromotionalSlider ImagesBanner={ImagesBanner} SlidesNumber={4} />
       </div>
 
-      <div className="mx-auto w-11/12">
-        <div className="flex items-baseline justify-between border-b border-gray-200 md:pb-6 md:pt-12 pt-8">
-          <h1 className="tracking-tight text-primary mt-0 mb-2 text-3xl">
+      <div className="mx-auto w-11/12 flex flex-col ">
+        <div className="flex sm:w-10/12 items-center border-b border-gray-200 md:pb-6 md:pt-12 pt-8 mx-auto">
+          <h1 className="tracking-tight text-gray-900 mt-0 mb-2 text-xl font-semibold">
             {loading ? (
               <BoxLoader className="h-14 w-64" />
             ) : (
-              'دسته بندی محصولات'
+              `دسته بندی  محصولات`
             )}
           </h1>
         </div>

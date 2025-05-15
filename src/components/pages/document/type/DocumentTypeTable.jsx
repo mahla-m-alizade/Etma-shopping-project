@@ -39,52 +39,55 @@ export default function DocumentTypeTable({
       {loading ? (
         <TableLoader tableHeader={tableHeader} />
       ) : (
-        <div className="overflow-x-auto">
-          <table className="min-w-full divide-y divide-gray-200">
-            <thead className="bg-gray-50">
-              <tr>
-                {tableHeader.map((header) => (
-                  <th
-                    key={header.id}
-                    className={`px-6 py-3 text-xs font-medium text-gray-500 uppercase tracking-wider ${header.align}`}
-                  >
-                    {header.name}
-                  </th>
-                ))}
-              </tr>
-            </thead>
-            <tbody className="bg-white divide-y divide-gray-200">
-              {tableBody?.map((item, index) => (
-                <tr key={item.id}>
-                  <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500 text-center">
-                    {index + 1}
-                  </td>
-                  <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-900 text-center">
-                    {item.title}
-                  </td>
-                  <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500 text-center">
-                    {textShortener(item.description, 50)}
-                  </td>
-                  <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500 text-center">
-                    <div className="flex justify-center gap-4">
-                      <button
-                        onClick={() => handleEdit(item.id)}
-                        className="text-primary"
-                      >
-                        <MdEdit size={22} />
-                      </button>
-                      <button
-                        onClick={() => handleDelete(item.id)}
-                        className="text-primary"
-                      >
-                        <MdDelete size={22} />
-                      </button>
-                    </div>
-                  </td>
+        <div className="">
+          <div className=""></div>
+          <div className="overflow-x-auto">
+            <table className="min-w-full divide-y divide-gray-200">
+              <thead className="bg-gray-50">
+                <tr>
+                  {tableHeader.map((header) => (
+                    <th
+                      key={header.id}
+                      className={`px-6 py-3 text-xs font-medium text-gray-500 uppercase tracking-wider ${header.align}`}
+                    >
+                      {header.name}
+                    </th>
+                  ))}
                 </tr>
-              ))}
-            </tbody>
-          </table>
+              </thead>
+              <tbody className="bg-white divide-y divide-gray-200">
+                {tableBody?.map((item, index) => (
+                  <tr key={item.id}>
+                    <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500 text-center">
+                      {index + 1}
+                    </td>
+                    <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-900 text-center">
+                      {item.title}
+                    </td>
+                    <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500 text-center">
+                      {textShortener(item.description, 50)}
+                    </td>
+                    <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500 text-center">
+                      <div className="flex justify-center gap-4">
+                        <button
+                          onClick={() => handleEdit(item.id)}
+                          className="text-primary"
+                        >
+                          <MdEdit size={22} />
+                        </button>
+                        <button
+                          onClick={() => handleDelete(item.id)}
+                          className="text-primary"
+                        >
+                          <MdDelete size={22} />
+                        </button>
+                      </div>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
         </div>
       )}
     </>

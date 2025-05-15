@@ -108,7 +108,7 @@ export default function Account() {
   const headerActions = [
     <button
       key="Profile"
-      className="bg-primary text-white px-3 py-2 shadow-lg text-xs sm:text-base"
+      className="text-gray-600 px-4 py-3  border-2 font-semibold text-xs sm:text-base"
       onClick={() => setEditOpen(true)}
     >
       ویرایش اطلاعات کاربری

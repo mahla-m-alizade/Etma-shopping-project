@@ -31,7 +31,7 @@ const NavbarManu = () => {
             title="صفحه اصلی"
             icon={
               <GrHomeRounded
-                size={18}
+                size={15}
                 className="text-lg hover:text-gray-700"
               />
             }

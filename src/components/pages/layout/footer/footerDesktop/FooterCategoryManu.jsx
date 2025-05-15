@@ -31,7 +31,9 @@ function FooterCategoryManu() {
 
   const renderList = (sectionTitle, items) => (
     <div key={sectionTitle}>
-      <p className="text-right text-base font-medium mb-3">{sectionTitle}</p>
+      <p className="text-right text-gray-700 text-base font-semibold mb-3">
+        {sectionTitle}
+      </p>
       <ul className="text-center flex flex-col gap-1">
         {items.map((item) => (
           <Link
@@ -39,7 +41,7 @@ function FooterCategoryManu() {
             key={`${sectionTitle}-${item.id}`}
           >
             <li className="text-right flex items-start">
-              <p className="text-sm text-gray-300 mb-1 font-light">
+              <p className="text-sm text-gray-500 mb-1 font-medium">
                 {item.title}
               </p>
             </li>

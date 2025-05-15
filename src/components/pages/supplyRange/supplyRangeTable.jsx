@@ -1,10 +1,11 @@
 'use client';
 
-import TableLoader from '@/components/base/loaders/TableLoader';
 import Pagination from '@/components/base/pagination/Pagination';
 import Link from 'next/link';
-import { useState } from 'react';
+import { lazy, useState } from 'react';
 import { MdDelete, MdEdit } from 'react-icons/md';
+
+const TableLoader = lazy(() => import('@/components/base/loaders/TableLoader'));
 
 export default function SupplyRangeTable({
   tableBody,
@@ -51,11 +52,11 @@ export default function SupplyRangeTable({
   }
 
   return (
-    <div className="sm:mx-6 lg:mx-2 py-4 flex flex-col h-full  z-[99999996999]">
+    <div className="sm:mx-6 lg:mx-2 py-4 flex flex-col justify-between h-full  z-[9999]">
       {loading ? (
         <TableLoader tableHeader={tableHeader} />
       ) : (
-        <div className="w-full h-full">
+        <div className="w-full">
           <table className="min-w-full divide-y divide-gray-300">
             <thead>
               <tr>
@@ -89,26 +90,31 @@ export default function SupplyRangeTable({
                         </div>
                       </div>
                     </td>
-                    {[
-                      name,
-                      provinceArrayName,
-                      cityArrayName,
-                      placeArrayName
-                    ].map((text, i) => (
+                    {[name, provinceArrayName, cityArrayName].map((text, i) => (
                       <td
                         key={i}
-                        className="relative px-3 text-sm text-gray-500 text-right"
+                        className="relative px-3 text-sm text-gray-500 text-right "
                       >
                         <div className="inline-block relative group">
-                          <span>{truncateText(text || 'همه')}</span>
+                          <span>{truncateText(text || 'همه', 30)}</span>
                           {text?.length > 15 && (
-                            <div className="absolute left-1/2 transform -translate-x-1/2 translate-y-3 opacity-0 group-hover:opacity-100 transition-opacity duration-300 bg-gray-900 text-white text-xs rounded-md p-2 shadow-lg z-10 w-full  max-w-[400px] whitespace-normal break-words text-right">
+                            <div className="absolute left-1/2 transform -translate-x-1/2 translate-y-3 opacity-0 group-hover:opacity-100 transition-opacity duration-300 bg-gray-900 text-white text-xs rounded-md p-2 shadow-lg z-10  w-96  whitespace-normal break-words text-right">
                               {text}
                             </div>
                           )}
                         </div>
                       </td>
                     ))}
+                    <td className="w-6/12 relative px-3 text-sm text-gray-500 text-right ">
+                      <div className="inline-block relative group">
+                        <span>{truncateText(placeArrayName || 'همه', 60)}</span>
+                        {placeArrayName?.length > 15 && (
+                          <div className="absolute left-1/2 transform -translate-x-1/2 translate-y-3 opacity-0 group-hover:opacity-100 transition-opacity duration-300 bg-gray-900 text-white text-xs rounded-md p-2 shadow-lg z-10  w-96  whitespace-normal break-words text-right">
+                            {placeArrayName}
+                          </div>
+                        )}
+                      </div>
+                    </td>
                     <td className="py-2 px-3 text-sm text-left">
                       <div className="flex justify-end gap-4">
                         <Link
@@ -135,7 +141,7 @@ export default function SupplyRangeTable({
         </div>
       )}
       {tableBody?.length > itemsPerPage && (
-        <div className="w-full md:w-4/12 mx-auto mt-auto">
+        <div className="w-full md:w-4/12 mx-auto mt-4 ">
           <Pagination
             totalPages={Math.ceil(tableBody?.length / itemsPerPage)}
             setPageIndex={setPageIndex}

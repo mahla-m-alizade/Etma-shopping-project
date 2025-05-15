@@ -78,7 +78,7 @@ const Dashboard = () => {
       </div>
       <div className="overscroll-none">
         <div className="flex flex-row gap-4 h-1/3">
-          <div className="overflow-hidden rounded-lg bg-gray-50 w-full border-1 shadow-md">
+          <div className="overflow-hidden rounded-lg bg-gray-50 w-full border-1">
             <div className="py-4 px-10 sm:px-6 flex flex-row justify-between">
               <div className="flex-1 flex align-middle items-center">
                 <h3 className="text-base font-semibold leading-6 text-gray-900">
@@ -96,7 +96,7 @@ const Dashboard = () => {
             </div>
           </div>
         </div>
-        <div className="p-8 px-10 bg-white shadow-lg rounded-lg border border-gray-100 mt-4 w-12/12 h-1/3 min-h-[20vh]">
+        <div className="p-8 px-10 bg-gray-50 shadow-lg rounded-lg border border-gray-100 mt-4 w-12/12 h-1/3 min-h-[20vh]">
           <h2 className="flex-1">سفارش‌های من</h2>
           <div className="flex gap-4 mt-4">
             {orders.map((amount, index) => (
@@ -113,7 +113,7 @@ const Dashboard = () => {
           {chartsData.map((chart, index) => (
             <div
               key={index}
-              className="h-auto bg-white shadow-lg rounded-lg border border-gray-100 mt-4 w-10/12 sm:w-4/12"
+              className="h-auto bg-white rounded-lg border border-gray-50 mt-4 w-10/12 sm:w-4/12"
             >
               <LineChart {...chart} />
             </div>

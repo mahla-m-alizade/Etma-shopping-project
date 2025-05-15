@@ -48,7 +48,7 @@ export default function SidebarNavigationItem({
                     href={subItem.href}
                     className={classNames(
                       isSubActive
-                        ? 'bg-gray-300 text-primary'
+                        ? 'bg-gray-100 text-primary'
                         : 'text-gray-400 hover:text-primary',
                       'group flex gap-x-3 rounded-md p-2 text-sm font-semibold leading-6 text-gray-600'
                     )}

@@ -38,7 +38,7 @@ const Card = () => {
                 onClick={openDrawer}
               >
                 <div slot="icon" className="relative">
-                  <CardCount count={4} />
+                  <CardCount count={48} />
                 </div>
               </div>
               <Menu
@@ -52,7 +52,7 @@ const Card = () => {
                 <MenuHandler>
                   <div className="flex items-center space-x-3 w-full max-md:pb-5 max-sm:hidden ">
                     <div slot="icon" className="relative">
-                      <CardCount count={8} />
+                      <CardCount count={7} />
                     </div>
                   </div>
                 </MenuHandler>
@@ -72,12 +72,11 @@ const Card = () => {
         </div>
         <div className="h-14"></div>
       </div>
-      {/* -------------------------------------------------------------------------- */}
       <Drawer
         placement="bottom"
         open={open}
         onClose={closeDrawer}
-        className={`bg-white fixed sm:hidden  ${open ? '!max-h-[80vh] !h-[80vh] p-10 !z-[9999] rounded-t-xl bottom-0 !w-full' : 'hidden sm:block'}`}
+        className={`bg-white fixed sm:hidden  ${open ? '!max-h-[80vh] !h-[80vh] p-10 !z-[9999] rounded-t-xl bottom-0 !w-full' : ''}`}
         overlayProps={{
           className: ' !z-[9999] '
         }}
