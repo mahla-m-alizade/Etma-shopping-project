@@ -1,10 +1,12 @@
 'use client';
 import { getAddress, handleAddress } from '@/api/apis';
+import TableFilter from '@/components/base/table/TableFilter';
 import Container from '@/components/pages/layout/container/Container';
 import { useNotification } from '@/context/notificationContext';
 import useFetch from '@/hooks/useFetch';
+import useTableFilter from '@/hooks/useTableFilter';
 import { Suspense, lazy, useState } from 'react';
-
+//lazy imports
 const AddressTable = lazy(
   () => import('@/components/pages/addresses/AddressTable')
 );
@@ -12,6 +14,13 @@ const RegisterAddressModal = lazy(
   () => import('@/components/pages/addresses/AddressModal')
 );
 const DeleteModal = lazy(() => import('@/components/base/modal/DeleteModal'));
+
+//constants
+const filterConfig = [
+  { type: 'text', key: 'title', label: 'عنوان', placeholder: 'جستجوی عنوان' },
+  { type: 'multi-select', key: 'countryName', label: 'کشور' },
+  { type: 'multi-select', key: 'cityName', label: 'شهر' }
+];
 
 export default function Page() {
   const [editOpen, setEditOpen] = useState(false);
@@ -25,6 +34,14 @@ export default function Page() {
     error,
     refetch
   } = useFetch(getAddress, { idSelected: null });
+  //data from filters
+  const { filters, setFilterValue, filteredData, selectOptionsMap } =
+    useTableFilter(tableBody, filterConfig);
+
+  // console.log('filteredData ===>', filteredData);
+  console.log('filters ====>', filters);
+  // console.log('selectOptionsMap ===>', selectOptionsMap);
+  // console.log('tableBody ===>', tableBody);
 
   const tableHeader = [
     { id: 0, name: '#', align: 'text-center' },
@@ -41,12 +58,12 @@ export default function Page() {
   const handleEdit = (id) => {
     setEditOpen(true);
     setId(id);
-    setSelectedData(tableBody.filter(({ id: itemId }) => itemId === id)[0]);
+    setSelectedData(filteredData?.filter(({ id: itemId }) => itemId === id)[0]);
   };
 
   const handleDelete = (id) => {
     setId(id);
-    setSelectedData(tableBody.filter(({ id: itemId }) => itemId === id)[0]);
+    setSelectedData(filteredData?.filter(({ id: itemId }) => itemId === id)[0]);
     setDeleteOpen(true);
   };
 
@@ -56,7 +73,7 @@ export default function Page() {
       selectedID: id,
       isDeleted: 1
     });
-    if (res.Status === 1) {
+    if (res?.Status === 1) {
       refetch();
       setDeleteOpen(false);
       setText(res.Meesage);
@@ -68,7 +85,7 @@ export default function Page() {
   const headerActions = [
     <button
       key="add-address"
-      className={`${tableBody?.length > 0 ? 'text-gray-600 px-4 py-3  border-2 font-semibold' : 'hidden'} `}
+      className={`${filteredData?.length > 0 ? 'text-gray-600 px-4 py-3  border-2 font-semibold' : 'hidden'} `}
       onClick={() => {
         setId(null);
         setEditOpen(true);
@@ -81,9 +98,15 @@ export default function Page() {
 
   return (
     <Container title="آدرس ها" headerActions={headerActions} loading={loading}>
+      <TableFilter
+        filtersConfig={filterConfig}
+        filters={filters}
+        setFilterValue={setFilterValue}
+        selectOptionsMap={selectOptionsMap}
+      />
       <Suspense>
         <AddressTable
-          tableBody={tableBody}
+          tableBody={filteredData}
           tableHeader={tableHeader}
           handleEdit={handleEdit}
           handleDelete={handleDelete}

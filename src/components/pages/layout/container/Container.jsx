@@ -6,7 +6,7 @@ export default function Container({ children, title, headerActions, loading }) {
   return (
     <div className="text-black flex flex-col h-full">
       <div className="flex items-center justify-between">
-        <h1 className="font-bold text-base sm:text-2xl">{title}</h1>
+        <h1 className="font-bold text-base sm:text-2xl px-4 py-3">{title}</h1>
         <div className="flex gap-4  justify-between">
           {headerActions &&
             headerActions?.map((action, index) => (
@@ -14,10 +14,7 @@ export default function Container({ children, title, headerActions, loading }) {
             ))}
         </div>
       </div>
-      <div className="bg-gray-50 shadow-lg rounded-xl  p-4 mt-6 flex flex-col gap-y-1  h-full">
-        <div className="w-12/12 flex justify-end px-2 text-primary">
-          <FaFilter size={14} />
-        </div>
+      <div className="bg-gray-50 shadow-lg rounded-xl  p-6  mt-3 flex flex-col gap-y-1  h-full">
         {children}
       </div>
     </div>
