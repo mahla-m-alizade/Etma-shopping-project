@@ -15,7 +15,7 @@ const TableLoader = ({ tableHeader }) => {
         </thead>
 
         <tbody className="w-full divide-y divide-gray-300">
-          {[...Array(tableHeader?.length)]?.map((_, i) => (
+          {[...Array(6)]?.map((_, i) => (
             <tr key={i} className="w-full">
               <td
                 colSpan={tableHeader?.length}

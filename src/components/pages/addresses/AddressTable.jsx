@@ -2,6 +2,8 @@
 
 import TableLoader from '@/components/base/loaders/TableLoader';
 import Pagination from '@/components/base/pagination/Pagination';
+import TableFilter from '@/components/base/table/TableFilter';
+import useTableFilter from '@/hooks/useTableFilter';
 import Link from 'next/link';
 import { useState } from 'react';
 import { MdDelete, MdEdit } from 'react-icons/md';

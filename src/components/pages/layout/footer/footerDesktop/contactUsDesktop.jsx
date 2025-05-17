@@ -39,7 +39,7 @@ const ContactUsDesktop = () => {
                 <p className="text-xs">{conectItem?.title}</p>
 
                 {index !== contactus.length - 1 && (
-                  <div className="mx-5 text-neutral-400 flex justify-center">
+                  <div className="mx-5 text-neutral-700 flex justify-center">
                     |
                   </div>
                 )}
@@ -51,9 +51,9 @@ const ContactUsDesktop = () => {
       <div className="w-52 h-8  flex items-center justify-center mt-4">
         <div
           onClick={scrollToTop}
-          className="rounded-md flex items-center gap-4 px-6 py-2 bg-gray-500 text-gray-200 cursor-pointer"
+          className="rounded-md flex items-center gap-4 px-6 py-2 bg-gray-400 text-gray-50 cursor-pointer"
         >
-          <div className="text-sm font-light">بازگشت به بالا</div>
+          <div className="text-sm font-normal">بازگشت به بالا</div>
           <IoIosArrowUp className="text-base font-bold" size={20} />
         </div>
       </div>

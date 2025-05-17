@@ -7,8 +7,6 @@ export default function SearchBar({
   searchValue,
   setSearchValue
 }) {
-  if (open) return null;
-
   return (
     <div className="w-3/12 ml-auto flex align-middle">
       <div

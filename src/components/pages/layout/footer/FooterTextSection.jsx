@@ -44,9 +44,9 @@ const FooterTextSection = ({ textColor, fromColor }) => {
       </div>
       <div
         onClick={() => setExpanded(!expanded)}
-        className="text-cyan-500 mt-4 text-sm hover:underline transition-all duration-200 cursor-pointer w-40"
+        className="text-cyan-900 mt-4 text-sm transition-all duration-200 cursor-pointer w-40 "
       >
-        {expanded ? 'بستن' : 'مشاهده بیشتر >'}
+        {expanded ? 'بستن' : 'مشاهده بیشتر  >'}
       </div>
     </div>
   );

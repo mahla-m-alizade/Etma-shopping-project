@@ -14,13 +14,10 @@ const FooterDescription = () => {
   const [expanded, setExpanded] = useState(false);
 
   return (
-    <div className="w-12/12 flex justify-between mt-8 pt-12 gap-4  text-gray-400 border-t border-gray-600 ">
+    <div className="w-12/12 flex justify-between mt-8 pt-12 gap-4  text-gray-400 border-t border-gray-400 ">
       {/* Text Section */}
       <div className="w-7/12">
-        <FooterTextSection
-          textColor="text-gray-300"
-          fromColor="from-gray-900"
-        />
+        <FooterTextSection textColor="text-gray-900" fromColor="from-gray-50" />
       </div>
 
       {/* Logos Section */}
@@ -29,7 +26,7 @@ const FooterDescription = () => {
           {logos.map((logo) => (
             <div
               key={logo.id}
-              className="border border-gray-500 rounded-md p-2 bg-gray-800"
+              className="border border-gray-100 rounded-md p-2 bg-gray-300"
             >
               <Image
                 src={logo.src}

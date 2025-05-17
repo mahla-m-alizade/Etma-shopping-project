@@ -1,10 +1,22 @@
 'use client';
 import { getProducts } from '@/api/apis';
+import TableFilter from '@/components/base/table/TableFilter';
 import Container from '@/components/pages/layout/container/Container';
-import ProductTable from '@/components/pages/product-list/ProductTable';
 import useFetch from '@/hooks/useFetch';
 import { usePersistentState } from '@/hooks/usePersistentState';
+import useTableFilter from '@/hooks/useTableFilter';
 import { useRouter } from 'next/navigation';
+import { lazy } from 'react';
+//lazy imports
+const ProductTable = lazy(
+  () => import('@/components/pages/product-list/ProductTable')
+);
+
+//constants
+const filterConfig = [
+  { type: 'text', key: 'name', label: 'عنوان', placeholder: 'جستجوی عنوان' },
+  { type: 'multi-select', key: 'statusApprovalName', label: 'وضعیت محصول	' }
+];
 
 export default function Page({ children, title }) {
   const router = useRouter();
@@ -13,6 +25,9 @@ export default function Page({ children, title }) {
     businessId
     // isExist: true
   });
+  //data from filters
+  const { filters, setFilterValue, filteredData, selectOptionsMap } =
+    useTableFilter(tableBody, filterConfig);
 
   const tableHeader = [
     { id: 0, name: '#', align: 'text-right' },
@@ -29,7 +44,7 @@ export default function Page({ children, title }) {
   const headerActions = [
     <button
       key="add-product"
-      className={`${tableBody?.length > 0 ? 'bg-primary text-white px-3 py-2 shadow-lg' : 'hidden'} `}
+      className={`${filteredData?.length > 0 ? 'text-gray-600 px-4 py-3  border-2 font-semibold' : 'hidden'} `}
       onClick={() => router.push('/dashboard/products/add-product')}
     >
       محصول جدید
@@ -38,8 +53,14 @@ export default function Page({ children, title }) {
 
   return (
     <Container title="محصولات" headerActions={headerActions} loading={loading}>
+      <TableFilter
+        filtersConfig={filterConfig}
+        filters={filters}
+        setFilterValue={setFilterValue}
+        selectOptionsMap={selectOptionsMap}
+      />
       <ProductTable
-        tableBody={tableBody}
+        tableBody={filteredData}
         tableHeader={tableHeader}
         loading={loading}
       />
