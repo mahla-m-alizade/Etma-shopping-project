@@ -23,7 +23,6 @@ const filterConfig = [
     label: 'استان ',
     placeholder: 'جستجوی استان '
   }
-  // { type: 'multi-select', key: 'provinceArrayName', label: 'استان ها' }
 ];
 
 export default function Page() {
