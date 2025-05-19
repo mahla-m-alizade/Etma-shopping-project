@@ -38,11 +38,6 @@ export default function Page() {
   const { filters, setFilterValue, filteredData, selectOptionsMap } =
     useTableFilter(tableBody, filterConfig);
 
-  // console.log('filteredData ===>', filteredData);
-  console.log('filters ====>', filters);
-  // console.log('selectOptionsMap ===>', selectOptionsMap);
-  // console.log('tableBody ===>', tableBody);
-
   const tableHeader = [
     { id: 0, name: '#', align: 'text-center' },
     { id: 1, name: 'عنوان', align: 'text-center' },

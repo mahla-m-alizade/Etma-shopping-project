@@ -4,6 +4,45 @@ import { Drawer, Menu, MenuHandler, MenuList } from '@material-tailwind/react';
 import { useEffect, useState } from 'react';
 import CardContent from './CardContent';
 import CardCount from './CardCount';
+import ImgShop from 'public/images/product-image.jpg';
+
+const cartItems = [
+  {
+    id: 1,
+    src: ImgShop,
+    itemTitle: 'پیراهن',
+    priceItem: 123000,
+    count: 12
+  },
+  {
+    id: 2,
+    src: ImgShop,
+    itemTitle: 'پیراهن',
+    priceItem: 123000,
+    count: 12
+  },
+  {
+    id: 3,
+    src: ImgShop,
+    itemTitle: 'پیراهن',
+    priceItem: 123000,
+    count: 12
+  },
+  {
+    id: 4,
+    src: ImgShop,
+    itemTitle: 'پیراهن',
+    priceItem: 123000,
+    count: 12
+  }
+  // {
+  //   id: 5,
+  //   src: ImgShop,
+  //   itemTitle: 'پیراهن',
+  //   priceItem: 123000,
+  //   count: 12
+  // }
+];
 
 const Card = () => {
   const [open, setOpen] = useState(false);
@@ -63,6 +102,7 @@ const Card = () => {
                       setOpenMenu={setOpenMenu}
                       open={open}
                       setOpen={setOpen}
+                      cartItems={cartItems}
                     />
                   </div>
                 </MenuList>

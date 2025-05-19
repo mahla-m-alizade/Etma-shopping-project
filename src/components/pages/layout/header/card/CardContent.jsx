@@ -4,9 +4,8 @@ import { amountFormatter } from '@/utils/utils';
 import { useRouter } from 'next/navigation';
 import { useEffect, useState } from 'react';
 import NavbarCardItem from './CardItem';
-import ImgShop from 'public/images/product-image.jpg';
 
-const CardContent = ({ openMenu, setOpenMenu, open, setOpen }) => {
+const CardContent = ({ openMenu, setOpenMenu, open, setOpen, cartItems }) => {
   const router = useRouter();
   const [isLoading, setIsLoading] = useState(false);
   const [isClient, setIsClient] = useState(false);
@@ -38,17 +37,24 @@ const CardContent = ({ openMenu, setOpenMenu, open, setOpen }) => {
 
   return (
     <div className="w-full h-full flex flex-col">
-      <div className="w-full h-[calc(100vh-400px)] overflow-y-auto">
-        <NavbarCardItem
-          src={ImgShop}
-          itemTitle="پیراهن"
-          priceItem={123000}
-          count={12}
-          id={12}
-        />
-        {/* <div className="flex flex-col items-center justify-center h-full text-gray-500">
-          <p className="text-lg">سبد خرید شما خالی است</p>
-        </div> */}
+      <div
+        className={`w-full   ${cartItems?.length < 2 ? 'h-fit' : 'h-[calc(100vh-450px)] overflow-y-auto'}`}
+      >
+        {cartItems?.map((item) => (
+          <NavbarCardItem
+            key={item.id}
+            src={item.src}
+            itemTitle={item.itemTitle}
+            priceItem={item.priceItem}
+            count={item.count}
+            id={item.id}
+          />
+        ))}
+        {cartItems?.length === 0 && (
+          <div className="flex flex-col p-5 items-center justify-center h-full text-gray-500">
+            <p className="text-lg">سبد خرید شما خالی است</p>
+          </div>
+        )}
       </div>
       <div className="w-full h-20 border-t border-gray-200 flex flex-col justify-center items-center">
         <div className="w-full flex justify-between items-center px-4">
@@ -58,8 +64,9 @@ const CardContent = ({ openMenu, setOpenMenu, open, setOpen }) => {
             <p className="font-light text-[10px]">تومان</p>
           </div>
           <button
-            className="bg-primary text-white px-4 py-2 rounded-lg opacity-50 cursor-not-allowed"
-            disabled={true}
+            className="bg-primary text-white px-4 py-2 rounded-lg"
+            disabled={cartItems?.length === 0}
+            onClick={handleCheckout}
           >
             پرداخت
           </button>
