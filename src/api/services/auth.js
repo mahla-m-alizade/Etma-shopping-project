@@ -1,5 +1,5 @@
-import { AUTH_HEADER, config } from '../configs/constants';
-import { handleSendMessageUrl } from '../configs/urls';
+import { AUTH_HEADER, config } from '../utils/constants';
+import { handleSendMessageUrl } from '../utils/urls';
 import { getCodeController, getTokenController, sendMessageController } from '../controllers/auth';
 import { getCodeTranslator, getTokenTranslator, sendMessageTranslator } from '../translator/auth';
 import { post } from '../utils/fetch';

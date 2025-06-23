@@ -1,9 +1,9 @@
-import { AUTH_HEADER, config } from '../configs/constants';
+import { AUTH_HEADER, config } from '../utils/constants';
 import {
     getDocumentUrl,
     handleDocumentUrl,
     handleSaveDocumentUrl
-} from '../configs/urls';
+} from '../utils/urls';
 import {
     getDocumentController,
     getDocumentGroupController,

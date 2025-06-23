@@ -1,4 +1,4 @@
-import { messages } from "../configs/constants";
+import { messages } from "../utils/constants";
 
 export const sendMessageTranslator = ({ phoneNumber, message, id, param, userID }) => ({
     accountToken: null,

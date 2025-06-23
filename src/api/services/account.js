@@ -1,5 +1,5 @@
-import { AUTH_HEADER, config } from '../configs/constants';
-import { getAccountUrl, handleAccountUrl } from '../configs/urls';
+import { AUTH_HEADER, config } from '../utils/constants';
+import { getAccountUrl, handleAccountUrl } from '../utils/urls';
 import { getAccountController, handleAccountController } from '../controllers/account';
 import { post } from '../utils/fetch';
 import { getCommonKeys } from '../utils/getCommonKeys';

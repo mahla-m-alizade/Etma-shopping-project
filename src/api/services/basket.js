@@ -1,5 +1,5 @@
-import { AUTH_HEADER, config } from "../configs/constants";
-import { browserCacheUrl } from "../configs/urls";
+import { AUTH_HEADER, config } from "../utils/constants";
+import { browserCacheUrl } from "../utils/urls";
 import { getBasketController } from "../controllers/basket";
 import {
     createBasketTranslator,

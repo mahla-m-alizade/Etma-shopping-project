@@ -1,4 +1,4 @@
-import { AUTH_HEADER, config } from '../configs/constants';
+import { AUTH_HEADER, config } from '../utils/constants';
 import {
   getPricingUrl,
   getProductSendingMethodUrl,
@@ -8,7 +8,7 @@ import {
   handlePricingUrl,
   handleProductSendingMethodUrl,
   handleProductUrl
-} from '../configs/urls';
+} from '../utils/urls';
 import {
   getProductController,
   getProductPricingController,

@@ -1,5 +1,5 @@
-import { AUTH_HEADER, config } from '../configs/constants';
-import { getGroupsUrl } from '../configs/urls';
+import { AUTH_HEADER, config } from '../utils/constants';
+import { getGroupsUrl } from '../utils/urls';
 import { getGroupsController } from '../controllers/group';
 import { post } from '../utils/fetch';
 import { getCommonKeys } from '../utils/getCommonKeys';
