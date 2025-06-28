@@ -4,26 +4,37 @@ import { GiReturnArrow } from 'react-icons/gi';
 import { IoRibbonOutline } from 'react-icons/io5';
 import { TbTruckDelivery } from 'react-icons/tb';
 
-const Facilities = [
-  { title: ' امکان تحویل اکسپرس ', icon: <TbTruckDelivery size={25} /> },
-  { title: '۲۴ ساعته، ۷ روز هفته', icon: <BiSupport size={20} /> },
-  { title: 'امکان پرداخت در محل', icon: <BsCashCoin size={20} /> },
-  { title: 'هفت روز ضمانت بازگشت کالا', icon: <GiReturnArrow size={20} /> },
-  { title: 'ضمانت اصل بودن کالا', icon: <IoRibbonOutline size={20} /> }
-];
+const ShoppingFacilities = ({
+  background = '',
+  shadow = '',
+  textColor = '',
+  flex = '',
+  className = '',
+  size = 20
+}) => {
+  const Facilities = [
+    { title: ' امکان تحویل اکسپرس ', icon: <TbTruckDelivery size={size} /> },
+    { title: '۲۴ ساعته، ۷ روز هفته', icon: <BiSupport size={size} /> },
+    { title: 'امکان پرداخت در محل', icon: <BsCashCoin size={size} /> },
+    { title: 'هفت روز ضمانت بازگشت کالا', icon: <GiReturnArrow size={size} /> },
+    { title: 'ضمانت اصل بودن کالا', icon: <IoRibbonOutline size={size} /> }
+  ];
 
-const ShoppingFacilities = () => {
   return (
-    <div className="hidden sm:flex bg-gray-50 xs:block w-full mx-auto  px-4 items-center  pt-7 pb-7 lg:mt-3 shadow-lg">
-      <div className="w-full flex  justify-around items-center">
+    <div
+      className={`hidden sm:flex ${background} ${shadow} xs:block w-full mx-auto  px-4 items-center`}
+    >
+      <div className={`w-full flex   items-center ${className} `}>
         {Facilities?.map((Facilitie, index) => {
           return (
             <div
               key={index}
-              className="flex flex-col md:flex-row items-center justify-center gap-2"
+              className={`flex  ${flex} items-center justify-center gap-2`}
             >
-              <div className="text-gray-400">{Facilitie.icon}</div>
-              <p className="text-center text-[10px] font-semibold text-gray-400">
+              <div className={`${textColor}`}>{Facilitie.icon}</div>
+              <p
+                className={`text-center text-[11px] font-semibold ${textColor}`}
+              >
                 {Facilitie.title}
               </p>
             </div>

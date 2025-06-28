@@ -20,6 +20,7 @@ const PromotionalGrid = ({ ImagesGridBanner, SlidesNumber, height }) => {
                 height={1000}
                 className="w-full h-auto object-cover object-center rounded-lg"
                 alt={`banner - ${index}`}
+                unoptimized={image?.src.endsWith('.gif')}
               />
             </div>
           );

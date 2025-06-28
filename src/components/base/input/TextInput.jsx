@@ -23,7 +23,7 @@ const TextInput = ({
 
   return (
     <div className="text-right flex flex-col gap-y-2">
-      <div className="flex flex-row justify-between">
+      <div className={label ? 'flex flex-row justify-between' : 'hidden'}>
         <label
           htmlFor="text-input"
           className="text-base font-semibold flex flex-row gap-1"
@@ -37,7 +37,7 @@ const TextInput = ({
         id="text-input"
         className={
           className ||
-          `bg-gray-50 mt-2 text-gray-900 w-full rounded-md border-2 border-gray-200 active:border-gray-300 hover:border-gray-300 ${
+          `bg-gray-50  mt-2 text-gray-900 w-full rounded-md border-2 border-gray-200 active:border-gray-300 hover:border-gray-300 ${
             disabled ? 'bg-gray-500 cursor-not-allowed' : ''
           }`
         }

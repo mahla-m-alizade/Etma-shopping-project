@@ -121,3 +121,17 @@ export function updateFinalArrayByIds({ ids, id, prev }) {
   }
   return [...prev, id];
 }
+
+
+export const getOrCreateControlID = () => {
+  const storageKey = 'userControlID';
+  let controlID = localStorage.getItem(storageKey);
+
+  if (!controlID) {
+    controlID =
+      Math.random().toString(36).substring(2) + Date.now().toString(36);
+    localStorage.setItem(storageKey, controlID);
+  }
+
+  return controlID;
+};

@@ -1,5 +1,6 @@
 'use client';
 import { getCode, getToken } from '@/api/apis';
+import { messages } from '@/api/utils/constants';
 import { useRouter } from 'next/navigation';
 import React, {
   createContext,
@@ -9,7 +10,6 @@ import React, {
   useState
 } from 'react';
 import { useNotification } from './notificationContext';
-import { messages } from '@/api/configs/constants';
 
 const AuthContext = createContext();
 

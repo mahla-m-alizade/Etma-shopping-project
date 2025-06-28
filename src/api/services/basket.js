@@ -1,54 +1,84 @@
-import { AUTH_HEADER, config } from "../configs/constants";
-import { browserCacheUrl } from "../configs/urls";
-import { deleteBasketController, getBasketController, handleBasketController } from "../controllers/basket";
-import { deleteBasketTranslator, getBasketTranslator, handleBasketTranslator } from "../translator/basket";
-import { post } from "../utils/fetch";
-import { getCommonKeys } from "../utils/getCommonKeys";
+import { getBasketController } from '../controllers/basket';
+import {
+    createBasketTranslator,
+    getBasketTranslator,
+    updateBasketTranslator
+} from '../translator/basket';
+import { AUTH_HEADER, config } from '../utils/constants';
+import { post } from '../utils/fetch';
+import { getCommonKeys } from '../utils/getCommonKeys';
+import { browserCacheUrl } from '../utils/urls';
 
-export const getBasket = async ({ pageCount, pageIndex, id }) => {
+const getBaskets = async () => {
     const result = await post(
         `${config.API_URL}${browserCacheUrl}`,
         {
             ...getCommonKeys(),
-            ...params,
-            ...getBasketTranslator({ phoneNumber, message, id, param, userID })
+            ...getBasketTranslator()
         },
         {
             ...AUTH_HEADER
         }
     );
 
-    return getBasketController(result);
+    const baskets = getBasketController(result);
+    localStorage.setItem('basket', JSON.stringify(await baskets));
 };
 
-export const handleBasket = async ({ pageCount, pageIndex, id, title, count, price, variantId, ...params }) => {
-    const result = await post(
-        `${config.API_URL}${browserCacheUrl}`,
-        {
-            ...getCommonKeys(),
-            ...params,
-            ...handleBasketTranslator({ phoneNumber, message, id, param, userID })
-        },
-        {
-            ...AUTH_HEADER
-        }
-    );
-
-    return handleBasketController(result);
+const getBasket = async ({ productId }) => {
+    if (typeof window === 'undefined' || !window.localStorage) {
+        return { basketParsedData: [] };
+    }
+    const basketData = await localStorage.getItem('basket');
+    const basketParsedData = await JSON.parse(basketData);
+    return { basketParsedData };
 };
 
-export const deleteBasket = async ({ id }) => {
-    const result = await post(
-        `${config.API_URL}${browserCacheUrl}`,
-        {
-            ...getCommonKeys(),
-            ...params,
-            ...deleteBasketTranslator({ phoneNumber, message, id, param, userID })
-        },
-        {
-            ...AUTH_HEADER
-        }
-    );
-
-    return deleteBasketController(result);
+const postBasket = async (translatorData) => {
+    try {
+        return await post(
+            `${config.API_URL}${browserCacheUrl}`,
+            {
+                ...getCommonKeys(),
+                ...translatorData
+            },
+            {
+                ...AUTH_HEADER
+            }
+        );
+    } catch (error) {
+        console.error('Basket API error:', error);
+        throw error;
+    }
 };
+
+const handleBasket = async ({ id: productId, count, product, ...params }) => {
+    try {
+        const { basketParsedData } = await getBasket({ productId });
+
+        let isExisting = false;
+
+        const filteredItem =
+            basketParsedData && Array.isArray(basketParsedData)
+                ? basketParsedData.filter((item) => item?.data?.id === productId)[0]
+                : null;
+
+        const id = filteredItem?.ID;
+        const data = filteredItem?.data;
+
+        const productData = data || product;
+
+        const translatorData = id
+            ? updateBasketTranslator({ id, count, product: productData })
+            : createBasketTranslator({ product: productData });
+
+        const result = await postBasket(translatorData);
+
+        return result;
+    } catch (error) {
+        console.error('Error handling basket:', error);
+        throw error;
+    }
+};
+
+export { getBasket, getBaskets, handleBasket };

@@ -2,6 +2,18 @@ import Services from '@/components/pages/services/Services';
 import Image from 'next/image';
 
 export default function Home() {
+  const getOrCreateControlID = () => {
+    const storageKey = 'userControlID';
+    let controlID = localStorage.getItem(storageKey);
+
+    if (!controlID) {
+      controlID =
+        Math.random().toString(36).substring(2) + Date.now().toString(36);
+      localStorage.setItem(storageKey, controlID);
+    }
+
+    return controlID;
+  };
   return (
     <div
       style={{
@@ -32,3 +44,9 @@ export default function Home() {
     </div>
   );
 }
+
+// foreeach vs map
+// react lifecycle
+// react optimazation
+// ssr and ssg
+// next13 vs next15

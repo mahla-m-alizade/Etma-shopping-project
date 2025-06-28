@@ -1,5 +1,5 @@
-import { AUTH_HEADER, config } from '../configs/constants';
-import { getAddressUrl, getGeoUrl, handleAddressUrl } from '../configs/urls';
+import { AUTH_HEADER, config } from '../utils/constants';
+import { getAddressUrl, getGeoUrl, handleAddressUrl } from '../utils/urls';
 import { getAddressController, getGeoController, handleAddressController } from '../controllers/address';
 import { post } from '../utils/fetch';
 import { getCommonKeys } from '../utils/getCommonKeys';

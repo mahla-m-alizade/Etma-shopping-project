@@ -1,14 +1,13 @@
 'use client';
 import { getCategories } from '@/api/apis';
-import CategoryItem from '@/components/pages/category/CategoryListItem';
 import useFetch from '@/hooks/useFetch';
 import { usePersistentState } from '@/hooks/usePersistentState';
-import { categorySlice } from '@/utils/utils';
 import { Menu, MenuHandler, MenuList } from '@material-tailwind/react';
 import { useState } from 'react';
 
-import { HiOutlineChevronDown, HiOutlineChevronLeft } from 'react-icons/hi';
 import Link from 'next/link';
+import { BiCategory } from 'react-icons/bi';
+import { HiOutlineChevronDown } from 'react-icons/hi';
 
 const MegaMenu = () => {
   const [parentIds, setParentIds] = useState([]);
@@ -26,10 +25,7 @@ const MegaMenu = () => {
   }));
 
   return (
-    <div
-      id="mega-menu"
-      className="items-center  hidden w-full sm:flex gap-2 sm:w-auto sm:order-1 h-10 "
-    >
+    <div id="mega-menu" className="flex items-center h-10">
       <Menu
         dismiss={{ itemPress: false }}
         animate={{ mount: { y: 0 }, unmount: { y: 25 } }}
@@ -37,12 +33,16 @@ const MegaMenu = () => {
         lockScroll={true}
       >
         <MenuHandler>
-          <div className="cursor-pointer flex items-center text-xs  lg:text-base  py-1  gap-1 h-10">
-            دسته‌بندی
-            <HiOutlineChevronDown strokeWidth={2.5} />
+          <div className="text-gray-900 cursor-pointer flex items-center text-xs lg:text-base lg:font-medium py-1 gap-1 h-10 relative group">
+            <span className="flex items-center justify-center gap-1">
+              <BiCategory size={24} className="text-primary ml-2" />
+              دسته‌بندی
+              <HiOutlineChevronDown size={20} className="text-primary mr-1" />
+            </span>
+            <span className="absolute bottom-0 left-0 w-0 h-0.5 bg-gray-700  group-hover:w-full transition-all duration-500"></span>
           </div>
         </MenuHandler>
-        <MenuList className="!top-24  w-8/12 max-xl:w-9/12 max-lg:w-full p-0 shadow-2xl rounded-md  !-z-50">
+        <MenuList className="sm:!top-36  w-8/12 max-xl:w-9/12 max-lg:w-full p-0 shadow-2xl rounded-md  !-z-50">
           <div className="flex flex-row w-full min-h-96 !z-50">
             <div className="w-1/5 max-lg:w-2/6 bg-primary text-gray-200 p-5 rounded-r-md !z-50">
               {step1Categories?.map((cat) => (
@@ -57,19 +57,18 @@ const MegaMenu = () => {
                 </div>
               ))}
             </div>
-
-            <div className="flex-1 grid grid-cols-4 md:grid-cols-6 bg-white rounded-l-md z-50 p-5">
+            <div className="flex-1 grid grid-cols-4 md:grid-cols-6 text-gray-200 rounded-l-md z-50 p-5">
               {nestedCategories
                 ?.filter((cat) => cat.parentId === activeId)
                 ?.map((cat) => (
                   <div key={cat.id} className="p-2">
                     <h4 className="font-bold">{cat.title}</h4>
-                    <ul className="text-sm text-gray-800 mt-2">
+                    <ul className="text-sm text-gray-200 mt-2">
                       {cat.subCategories.map((sub) => (
                         <Link
                           key={sub.id}
                           href={`/category/${sub.id}`}
-                          className="text-gray-600 text-sm"
+                          className="text-gray-200 text-sm"
                         >
                           <li className="mt-1 hover:text-black">{sub.title}</li>
                         </Link>

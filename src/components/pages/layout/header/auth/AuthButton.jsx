@@ -12,7 +12,7 @@ const AuthButton = () => {
   const { isLoggedIn, handleLogout } = useAuth();
 
   return (
-    <div className="w-full h-full flex max-sm:hidden gap-4">
+    <div className="w-full h-full flex max-md:hidden gap-4">
       {isLoggedIn ? (
         <div className="flex flex-row cursor-pointer truncate rounded h-auto">
           <Menu open={openMenu} handler={setOpenMenu} placement="bottom">
@@ -49,13 +49,13 @@ const AuthButton = () => {
           </Menu>
         </div>
       ) : (
-        <div className="h-full flex items-center">
+        <div className="h-full">
           <Button
             variant="text"
-            className="border-2 border-white w-16 font-bold h-10 text-white p-0"
+            className="flex items-center justify-center border font-bold text-sm border-gray-300 pb-4  text-gray-500 "
             onClick={() => setOpen(true)}
           >
-            ورود
+            ورود | ثبت‌نام{' '}
           </Button>
         </div>
       )}

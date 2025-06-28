@@ -21,7 +21,7 @@ const ProductSlider = ({ title, productGroup }) => {
   }, [swiperRef]);
 
   return (
-    <div className="relative my-8 px-8 pt-8 text-xs text-gray-700 border border-1 border-gray-300 rounded-lg shadow w-full">
+    <div className="relative my-8 px-8 pt-8 text-xs text-gray-700 border border-1 border-gray-300 rounded-lg shadow w-10/12">
       <div className="w-full">
         <div className="w-full flex flex-row mb-4 justify-between">
           <div className="flex w-12/12 justify-between">
@@ -32,15 +32,15 @@ const ProductSlider = ({ title, productGroup }) => {
         </div>
         <div
           id={`${uniqueId}-prev`}
-          className="text-primary hover:text-white bg-white hover:bg-primary border rounded-full w-8 h-8 md:w-12 md:h-12 flex justify-center items-center absolute left-2 top-1/2 transform -translate-y-1/2 z-10 cursor-pointer"
+          className="text-primary hover:text-white bg-white hover:bg-primary border rounded-full w-8 h-8 md:w-10 md:h-10 flex justify-center items-center absolute left-2 top-1/2 transform -translate-y-1/2 z-10 cursor-pointer"
         >
-          <MdOutlineKeyboardArrowLeft size={32} />
+          <MdOutlineKeyboardArrowLeft size={28} />
         </div>
         <div
           id={`${uniqueId}-next`}
-          className="text-primary hover:text-white bg-white hover:bg-primary border rounded-full w-8 h-8 md:w-12 md:h-12 flex justify-center items-center absolute right-2 top-1/2 transform -translate-y-1/2 z-10 cursor-pointer"
+          className="text-primary hover:text-white bg-white hover:bg-primary border rounded-full w-8 h-8 md:w-10 md:h-10 flex justify-center items-center absolute right-2 top-1/2 transform -translate-y-1/2 z-10 cursor-pointer"
         >
-          <MdOutlineKeyboardArrowRight size={32} />
+          <MdOutlineKeyboardArrowRight size={28} />
         </div>
 
         <Swiper

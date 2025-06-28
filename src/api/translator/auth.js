@@ -1,3 +1,5 @@
+import { messages } from "../utils/constants";
+
 export const sendMessageTranslator = ({ phoneNumber, message, id, param, userID }) => ({
     accountToken: null,
     actcode: 1,
@@ -8,25 +10,24 @@ export const sendMessageTranslator = ({ phoneNumber, message, id, param, userID 
     idSelected: id
 });
 
-export const getCodeTranslator = ({ phoneNumber, id, param, userID }) => {
+export const getCodeTranslator = ({ phoneNumber, message, id }) => {
     return {
-        accountToken: null,
         actcode: 2,
         mobile: phoneNumber,
-        message: messages.getCode,
+        message: message || messages.getCode,
         typeMessage: 1,
         deviceType: 1,
-        idSelected: id,
-        param,
-        userID
+        idSelected: null,
+        param: null,
+        userID: 0
     };
 };
 
-export const getTokenTranslator = ({ phoneNumber, id, otp }) => ({
+export const getTokenTranslator = ({ phoneNumber, message, id, otp }) => ({
     accountToken: null,
     actcode: 3,
     mobile: phoneNumber,
-    message: messages.getToken,
+    message: message || messages.getToken,
     typeMessage: 1,
     deviceType: 1,
     idSelected: id,

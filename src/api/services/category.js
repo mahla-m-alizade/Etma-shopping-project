@@ -1,12 +1,12 @@
-import { AUTH_HEADER, config } from "../configs/constants";
-import {  getCategoriesUrl } from "../configs/urls";
+import { AUTH_HEADER, config } from "../utils/constants";
+import { getCategoriesUrl } from "../utils/urls";
 import { getCategoriesController } from "../controllers/category";
 import { post } from "../utils/fetch";
 import { getCommonKeys } from "../utils/getCommonKeys";
 
 // Category Management APIs
 export const getCategories = async ({ ...params }) => {
-    const result = await post(
+    const { result } = await post(
         `${config.API_URL}${getCategoriesUrl}`,
         {
             ...getCommonKeys(),

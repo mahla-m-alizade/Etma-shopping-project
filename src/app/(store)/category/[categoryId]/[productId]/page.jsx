@@ -108,7 +108,13 @@ export default function Store() {
               />
             )}
           </div>
-          <ShoppingFacilities />
+          <ShoppingFacilities
+            background="bg-gray-50  pt-7 pb-7 lg:mt-3"
+            shadow="shadow-lg"
+            textColor="text-gray-400"
+            className="justify-around"
+            flex="flex-col md:flex-row"
+          />
           <ProductRelatedDesktop product={product} />
           <ProductRelatedMobile product={product} />
         </div>

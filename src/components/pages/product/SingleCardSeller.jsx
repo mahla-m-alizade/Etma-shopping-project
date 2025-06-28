@@ -1,3 +1,4 @@
+import { useNotification } from '@/context/notificationContext';
 import { amountFormatter } from '@/utils/utils';
 import Image from 'next/image';
 import { useState } from 'react';
@@ -7,25 +8,34 @@ import { CgSpinner } from 'react-icons/cg';
 import { GoPlus } from 'react-icons/go';
 import { RiDeleteBin6Line, RiShoppingBag3Line } from 'react-icons/ri';
 
-const SingleCardSeller = ({ main, seller, title, sellers }) => {
+const SingleCardSeller = ({ main, seller, title, sellers, productId }) => {
+  const { setText, setError } = useNotification();
   const [isLoading, setIsLoading] = useState(false);
   const [isDeleting, setIsDeleting] = useState(false);
   const [number, setNumber] = useState(null);
 
-  const handleAddCard = () => {
-    setIsLoading(true);
-    setTimeout(() => {
+  const handleAddToBasket = async () => {
+    try {
+      setIsLoading(true);
+      setText('محصول با موفقیت به سبد خرید اضافه شد');
+    } catch (error) {
+      console.error('Error adding to basket:', error);
+      setError('خطا در اضافه کردن محصول به سبد خرید');
+    } finally {
       setIsLoading(false);
-      setNumber(1);
-    }, 2000);
+    }
   };
 
-  const handleDeleteCard = () => {
-    setIsDeleting(true);
-    setTimeout(() => {
+  const handleDeleteCard = async () => {
+    try {
+      setIsDeleting(true);
+      setText('محصول با موفقیت از سبد خرید حذف شد');
+    } catch (error) {
+      console.error('Error deleting from basket:', error);
+      setError('خطا در حذف محصول از سبد خرید');
+    } finally {
       setIsDeleting(false);
-      setNumber(null);
-    }, 2000);
+    }
   };
 
   return (
@@ -76,8 +86,6 @@ const SingleCardSeller = ({ main, seller, title, sellers }) => {
 
         <hr className="w-11/12 h-2 flex justify-center items-center mx-auto my-1 text-gray-800" />
 
-        {/* ---------- Price number & cartIcon -------- */}
-
         <div className="flex flex-col w-auto justify-end gap-y-4">
           <div className="w-full flex justify-end items-center flex-col text-left ">
             <div className="flex justify-end w-full">
@@ -98,7 +106,7 @@ const SingleCardSeller = ({ main, seller, title, sellers }) => {
                   ? 'bg-gray-300 text-gray-500'
                   : 'bg-primary text-white'
               } min-h-[48px] min-w-[120px]`}
-              onClick={!number ? handleAddCard : undefined}
+              onClick={!number ? handleAddToBasket : undefined}
             >
               {(isLoading || isDeleting) && (
                 <div className="w-full flex justify-center items-center">

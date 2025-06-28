@@ -1,5 +1,5 @@
-import { AUTH_HEADER, config } from '../configs/constants';
-import { getSupplyRangeUrl, handleSupplyRangeUrl } from '../configs/urls';
+import { AUTH_HEADER, config } from '../utils/constants';
+import { getSupplyRangeUrl, handleSupplyRangeUrl } from '../utils/urls';
 import { getSupplyRangeController, handleSupplyRangeController } from '../controllers/supplyRange';
 import { deleteSupplyRangeTranslator } from '../translator/supplyRange';
 import { post } from '../utils/fetch';

@@ -1,12 +1,12 @@
-import { AUTH_HEADER, config } from "../configs/constants";
-import { getBusinessUrl } from "../configs/urls";
+import { AUTH_HEADER, config } from "../utils/constants";
+import { getBusinessUrl } from "../utils/urls";
 import { getBusinessController } from "../controllers/business";
 import { post } from "../utils/fetch";
 import { getCommonKeys } from "../utils/getCommonKeys";
 
 // Business Management APIs
 export const getBusiness = async ({ ...params }) => {
-    const result = await post(
+    const { result } = await post(
         `${config.API_URL}${getBusinessUrl}`,
         {
             ...getCommonKeys(),
@@ -17,6 +17,6 @@ export const getBusiness = async ({ ...params }) => {
         }
     );
 
-    
+
     return await getBusinessController(result);
 };

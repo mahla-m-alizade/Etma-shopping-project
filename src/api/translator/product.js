@@ -1,6 +1,12 @@
-export const getProductsTranslator = () => ({
-    // pageCount: 10, //TODO : NO Need 
-    // isExist: 1 //TODO : NO Need
+export const getProductsTranslator = ({ pageCount, isExist, pageIndex, businessId, selectedItems, search }) => ({
+    pageSize: pageCount,
+    existStatus: isExist,
+    pageSelected: pageIndex,
+    businessID: businessId,
+    searchArray: selectedItems,
+    param: search
+
+
 });
 
 export const deleteProductPricingTranslator = () => ({
