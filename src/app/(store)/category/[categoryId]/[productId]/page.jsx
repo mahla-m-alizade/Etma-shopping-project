@@ -28,13 +28,9 @@ export default function Store() {
     businessId
   });
 
-  console.log(product);
-
   const [productsFilter, setProductsFilter] = useState([]);
   const [sellers, setSellers] = useState([]);
   const [hasFilterSeller, setHasFilterSeller] = useState(true);
-
-  console.log(product?.sellerDetail);
 
   // Helper function to get selected filter IDs
   const getSelectedFilterIds = (filters) => {

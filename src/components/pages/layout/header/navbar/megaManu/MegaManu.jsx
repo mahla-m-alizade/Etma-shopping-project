@@ -5,10 +5,10 @@ import { usePersistentState } from '@/hooks/usePersistentState';
 import { Menu, MenuHandler, MenuList } from '@material-tailwind/react';
 import { useState } from 'react';
 
+import { devCategoryCreator } from '@/api/utils/config';
 import Link from 'next/link';
 import { BiCategory } from 'react-icons/bi';
 import { HiOutlineChevronDown } from 'react-icons/hi';
-import { devCategoryCreator } from '@/api/utils/config';
 
 const MegaMenu = () => {
   const [parentIds, setParentIds] = useState([]);
@@ -16,12 +16,7 @@ const MegaMenu = () => {
   const { value: businessId } = usePersistentState('businessId');
   const { data: categoryList } = useFetch(getCategories, {
     businessId
-    // categoryID: null,
-    // userID: 0,
-    // idSelected: null
   });
-
-  console.log(categoryList);
 
   const step1Categories = categoryList?.filter((cat) => cat.step === 1);
   const step2Categories = categoryList?.filter((cat) => cat.step === 2);

@@ -22,7 +22,11 @@ const getBaskets = async () => {
     );
 
     const baskets = getBasketController(result);
-    localStorage.setItem('basket', JSON.stringify(await baskets));
+
+    // Check if localStorage is available before using it
+    if (typeof window !== 'undefined' && window.localStorage) {
+        localStorage.setItem('basket', JSON.stringify(await baskets));
+    }
 };
 
 const getBasket = async ({ productId }) => {
@@ -82,3 +86,4 @@ const handleBasket = async ({ id: productId, count, product, ...params }) => {
 };
 
 export { getBasket, getBaskets, handleBasket };
+
