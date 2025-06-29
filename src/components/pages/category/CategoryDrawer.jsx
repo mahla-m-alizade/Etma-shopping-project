@@ -1,9 +1,10 @@
 'use client';
 import { getCategories } from '@/api/apis';
-import { Drawer } from '@material-tailwind/react';
+import { devCategoryCreator } from '@/api/utils/config';
 import useFetch from '@/hooks/useFetch';
 import { usePersistentState } from '@/hooks/usePersistentState';
 import { categorySlice } from '@/utils/utils';
+import { Drawer } from '@material-tailwind/react';
 import Link from 'next/link';
 import { useState } from 'react';
 import { HiOutlineChevronLeft, HiOutlineChevronRight } from 'react-icons/hi';
@@ -38,7 +39,7 @@ const CategoryDrawer = ({ open, handleClose }) => {
               setParentIds((prevIds) => [...prevIds.slice(0, -1)]);
               setActiveId(parentIds[parentIds.length - 1] || 0);
             }}
-            href={`/category/${activeId}`}
+            href={`/category/${devCategoryCreator(activeId)}`}
           >
             <div className="h-4 w-4 mt-1 text-gray-500">
               <HiOutlineChevronRight />
@@ -62,7 +63,7 @@ const CategoryDrawer = ({ open, handleClose }) => {
             }}
           >
             <Link
-              href={`/category/${id}`}
+              href={`/category/${devCategoryCreator(id)}`}
               className="text-right flex align-middle items-start text-black hover:text-primary cursor-pointer justify-between"
             >
               <p className="text-sm hover:text-primary">{title}</p>

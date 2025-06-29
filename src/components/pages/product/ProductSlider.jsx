@@ -1,5 +1,7 @@
 'use client';
 
+import { devProductIdCreator } from '@/api/utils/config';
+import ProductSliderItem from '@/components/pages/product/ProductSliderItem';
 import { useEffect, useState } from 'react';
 import {
   MdOutlineKeyboardArrowLeft,
@@ -7,7 +9,6 @@ import {
 } from 'react-icons/md';
 import { Navigation, Pagination } from 'swiper/modules';
 import { Swiper, SwiperSlide } from 'swiper/react';
-import ProductSliderItem from '@/components/pages/product/ProductSliderItem';
 
 const ProductSlider = ({ title, productGroup }) => {
   const [swiperRef, setSwiperRef] = useState(null);
@@ -62,16 +63,16 @@ const ProductSlider = ({ title, productGroup }) => {
             1440: { slidesPerView: 5.5, spaceBetween: 5 }
           }}
         >
-          {productGroup?.map(({ MainPhotoLink, Name, ID, PriceMemu }) => (
+          {productGroup?.map(({ MainPhotoLink, Name, ID: id, PriceMemu }) => (
             <SwiperSlide
               className="w-full h-full border-r border-gray-300 last:border-none z-10"
-              key={ID}
+              key={id}
             >
               <ProductSliderItem
                 imageUrl={MainPhotoLink}
                 title={Name}
                 PriceMemu={PriceMemu}
-                url={`/category/product/${ID}`}
+                url={`/category/product/${devProductIdCreator(id)}`}
               />
             </SwiperSlide>
           ))}

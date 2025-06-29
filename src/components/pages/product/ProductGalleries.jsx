@@ -1,16 +1,10 @@
 'use client';
 
-import Image from 'next/image';
-import React, { useState } from 'react';
+import React from 'react';
 import 'swiper/css';
 import 'swiper/css/free-mode';
 import 'swiper/css/navigation';
 import 'swiper/css/thumbs';
-import { FreeMode, Navigation, Pagination, Thumbs } from 'swiper/modules';
-import { Swiper, SwiperSlide } from 'swiper/react';
-import { MdMoreHoriz } from 'react-icons/md';
-import ModalGalleries from '@/components/base/modal/modalGalleries';
-import Link from 'node_modules/next/link';
 import { GalleryDesktop } from '../layout/GalleryProducts/GalleryDesktop';
 import { GalleryPhone } from '../layout/GalleryProducts/GalleryPhone';
 

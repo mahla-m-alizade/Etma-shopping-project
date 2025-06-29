@@ -1,4 +1,5 @@
 'use client';
+import { businessIdCreator } from '@/api/utils/config';
 import { usePersistentState } from '@/hooks/usePersistentState';
 import Image from 'next/image';
 import { useRouter } from 'next/navigation';
@@ -13,7 +14,8 @@ const ServiceCard = ({ title, backGround, imgSrc, id, disabled }) => {
       /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(
         userAgent
       );
-    changeBusinessId(id);
+
+    changeBusinessId(businessIdCreator(id));
     const path = isMobile ? '/category/product' : '/category';
     router.push(path);
   };
@@ -47,7 +49,9 @@ const ServiceCard = ({ title, backGround, imgSrc, id, disabled }) => {
             </div>
           </div>
           <div className="w-full mt-2 md:mb-2">
-            <p className={`inline-block text-center w-full text-sm md:text-lg font-normal ${disabled ? 'text-black' : 'text-white'}`}>
+            <p
+              className={`inline-block text-center w-full text-sm md:text-lg font-normal ${disabled ? 'text-black' : 'text-white'}`}
+            >
               {title}
             </p>
           </div>

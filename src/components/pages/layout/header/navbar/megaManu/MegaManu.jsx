@@ -8,6 +8,7 @@ import { useState } from 'react';
 import Link from 'next/link';
 import { BiCategory } from 'react-icons/bi';
 import { HiOutlineChevronDown } from 'react-icons/hi';
+import { devCategoryCreator } from '@/api/utils/config';
 
 const MegaMenu = () => {
   const [parentIds, setParentIds] = useState([]);
@@ -74,7 +75,7 @@ const MegaMenu = () => {
                       {cat.subCategories.map((sub) => (
                         <Link
                           key={sub.id}
-                          href={`/category/${sub.id}`}
+                          href={`/category/${devCategoryCreator(sub.id)}`}
                           className="text-gray-200 text-sm"
                         >
                           <li className="mt-1 hover:text-black">{sub.title}</li>

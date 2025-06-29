@@ -1,3 +1,4 @@
+import { devCategoryCreator } from '@/api/utils/config';
 import Link from 'next/link';
 
 const MegaManuItems = ({ title = '0000000000', id }) => {
@@ -5,7 +6,7 @@ const MegaManuItems = ({ title = '0000000000', id }) => {
     <ul className="space-y-2" aria-labelledby="mega-menu-dropdown-button">
       <li>
         <Link
-          href={`/category/${id}`}
+          href={`/category/${devCategoryCreator(id)}`}
           className="text-gray-800  hover:text-blue-600 dark:hover:text-blue-500 "
         >
           {title}

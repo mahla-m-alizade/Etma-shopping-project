@@ -1,5 +1,6 @@
 'use client';
 import { getCategories } from '@/api/apis';
+import { devCategoryCreator } from '@/api/utils/config';
 import useFetch from '@/hooks/useFetch';
 import { usePersistentState } from '@/hooks/usePersistentState';
 import Link from 'next/link';
@@ -37,7 +38,7 @@ function FooterCategoryManu() {
       <ul className="text-center flex flex-col gap-1">
         {items.map((item) => (
           <Link
-            href={`/category/${item.id}`}
+            href={`/category/${devCategoryCreator(item.id)}`}
             key={`${sectionTitle}-${item.id}`}
           >
             <li className="text-right flex items-start">
