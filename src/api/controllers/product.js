@@ -1,7 +1,8 @@
-export const getProductController = async (data) => {
-  if (!data) return null;
+export const getProductController = async (result) => {
 
-  const dataArray = Array.isArray(data) ? data : [data];
+  if (!result) return null;
+
+  const dataArray = Array.isArray(result) ? result : [result];
 
   const parsedData = dataArray.map(
     ({ ProductMaster, ProductParametr, SallerDetail, GroupDetail }) => {
@@ -18,8 +19,8 @@ export const getProductController = async (data) => {
   return parsedData;
 };
 
-export const getProductsController = async (data) => {
-  return data?.map(
+export const getProductsController = async (result) => {
+  return result?.map(
     ({
       ID,
       Datetime,

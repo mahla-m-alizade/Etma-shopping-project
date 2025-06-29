@@ -27,24 +27,51 @@ export default function Store() {
     productId,
     businessId
   });
+
+  console.log(product);
+
   const [productsFilter, setProductsFilter] = useState([]);
   const [sellers, setSellers] = useState([]);
   const [hasFilterSeller, setHasFilterSeller] = useState(true);
 
-  useMemo(() => {
-    const selectedIds = productsFilter
-      .filter(({ id }) => id !== 0)
-      .map(({ id }) => id);
-    const filteredSellers = product?.sellerDetail?.filter(
-      ({ ArrayParametrID: ArrayParameterID }) => {
-        if (!hasFilterSeller) return true;
+  console.log(product?.sellerDetail);
 
-        const parsedArray = JSON.parse(ArrayParameterID);
-        return selectedIds.length === 1
-          ? parsedArray.includes(selectedIds[0])
-          : parsedArray.every((val) => selectedIds.includes(val));
+  // Helper function to get selected filter IDs
+  const getSelectedFilterIds = (filters) => {
+    return filters.filter(({ id }) => id !== 0).map(({ id }) => id);
+  };
+
+  // Helper function to check if seller matches selected filters
+  const isSellerMatchingFilters = (sellerArrayParametrID, selectedIds) => {
+    if (selectedIds.length === 0) return true;
+
+    try {
+      const parsedArray = JSON.parse(sellerArrayParametrID);
+
+      if (selectedIds.length === 1) {
+        return parsedArray.includes(selectedIds[0]);
       }
-    );
+
+      return parsedArray.every((val) => selectedIds.includes(val));
+    } catch (error) {
+      console.error('Error parsing ArrayParametrID:', error);
+      return false;
+    }
+  };
+
+  // Filter sellers based on selected product filters
+  useMemo(() => {
+    if (!hasFilterSeller) {
+      setSellers(product?.sellerDetail || []);
+      return;
+    }
+
+    const selectedIds = getSelectedFilterIds(productsFilter);
+    const filteredSellers =
+      product?.sellerDetail?.filter((seller) =>
+        isSellerMatchingFilters(seller.ArrayParametrID, selectedIds)
+      ) || [];
+
     setSellers(filteredSellers);
   }, [productsFilter, product, hasFilterSeller]);
 
@@ -60,7 +87,10 @@ export default function Store() {
               <div className="w-12/12 flex flex-col lg:flex-row gap-4">
                 <div className="w-full lg:w-4/12 flex flex-col items-center h-auto text-center">
                   <ProductGalleries
-                    main={product?.productMaster?.MainPhotoLink}
+                    main={
+                      product?.productMaster?.MainPhotoLink ||
+                      'https://static.etma.ir/UserFiles/etmashop/Images/Product/202404200905302942.png?w=632&h=632'
+                    }
                   />
                 </div>
                 <div className="w-full lg:w-8/12 flex flex-col gap-y-4">
@@ -123,8 +153,4 @@ export default function Store() {
       )}
     </>
   );
-}
-
-function async() {
-  throw new Error('Function not implemented.');
 }

@@ -1,14 +1,3 @@
-import { AUTH_HEADER, config } from '../utils/constants';
-import {
-  getPricingUrl,
-  getProductSendingMethodUrl,
-  getProductsUrl,
-  getProductUrl,
-  getSendingMethodUrl,
-  handlePricingUrl,
-  handleProductSendingMethodUrl,
-  handleProductUrl
-} from '../utils/urls';
 import {
   getProductController,
   getProductPricingController,
@@ -23,11 +12,22 @@ import {
   deleteProductPricingTranslator,
   getProductsTranslator
 } from '../translator/product';
+import { AUTH_HEADER, config } from '../utils/constants';
 import { post } from '../utils/fetch';
 import { getCommonKeys } from '../utils/getCommonKeys';
+import {
+  getPricingUrl,
+  getProductSendingMethodUrl,
+  getProductsUrl,
+  getProductUrl,
+  getSendingMethodUrl,
+  handlePricingUrl,
+  handleProductSendingMethodUrl,
+  handleProductUrl
+} from '../utils/urls';
 
 export const getProduct = async ({ ...params }) => {
-  const result = await post(
+  const { result } = await post(
     `${config.API_URL}${getProductUrl}`,
     {
       ...getCommonKeys(),

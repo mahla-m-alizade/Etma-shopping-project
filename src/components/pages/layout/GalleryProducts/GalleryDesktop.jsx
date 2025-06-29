@@ -1,15 +1,13 @@
 'use client';
 
+import ModalGalleries from '@/components/base/modal/modalGalleries';
 import Image from 'next/image';
 import React, { useState } from 'react';
+import { MdMoreHoriz } from 'react-icons/md';
 import 'swiper/css';
 import 'swiper/css/free-mode';
 import 'swiper/css/navigation';
 import 'swiper/css/thumbs';
-import { FreeMode, Navigation, Pagination, Thumbs } from 'swiper/modules';
-import { Swiper, SwiperSlide } from 'swiper/react';
-import { MdMoreHoriz } from 'react-icons/md';
-import ModalGalleries from '@/components/base/modal/modalGalleries';
 
 export const GalleryDesktop = ({ Images }) => {
   const [thumbsSwiper, setThumbsSwiper] = useState(null);
