@@ -13,7 +13,14 @@ const MegaMenu = () => {
   const [parentIds, setParentIds] = useState([]);
   const [activeId, setActiveId] = useState(0);
   const { value: businessId } = usePersistentState('businessId');
-  const { data: categoryList } = useFetch(getCategories, { businessId });
+  const { data: categoryList } = useFetch(getCategories, {
+    businessId
+    // categoryID: null,
+    // userID: 0,
+    // idSelected: null
+  });
+
+  console.log(categoryList);
 
   const step1Categories = categoryList?.filter((cat) => cat.step === 1);
   const step2Categories = categoryList?.filter((cat) => cat.step === 2);

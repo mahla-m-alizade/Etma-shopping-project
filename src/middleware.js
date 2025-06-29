@@ -11,6 +11,7 @@ export function middleware(request) {
 
   let AccountToken = null;
 
+
   try {
     if (tokenValue) {
       const parsedToken = JSON.parse(tokenValue);

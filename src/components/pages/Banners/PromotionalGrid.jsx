@@ -4,7 +4,7 @@ const PromotionalGrid = ({ ImagesGridBanner, SlidesNumber, height }) => {
   const newImagesBanner = ImagesGridBanner?.slice(0, SlidesNumber);
 
   return (
-    <div className="px-2 py-4 w-full">
+    <div className="py-4 w-full">
       <div
         className={`w-full  ${newImagesBanner?.length >= 4 ? 'grid grid-cols-2 lg:grid-cols-4' : 'grid grid-cols-1 sm:flex'}   justify-center items-center content-center gap-5 md:gap-x-5 md:gap-y-5 `}
       >
@@ -20,7 +20,11 @@ const PromotionalGrid = ({ ImagesGridBanner, SlidesNumber, height }) => {
                 height={1000}
                 className="w-full h-auto object-cover object-center rounded-lg"
                 alt={`banner - ${index}`}
-                unoptimized={image?.src.endsWith('.gif')}
+                unoptimized={
+                  typeof image?.src === 'string'
+                    ? image?.src.endsWith('.gif')
+                    : false
+                }
               />
             </div>
           );

@@ -21,7 +21,7 @@ const ProductSlider = ({ title, productGroup }) => {
   }, [swiperRef]);
 
   return (
-    <div className="relative my-8 px-8 pt-8 text-xs text-gray-700 border border-1 border-gray-300 rounded-lg shadow w-10/12">
+    <div className="relative my-8 px-8 pt-8 text-xs text-gray-700 border border-1 border-gray-300 rounded-lg shadow w-full">
       <div className="w-full">
         <div className="w-full flex flex-row mb-4 justify-between">
           <div className="flex w-12/12 justify-between">

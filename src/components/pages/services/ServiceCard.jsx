@@ -3,7 +3,7 @@ import { usePersistentState } from '@/hooks/usePersistentState';
 import Image from 'next/image';
 import { useRouter } from 'next/navigation';
 
-const ServiceCard = ({ title, backGround, imgSrc, id }) => {
+const ServiceCard = ({ title, backGround, imgSrc, id, disabled }) => {
   const { updateValue: changeBusinessId } = usePersistentState('businessId');
   const router = useRouter();
 
@@ -20,7 +20,7 @@ const ServiceCard = ({ title, backGround, imgSrc, id }) => {
 
   return (
     <div
-      className={`relative group gap-x-3 w-32 h-32 content-center md:h-36 md:w-36 flex flex-col rounded-xl bg-clip-border shadow-card ${backGround}  duration-300 group-hover:opacity-[0.9]md:py-2 cursor-pointer hover:scale-125 shadow-md`}
+      className={`relative group gap-x-3 w-32 h-32 content-center md:h-36 md:w-36 flex flex-col rounded-xl bg-clip-border shadow-card  duration-300 group-hover:opacity-[0.9] md:py-2 cursor-pointer hover:scale-125 shadow-md ${disabled ? `bg-gray-300` : `${backGround}`}`}
     >
       {
         <div
@@ -36,7 +36,7 @@ const ServiceCard = ({ title, backGround, imgSrc, id }) => {
                 alt={title}
                 width={50}
                 height={50}
-                className="rounded-lg object-contain"
+                className={`rounded-lg object-contain ${disabled ? 'grayscale' : ''}`}
                 style={{
                   height: 'auto',
                   width: 'auto',
@@ -47,7 +47,7 @@ const ServiceCard = ({ title, backGround, imgSrc, id }) => {
             </div>
           </div>
           <div className="w-full mt-2 md:mb-2">
-            <p className="inline-block text-center w-full text-sm md:text-lg text-white font-normal">
+            <p className={`inline-block text-center w-full text-sm md:text-lg font-normal ${disabled ? 'text-black' : 'text-white'}`}>
               {title}
             </p>
           </div>

@@ -42,6 +42,7 @@ const Services = () => {
             imgSrc={imgSrc}
             title={title}
             id={id}
+            disabled={id !== 4}
           />
         ))
       )}
