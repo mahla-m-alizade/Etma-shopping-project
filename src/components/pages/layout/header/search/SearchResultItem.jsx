@@ -1,4 +1,3 @@
-import { devProductIdCreator } from '@/api/utils/config';
 import Image from 'next/image';
 import { usePathname, useRouter } from 'next/navigation';
 const SearchResultItem = ({ id, name, mainPhoto, handelOpen }) => {
@@ -7,9 +6,9 @@ const SearchResultItem = ({ id, name, mainPhoto, handelOpen }) => {
 
   const handlerRouter = () => {
     if (pathname.includes('/dashboard')) {
-      router.push(`/dashboard/products/${devProductIdCreator(id)}`);
+      router.push(`/dashboard/products/${id}`);
     } else {
-      router.push(`/category/product/${devProductIdCreator(id)}`);
+      router.push(`/category/product/${id}`);
     }
     if (handelOpen) handelOpen();
   };

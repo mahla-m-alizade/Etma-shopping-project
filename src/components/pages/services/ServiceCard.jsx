@@ -1,5 +1,4 @@
 'use client';
-import { businessIdCreator } from '@/api/utils/config';
 import { usePersistentState } from '@/hooks/usePersistentState';
 import Image from 'next/image';
 import { useRouter } from 'next/navigation';
@@ -15,7 +14,7 @@ const ServiceCard = ({ title, backGround, imgSrc, id, disabled }) => {
         userAgent
       );
 
-    changeBusinessId(businessIdCreator(id));
+    changeBusinessId(id);
     const path = isMobile ? '/category/product' : '/category';
     router.push(path);
   };

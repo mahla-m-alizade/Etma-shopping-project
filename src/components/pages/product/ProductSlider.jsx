@@ -1,6 +1,5 @@
 'use client';
 
-import { devProductIdCreator } from '@/api/utils/config';
 import ProductSliderItem from '@/components/pages/product/ProductSliderItem';
 import { useEffect, useState } from 'react';
 import {
@@ -72,7 +71,7 @@ const ProductSlider = ({ title, productGroup }) => {
                 imageUrl={MainPhotoLink}
                 title={Name}
                 PriceMemu={PriceMemu}
-                url={`/category/product/${devProductIdCreator(id)}`}
+                url={`/category/product/${id}`}
               />
             </SwiperSlide>
           ))}

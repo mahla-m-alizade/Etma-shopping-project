@@ -1,4 +1,3 @@
-import { devProductIdCreator } from '@/api/utils/config';
 import { amountFormatter, textShortener } from '@/utils/utils';
 import Image from 'next/image';
 import Link from 'next/link';
@@ -9,7 +8,7 @@ const ProductItem = ({ id, name, price, mainPhoto, discount }) => {
     : [price, null];
 
   return (
-    <Link href={`/category/product/${devProductIdCreator(id)}`}>
+    <Link href={`/category/product/${id}`}>
       <div className="group w-full sm:h-80 border-b sm:border-r  border-gray-200 p-4 sm:p-2 relative flex flex-row sm:flex-col items-center hover:shadow-xl">
         <div className="aspect-w-1 aspect-h-1 w-28 h-28 overflow-hidden rounded-sm md:w-32 md:h-32">
           <Image

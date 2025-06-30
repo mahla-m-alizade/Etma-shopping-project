@@ -5,7 +5,6 @@ import { usePersistentState } from '@/hooks/usePersistentState';
 import { Menu, MenuHandler, MenuList } from '@material-tailwind/react';
 import { useState } from 'react';
 
-import { devCategoryCreator } from '@/api/utils/config';
 import Link from 'next/link';
 import { BiCategory } from 'react-icons/bi';
 import { HiOutlineChevronDown } from 'react-icons/hi';
@@ -70,7 +69,7 @@ const MegaMenu = () => {
                       {cat.subCategories.map((sub) => (
                         <Link
                           key={sub.id}
-                          href={`/category/${devCategoryCreator(sub.id)}`}
+                          href={`/category/${sub.id}`}
                           className="text-gray-200 text-sm"
                         >
                           <li className="mt-1 hover:text-black">{sub.title}</li>

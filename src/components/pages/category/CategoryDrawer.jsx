@@ -1,6 +1,5 @@
 'use client';
 import { getCategories } from '@/api/apis';
-import { devCategoryCreator } from '@/api/utils/config';
 import useFetch from '@/hooks/useFetch';
 import { usePersistentState } from '@/hooks/usePersistentState';
 import { categorySlice } from '@/utils/utils';
@@ -39,7 +38,7 @@ const CategoryDrawer = ({ open, handleClose }) => {
               setParentIds((prevIds) => [...prevIds.slice(0, -1)]);
               setActiveId(parentIds[parentIds.length - 1] || 0);
             }}
-            href={`/category/${devCategoryCreator(activeId)}`}
+            href={`/category/${activeId}`}
           >
             <div className="h-4 w-4 mt-1 text-gray-500">
               <HiOutlineChevronRight />
@@ -63,7 +62,7 @@ const CategoryDrawer = ({ open, handleClose }) => {
             }}
           >
             <Link
-              href={`/category/${devCategoryCreator(id)}`}
+              href={`/category/${id}`}
               className="text-right flex align-middle items-start text-black hover:text-primary cursor-pointer justify-between"
             >
               <p className="text-sm hover:text-primary">{title}</p>

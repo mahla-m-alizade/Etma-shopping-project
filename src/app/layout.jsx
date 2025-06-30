@@ -1,5 +1,6 @@
 import { AuthProvider } from '@/context/authContext';
 import { NotificationProvider } from '@/context/notificationContext';
+import { PersistentStateProvider } from '@/hooks/usePersistentState';
 import 'swiper/css';
 import 'swiper/css/pagination';
 import '../../public/styles/globals.css';
@@ -11,7 +12,7 @@ export default function RootLayout({ children }) {
       <body className={` ${iranSansX.variable} h-full bg-white`}>
         <NotificationProvider>
           <AuthProvider>
-            {children}
+            <PersistentStateProvider>{children}</PersistentStateProvider>
           </AuthProvider>
         </NotificationProvider>
       </body>
