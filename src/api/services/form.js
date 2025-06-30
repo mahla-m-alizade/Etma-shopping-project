@@ -1,8 +1,8 @@
-import { AUTH_HEADER, config } from '../utils/constants';
-import { handleFormUrl } from '../utils/urls';
 import { handleFormTranslator } from '../translator/form';
+import { authHeader, config } from '../utils/constants';
 import { post } from '../utils/fetch';
 import { getCommonKeys } from '../utils/getCommonKeys';
+import { handleFormUrl } from '../utils/urls';
 
 export const handleForm = async ({ productId, id, value, ...params }) => {
     const result = await post(
@@ -13,7 +13,7 @@ export const handleForm = async ({ productId, id, value, ...params }) => {
             ...handleFormTranslator({ productId, id, value })
         },
         {
-            ...AUTH_HEADER
+            ...authHeader
         }
     );
 

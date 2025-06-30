@@ -1,9 +1,9 @@
-import { AUTH_HEADER, config } from '../utils/constants';
-import { getSupplyRangeUrl, handleSupplyRangeUrl } from '../utils/urls';
 import { getSupplyRangeController, handleSupplyRangeController } from '../controllers/supplyRange';
 import { deleteSupplyRangeTranslator } from '../translator/supplyRange';
+import { authHeader, config } from '../utils/constants';
 import { post } from '../utils/fetch';
 import { getCommonKeys } from '../utils/getCommonKeys';
+import { getSupplyRangeUrl, handleSupplyRangeUrl } from '../utils/urls';
 
 export const getSupplyRange = async ({ ...params }) => {
     const { result } = await post(
@@ -13,7 +13,7 @@ export const getSupplyRange = async ({ ...params }) => {
             ...params
         },
         {
-            ...AUTH_HEADER
+            ...authHeader
         }
     );
 
@@ -28,7 +28,7 @@ export const handleSupplyRange = async ({ ...params }) => {
             ...params
         },
         {
-            ...AUTH_HEADER
+            ...authHeader
         }
     );
 
@@ -44,7 +44,7 @@ export const deleteSupplyRange = async ({ ...params }) => {
             ...deleteSupplyRangeTranslator()
         },
         {
-            ...AUTH_HEADER
+            ...authHeader
         }
     );
 

@@ -1,8 +1,8 @@
-import { AUTH_HEADER, config } from '../utils/constants';
-import { getGroupsUrl } from '../utils/urls';
 import { getGroupsController } from '../controllers/group';
+import { authHeader, config } from '../utils/constants';
 import { post } from '../utils/fetch';
 import { getCommonKeys } from '../utils/getCommonKeys';
+import { getGroupsUrl } from '../utils/urls';
 
 
 export const getGroups = async ({ ...params }) => {
@@ -13,7 +13,7 @@ export const getGroups = async ({ ...params }) => {
             ...params
         },
         {
-            ...AUTH_HEADER
+            ...authHeader
         }
     );
     return getGroupsController(result);

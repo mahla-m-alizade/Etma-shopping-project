@@ -1,5 +1,5 @@
 import { getCategoriesController } from "../controllers/category";
-import { AUTH_HEADER, config } from "../utils/constants";
+import { authHeader, config } from "../utils/constants";
 import { post } from "../utils/fetch";
 import { getCommonKeys } from "../utils/getCommonKeys";
 import { getCategoriesUrl } from "../utils/urls";
@@ -13,7 +13,7 @@ export const getCategories = async ({ ...params }) => {
             ...params
         },
         {
-            ...AUTH_HEADER
+            ...authHeader
         }
     );
 

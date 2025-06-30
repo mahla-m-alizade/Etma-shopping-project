@@ -1,8 +1,8 @@
-import { AUTH_HEADER, config } from '../utils/constants';
-import { getAccountUrl, handleAccountUrl } from '../utils/urls';
 import { getAccountController, handleAccountController } from '../controllers/account';
+import { authHeader, config } from '../utils/constants';
 import { post } from '../utils/fetch';
 import { getCommonKeys } from '../utils/getCommonKeys';
+import { getAccountUrl, handleAccountUrl } from '../utils/urls';
 
 
 export const handleAccount = async ({ ...params }) => {
@@ -13,7 +13,7 @@ export const handleAccount = async ({ ...params }) => {
             ...params
         },
         {
-            ...AUTH_HEADER
+            ...authHeader
         }
     );
     return handleAccountController(result);
@@ -28,7 +28,7 @@ export const getAccount = async ({ ...params }) => {
             ...params
         },
         {
-            ...AUTH_HEADER
+            ...authHeader
         }
     );
 

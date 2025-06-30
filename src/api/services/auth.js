@@ -1,9 +1,9 @@
-import { AUTH_HEADER, config } from '../utils/constants';
-import { handleSendMessageUrl } from '../utils/urls';
 import { getCodeController, getTokenController, sendMessageController } from '../controllers/auth';
 import { getCodeTranslator, getTokenTranslator, sendMessageTranslator } from '../translator/auth';
+import { authHeader, config } from '../utils/constants';
 import { post } from '../utils/fetch';
 import { getCommonKeys } from '../utils/getCommonKeys';
+import { handleSendMessageUrl } from '../utils/urls';
 
 export const sendMessage = async ({ phoneNumber, message, id, param, userID, ...params }) => {
     const result = await post(
@@ -14,7 +14,7 @@ export const sendMessage = async ({ phoneNumber, message, id, param, userID, ...
             ...sendMessageTranslator({ phoneNumber, message, id, param, userID })
         },
         {
-            ...AUTH_HEADER
+            ...authHeader
         }
     );
 
@@ -31,7 +31,7 @@ export const getCode = async ({ phoneNumber, id, param, userID, ...params }) => 
             ...getCodeTranslator({ phoneNumber })
         },
         {
-            ...AUTH_HEADER
+            ...authHeader
         }
     );
 
@@ -47,7 +47,7 @@ export const getToken = async ({ phoneNumber, id, otp, ...params }) => {
             ...getTokenTranslator({ phoneNumber, id, otp })
         },
         {
-            ...AUTH_HEADER
+            ...authHeader
         }
     );
 

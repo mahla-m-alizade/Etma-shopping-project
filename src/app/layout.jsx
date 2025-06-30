@@ -14,7 +14,9 @@ export default function RootLayout({ children }) {
         <NotificationProvider>
           <AuthProvider>
             <PersistentStateProvider>
-              <ClientProviders>{children}</ClientProviders>
+              <ClientProviders>
+                {children}
+              </ClientProviders>
             </PersistentStateProvider>
           </AuthProvider>
         </NotificationProvider>

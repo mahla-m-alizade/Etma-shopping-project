@@ -4,7 +4,7 @@ import {
     getBasketTranslator,
     updateBasketTranslator
 } from '../translator/basket';
-import { AUTH_HEADER, config } from '../utils/constants';
+import { authHeader, config } from '../utils/constants';
 import { post } from '../utils/fetch';
 import { getCommonKeys } from '../utils/getCommonKeys';
 import { browserCacheUrl } from '../utils/urls';
@@ -17,7 +17,7 @@ const getBaskets = async () => {
             ...getBasketTranslator()
         },
         {
-            ...AUTH_HEADER
+            ...authHeader
         }
     );
 
@@ -48,7 +48,7 @@ const postBasket = async (translatorData) => {
                 ...translatorData
             },
             {
-                ...AUTH_HEADER
+                ...authHeader
             }
         );
     } catch (error) {

@@ -1,4 +1,5 @@
 'use client';
+import { isDevelopment, staticValues } from '@/api/utils/constants';
 import {
   createContext,
   useCallback,
@@ -13,13 +14,7 @@ export function PersistentStateProvider({ children }) {
   const [state, setState] = useState({});
   const [isLoaded, setIsLoaded] = useState(false);
 
-  const staticValues = {
-    businessId: '4',
-    categoryId: '24',
-    productId: '14'
-  };
-
-  const isDevelopment = process.env.NODE_ENV === 'development';
+  const devMode = isDevelopment();
 
   // Load initial state from localStorage
   useEffect(() => {
@@ -32,15 +27,20 @@ export function PersistentStateProvider({ children }) {
       const loadedState = {};
 
       Object.keys(staticValues).forEach((key) => {
-        if (isDevelopment && staticValues[key]) {
+        if (devMode) {
           loadedState[key] = staticValues[key];
+          console.log(
+            `🔧 Development Mode: Using static value for ${key}:`,
+            staticValues[key]
+          );
         } else {
           try {
             const stored = localStorage.getItem(key);
-            loadedState[key] = stored !== null ? JSON.parse(stored) : '';
+            loadedState[key] =
+              stored !== null ? JSON.parse(stored) : staticValues[key] || '';
           } catch (error) {
             console.error(`Error loading "${key}":`, error);
-            loadedState[key] = '';
+            loadedState[key] = staticValues[key] || '';
           }
         }
       });
@@ -50,28 +50,37 @@ export function PersistentStateProvider({ children }) {
     };
 
     loadState();
-  }, [isDevelopment]);
+  }, [devMode]);
 
   const updateValue = useCallback(
     (key, newValue) => {
       setState((prev) => ({ ...prev, [key]: newValue }));
 
-      if (!isDevelopment || !staticValues[key]) {
+      if (!devMode) {
         try {
           localStorage.setItem(key, JSON.stringify(newValue));
         } catch (error) {
           console.error(`Error saving "${key}":`, error);
         }
+      } else {
+        console.log(
+          `🔧 Development Mode: Updated ${key} in memory only:`,
+          newValue
+        );
       }
     },
-    [isDevelopment]
+    [devMode]
   );
 
   const getValue = useCallback(
     (key, defaultValue = '') => {
+      // در development mode اگر مقدار در state نباشد، از staticValues استفاده کن
+      if (devMode && !state[key] && staticValues[key]) {
+        return staticValues[key];
+      }
       return state[key] ?? defaultValue;
     },
-    [state]
+    [state, devMode]
   );
 
   if (!isLoaded) {

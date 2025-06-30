@@ -1,9 +1,3 @@
-import { AUTH_HEADER, config } from '../utils/constants';
-import {
-    getDocumentUrl,
-    handleDocumentUrl,
-    handleSaveDocumentUrl
-} from '../utils/urls';
 import {
     getDocumentController,
     getDocumentGroupController,
@@ -14,8 +8,14 @@ import {
     handleDocumentRelationController,
     handleDocumentTypeController
 } from '../controllers/document';
+import { authHeader, config } from '../utils/constants';
 import { post } from '../utils/fetch';
 import { getCommonKeys } from '../utils/getCommonKeys';
+import {
+    getDocumentUrl,
+    handleDocumentUrl,
+    handleSaveDocumentUrl
+} from '../utils/urls';
 
 export const getDocument = async ({ ...params }) => {
     const { result } = await post(
@@ -25,7 +25,7 @@ export const getDocument = async ({ ...params }) => {
             ...params
         },
         {
-            ...AUTH_HEADER
+            ...authHeader
         }
     );
 
@@ -42,7 +42,7 @@ export const handleDocument = async ({
             ...params
         },
         {
-            ...AUTH_HEADER
+            ...authHeader
         }
     );
 
@@ -57,7 +57,7 @@ export const saveDocument = async ({ ...params }) => {
             ...params
         },
         {
-            ...AUTH_HEADER
+            ...authHeader
         }
     );
 
@@ -72,7 +72,7 @@ export const getDocumentGroup = async ({ ...params }) => {
             ...params
         },
         {
-            ...AUTH_HEADER
+            ...authHeader
         }
     );
 
@@ -87,7 +87,7 @@ export const handleDocumentGroup = async ({ ...params }) => {
             ...params
         },
         {
-            ...AUTH_HEADER
+            ...authHeader
         }
     );
 
@@ -104,7 +104,7 @@ export const getDocumentType = async ({ ...params }) => {
             ...params
         },
         {
-            ...AUTH_HEADER
+            ...authHeader
         }
     );
 
@@ -121,7 +121,7 @@ export const handleDocumentType = async ({
             ...params
         },
         {
-            ...AUTH_HEADER
+            ...authHeader
         }
     );
 
@@ -136,7 +136,7 @@ export const getDocumentRelation = async ({ ...params }) => {
             ...params
         },
         {
-            ...AUTH_HEADER
+            ...authHeader
         }
     );
 
@@ -153,7 +153,7 @@ export const handleDocumentRelation = async ({
             ...params
         },
         {
-            ...AUTH_HEADER
+            ...authHeader
         }
     );
 

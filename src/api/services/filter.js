@@ -1,20 +1,20 @@
-import { AUTH_HEADER, config } from '../utils/constants';
-import { getFiltersUrl } from '../utils/urls';
 import { getFiltersController } from '../controllers/filter';
+import { authHeader, config } from '../utils/constants';
 import { post } from '../utils/fetch';
 import { getCommonKeys } from '../utils/getCommonKeys';
+import { getFiltersUrl } from '../utils/urls';
 
 export const getFilters = async ({ ...params }) => {
-    const  result  = await post(
+    const result = await post(
         `${config.API_URL}${getFiltersUrl}`,
         {
             ...getCommonKeys(),
             ...params
         },
         {
-            ...AUTH_HEADER
+            ...authHeader
         }
-    );    
+    );
 
     return getFiltersController(result);
 }; 

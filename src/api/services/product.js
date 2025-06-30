@@ -12,7 +12,7 @@ import {
   deleteProductPricingTranslator,
   getProductsTranslator
 } from '../translator/product';
-import { AUTH_HEADER, config } from '../utils/constants';
+import { authHeader, config } from '../utils/constants';
 import { post } from '../utils/fetch';
 import { getCommonKeys } from '../utils/getCommonKeys';
 import {
@@ -34,7 +34,7 @@ export const getProduct = async ({ ...params }) => {
       ...params
     },
     {
-      ...AUTH_HEADER
+      ...authHeader
     }
   );
 
@@ -65,7 +65,7 @@ export const getProducts = async ({
       })
     },
     {
-      ...AUTH_HEADER
+      ...authHeader
     }
   );
 
@@ -80,7 +80,7 @@ export const handleProduct = async ({ ...params }) => {
       ...params
     },
     {
-      ...AUTH_HEADER
+      ...authHeader
     }
   );
 
@@ -95,7 +95,7 @@ export const getProductPricing = async ({ ...params }) => {
       ...params
     },
     {
-      ...AUTH_HEADER
+      ...authHeader
     }
   );
 
@@ -110,7 +110,7 @@ export const handleProductPricing = async ({ ...params }) => {
       ...params
     },
     {
-      ...AUTH_HEADER
+      ...authHeader
     }
   );
 
@@ -126,7 +126,7 @@ export const deleteProductPricing = async ({ ...params }) => {
       ...deleteProductPricingTranslator()
     },
     {
-      ...AUTH_HEADER
+      ...authHeader
     }
   );
 
@@ -141,7 +141,7 @@ export const getSendingMethod = async ({ ...params }) => {
       ...params
     },
     {
-      ...AUTH_HEADER
+      ...authHeader
     }
   );
 
@@ -156,7 +156,7 @@ export const getProductSendingMethod = async ({ ...params }) => {
       ...params
     },
     {
-      ...AUTH_HEADER
+      ...authHeader
     }
   );
 
@@ -171,7 +171,7 @@ export const handleProductSendingMethod = async ({ ...params }) => {
       ...params
     },
     {
-      ...AUTH_HEADER
+      ...authHeader
     }
   );
 
@@ -187,7 +187,7 @@ export const deleteProductSendingMethod = async ({ ...params }) => {
       ...deleteProductSendingMethodTranslator()
     },
     {
-      ...AUTH_HEADER
+      ...authHeader
     }
   );
 
