@@ -1,6 +1,5 @@
-import { getProducts } from '@/api/apis';
-import useFetch from '@/hooks/useFetch';
 import { usePersistentState } from '@/hooks/usePersistentState';
+import { useSearchProducts } from '@/hooks/useProductQueries';
 import SearchResultItem from './SearchResultItem';
 
 const SearchSkeleton = () => {
@@ -23,12 +22,11 @@ const SearchSkeleton = () => {
 
 const SearchResultContent = ({ value, handelOpen }) => {
   const { value: businessId } = usePersistentState('businessId');
-  const { data: productList, loading } = useFetch(getProducts, {
-    search: value, //TODO: WE DONT NEED THAT
-    businessId
-    // pageIndex: 1,//TODO: WE DONT NEED THAT
-    // pageCount: 10//TODO: WE DONT NEED THAT
-  });
+  const {
+    data: productList = [],
+    isLoading: loading,
+    error
+  } = useSearchProducts(value, businessId);
 
   if (loading || !productList) {
     return <SearchSkeleton />;

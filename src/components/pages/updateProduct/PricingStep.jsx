@@ -2,7 +2,7 @@ import { deleteSupplyRange, getProductPricing } from '@/api/apis';
 import PricingCard from '@/components/base/card/PricingCard';
 import DeleteModal from '@/components/base/modal/DeleteModal';
 import { useNotification } from '@/context/notificationContext';
-import useFetch from '@/hooks/useFetch';
+import { useQuery } from '@tanstack/react-query';
 import { Button } from '@material-tailwind/react';
 import { useEffect, useImperativeHandle, useState } from 'react';
 import PricingModal from '../updateProduct/pricingStep/PricingModal';
@@ -24,9 +24,15 @@ const PricingStep = ({
   const [message, setMessage] = useState('');
   const { setText, setError } = useNotification();
 
-  const { data: productPricing, refetch } = useFetch(getProductPricing, {
-    productId,
-    businessId
+  const {
+    data: productPricing = [],
+    isLoading: loading,
+    error,
+    refetch
+  } = useQuery({
+    queryKey: ['productPricing', productId, businessId],
+    queryFn: () => getProductPricing({ productId, businessId }),
+    enabled: !!productId && !!businessId
   });
 
   useEffect(() => {

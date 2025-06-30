@@ -5,8 +5,9 @@ import PromotionalGrid from '@/components/pages/Banners/PromotionalGrid';
 import PromotionalSlider from '@/components/pages/Banners/PromotionalSlider';
 import CategoryLoading from '@/components/pages/category/CategoryLoading';
 import ProductSlider from '@/components/pages/product/ProductSlider';
-import useFetch from '@/hooks/useFetch';
 import { usePersistentState } from '@/hooks/usePersistentState';
+import { useQuery } from '@tanstack/react-query';
+import { ReactQueryDevtools } from '@tanstack/react-query-devtools';
 import React from 'react';
 import img2 from '../../../../public/images/banner/42465d4bc1095a99a7658302bc4e7cfd402f8442_1741184501.webp';
 import img from '../../../../public/images/banner/502ec1850193a85f1571772ccaf185481d0771a3_1740982725.webp';
@@ -33,7 +34,16 @@ const ImagesGridBanner = [
 
 export default function Store() {
   const { value: businessId } = usePersistentState('businessId') || {};
-  const { data: groups, loading } = useFetch(getGroups, { businessId });
+  const {
+    data: groups,
+    isLoading: loading,
+    error,
+    refetch
+  } = useQuery({
+    queryKey: ['groups', businessId],
+    queryFn: () => getGroups({ businessId }),
+    enabled: !!businessId
+  });
 
   return (
     <div className="flex flex-col justify-center w-full ">
@@ -46,6 +56,8 @@ export default function Store() {
           <h1 className="tracking-tight text-gray-900 mt-0 mb-2 text-xl font-semibold">
             {loading ? (
               <BoxLoader className="h-14 w-64" />
+            ) : error ? (
+              <span className="text-red-500">خطا در دریافت داده</span>
             ) : (
               `دسته بندی  محصولات`
             )}
@@ -55,6 +67,10 @@ export default function Store() {
         <div className="mt-4 flex justify-center flex-col items-center">
           {loading ? (
             <CategoryLoading />
+          ) : error ? (
+            <p className="text-red-500">
+              {error.message || 'خطا در دریافت داده'}
+            </p>
           ) : groups?.length > 0 ? (
             groups?.map(({ ID, Name, ProductGroup }) => {
               return (
@@ -90,6 +106,7 @@ export default function Store() {
           )}
         </div>
       </div>
+      <ReactQueryDevtools initialIsOpen={false} />
     </div>
   );
 }

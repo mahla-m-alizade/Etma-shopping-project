@@ -1,7 +1,6 @@
 'use client';
 
-import { getAddress } from '@/api/apis';
-import useFetch from '@/hooks/useFetch';
+import { useAddressSelect } from '@/hooks/useSelectQueries';
 import { useEffect, useRef, useState } from 'react';
 import { HiChevronDown } from 'react-icons/hi';
 
@@ -14,7 +13,11 @@ const AddressSelect = ({
   required,
   disabled
 }) => {
-  const { data } = useFetch(getAddress);
+  const {
+    data = [],
+    isLoading: loading,
+    error: queryError
+  } = useAddressSelect();
   const [isOpen, setIsOpen] = useState(false);
   const dropdownRef = useRef(null);
 
@@ -38,7 +41,9 @@ const AddressSelect = ({
           <span>{label}</span>
           {required && <span className="text-red-500 text-xs">*</span>}
         </label>
-        <p className="text-red-500 text-xs font-semibold">{error}</p>
+        <p className="text-red-500 text-xs font-semibold">
+          {queryError?.message || error}
+        </p>
       </div>
       <div className="mt-2 relative">
         <div

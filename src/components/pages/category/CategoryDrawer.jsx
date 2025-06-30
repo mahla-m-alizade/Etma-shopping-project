@@ -1,6 +1,5 @@
 'use client';
-import { getCategories } from '@/api/apis';
-import useFetch from '@/hooks/useFetch';
+import { useCategories } from '@/hooks/useCategoryQueries';
 import { usePersistentState } from '@/hooks/usePersistentState';
 import { categorySlice } from '@/utils/utils';
 import { Drawer } from '@material-tailwind/react';
@@ -13,7 +12,11 @@ const CategoryDrawer = ({ open, handleClose }) => {
   const [clickedTitle, setClickedTitle] = useState('');
   const [activeId, setActiveId] = useState(0);
   const { value: businessId } = usePersistentState('businessId');
-  const { data: categoryList } = useFetch(getCategories, { businessId });
+  const {
+    data: categoryList = [],
+    isLoading: loading,
+    error
+  } = useCategories(businessId);
   const filteredCategoryList = categorySlice(
     categoryList,
     parentIds.length + 1,

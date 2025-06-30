@@ -1,7 +1,6 @@
 'use client';
 
-import { getSupplyRange } from '@/api/apis';
-import useFetch from '@/hooks/useFetch';
+import { useSupplyRangeSelect } from '@/hooks/useSelectQueries';
 import { useEffect, useRef, useState } from 'react';
 import { HiChevronDown } from 'react-icons/hi';
 
@@ -13,7 +12,11 @@ const SupplyRangeSelect = ({
   required,
   disabled
 }) => {
-  const { data } = useFetch(getSupplyRange, {});
+  const {
+    data = [],
+    isLoading: loading,
+    error: queryError
+  } = useSupplyRangeSelect();
   const [isOpen, setIsOpen] = useState(false);
   const dropdownRef = useRef(null);
 
@@ -37,7 +40,9 @@ const SupplyRangeSelect = ({
           <span>{label}</span>
           {required && <span className="text-red-500 text-xs">*</span>}
         </label>
-        <p className="text-red-500 text-xs font-semibold">{error}</p>
+        <p className="text-red-500 text-xs font-semibold">
+          {error || queryError}
+        </p>
       </div>
       <div className="mt-2 relative">
         <div

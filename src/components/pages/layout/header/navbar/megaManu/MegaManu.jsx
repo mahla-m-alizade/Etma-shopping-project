@@ -1,6 +1,5 @@
 'use client';
-import { getCategories } from '@/api/apis';
-import useFetch from '@/hooks/useFetch';
+import { useCategories } from '@/hooks/useCategoryQueries';
 import { usePersistentState } from '@/hooks/usePersistentState';
 import { Menu, MenuHandler, MenuList } from '@material-tailwind/react';
 import { useState } from 'react';
@@ -13,9 +12,11 @@ const MegaMenu = () => {
   const [parentIds, setParentIds] = useState([]);
   const [activeId, setActiveId] = useState(0);
   const { value: businessId } = usePersistentState('businessId');
-  const { data: categoryList } = useFetch(getCategories, {
-    businessId
-  });
+  const {
+    data: categoryList = [],
+    isLoading: loading,
+    error
+  } = useCategories(businessId);
 
   const step1Categories = categoryList?.filter((cat) => cat.step === 1);
   const step2Categories = categoryList?.filter((cat) => cat.step === 2);

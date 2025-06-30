@@ -1,5 +1,4 @@
 'use client';
-import { getProduct } from '@/api/apis';
 import Breadcrumb from '@/components/base/breadcrumb/Breadcrumb';
 import ProductLoading from '@/components/base/loaders/ProductLoading';
 import BestSeller from '@/components/pages/product/BestSeller';
@@ -13,18 +12,19 @@ import ProductTabs from '@/components/pages/product/ProductTabs';
 import Sellers from '@/components/pages/product/Sellers';
 import ShoppingFacilities from '@/components/pages/product/ShoppingFacilities';
 import RoutesMain from '@/components/pages/singleProduct/RoutesMain/RoutesMain';
-import useFetch from '@/hooks/useFetch';
 import { usePersistentState } from '@/hooks/usePersistentState';
+import { useProduct } from '@/hooks/useProductQueries';
 import { isEffectiveInPriceProductParameter } from '@/utils/utils';
-import { useParams } from 'next/navigation';
 import { useMemo, useState } from 'react';
 import NotFoundProduct from './NotFoundProduct';
 
 export default function Store() {
-  const { productId } = useParams();
   const { value: businessId } = usePersistentState('businessId');
-  const { data: product, loading } = useFetch(getProduct, {
-    productId,
+  const { value: categoryId } = usePersistentState('categoryId');
+  const { value: productId } = usePersistentState('productId');
+
+  // Replace useFetch with optimized React Query hook
+  const { data: product, isLoading: loading } = useProduct(productId, {
     businessId
   });
 

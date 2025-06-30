@@ -5,14 +5,20 @@ import InputTypeBase from '@/components/base/input/InputTypeBase';
 import ButtonLoader from '@/components/base/loaders/ButtonLoader';
 import Modal from '@/components/base/modal/Modal';
 import { useNotification } from '@/context/notificationContext';
-import useFetch from '@/hooks/useFetch';
+import { useQuery } from '@tanstack/react-query';
 import { useFormik } from 'formik';
-import { useEffect, useState } from 'react';
+import { useEffect } from 'react';
 
 const DocumentGroupModal = ({ prevData, open, setOpen, id, refetch }) => {
-  const [loading, setLoading] = useState(false);
   const { setError, setText } = useNotification();
-  const { data: types } = useFetch(getDocumentType, { idSelected: null });
+  const {
+    data: types = [],
+    isLoading: isQueryLoading,
+    error
+  } = useQuery({
+    queryKey: ['documentTypes'],
+    queryFn: () => getDocumentType({ idSelected: null })
+  });
 
   const formik = useFormik({
     initialValues: {
@@ -21,7 +27,6 @@ const DocumentGroupModal = ({ prevData, open, setOpen, id, refetch }) => {
       typeId: null
     },
     onSubmit: async (values) => {
-      setLoading(true);
       const res = await handleDocumentGroup({
         ...values,
         id
@@ -110,7 +115,7 @@ const DocumentGroupModal = ({ prevData, open, setOpen, id, refetch }) => {
             type="submit"
             className="bg-primary text-white px-4 py-2 rounded-lg"
           >
-            {loading ? <ButtonLoader /> : 'ثبت'}
+            {isQueryLoading ? <ButtonLoader /> : 'ثبت'}
           </button>
           <button
             type="button"

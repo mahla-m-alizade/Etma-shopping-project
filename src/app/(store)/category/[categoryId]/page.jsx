@@ -1,10 +1,10 @@
 'use client';
 
-import { getCategories, getFilters } from '@/api/apis';
 import BoxLoader from '@/components/base/loaders/BoxLoader';
 import { FilterDesktop } from '@/components/pages/product-list/FilterDesktop';
 import ProductList from '@/components/pages/products/ProductList';
-import useFetch from '@/hooks/useFetch';
+import { useCategories } from '@/hooks/useCategoryQueries';
+import { useFilters } from '@/hooks/useFilterQueries';
 import { usePersistentState } from '@/hooks/usePersistentState';
 import { usePathname } from 'next/navigation';
 import { useEffect, useState } from 'react';
@@ -14,9 +14,8 @@ export default function Products() {
   const categoryId = pathname.split('/').pop();
   const { value: businessId } = usePersistentState('businessId');
   const [isFilterOpen, setFilterProductDialogOpen] = useState(true);
-  const { data: filters, loading } = useFetch(getFilters, {});
-  const { data: categoryList, refetch } = useFetch(getCategories, {
-    businessId,
+  const { data: filters = [], isLoading: filtersLoading } = useFilters();
+  const { data: categoryList = [], refetch } = useCategories(businessId, {
     categoryId
   });
 
@@ -74,7 +73,7 @@ export default function Products() {
           <section aria-labelledby="products-heading" className="pt-1">
             <div className="w-12/12 flex flex-row gap-4">
               <div className={`hidden lg:block w-2/12`}>
-                {loading ? (
+                {filtersLoading ? (
                   <BoxLoader size="filterList" />
                 ) : (
                   <FilterDesktop onFilterChange={handleFilterChange} />

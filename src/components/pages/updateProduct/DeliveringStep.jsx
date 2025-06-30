@@ -7,8 +7,8 @@ import DeliveryCard from '@/components/base/card/DeliveryCard';
 import DeleteModal from '@/components/base/modal/DeleteModal';
 import DeliveringModal from '@/components/pages/updateProduct/deliveringStep/DeliveringModal';
 import { useNotification } from '@/context/notificationContext';
-import useFetch from '@/hooks/useFetch';
 import { Button, Spinner } from '@material-tailwind/react';
+import { useQuery } from '@tanstack/react-query';
 import { useRouter } from 'next/navigation';
 import { useImperativeHandle, useState } from 'react';
 
@@ -26,11 +26,14 @@ const DeliveringStep = ({
   const [deleteOpen, setDeleteOpen] = useState(false);
   const [id, setId] = useState(null);
   const {
-    data: sendingMethodProducts,
-    loading,
+    data: sendingMethodProducts = [],
+    isLoading: loading,
+    error,
     refetch
-  } = useFetch(getProductSendingMethod, {
-    productId
+  } = useQuery({
+    queryKey: ['sendingMethodProducts', productId],
+    queryFn: () => getProductSendingMethod({ productId }),
+    enabled: !!productId
   });
 
   useImperativeHandle(ref, () => ({

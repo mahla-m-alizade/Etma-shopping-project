@@ -1,7 +1,7 @@
 'use client';
 import { getCategories } from '@/api/apis';
-import useFetch from '@/hooks/useFetch';
 import { usePersistentState } from '@/hooks/usePersistentState';
+import { useQuery } from '@tanstack/react-query';
 import Link from 'next/link';
 
 const staticSections = [
@@ -27,7 +27,15 @@ const staticSections = [
 
 function FooterCategoryManu() {
   const { value: businessId } = usePersistentState('businessId');
-  const { data: categoryList } = useFetch(getCategories, { businessId });
+  const {
+    data: categoryList = [],
+    isLoading: loading,
+    error
+  } = useQuery({
+    queryKey: ['categories', businessId],
+    queryFn: () => getCategories({ businessId }),
+    enabled: !!businessId
+  });
 
   const renderList = (sectionTitle, items) => (
     <div key={sectionTitle}>

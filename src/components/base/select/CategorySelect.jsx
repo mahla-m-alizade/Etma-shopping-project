@@ -1,5 +1,4 @@
-import { getCategories } from '@/api/apis';
-import useFetch from '@/hooks/useFetch';
+import { useCategories } from '@/hooks/useCategoryQueries';
 import { categorySlice } from '@/utils/utils';
 import { useEffect, useRef, useState } from 'react';
 import { FaCircle, FaMinus, FaPlus } from 'react-icons/fa';
@@ -16,9 +15,12 @@ const CategorySelect = ({
 }) => {
   const [isOpen, setIsOpen] = useState(false);
   const [selectedValues, setSelectedValues] = useState([null, null, null]);
-  const { data: categoryList, refetch } = useFetch(getCategories, {
-    businessId
-  });
+  const {
+    data: categoryList = [],
+    isLoading: loading,
+    error: queryError,
+    refetch
+  } = useCategories(businessId);
 
   const dropdownRef = useRef(null);
 
@@ -63,7 +65,7 @@ const CategorySelect = ({
             {required && <span className="text-red-500 text-xs">*</span>}
           </label>
           <p className="text-red-500 text-xs font-semibold">
-            {error ||
+            {queryError ||
               (!categoryList &&
                 'امکان تعریف محصول برای این کسب و کار وجود ندارد')}
           </p>

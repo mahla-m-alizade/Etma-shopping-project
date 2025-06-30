@@ -1,7 +1,6 @@
 'use client';
 
-import { getSendingMethod } from '@/api/apis';
-import useFetch from '@/hooks/useFetch';
+import { useSendingMethods } from '@/hooks/useFilterQueries';
 import { useEffect, useRef, useState } from 'react';
 import { HiChevronDown } from 'react-icons/hi';
 
@@ -13,7 +12,11 @@ const SendingMethodSelect = ({
   required,
   disabled
 }) => {
-  const { data } = useFetch(getSendingMethod);
+  const {
+    data = [],
+    isLoading: loading,
+    error: queryError
+  } = useSendingMethods();
   const [isOpen, setIsOpen] = useState(false);
   const dropdownRef = useRef(null);
 

@@ -1,11 +1,10 @@
 import { getProduct, handleProduct, saveDocument } from '@/api/apis';
-import DocumentUploaderInput from '@/components/base/input/DocumentUploaderInput';
 import FileUploaderInput from '@/components/base/input/FileUploaderInput';
 import InputTypeBase from '@/components/base/input/InputTypeBase';
 import BusinessSelect from '@/components/base/select/BusinessSelect';
 import CategorySelect from '@/components/base/select/CategorySelect';
 import ProductTypeSelect from '@/components/base/select/PorductTypeSelect';
-import useFetch from '@/hooks/useFetch';
+import { useQuery } from '@tanstack/react-query';
 import { useFormik } from 'formik';
 import { useEffect, useImperativeHandle } from 'react';
 import * as Yup from 'yup';
@@ -19,8 +18,14 @@ const DetailStep = ({
   setProductName,
   ref
 }) => {
-  const { data: product, loading: productLoading } = useFetch(getProduct, {
-    productId
+  const {
+    data: product = {},
+    isLoading: productLoading,
+    error
+  } = useQuery({
+    queryKey: ['product', productId],
+    queryFn: () => getProduct({ productId }),
+    enabled: !!productId
   });
 
   const formik = useFormik({

@@ -1,5 +1,4 @@
-import { getBusiness } from '@/api/apis';
-import useFetch from '@/hooks/useFetch';
+import { useBusinessSelect } from '@/hooks/useSelectQueries';
 import { useEffect, useRef, useState } from 'react';
 import { HiChevronDown } from 'react-icons/hi';
 
@@ -11,7 +10,7 @@ const BusinessSelect = ({
   required,
   disabled
 }) => {
-  const { data: businessList } = useFetch(getBusiness);
+  const { data: businessList = [], isLoading: loading, error: queryError } = useBusinessSelect();
   const [isOpen, setIsOpen] = useState(false);
   const dropdownRef = useRef(null);
 
@@ -35,7 +34,9 @@ const BusinessSelect = ({
           <span>{title}</span>
           {required && <span className="text-red-500 text-xs">*</span>}
         </label>
-        <p className="text-red-500 text-xs font-semibold">{error}</p>
+        <p className="text-red-500 text-xs font-semibold">
+          {error || queryError}
+        </p>
       </div>
       <div className="mt-2 relative">
         <div

@@ -21,12 +21,13 @@ const getBaskets = async () => {
         }
     );
 
-    const baskets = getBasketController(result);
+    const baskets = await getBasketController(result);
 
     // Check if localStorage is available before using it
     if (typeof window !== 'undefined' && window.localStorage) {
-        localStorage.setItem('basket', JSON.stringify(await baskets));
+        localStorage.setItem('basket', JSON.stringify(baskets));
     }
+    return baskets || [];
 };
 
 const getBasket = async ({ productId }) => {

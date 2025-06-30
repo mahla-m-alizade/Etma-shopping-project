@@ -1,12 +1,19 @@
 'use client';
 import { getBaskets, getBusiness, handleBasket } from '@/api/apis';
-import useFetch from '@/hooks/useFetch';
+import { useQuery } from '@tanstack/react-query';
 import ServiceCard from './ServiceCard';
 import ServicesLoading from './ServicesLoading';
 
 const Services = () => {
-  const { data: businessList, loading } = useFetch(getBusiness, {});
-  const { refetch: refetchBaskets } = useFetch(getBaskets, {});
+  const { data: businessList = [], isLoading: loading } = useQuery({
+    queryKey: ['businessList'],
+    queryFn: () => getBusiness({})
+  });
+  const { refetch: refetchBaskets } = useQuery({
+    queryKey: ['baskets'],
+    queryFn: () => getBaskets({}),
+    enabled: false
+  });
 
   handleBasket({
     id: 17,
