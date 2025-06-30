@@ -124,6 +124,12 @@ export function updateFinalArrayByIds({ ids, id, prev }) {
 
 
 export const getOrCreateControlID = () => {
+  // Check if we're on the client side and localStorage is available
+  if (typeof window === 'undefined' || !window.localStorage) {
+    // Return a fallback ID for server-side rendering
+    return Math.random().toString(36).substring(2) + Date.now().toString(36);
+  }
+
   const storageKey = 'userControlID';
   let controlID = localStorage.getItem(storageKey);
 

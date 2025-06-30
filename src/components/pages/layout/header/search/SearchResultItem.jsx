@@ -1,6 +1,5 @@
 import Image from 'next/image';
-import { useRouter } from 'next/navigation';
-import { usePathname } from 'next/navigation';
+import { usePathname, useRouter } from 'next/navigation';
 const SearchResultItem = ({ id, name, mainPhoto, handelOpen }) => {
   const pathname = usePathname();
   const router = useRouter();

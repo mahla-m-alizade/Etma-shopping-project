@@ -1,6 +1,6 @@
 export const getCategoriesController = async (data) => {
 
-    const categoryData = data?.result?.map(
+    const categoryData = data?.map(
       ({
         ID,
         BusinessID,

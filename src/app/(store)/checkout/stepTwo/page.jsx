@@ -1,10 +1,9 @@
 'use client';
 import Modal from '@/components/base/modal/Modal';
 import FinalOrdersTable from '@/components/pages/product-list/FinalOrdersTable';
-import { useRouter } from 'next/navigation';
 import Image from 'next/image';
+import { useRouter } from 'next/navigation';
 import { useState } from 'react';
-import { SiTicktick } from 'react-icons/si';
 
 const tableHeader = [
   { id: 0, name: '#', align: 'text-right' },
@@ -87,6 +86,7 @@ export default function StepTwo() {
                   width={200}
                   height={200}
                   alt="Animation"
+                  unoptimized
                 />
               </div>
             </div>

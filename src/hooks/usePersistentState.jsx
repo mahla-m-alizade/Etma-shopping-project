@@ -1,25 +1,103 @@
 'use client';
-import { useCallback, useEffect, useState } from 'react';
+import {
+  createContext,
+  useCallback,
+  useContext,
+  useEffect,
+  useState
+} from 'react';
+
+const PersistentStateContext = createContext();
+
+export function PersistentStateProvider({ children }) {
+  const [state, setState] = useState({});
+  const [isLoaded, setIsLoaded] = useState(false);
+
+  const staticValues = {
+    businessId: '4',
+    categoryId: '24',
+    productId: '14'
+  };
+
+  const isDevelopment = process.env.NODE_ENV === 'development';
+
+  // Load initial state from localStorage
+  useEffect(() => {
+    if (typeof window === 'undefined') {
+      setIsLoaded(true);
+      return;
+    }
+
+    const loadState = () => {
+      const loadedState = {};
+
+      Object.keys(staticValues).forEach((key) => {
+        if (isDevelopment && staticValues[key]) {
+          loadedState[key] = staticValues[key];
+        } else {
+          try {
+            const stored = localStorage.getItem(key);
+            loadedState[key] = stored !== null ? JSON.parse(stored) : '';
+          } catch (error) {
+            console.error(`Error loading "${key}":`, error);
+            loadedState[key] = '';
+          }
+        }
+      });
+
+      setState(loadedState);
+      setIsLoaded(true);
+    };
+
+    loadState();
+  }, [isDevelopment]);
+
+  const updateValue = useCallback(
+    (key, newValue) => {
+      setState((prev) => ({ ...prev, [key]: newValue }));
+
+      if (!isDevelopment || !staticValues[key]) {
+        try {
+          localStorage.setItem(key, JSON.stringify(newValue));
+        } catch (error) {
+          console.error(`Error saving "${key}":`, error);
+        }
+      }
+    },
+    [isDevelopment]
+  );
+
+  const getValue = useCallback(
+    (key, defaultValue = '') => {
+      return state[key] ?? defaultValue;
+    },
+    [state]
+  );
+
+  if (!isLoaded) {
+    return <div>Loading...</div>; // Or your loading component
+  }
+
+  return (
+    <PersistentStateContext.Provider value={{ state, updateValue, getValue }}>
+      {children}
+    </PersistentStateContext.Provider>
+  );
+}
 
 export function usePersistentState(key, initialValue = '') {
-  const [value, setValue] = useState(() => {
-    if (typeof window === 'undefined') return initialValue;
-    const storedValue = localStorage.getItem(key);
-    try {
-      return storedValue !== null ? JSON.parse(storedValue) : initialValue;
-    } catch (e) {
-      console.error(`Error parsing localStorage key "${key}":`, e);
-      return initialValue;
-    }
-  });
+  const context = useContext(PersistentStateContext);
 
-  useEffect(() => {
-    localStorage.setItem(key, JSON.stringify(value));
-  }, [key, value]);
+  if (!context) {
+    throw new Error(
+      'usePersistentState must be used within PersistentStateProvider'
+    );
+  }
 
-  const updateValue = useCallback((newValue) => {
-    setValue(newValue);
-  }, []);
+  const { getValue, updateValue } = context;
 
-  return { value, updateValue };
+  return {
+    value: getValue(key, initialValue),
+    updateValue: (newValue) => updateValue(key, newValue)
+  };
 }

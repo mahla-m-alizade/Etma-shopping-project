@@ -1,9 +1,9 @@
 'use client';
 import { getCategories } from '@/api/apis';
-import { Drawer } from '@material-tailwind/react';
 import useFetch from '@/hooks/useFetch';
 import { usePersistentState } from '@/hooks/usePersistentState';
 import { categorySlice } from '@/utils/utils';
+import { Drawer } from '@material-tailwind/react';
 import Link from 'next/link';
 import { useState } from 'react';
 import { HiOutlineChevronLeft, HiOutlineChevronRight } from 'react-icons/hi';

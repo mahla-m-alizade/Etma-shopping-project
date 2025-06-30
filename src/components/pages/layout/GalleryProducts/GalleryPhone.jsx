@@ -1,16 +1,15 @@
 'use client';
 
+import { GallerySlider } from '@/components/base/slider/GallerySlider';
+import { Drawer } from '@material-tailwind/react';
 import Image from 'next/image';
 import React, { useState } from 'react';
 import 'swiper/css';
 import 'swiper/css/free-mode';
 import 'swiper/css/navigation';
 import 'swiper/css/thumbs';
-import { FreeMode, Navigation, Pagination, Thumbs } from 'swiper/modules';
+import { Pagination } from 'swiper/modules';
 import { Swiper, SwiperSlide } from 'swiper/react';
-import { MdMoreHoriz } from 'react-icons/md';
-import { Drawer } from '@material-tailwind/react';
-import { GallerySlider } from '@/components/base/slider/GallerySlider';
 
 export const GalleryPhone = ({ Images }) => {
   const [thumbsSwiper, setThumbsSwiper] = useState(null);
@@ -43,11 +42,11 @@ export const GalleryPhone = ({ Images }) => {
               onClick={handlerDrawel}
             >
               <Image
-                src={image?.src}
+                src={image?.src || '/images/product/product-thumb.png'}
                 width={200}
                 height={200}
                 className=" w-[250px] h-[250px] object-contain object-center "
-                alt={image.name}
+                alt={image.name || 'Product image'}
               />
               <div className="swiper-lazy-preloader swiper-lazy-preloader-white "></div>
             </div>
