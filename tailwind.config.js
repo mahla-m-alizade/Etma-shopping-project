@@ -8,7 +8,12 @@ const config = {
           'conic-gradient(from 180deg at 50% 50%, var(--tw-gradient-stops))'
       },
       colors: {
+<<<<<<< HEAD
         primary: '#27396B'
+=======
+        primary: '#27396B',
+        secondary: '#34a6bd'
+>>>>>>> cc2f1a1 (first commit-first branch)
       },
       boxShadow: {
         card: 'rgba(0, 0, 0, 0.24) 0px 3px 8px'

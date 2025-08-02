@@ -30,6 +30,10 @@ const CategoryDrawer = ({ open, handleClose }) => {
         className: 'fixed z-50'
       }}
     >
+<<<<<<< HEAD
+=======
+      <h1>CategoryDrawer</h1>
+>>>>>>> cc2f1a1 (first commit-first branch)
       <ul className="text-center flex flex-col gap-1 z-10">
         {parentIds.length > 0 && (
           <Link

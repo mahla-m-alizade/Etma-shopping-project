@@ -3,7 +3,11 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
+<<<<<<< HEAD
     "dev": "next dev --port 4000", 
+=======
+    "dev": "next dev --port 4000",
+>>>>>>> cc2f1a1 (first commit-first branch)
     "build": "next build",
     "start": "next start",
     "lint": "next lint",

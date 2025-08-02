@@ -9,6 +9,13 @@ const nextConfig = {
       {
         protocol: 'https',
         hostname: 'images.unsplash.com'
+<<<<<<< HEAD
+=======
+      },
+      {
+        protocol: 'https',
+        hostname: 'iconplanet.app'
+>>>>>>> cc2f1a1 (first commit-first branch)
       }
     ]
   },

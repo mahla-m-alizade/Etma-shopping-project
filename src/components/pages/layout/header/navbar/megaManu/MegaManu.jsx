@@ -27,12 +27,20 @@ const MegaMenu = () => {
   }));
 
   return (
+<<<<<<< HEAD
     <div id="mega-menu" className="flex items-center h-10">
+=======
+    <div id="mega-menu" className="flex items-center h-10  z-[10000] relative">
+>>>>>>> cc2f1a1 (first commit-first branch)
       <Menu
         dismiss={{ itemPress: false }}
         animate={{ mount: { y: 0 }, unmount: { y: 25 } }}
         placement="bottom-end"
         lockScroll={true}
+<<<<<<< HEAD
+=======
+        className="relative "
+>>>>>>> cc2f1a1 (first commit-first branch)
       >
         <MenuHandler>
           <div className="text-gray-900 cursor-pointer flex items-center text-xs lg:text-base lg:font-medium py-1 gap-1 h-10 relative group">
@@ -44,8 +52,17 @@ const MegaMenu = () => {
             <span className="absolute bottom-0 left-0 w-0 h-0.5 bg-gray-700  group-hover:w-full transition-all duration-500"></span>
           </div>
         </MenuHandler>
+<<<<<<< HEAD
         <MenuList className="sm:!top-36  w-8/12 max-xl:w-9/12 max-lg:w-full p-0 shadow-2xl rounded-md  !-z-50">
           <div className="flex flex-row w-full min-h-96 !z-50">
+=======
+        <MenuList
+          className="sm:!top-36  w-8/12 max-xl:w-9/12 max-lg:w-full p-0 shadow-2xl rounded-md fixed  z-[9999] !important"
+          style={{ zIndex: 9999, position: 'fixed' }}
+        >
+          <p>MenuList</p>
+          <div className="!z-50 flex flex-row w-full min-h-96 ">
+>>>>>>> cc2f1a1 (first commit-first branch)
             <div className="w-1/5 max-lg:w-2/6 bg-primary text-gray-200 p-5 rounded-r-md !z-50">
               {step1Categories?.map((cat) => (
                 <div
@@ -59,7 +76,11 @@ const MegaMenu = () => {
                 </div>
               ))}
             </div>
+<<<<<<< HEAD
             <div className="flex-1 grid grid-cols-4 md:grid-cols-6 text-gray-200 rounded-l-md z-50 p-5">
+=======
+            <div className="flex-1 grid grid-cols-4 md:grid-cols-6 text-gray-200 rounded-l-md !z-50 p-5">
+>>>>>>> cc2f1a1 (first commit-first branch)
               {nestedCategories
                 ?.filter((cat) => cat.parentId === activeId)
                 ?.map((cat) => (

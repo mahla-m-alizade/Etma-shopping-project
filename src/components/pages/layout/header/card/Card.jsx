@@ -67,7 +67,11 @@ const Card = () => {
   }, [open]);
 
   return (
+<<<<<<< HEAD
     <div className="w-full z-50">
+=======
+    <div className="w-full z-50 hidden lg:flex">
+>>>>>>> cc2f1a1 (first commit-first branch)
       <div className="">
         <div className="flex h-0 justify-center">
           <div className="relative top-0 ">

@@ -1,10 +1,19 @@
 'use client';
 import { getGroups } from '@/api/apis';
 import BoxLoader from '@/components/base/loaders/BoxLoader';
+<<<<<<< HEAD
+=======
+import Circules from '@/components/pages/categoryCircules/Circules';
+>>>>>>> cc2f1a1 (first commit-first branch)
 import PromotionalGrid from '@/components/pages/Banners/PromotionalGrid';
 import PromotionalSlider from '@/components/pages/Banners/PromotionalSlider';
 import CategoryLoading from '@/components/pages/category/CategoryLoading';
 import ProductSlider from '@/components/pages/product/ProductSlider';
+<<<<<<< HEAD
+=======
+import IncredibleOffers from '@/components/pages/incredibleOffers/IncredibleOffers';
+import AdvertisementBanner from '@/components/pages/advertisementBanner/AdvertisementBanner';
+>>>>>>> cc2f1a1 (first commit-first branch)
 import useFetch from '@/hooks/useFetch';
 import { usePersistentState } from '@/hooks/usePersistentState';
 import React from 'react';
@@ -33,6 +42,7 @@ const ImagesGridBanner = [
 
 export default function Store() {
   const { value: businessId } = usePersistentState('businessId') || {};
+<<<<<<< HEAD
   const { data: groups, loading } = useFetch(getGroups, { businessId });
 
   return (
@@ -91,5 +101,77 @@ export default function Store() {
         </div>
       </div>
     </div>
+=======
+
+  const { data: groups, loading } = useFetch(getGroups, { businessId });
+
+  return (
+    <>
+      {/* <h1>Category--page.jsx</h1> */}
+
+      <div className="flex flex-col justify-center w-full ">
+        <div className="w-screen !max-w-full">
+          <PromotionalSlider ImagesBanner={ImagesBanner} SlidesNumber={4} />
+        </div>
+
+        <div className="mx-auto w-full lg:w-11/12 flex flex-col ">
+          <Circules />
+          {loading ? (
+            <CategoryLoading />
+          ) : (
+            <IncredibleOffers fakeData={groups} />
+          )}
+          {loading ? <CategoryLoading /> : <AdvertisementBanner />}
+          <div className="flex items-center border-b border-gray-200 md:pb-6 md:pt-12 pt-8">
+            <h1 className="tracking-tight text-gray-900 mt-0 mb-2 text-xl font-semibold">
+              {loading ? (
+                <BoxLoader className="h-14 w-64" />
+              ) : (
+                `دسته بندی  محصولات`
+              )}
+            </h1>
+          </div>
+
+          <div className="mt-4 flex justify-center flex-col items-center">
+            {loading ? (
+              <CategoryLoading />
+            ) : groups?.length > 0 ? (
+              groups?.map(({ ID, Name, ProductGroup }) => {
+                return (
+                  <React.Fragment key={ID}>
+                    {ID % 2 !== 0 && (
+                      <div className="w-full">
+                        <PromotionalGrid
+                          ImagesGridBanner={ImagesGridBanner}
+                          SlidesNumber={4}
+                          height="h-[200px]"
+                        />
+                      </div>
+                    )}
+                    {ID % 2 === 0 && (
+                      <div className="w-full">
+                        <PromotionalGrid
+                          ImagesGridBanner={ImagesGridBanner}
+                          SlidesNumber={2}
+                          height="h-[300px]"
+                        />
+                      </div>
+                    )}
+                    <ProductSlider
+                      title={Name}
+                      productGroup={ProductGroup}
+                      key={ID}
+                    />
+                  </React.Fragment>
+                );
+              })
+            ) : (
+              <p className="text-gray-500">هیچ گروهی یافت نشد.</p>
+            )}
+          </div>
+        </div>
+      </div>
+    </>
+>>>>>>> cc2f1a1 (first commit-first branch)
   );
 }
