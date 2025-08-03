@@ -11,9 +11,10 @@ export default function Layout({ children }) {
   return (
     <div className="flex flex-col min-h-screen ">
       <Header />
+
       <div className=" justify-start flex w-full">
-        <div>
-          <SidebarProfile className="w-3/12" />
+        <div className="w-3/12">
+          <SidebarProfile />
         </div>
         <div className="min-h-[600px] w-9/12">{children}</div>
       </div>

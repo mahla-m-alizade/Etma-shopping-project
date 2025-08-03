@@ -85,10 +85,7 @@ export function PersistentStateProvider({ children }) {
   );
 }
 
-<<<<<<< HEAD
-=======
 // { value: businessId } = usePersistentState('businessId')
->>>>>>> cc2f1a1 (first commit-first branch)
 export function usePersistentState(key, initialValue = '') {
   const context = useContext(PersistentStateContext);
 

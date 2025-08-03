@@ -5,11 +5,11 @@ function MoreButton({ linkTofunc }) {
   return (
     <Button
       onClick={() => linkTofunc()}
-      className="inline-flex items-center gap-1 whitespace-nowrap text-secondary text-xs sm:text-sm px-2 py-3"
+      className="inline-flex items-center gap-1 whitespace-nowrap text-secondary p-0 "
     >
-      <span className="flex items-center gap-1">
-        مشاهده همه
-        <FiChevronLeft className="text-sm" />
+      <span className="flex items-center  gap-0.5">
+        <p className="  text-xs font-bold">مشاهده همه</p>
+        <FiChevronLeft className="text-sm font-bold" />
       </span>
     </Button>
   );

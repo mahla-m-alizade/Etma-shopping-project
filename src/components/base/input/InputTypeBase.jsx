@@ -4,6 +4,7 @@ import SendingMethodSelect from '../select/SendingMethodSelect';
 import SupplyRangeSelect from '../select/SupplyRangeSelect';
 import AmountInput from './AmountInput';
 import AudioInput from './AudioInput';
+import ColorFilter from '../filters/ColorFilter';
 import ImageInput from './ImageInput';
 import InputCheckbox from './InputCheckbox';
 import MultipleOptionInput from './MultipleOptionInput';

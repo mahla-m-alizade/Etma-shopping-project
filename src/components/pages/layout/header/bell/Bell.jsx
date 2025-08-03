@@ -15,10 +15,11 @@ const Bell = () => {
   const [open, setOpen] = useState(false);
 
   return (
-    <div className="w-10 h-10 flex items-center justify-center bg-gray-100 lg:bg-transparent rounded-full  ">
+    <div className="w-10 h-10 flex items-center justify-center bg-gray-100 lg:bg-transparent rounded-full lg:pl-3 ">
       {isLoggedIn ? (
-        <div className="h-auto">
+        <div className="h-auto m-auto">
           <Button
+            className="p-0 m-0"
             variant="text"
             onClick={() => router.push('/profile/notification')}
           >
@@ -26,7 +27,7 @@ const Bell = () => {
           </Button>
         </div>
       ) : (
-        <div className="h-full">
+        <div className="h-full m-auto">
           <Button
             variant="text"
             className="flex items-center justify-center font-bold text-sm p-0  text-gray-500 "

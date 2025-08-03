@@ -6,6 +6,11 @@ import CirculeImg from './CirculeImg';
 import { Button } from '@material-tailwind/react';
 import CategoryModal from './CategoryModal';
 import { useState } from 'react';
+import 'swiper/css';
+import 'swiper/css/pagination';
+import { Autoplay } from 'swiper/modules';
+import SwiperCore, { Pagination } from 'swiper/core';
+import { Swiper, SwiperSlide } from 'swiper/react';
 const Circules = () => {
   const [open, setOpen] = useState(false);
   const { value: businessId } = usePersistentState('businessId');
@@ -13,21 +18,21 @@ const Circules = () => {
     businessId
   });
 
-  const mainCategories = categoryList?.filter((cat) => cat.step === 1) || [];
-  const showMore = mainCategories.length > 3;
+  const mainCategories = categoryList?.filter((cat) => cat.step === 3) || [];
+  const showMore = mainCategories.length > 8;
   const visibleCategories = showMore
-    ? mainCategories.slice(0, 3)
+    ? mainCategories.slice(0, 8)
     : mainCategories;
 
   return (
     !!visibleCategories.length && (
-      <div className=" relative  pt-4 w-full flex justify-center  align-middle ">
+      <div className="relative px-3 lg:px-0  pt-4 py-2 w-full lg:container-2xl-w gap-5 flex justify-around items-start align-middle overflow-x-auto lg:no-scrollbar ">
         {visibleCategories.map((cat) => (
           <Button
             key={cat.id || cat.title}
             variant="text"
             ripple={false}
-            className="bg-inherit flex justify-center flex-col items-center border-none w-[calc(25%-6px)]  p-0"
+            className="bg-inherit flex justify-center flex-col items-center border-none w-[calc(25%-6px)] max-w-[90px] p-0"
             onClick={() => {
               window.open(`/category/${cat.id}`, '_blank');
             }}
@@ -40,11 +45,11 @@ const Circules = () => {
         ))}
 
         {showMore && (
-          <Button
-            variant="text"
-            ripple={false}
+          <button
+            // variant="text"
+            // ripple={false}
             onClick={() => setOpen(true)}
-            className="bg-inherit p-0  w-[calc(25%-6px)]border-none flex justify-center flex-col items-center"
+            className="bg-inherit p-0 max-w-[90px] w-[calc(25%-6px)]border-none flex justify-center flex-col items-center border-none focus:outline-none focus:ring-0 focus:border-none"
           >
             <div className="w-[52px] h-[52px]  rounded-full bg-gray-200 flex items-center justify-center text-lg font-medium text-gray-600">
               ...
@@ -52,7 +57,7 @@ const Circules = () => {
             <p className="text-caption-strong text-neutral-700 mt-1 text-center px-3 lg:px-4">
               بیشتر
             </p>
-          </Button>
+          </button>
         )}
         <CategoryModal open={open} setOpen={setOpen} data={mainCategories} />
       </div>

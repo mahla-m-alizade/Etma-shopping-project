@@ -3,11 +3,7 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-<<<<<<< HEAD
-    "dev": "next dev --port 4000", 
-=======
     "dev": "next dev --port 4000",
->>>>>>> cc2f1a1 (first commit-first branch)
     "build": "next build",
     "start": "next start",
     "lint": "next lint",
@@ -19,6 +15,7 @@
     "@material-tailwind/react": "^2.1.10",
     "@tailwindcss/forms": "^0.5.9",
     "autoprefixer": "^10.4.20",
+    "axios": "^1.11.0",
     "chart.js": "^4.4.8",
     "formik": "^2.4.6",
     "headlessui": "^0.0.0",
@@ -46,6 +43,7 @@
     "husky": "^9.1.7",
     "postcss": "^8.4.49",
     "postcss-loader": "^8.1.1",
+    "postcss-preset-env": "^10.2.4",
     "postcss-scss": "^4.0.9",
     "prettier": "^3.4.2",
     "pretty-quick": "^4.0.0",

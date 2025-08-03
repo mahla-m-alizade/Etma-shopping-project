@@ -171,9 +171,6 @@ const SORT_OPTIONS = [
   'پیشنهاد خریداران',
   'سریع‌ترین ارسال'
 ];
-<<<<<<< HEAD
-
-=======
 //                     <ProductList
 //   productsFilter={productsFilter}
 //   filters={filters}
@@ -181,7 +178,6 @@ const SORT_OPTIONS = [
 //   setFilterProductDialogOpen={setFilterProductDialogOpen}
 //   onFilterChange={handleFilterChange}
 // />
->>>>>>> cc2f1a1 (first commit-first branch)
 const ProductList = ({ productsFilter, filters, onFilterChange }) => {
   const [itemsCount, setItemsCount] = useState(10);
   const { value: businessId } = usePersistentState('businessId');
@@ -269,10 +265,7 @@ const ProductList = ({ productsFilter, filters, onFilterChange }) => {
 
   return (
     <div>
-<<<<<<< HEAD
-=======
       <h1>ProductList</h1>
->>>>>>> cc2f1a1 (first commit-first branch)
       <>
         <div className="w-full flex justify-between items-center border-b border-gray-300 py-4">
           {loading ? (

@@ -12,10 +12,6 @@ import { useEffect, useState } from 'react';
 export default function Products() {
   const pathname = usePathname();
   const categoryId = pathname.split('/').pop();
-<<<<<<< HEAD
-=======
-
->>>>>>> cc2f1a1 (first commit-first branch)
   const { value: businessId } = usePersistentState('businessId');
   const [isFilterOpen, setFilterProductDialogOpen] = useState(true);
   const { data: filters, loading } = useFetch(getFilters, {});
@@ -25,10 +21,6 @@ export default function Products() {
   });
 
   const title = categoryList?.find((obj) => obj.id == categoryId);
-<<<<<<< HEAD
-=======
-
->>>>>>> cc2f1a1 (first commit-first branch)
   const [productsFilter, setProductsFilter] = useState({
     categoryID: null,
     pageSize: 2,

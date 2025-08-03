@@ -23,15 +23,15 @@ const Timer = () => {
 
   return (
     <div className="flex items-center gap-1 text-primary text-sm font-medium w">
-      <div className="w-8 h-8 bg-slate-50 rounded-lg flex items-center justify-center">
+      <div className="w-[26px] h-[26px] bg-slate-50 rounded-md flex items-center justify-center">
         {formatNumber(seconds)}
       </div>
       <span className="text-slate-50">:</span>
-      <div className="w-8  h-8 bg-slate-50 rounded-lg flex items-center justify-center">
+      <div className="w-[26px] h-[26px] bg-slate-50 rounded-md flex items-center justify-center">
         {formatNumber(minutes)}
       </div>
       <span className="text-slate-50">:</span>
-      <div className="w-8  h-8 bg-slate-50 rounded-lg flex items-center justify-center">
+      <div className="w-[26px] h-[26px] bg-slate-50 rounded-md flex items-center justify-center">
         {formatNumber(hours)}
       </div>
     </div>

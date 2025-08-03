@@ -28,26 +28,20 @@ export default function PhoneSearch() {
 
   return (
     <div className="sm:hidden">
-      <div className="relative" onClick={openDrawer}>
+      <div className="relative " onClick={openDrawer}>
         <InputTypeBase
           type="text"
           id="default-search"
-          className="p-3 px-10 w-full text-xs text-gray-900 bg-gray-100 lg:text-base rounded-md border-none"
-<<<<<<< HEAD
-          placeholder="جستجو"
-          autoComplete="off"
-        />
-=======
+          className="p-3 px-10 ocus:outline-none focus:ring-0 focus:border-none w-full text-xs  text-gray-900 bg-gray-100 lg:text-base rounded-md border-none"
           // placeholder="جستجو در اتما"
           autoComplete="off"
         />
         <label
           htmlFor="default-search"
-          className="absolute top-1 right-10 text-md  text-gray-500 pointer-events-none flex gap-1 "
+          className="absolute top-1/2 -translate-y-1/2 right-10 text-md  text-gray-500 pointer-events-none flex  items-center gap-1 "
         >
           جستجو در <span className="text-primary font-bold text-lg">اتما</span>
         </label>
->>>>>>> cc2f1a1 (first commit-first branch)
         <button className="text-white absolute right-0.5 bottom-0.5 focus:ring-4 focus:outline-none font-medium px-1 py-2.5 text-xs lg:text-base">
           <IoIosSearch className="text-gray-500" size={24} />
         </button>
@@ -56,7 +50,7 @@ export default function PhoneSearch() {
         placement="bottom"
         open={open}
         onClose={closeDrawer}
-        className={` bg-white   mb-0 mt-6  ${open ? '!max-h-screen  fixed p-5 z-50 rounded-t-xl' : 'hidden'} sm:hidden`}
+        className={` bg-white   mb-0 mt-6  ${open ? '!max-h-screen  fixed p-5 z-50 ' : 'hidden'} sm:hidden`}
         overlayProps={{
           className: 'fixed z-50'
         }}

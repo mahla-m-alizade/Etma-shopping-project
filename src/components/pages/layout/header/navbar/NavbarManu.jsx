@@ -1,17 +1,13 @@
 'use client';
 
 import { usePathname } from 'next/navigation';
-<<<<<<< HEAD
-import { useEffect, useState } from 'react';
-=======
 import { useEffect, useState, useRef } from 'react';
->>>>>>> cc2f1a1 (first commit-first branch)
 import { LuShoppingBag } from 'react-icons/lu';
 import { VscLayers } from 'react-icons/vsc';
 import { GrHomeRounded } from 'react-icons/gr';
 import NavbarManuItem from './NavbarManuItem';
 import MegaManu from './megaManu/MegaManu';
-
+import UserLocation from '@/components/pages/userLocation/UserLocation';
 const NavbarManu = () => {
   const [isMobile, setIsMobile] = useState(false);
   const pathname = usePathname();
@@ -25,15 +21,12 @@ const NavbarManu = () => {
   }, []);
 
   return (
-<<<<<<< HEAD
-    <div className="hidden md:block w-full xl:w-9/12">
-      <div className="w-full flex items-center justify-start lg:gap-x-8 text-md lg:font-medium">
-        <div className="w-12/12 flex items-center gap-x-8">
-=======
-    <div className="relative hidden md:block w-full xl:w-9/12 overflow-visible">
-      <div className="w-full flex items-center justify-start lg:gap-x-8 text-md lg:font-medium">
-        <div className="w-12/12 flex items-center relative z-[9999] gap-x-8 ">
->>>>>>> cc2f1a1 (first commit-first branch)
+    <div className="relative flex lg:flex-row-reverse items-center w-full overflow-visible ">
+      <div className="flex justify-start py-3">
+        <UserLocation />
+      </div>
+      <div className="w-full  items-center justify-start lg:gap-x-8 text-md lg:font-medium hidden lg:flex">
+        <div className="w-12/12 flex items-center relative !z-40 gap-x-8 ">
           <MegaManu />
           <div aria-hidden="true" className="h-6 w-[1px] bg-gray-300" />
           <NavbarManuItem

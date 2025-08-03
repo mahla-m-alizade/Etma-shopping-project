@@ -18,7 +18,7 @@ const AdvertisementBanner = () => {
 
   return (
     <div
-      className={` ${!!bannerData?.length ? ' py-8 ' : 'h-0 py-0 w-0'} flex flex-wrap flex-row lg:flex-row gap-4 lg:gap-1 justify-center w-11/12 lg:w-full m-auto items-center `}
+      className={` ${bannerData?.length ? ' py-8 ' : 'h-0 py-0 w-0'} flex flex-wrap flex-row lg:flex-row gap-4 lg:gap-1 justify-center w-11/12 lg:w-full m-auto items-center `}
     >
       {bannerData?.map((banner, index) => {
         return (

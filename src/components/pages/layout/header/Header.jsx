@@ -1,41 +1,11 @@
-<<<<<<< HEAD
-=======
 'use client';
->>>>>>> cc2f1a1 (first commit-first branch)
 import AuthButton from './auth/AuthButton';
 import NavbarBrand from './Brand';
 import Card from './card/Card';
 import NavbarManu from './navbar/NavbarManu';
 import Search from './search/Search';
-<<<<<<< HEAD
-
-const Header = () => {
-  return (
-    <div className="w-12/12 py-4 border-b-2 shadow-sm">
-      <div className="w-12/12 px-4 md:px-8 mx-auto flex items-center justify-between z-50 h-18 md:h-18">
-        <div className="flex w-10/12 md:w-9/12 gap-x-4 items-center">
-          <div className="flex justify-center">
-            <NavbarBrand />
-          </div>
-          <div className="md:w-7/12 w-8/12 flex justify-self-start">
-            <Search />
-          </div>
-        </div>
-        <div className="md:w-3/12 md:flex-1 flex items-center justify-around lg:justify-end lg:gap-x-4 ">
-          <div>
-            <AuthButton />
-          </div>
-          <div>
-            <Card />
-          </div>
-        </div>
-      </div>
-      <div className="w-11/12 mx-auto flex items-center justify-between md:h-18 mt-4">
-        <NavbarManu />
-      </div>
-    </div>
-=======
 import Bell from './bell/Bell';
+import TopHeader from './topHeader/TopHeader';
 import { useEffect, useState, useRef } from 'react';
 
 const Header = () => {
@@ -47,7 +17,7 @@ const Header = () => {
       const currentScrollY = window.scrollY;
       const diff = currentScrollY - lastScrollY.current;
 
-      if (currentScrollY < 50) {
+      if (currentScrollY < 100) {
         setHideBottom(false);
       } else if (diff > 4) {
         setHideBottom(true);
@@ -57,30 +27,33 @@ const Header = () => {
 
       lastScrollY.current = currentScrollY;
     };
-
     window.addEventListener('scroll', handleScroll);
     return () => window.removeEventListener('scroll', handleScroll);
-  }, [window.scrollY]);
+  }, []);
 
   return (
     <>
-      <div className="sticky top-0 z-[10000] bg-white w-12/12 py-0 mb-4 sm:mb-0 sm:py-4 border-b-2 shadow-sm">
-        <div className="w-12/12 px-4 md:px-8 mx-auto flex items-center justify-between z-[10000] h-18 md:h-18">
-          <div className="flex w-full lg:w-9/12 pl-2 gap-x-4 items-center">
-            <div className="flex justify-center">
+      <div className="flex ">
+        <TopHeader />
+      </div>
+      <div className="sticky px-4 top-0 z-40 bg-white w-12/12 py-0 border-b-2 shadow-sm">
+        <div className="  mx-auto flex items-center justify-between  container-4xl-w  z-[10000] h-16 md:h-16">
+          <div className="flex w-full  pl-2 gap-x-4 items-center">
+            <div className=" lg:flex hidden  justify-center">
               <NavbarBrand />
             </div>
-            <div className="lg:w-7/12 w-full flex justify-self-start">
+            <div className="w-full lg:w-[600px]  flex  justify-start">
               <Search />
             </div>
           </div>
-          <div className="md:w-6/12 md:flex-1 flex items-center justify-around lg:justify-end lg:gap-x-4 ">
+          <div className=" md:flex-1 flex items-center justify-around lg:justify-end ">
             <div>
               <Bell />
             </div>
             <div>
               <AuthButton />
             </div>
+            <div className="w-0 h-[24px] items-center border border-neutral-200 mx-3 hidden  lg:flex"></div>
             <div>
               <Card />
             </div>
@@ -88,13 +61,15 @@ const Header = () => {
         </div>
 
         <div
-          className={`duration-200 ${hideBottom ? '-mt-4 opacity-0 h-0' : ' '} w-11/12 mx-auto flex bg-white z-[10000] items-center justify-between md:h-18 mt-4 relative `}
+          className={`overflow-hidden  fixed bottom-0 left-0 right-0 
+        transition-[max-height,padding] duration-300 ease-in-out
+        ${hideBottom ? 'max-h-0 py-0' : 'max-h-10 py-0'}   
+          mx-auto flex bg-white z-40 items-center justify-between md:h-18  relative    container-4xl-w`}
         >
           <NavbarManu />
         </div>
       </div>
     </>
->>>>>>> cc2f1a1 (first commit-first branch)
   );
 };
 
