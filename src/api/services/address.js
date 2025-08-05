@@ -1,12 +1,12 @@
-import { AUTH_HEADER, config } from '../utils/constants';
-import { getAddressUrl, getGeoUrl, handleAddressUrl } from '../utils/urls';
 import {
   getAddressController,
   getGeoController,
   handleAddressController
 } from '../controllers/address';
+import { authHeader, config } from '../utils/constants';
 import { post } from '../utils/fetch';
 import { getCommonKeys } from '../utils/getCommonKeys';
+import { getAddressUrl, getGeoUrl, handleAddressUrl } from '../utils/urls';
 
 export const getGeo = async ({ ...params }) => {
   const { result } = await post(
@@ -16,7 +16,7 @@ export const getGeo = async ({ ...params }) => {
       ...params
     },
     {
-      ...AUTH_HEADER
+      ...authHeader
     }
   );
 
@@ -31,7 +31,7 @@ export const getAddress = async ({ ...params }) => {
       ...params
     },
     {
-      ...AUTH_HEADER
+      ...authHeader
     }
   );
 
@@ -46,7 +46,7 @@ export const handleAddress = async ({ ...params }) => {
       ...params
     },
     {
-      ...AUTH_HEADER
+      ...authHeader
     }
   );
 

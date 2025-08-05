@@ -12,7 +12,7 @@ export const getGroups = async ({ ...params }) => {
       ...params
     },
     {
-      ...AUTH_HEADER
+      ...authHeader
     }
   );
 
