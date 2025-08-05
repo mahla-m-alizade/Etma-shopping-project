@@ -50,7 +50,7 @@ const CategoryGrid = () => {
       </div>
 
       <div
-        className={`swiper-button-prev hidden  lg:flex text-colorIcon  bg-white hover:text-colorIconHigh border border-colorIcon rounded-full lg:w-10 lg:h-10  justify-center items-center absolute right-2 top-1/2 transform -translate-y-1/2 z-10 cursor-pointer ${progress == 0 ? 'opacity-0' : ''}`}
+        className={`swiper-button-prev hidden  lg:flex text-colorIcon  bg-white hover:text-colorIconHigh border  rounded-full lg:w-10 lg:h-10  justify-center items-center absolute right-2 top-1/2 transform -translate-y-1/2 z-10 cursor-pointer ${progress == 0 ? 'opacity-0' : ''}`}
       >
         <MdOutlineKeyboardArrowRight size={28} />
       </div>

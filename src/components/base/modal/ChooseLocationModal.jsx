@@ -57,7 +57,10 @@ export default function ChooseLocationModal({
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center">
-      <div className="fixed inset-0 bg-black bg-opacity-50" onClick={() => setOpen(false)} />
+      <div
+        className="fixed inset-0 bg-black bg-opacity-50"
+        onClick={() => setOpen(false)}
+      />
       <div className="relative bg-white rounded-lg p-6 w-full max-w-md mx-4 max-h-[80vh] overflow-y-auto">
         <div className="flex justify-between items-center mb-4">
           <h2 className="text-lg font-medium">{title}</h2>
@@ -68,7 +71,7 @@ export default function ChooseLocationModal({
             ✕
           </button>
         </div>
-        
+
         <div className="flex flex-col w-full justify-start gap-4 overflow-y-auto">
           <div className="w-full ">
             <InputTypeBase
@@ -116,12 +119,12 @@ export default function ChooseLocationModal({
                 freeMode={true}
                 style={{ width: 'full', height: 'auto' }}
                 slidesPerView={5.5}
-                className="flex justify-start"
+                className="flex justify-start bg-white"
               >
                 {cities.map((city, index) => (
-                  <SwiperSlide key={index}>
+                  <SwiperSlide key={index} className="bg-white">
                     <Button
-                      className="w-full m-0 p-0"
+                      className="w-full m-0 p-0 bg-white text-neutral-700 shadow-none "
                       onClick={() => {
                         setvalue(city);
                         setOpen(false);
@@ -142,13 +145,13 @@ export default function ChooseLocationModal({
             {cities.map((city) => (
               <Button
                 key={city}
-                className="w-full m-0 p-0"
+                className="w-full m-0 p-0 bg-white text-black shadow-none"
                 onClick={() => {
                   setvalue(city);
                   setOpen(false);
                 }}
               >
-                <div className="flex justify-between items-center py-2 border-b-2">
+                <div className="flex justify-between items-center py-2 border-b-1">
                   <p className="font-bold">{city}</p>
                   <GoChevronLeft />
                 </div>

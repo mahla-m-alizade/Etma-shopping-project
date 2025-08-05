@@ -5,13 +5,14 @@ import Circules from '@/components/pages/categoryCircules/Circules';
 import PromotionalGrid from '@/components/pages/Banners/PromotionalGrid';
 import PromotionalSlider from '@/components/pages/Banners/PromotionalSlider';
 import CategoryLoading from '@/components/pages/category/CategoryLoading';
+import CategoryGrid from '@/components/pages/categoryGrid/CategoryGrid';
 import ProductSlider from '@/components/pages/product/ProductSlider';
 import IncredibleOffers from '@/components/pages/incredibleOffers/IncredibleOffers';
-import AdvertisementBanner from '@/components/pages/advertisementBanner/AdvertisementBanner';
+import HeroBanner from '@/components/pages/heroBanner/HeroBanner';
+import SectionTitle from '@/components/pages/sectionTitle/SectionTitle';
+import PopularBrands from '@/components/pages/PopularBrands/PopularBrands';
 import useFetch from '@/hooks/useFetch';
 import { usePersistentState } from '@/hooks/usePersistentState';
-import { useQuery } from '@tanstack/react-query';
-import { ReactQueryDevtools } from '@tanstack/react-query-devtools';
 import React from 'react';
 import img2 from '../../../../public/images/banner/42465d4bc1095a99a7658302bc4e7cfd402f8442_1741184501.webp';
 import img from '../../../../public/images/banner/502ec1850193a85f1571772ccaf185481d0771a3_1740982725.webp';
@@ -38,73 +39,72 @@ const ImagesGridBanner = [
 
 export default function Store() {
   const { value: businessId } = usePersistentState('businessId') || {};
-
+  console.log(businessId);
   const { data: groups, loading } = useFetch(getGroups, { businessId });
-
+  console.log(groups);
+  console.log(getGroups);
+  console.log('loading', loading);
   return (
     <>
       {/* <h1>Category--page.jsx</h1> */}
 
-      <div className="flex flex-col justify-center w-full ">
-        <div className="w-screen !max-w-full">
+      <div className="flex flex-col gap-y-4 justify-center w-full ">
+        <div className="w-screen !max-w-full mt-2">
           <PromotionalSlider ImagesBanner={ImagesBanner} SlidesNumber={4} />
         </div>
 
-        <div className="mx-auto w-full lg:w-11/12 flex flex-col ">
+        <div className="mx-auto w-full container-2xl-w  gap-y-4 flex flex-col lg:px-5">
           <Circules />
           {loading ? (
             <CategoryLoading />
           ) : (
             <IncredibleOffers fakeData={groups} />
           )}
-          {loading ? <CategoryLoading /> : <AdvertisementBanner />}
-          <div className="flex items-center border-b border-gray-200 md:pb-6 md:pt-12 pt-8">
-            <h1 className="tracking-tight text-gray-900 mt-0 mb-2 text-xl font-semibold">
-              {loading ? (
-                <BoxLoader className="h-14 w-64" />
-              ) : (
-                `دسته بندی  محصولات`
-              )}
-            </h1>
-          </div>
+          {loading ? <CategoryLoading /> : <HeroBanner from={0} to={4} />}
+          <SectionTitle
+            title={'شگفت‌انگیز سوپرمارکتی'}
+            badgeText={'تا ۷۰٪ تخفیف'}
+          />
+          {loading ? <CategoryLoading /> : <HeroBanner from={4} to={8} />}
 
-          <div className="mt-4 flex justify-center flex-col items-center">
-            {loading ? (
-              <CategoryLoading />
-            ) : groups?.length > 0 ? (
-              groups?.map(({ ID, Name, ProductGroup }) => {
-                return (
-                  <React.Fragment key={ID}>
-                    {ID % 2 !== 0 && (
-                      <div className="w-full">
-                        <PromotionalGrid
-                          ImagesGridBanner={ImagesGridBanner}
-                          SlidesNumber={4}
-                          height="h-[200px]"
-                        />
-                      </div>
-                    )}
-                    {ID % 2 === 0 && (
-                      <div className="w-full">
-                        <PromotionalGrid
-                          ImagesGridBanner={ImagesGridBanner}
-                          SlidesNumber={2}
-                          height="h-[300px]"
-                        />
-                      </div>
-                    )}
-                    <ProductSlider
-                      title={Name}
-                      productGroup={ProductGroup}
-                      key={ID}
-                    />
-                  </React.Fragment>
-                );
-              })
-            ) : (
-              <p className="text-gray-500">هیچ گروهی یافت نشد.</p>
-            )}
-          </div>
+          {loading ? <CategoryLoading /> : <CategoryGrid />}
+
+          {loading ? (
+            <CategoryLoading />
+          ) : groups?.length > 0 ? (
+            groups?.map(({ ID, Name, ProductGroup }) => (
+              <React.Fragment key={ID}>
+                {ID == 1 && (
+                  <PromotionalGrid
+                    ImagesGridBanner={ImagesGridBanner}
+                    SlidesNumber={2}
+                  />
+                )}
+              </React.Fragment>
+            ))
+          ) : (
+            <p>گروهی یافت نشد</p>
+          )}
+
+          {loading ? <CategoryLoading /> : <PopularBrands />}
+
+          {loading ? (
+            <CategoryLoading />
+          ) : groups?.length > 0 ? (
+            groups?.map(({ ID, Name, ProductGroup }) => (
+              <React.Fragment key={ID}>
+                {ID == 3 && (
+                  <PromotionalGrid
+                    ImagesGridBanner={ImagesBanner}
+                    SlidesNumber={2}
+                  />
+                )}
+              </React.Fragment>
+            ))
+          ) : (
+            <p>گروهی یافت نشد</p>
+          )}
+          <div className="h-8"></div>
         </div>
       </div>
     </>
