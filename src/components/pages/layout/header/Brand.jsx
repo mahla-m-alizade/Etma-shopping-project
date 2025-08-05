@@ -3,7 +3,10 @@ import Link from 'next/link';
 
 const Brand = () => {
   return (
-    <Link href="/" className="cursor-pointer flex items-center gap-2 w-full">
+    <Link
+      href="/"
+      className="lg:flex hidden cursor-pointer  items-center gap-2 w-full"
+    >
       <div>
         <Image
           src="/images/logo/logo.png"

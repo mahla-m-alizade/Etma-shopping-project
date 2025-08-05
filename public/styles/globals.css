@@ -13,14 +13,12 @@
   --custom-inactive-color: rgba(255, 255, 255, 0.3);
 }
 
-
 * {
   font-family: var(--font-iranSansX);
   box-sizing: border-box;
   font-feature-settings: 'ss01' on;
   font-variant-numeric: proportional-nums !important;
   direction: rtl;
-  
 }
 
 html,
@@ -286,4 +284,16 @@ textarea:focus {
 
 #otp-container {
   direction: rtl !important;
+}
+
+/*      containers     */
+.container-4xl-w {
+  max-width: 1644px;
+  margin-left: auto;
+  margin-right: auto;
+}
+.container-2xl-w {
+  max-width: 1336px;
+  margin-left: auto;
+  margin-right: auto;
 }

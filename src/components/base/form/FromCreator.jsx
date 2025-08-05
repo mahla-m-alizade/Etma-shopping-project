@@ -1,4 +1,5 @@
-import { useFilters } from '@/hooks/useFilterQueries';
+import { getFilters } from '@/api/apis';
+import useFetch from '@/hooks/useFetch';
 import Select from '../select/Select';
 
 const FromCreator = ({
@@ -7,8 +8,8 @@ const FromCreator = ({
   onChange,
   isEffectiveInPrice = false
 }) => {
-  const { data: filters = [], refetch } = useFilters(productId, {
-    enabled: !!productId
+  const { data: filters, refetch } = useFetch(getFilters, {
+    productId
   });
 
   return (

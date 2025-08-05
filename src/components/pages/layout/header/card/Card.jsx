@@ -67,7 +67,7 @@ const Card = () => {
   }, [open]);
 
   return (
-    <div className="w-full z-50">
+    <div className="w-full z-50 hidden lg:flex">
       <div className="">
         <div className="flex h-0 justify-center">
           <div className="relative top-0 ">

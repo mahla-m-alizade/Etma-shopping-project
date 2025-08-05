@@ -20,7 +20,7 @@ export default function Modal({
         <div className="flex min-h-full items-end justify-center p-4 text-center sm:items-center sm:p-0">
           <DialogPanel
             transition
-            className="relative transform overflow-hidden !z-[9999] rounded-lg bg-white px-4 pb-4 pt-5 text-left shadow-xl transition-all data-[closed]:translate-y-4 data-[closed]:opacity-0 data-[enter]:duration-300 data-[leave]:duration-200 data-[enter]:ease-out data-[leave]:ease-in sm:my-8 sm:w-full sm:max-w-lg sm:p-6 data-[closed]:sm:translate-y-0 data-[closed]:sm:scale-95"
+            className="relative transform overflow-hidden !z-[9999] rounded-lg bg-white px-4 pb-4 pt-5 text-left shadow-xl transition-all data-[closed]:translate-y-4 data-[closed]:opacity-0 data-[enter]:duration-300 data-[leave]:duration-200 data-[enter]:ease-out data-[leave]:ease-in sm:my-8 sm:w-full sm:max-w-lg sm:p-6 data-[closed]:sm:translate-y-0 data-[closed]:sm:scale-95 h-[80vh] overflow-y-auto"
           >
             <div className="flex justify-between">
               <div className="  hidden pr-0 pt-2 sm:block">
@@ -34,7 +34,7 @@ export default function Modal({
                 </span>
               </div>
               <div className="">
-                <div className="hidden sm:block">
+                <div className="hidden sm:block ">
                   <button
                     type="button"
                     onClick={() => setOpen(false)}
@@ -45,8 +45,8 @@ export default function Modal({
                 </div>
               </div>
             </div>
-            <div className="pt-5">
-              <div className="w-full flex justify-center">{children}</div>
+            <div className="pt-5 ">
+              <div className="w-full flex justify-center ">{children}</div>
             </div>
           </DialogPanel>
         </div>

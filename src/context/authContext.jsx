@@ -104,8 +104,8 @@ export const AuthProvider = ({ children }) => {
   const contextValue = useMemo(
     () => ({
       isLoggedIn,
-      handleCode,
-      handleLogin,
+      handleCode, //درخواست کد OTP
+      handleLogin, //ورود با OTP
       handleLogout,
       getCookie
     }),

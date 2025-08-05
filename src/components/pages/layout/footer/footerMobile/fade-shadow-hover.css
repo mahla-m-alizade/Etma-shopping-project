@@ -1,0 +1,39 @@
+.fade-shadow-hover {
+  position: relative;
+  z-index: 1;
+}
+
+.fade-shadow-hover::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  margin: auto;
+  width: 0;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.1);
+  filter: blur(1px);
+  transition: width 0.3s ease;
+  pointer-events: none;
+  z-index: 0;
+}
+.fade-shadow-hover:hover::after {
+  opacity: 1;
+  animation: fadeOutShadow 0.3s ease-in forwards;
+}
+.fade-shadow-hover:hover::after {
+  width: 80%;
+}
+
+@keyframes fadeOutShadow {
+  0% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}

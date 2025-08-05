@@ -2,9 +2,13 @@
 import LoginModal from '@/components/pages/auth/LoginModal';
 import { useAuth } from '@/context/authContext';
 import { Button, Menu, MenuHandler, MenuList } from '@material-tailwind/react';
+import { AiFillCaretDown } from 'react-icons/ai';
+import { FiLogIn } from 'react-icons/fi';
+import { FiUser } from 'react-icons/fi';
 import Image from 'next/image';
 import Link from 'next/link';
 import { useState } from 'react';
+import { HiOutlineLogin } from 'react-icons/hi';
 
 const AuthButton = () => {
   const [openMenu, setOpenMenu] = useState(false);
@@ -12,28 +16,23 @@ const AuthButton = () => {
   const { isLoggedIn, handleLogout } = useAuth();
 
   return (
-    <div className="w-full h-full flex max-md:hidden gap-4">
+    <div className="w-auto h-full hidden lg:flex max-md:hidden gap-4">
       {isLoggedIn ? (
         <div className="flex flex-row cursor-pointer truncate rounded h-auto">
           <Menu open={openMenu} handler={setOpenMenu} placement="bottom">
             <MenuHandler>
               <div>
-                <Image
-                  alt=""
-                  width={50}
-                  height={50}
-                  src="/images/user/user.png"
-                  className="h-8 w-8 rounded-full bg-gray-50"
-                />
+                <FiUser className="w-[24px] h-[24px]" />
+                <AiFillCaretDown className="w-[14px] h-[18px] pr-0.5" />
               </div>
             </MenuHandler>
             <MenuList className="min-h-24 min-w-[200px] shadow-xl !top-[97px]">
               <div className="w-full px-4 focus-visible:outline-none">
                 <div className="flex w-full align-center justify-start gap-2 flex-col text-gray-600">
-                  <Link href={`/dashboard/account`}>
+                  <Link to={`/profile`}>
                     <p className="max-h-4 mt-2 cursor-pointer">حساب کاربری</p>
                   </Link>
-                  <Link href="#">
+                  <Link to="#">
                     <p
                       className="max-h-4 mt-2 cursor-pointer"
                       onClick={() => {
@@ -49,13 +48,18 @@ const AuthButton = () => {
           </Menu>
         </div>
       ) : (
-        <div className="h-full">
+        <div className="h-full flex border border-slate-200 px-4 items-center rounded-md py-2 ">
           <Button
             variant="text"
-            className="flex items-center justify-center border font-bold text-sm border-gray-300 pb-4  text-gray-500 "
+            className="flex p-auto items-center justify-center border-none w-full  text-sm p-0  ml-2 lg:ml-0 "
             onClick={() => setOpen(true)}
           >
-            ورود | ثبت‌نام{' '}
+            <div className="flex items-center justify-center relative grow whitespace-nowrap font-normal">
+              <div className="flex ml-2">
+                <HiOutlineLogin size={24} />
+              </div>
+              ورود | ثبت‌نام
+            </div>
           </Button>
         </div>
       )}

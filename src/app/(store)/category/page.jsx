@@ -1,10 +1,14 @@
 'use client';
 import { getGroups } from '@/api/apis';
 import BoxLoader from '@/components/base/loaders/BoxLoader';
+import Circules from '@/components/pages/categoryCircules/Circules';
 import PromotionalGrid from '@/components/pages/Banners/PromotionalGrid';
 import PromotionalSlider from '@/components/pages/Banners/PromotionalSlider';
 import CategoryLoading from '@/components/pages/category/CategoryLoading';
 import ProductSlider from '@/components/pages/product/ProductSlider';
+import IncredibleOffers from '@/components/pages/incredibleOffers/IncredibleOffers';
+import AdvertisementBanner from '@/components/pages/advertisementBanner/AdvertisementBanner';
+import useFetch from '@/hooks/useFetch';
 import { usePersistentState } from '@/hooks/usePersistentState';
 import { useQuery } from '@tanstack/react-query';
 import { ReactQueryDevtools } from '@tanstack/react-query-devtools';
@@ -34,79 +38,75 @@ const ImagesGridBanner = [
 
 export default function Store() {
   const { value: businessId } = usePersistentState('businessId') || {};
-  const {
-    data: groups,
-    isLoading: loading,
-    error,
-    refetch
-  } = useQuery({
-    queryKey: ['groups', businessId],
-    queryFn: () => getGroups({ businessId }),
-    enabled: !!businessId
-  });
+
+  const { data: groups, loading } = useFetch(getGroups, { businessId });
 
   return (
-    <div className="flex flex-col justify-center w-full ">
-      <div className="w-screen !max-w-full">
-        <PromotionalSlider ImagesBanner={ImagesBanner} SlidesNumber={4} />
-      </div>
+    <>
+      {/* <h1>Category--page.jsx</h1> */}
 
-      <div className="mx-auto w-11/12 flex flex-col ">
-        <div className="flex items-center border-b border-gray-200 md:pb-6 md:pt-12 pt-8">
-          <h1 className="tracking-tight text-gray-900 mt-0 mb-2 text-xl font-semibold">
-            {loading ? (
-              <BoxLoader className="h-14 w-64" />
-            ) : error ? (
-              <span className="text-red-500">خطا در دریافت داده</span>
-            ) : (
-              `دسته بندی  محصولات`
-            )}
-          </h1>
+      <div className="flex flex-col justify-center w-full ">
+        <div className="w-screen !max-w-full">
+          <PromotionalSlider ImagesBanner={ImagesBanner} SlidesNumber={4} />
         </div>
 
-        <div className="mt-4 flex justify-center flex-col items-center">
+        <div className="mx-auto w-full lg:w-11/12 flex flex-col ">
+          <Circules />
           {loading ? (
             <CategoryLoading />
-          ) : error ? (
-            <p className="text-red-500">
-              {error.message || 'خطا در دریافت داده'}
-            </p>
-          ) : groups?.length > 0 ? (
-            groups?.map(({ ID, Name, ProductGroup }) => {
-              return (
-                <React.Fragment key={ID}>
-                  <ProductSlider
-                    title={Name}
-                    productGroup={ProductGroup}
-                    key={ID}
-                  />
-                  {ID % 2 !== 0 && (
-                    <div className="w-full">
-                      <PromotionalGrid
-                        ImagesGridBanner={ImagesGridBanner}
-                        SlidesNumber={4}
-                        height="h-[200px]"
-                      />
-                    </div>
-                  )}
-                  {ID % 2 === 0 && (
-                    <div className="w-full">
-                      <PromotionalGrid
-                        ImagesGridBanner={ImagesGridBanner}
-                        SlidesNumber={2}
-                        height="h-[300px]"
-                      />
-                    </div>
-                  )}
-                </React.Fragment>
-              );
-            })
           ) : (
-            <p className="text-gray-500">هیچ گروهی یافت نشد.</p>
+            <IncredibleOffers fakeData={groups} />
           )}
+          {loading ? <CategoryLoading /> : <AdvertisementBanner />}
+          <div className="flex items-center border-b border-gray-200 md:pb-6 md:pt-12 pt-8">
+            <h1 className="tracking-tight text-gray-900 mt-0 mb-2 text-xl font-semibold">
+              {loading ? (
+                <BoxLoader className="h-14 w-64" />
+              ) : (
+                `دسته بندی  محصولات`
+              )}
+            </h1>
+          </div>
+
+          <div className="mt-4 flex justify-center flex-col items-center">
+            {loading ? (
+              <CategoryLoading />
+            ) : groups?.length > 0 ? (
+              groups?.map(({ ID, Name, ProductGroup }) => {
+                return (
+                  <React.Fragment key={ID}>
+                    {ID % 2 !== 0 && (
+                      <div className="w-full">
+                        <PromotionalGrid
+                          ImagesGridBanner={ImagesGridBanner}
+                          SlidesNumber={4}
+                          height="h-[200px]"
+                        />
+                      </div>
+                    )}
+                    {ID % 2 === 0 && (
+                      <div className="w-full">
+                        <PromotionalGrid
+                          ImagesGridBanner={ImagesGridBanner}
+                          SlidesNumber={2}
+                          height="h-[300px]"
+                        />
+                      </div>
+                    )}
+                    <ProductSlider
+                      title={Name}
+                      productGroup={ProductGroup}
+                      key={ID}
+                    />
+                  </React.Fragment>
+                );
+              })
+            ) : (
+              <p className="text-gray-500">هیچ گروهی یافت نشد.</p>
+            )}
+          </div>
         </div>
       </div>
-      <ReactQueryDevtools initialIsOpen={false} />
-    </div>
+    </>
   );
 }

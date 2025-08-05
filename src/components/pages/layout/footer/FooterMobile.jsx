@@ -72,13 +72,13 @@ const FooterMobile = () => {
       id: 2,
       title: 'گروه',
       icon: <HiOutlineViewGrid size={24} />,
-      link: '/category'
+      link: '/'
     },
     {
       id: 3,
       title: 'دسته بندی',
       icon: <HiOutlineViewList size={24} />,
-      link: '/category'
+      link: '/'
     },
     {
       id: 4,
@@ -120,8 +120,8 @@ const FooterMobile = () => {
   return (
     <>
       <Footer />
-      <div className="md:hidden fixed z-50 w-screen">
-        <div className="h-14 bg-gray-900 flex items-center justify-center gap-1 px-2 fixed right-0 left-0 bottom-0">
+      <div className="lg:hidden fixed z-50 w-screen  ">
+        <div className="h-14 bg-white flex items-center border-t border-slate-200 justify-center gap-1 px-2 fixed right-0 left-0 bottom-0">
           {menuItems.map((item) => (
             <FooterManuItem
               key={item.id}

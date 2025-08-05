@@ -4,21 +4,22 @@ const PromotionalGrid = ({ ImagesGridBanner, SlidesNumber, height }) => {
   const newImagesBanner = ImagesGridBanner?.slice(0, SlidesNumber);
 
   return (
-    <div className="py-4 w-full">
+    <div className="px-5 lg:px-0 w-full">
       <div
-        className={`w-full  ${newImagesBanner?.length >= 4 ? 'grid grid-cols-2 lg:grid-cols-4' : 'grid grid-cols-1 sm:flex'}   justify-center items-center content-center gap-5 md:gap-x-5 md:gap-y-5 `}
+        className={`  grid grid-cols-1 lg:grid-cols-2  justify-center items-center content-center gap-4 `}
       >
         {newImagesBanner?.map((image, index) => {
           return (
             <div
               key={index}
-              className={`flex flex-row w-full justify-center ${height ? height : 'h-auto'}`}
+              className="w-full aspect-[2.5] object-cover object-center rounded-2xl"
+              className={`flex flex-row w-full justify-center ${height ? height : ' aspect-[2.5] '}`}
             >
               <Image
                 src={image?.src}
-                width={1000}
-                height={1000}
-                className="w-full h-auto object-cover object-center rounded-lg"
+                width={500}
+                height={1500}
+                className="w-full aspect-[2.5] object-cover object-center rounded-2xl"
                 alt={`banner - ${index}`}
                 unoptimized={
                   typeof image?.src === 'string'

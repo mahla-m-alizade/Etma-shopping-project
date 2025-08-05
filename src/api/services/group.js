@@ -4,17 +4,17 @@ import { post } from '../utils/fetch';
 import { getCommonKeys } from '../utils/getCommonKeys';
 import { getGroupsUrl } from '../utils/urls';
 
-
 export const getGroups = async ({ ...params }) => {
-    const { result } = await post(
-        `${config.API_URL}${getGroupsUrl}`,
-        {
-            ...getCommonKeys(),
-            ...params
-        },
-        {
-            ...authHeader
-        }
-    );
-    return getGroupsController(result);
+  const { result } = await post(
+    `${config.API_URL}${getGroupsUrl}`,
+    {
+      ...getCommonKeys(),
+      ...params
+    },
+    {
+      ...AUTH_HEADER
+    }
+  );
+
+  return getGroupsController(result);
 };
