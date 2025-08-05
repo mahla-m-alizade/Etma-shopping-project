@@ -39,11 +39,9 @@ const ImagesGridBanner = [
 
 export default function Store() {
   const { value: businessId } = usePersistentState('businessId') || {};
-  console.log(businessId);
+
   const { data: groups, loading } = useFetch(getGroups, { businessId });
-  console.log(groups);
-  console.log(getGroups);
-  console.log('loading', loading);
+
   return (
     <>
       {/* <h1>Category--page.jsx</h1> */}
