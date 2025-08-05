@@ -27,7 +27,7 @@ export default function PhoneSearch() {
   }, [open]);
 
   return (
-    <div className="sm:hidden">
+    <div className="lg:hidden">
       <div className="relative " onClick={openDrawer}>
         <InputTypeBase
           type="text"
@@ -50,7 +50,7 @@ export default function PhoneSearch() {
         placement="bottom"
         open={open}
         onClose={closeDrawer}
-        className={` bg-white   mb-0 mt-6  ${open ? '!max-h-screen  fixed p-5 z-50 ' : 'hidden'} sm:hidden`}
+        className={` bg-white   mb-0 mt-6  ${open ? '!max-h-screen  fixed p-5 z-50 ' : 'hidden'} lg:hidden`}
         overlayProps={{
           className: 'fixed z-50'
         }}

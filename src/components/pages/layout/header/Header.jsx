@@ -33,14 +33,14 @@ const Header = () => {
 
   return (
     <>
-      <div className="sticky  top-0 z-40 bg-white w-12/12 py-0 border-b-2 shadow-sm">
+      <div className="sticky top-0 z-40 bg-white w-12/12 py-0 border-b-2 shadow-sm">
         <TopHeader />
-        <div className=" px-4 mx-auto flex items-center justify-between  container-4xl-w  z-[10000] h-16 md:h-16">
+        <div className=" px-4 mx-auto flex items-center justify-between  container-4xl-w  h-16 md:h-16">
           <div className="flex w-full  pl-2 gap-x-4 items-center">
             <div className=" lg:flex hidden  justify-center">
               <NavbarBrand />
             </div>
-            <div className="w-full lg:w-[600px]  flex  justify-start">
+            <div className="w-full lg:w-[600px] flex justify-start">
               <Search />
             </div>
           </div>
@@ -59,10 +59,10 @@ const Header = () => {
         </div>
 
         <div
-          className={`overflow-hidden  fixed bottom-0 left-0 right-0 
+          className={`overflow-hidden  bottom-0 left-0 right-0 
         transition-[max-height,padding] duration-300 ease-in-out
         ${hideBottom ? 'max-h-0 py-0' : 'max-h-10 py-0'}   
-          mx-auto flex px-4 bg-white z-40 items-center justify-between md:h-18  relative    container-4xl-w`}
+          mx-auto flex px-4 bg-white items-center justify-between md:h-18  relative  container-4xl-w`}
         >
           <NavbarManu />
         </div>

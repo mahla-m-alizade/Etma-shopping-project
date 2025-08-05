@@ -1,7 +1,7 @@
 import Image from 'node_modules/next/image';
 const TopHeader = () => {
   return (
-    <div className="h-auto w-full overflow-hidden">
+    <div className="h-auto w-full relative z-40 overflow-hidden">
       <Image
         src={
           'https://dkstatics-public.digikala.com/digikala-adservice-banners/ddf74982d4203d2c0a339165b72783c77cd94c42_1753270483.gif?x-oss-process=image'
